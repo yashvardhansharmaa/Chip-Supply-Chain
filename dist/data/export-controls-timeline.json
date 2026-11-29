@@ -845,12 +845,13 @@
     "date": "2025-09-18",
     "actor": "Huawei",
     "title": "Huawei announces the Ascend 950 series with its own HBM",
-    "summary": "At the Huawei Connect conference in Shanghai, Eric Xu of Huawei set out a three-year roadmap for the company's Ascend AI chips. It has three new series, the Ascend 950, 960 and 970. The 950 comes in two versions with different memory. The Ascend 950PR is for the prefill stage of inference, when a model reads the prompt, and for recommendation systems. It uses HiBL 1.0, a Huawei-designed high bandwidth memory that the company presents as cheaper than HBM3E and HBM4E. Huawei said the 950PR would be available in the first quarter of 2026 as computing cards and in SuperPoD servers. The Ascend 950DT is for decode, when the model writes its answer, and for training. It uses HiZQ 2.0, another Huawei-designed HBM, with 144 GB of memory, 4 TB/s of memory bandwidth and 2 TB/s of interconnect bandwidth. Huawei said it built two kinds of memory because the inference stages have different needs.",
+    "summary": "At the Huawei Connect conference in Shanghai, Eric Xu of Huawei set out a three-year roadmap for the company's Ascend AI chips. It has three new series, the Ascend 950, 960 and 970. The 950 comes in two versions with different memory. The Ascend 950PR is for the prefill stage of inference, when a model reads the prompt, and for recommendation systems. It uses HiBL 1.0, a high bandwidth memory that Huawei calls proprietary and presents as cheaper than HBM3E and HBM4E. Huawei said the 950PR would be available in the first quarter of 2026 as computing cards and in SuperPoD servers. The Ascend 950DT is for decode, when the model writes its answer, and for training. It uses HiZQ 2.0, a second HBM that Huawei calls proprietary, with 144 GB of memory, 4 TB/s of memory bandwidth and 2 TB/s of interconnect bandwidth. Huawei said it built two kinds of memory because the inference stages have different needs.",
     "category": "Corporate",
     "instrument": "corporate",
     "source": "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech",
-    "gist": "Huawei designed its own high bandwidth memory (HBM) for its Ascend AI chips.",
+    "gist": "Huawei said its Ascend 950 AI chips would use two kinds of high bandwidth memory (HBM) that it calls proprietary.",
     "id": "2025-09-18-huawei-hbm",
+    "forwardChecked": "2026-11-28",
     "flows": [
       "hbm"
     ]
@@ -934,12 +935,12 @@
     "date": "2025-11-09",
     "actor": "China (MOFCOM)",
     "title": "China suspends its ban on gallium, germanium and antimony exports to the US",
-    "summary": "MOFCOM suspended paragraph 2 of Announcement 2024 No. 46 from 9 November 2025 until 27 November 2026. That paragraph said exports to the United States of dual-use items related to gallium, germanium, antimony and superhard materials would in principle not be licensed. It also set stricter end-user and end-use checks on graphite exports to the United States.",
+    "summary": "MOFCOM suspended paragraph 2 of Announcement 2024 No. 46 from 9 November 2025, at first until 27 November 2026. That paragraph said exports to the United States of dual-use items related to gallium, germanium, antimony and superhard materials would in principle not be licensed. It also set stricter end-user and end-use checks on graphite exports to the United States. On 24 November 2026 the suspension was extended to 27 January 2027.",
     "category": "China",
     "instrument": "rule",
     "frCitation": "MOFCOM Announcement 2025 No. 72",
     "source": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html",
-    "gist": "China paused its December 2024 ban on mineral exports to the US until 27 November 2026.",
+    "gist": "China paused its December 2024 ban on mineral exports to the US, at first until 27 November 2026.",
     "id": "2025-11-09-us-ban-suspended",
     "flows": [
       "minerals"
@@ -1193,6 +1194,21 @@
       "ai-chips",
       "ai-chips-top",
       "diffusion"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "actor": "China (MOFCOM)",
+    "title": "China extends the suspension of its ban on gallium, germanium and antimony exports to the US to 27 January 2027",
+    "summary": "MOFCOM Announcement 2026 No. 59 suspended paragraph 2 of Announcement 2024 No. 46 from 28 November 2026 to 27 January 2027. The earlier suspension, under Announcement 2025 No. 72, ran to 27 November 2026. Paragraph 2 said exports to the United States of dual-use items related to gallium, germanium, antimony and superhard materials would in principle not be licensed. It also set stricter end-user and end-use checks on graphite exports to the United States. The announcement names only paragraph 2.",
+    "category": "China",
+    "instrument": "rule",
+    "frCitation": "MOFCOM Announcement 2026 No. 59",
+    "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html",
+    "gist": "China's pause on its ban on mineral exports to the US runs to 27 January 2027.",
+    "id": "2026-11-24-us-ban-suspension-extended",
+    "flows": [
+      "minerals"
     ]
   }
 ]

@@ -298,6 +298,9 @@ module.exports = function (ctx) {
     return pub || String(u || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
   };
   const totalFirms = suppliers.length;
+  // the name a row prints, where the matrix's own is wider than what its figure measures: CSET's 2019 photomask split covers
+  // merchant mask shops only (SHORTSEG in build/modules/supplier-shares.js says the same on the ribbons)
+  const SEG_NAME = { Photomasks: 'Merchant photomasks' };
   function country(cc) {
     const name = COUNTRY[cc] || cc;
     const named = chapters.filter((c) => (c.countries || []).some((x) => x.code === cc));
@@ -309,7 +312,7 @@ module.exports = function (ctx) {
       const taken = /\btaken from ([A-Z][A-Za-z&]+)/.exec(r.method || '');
       const flag = basis === 'estimate' ? 'Estimate' : basis === 'relayed' ? 'reported by ' + (r.relayedVia || 'a third party') : basis === 'derived' ? 'computed'
         : taken ? taken[1] + ', via ' + whoOf(r.source) : whoOf(r.source);
-      return { seg: r.segment, v: r.shares[cc], year: r.asOf || r.year, rank: rank, ch: SEG_CH[r.segment] || null, estimate: basis === 'estimate', flag: flag, method: r.method || '' };
+      return { seg: SEG_NAME[r.segment] || r.segment, v: r.shares[cc], year: r.asOf || r.year, rank: rank, ch: SEG_CH[r.segment] || null, estimate: basis === 'estimate', flag: flag, method: r.method || '' };
     }).sort((a, b) => b.v - a.v);
     const firms = suppliers.filter((s) => s.country === cc);
     const cats = {};

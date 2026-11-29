@@ -76,8 +76,11 @@ function rows(p, o) {
   return { html: list, next: nextHTML };
 }
 
-// the countdown on the static page, in the reader's own day, worded as the interactive page's next-date row words it
-// (Geo.whenText in src/app.js); a row whose day has passed for the reader is hidden. It runs once, where it stands, after the list.
-const SCRIPT = `<script>(function(){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());[].forEach.call(document.querySelectorAll('.latest [data-due]'),function(li){var p=li.getAttribute('data-due').split('-').map(Number),n=Math.round((new Date(p[0],p[1]-1,p[2])-t)/864e5),s=li.querySelector('small');if(n<0){li.hidden=true;return;}if(s)s.textContent=n===0?'Today':n===1?'Tomorrow':'In '+n+' days';});})();</script>`;
+// the countdown in the reader's own day, worded as the interactive page's next-date row words it (Geo.whenText in src/app.js);
+// a row whose day has passed for the reader is hidden. It runs once, where it stands, right after the list, so the rows have
+// their final form in the first paint. Both pages carry it since 28 Nov 2026: the board's rows were counted only at boot
+// (Geo.renderLatest, which still recounts on each visit), so until then the row stood without its countdown and a passed date
+// showed, and both changes moved what stood under them.
+const SCRIPT = `<script>(function(){var l=document.currentScript&&document.currentScript.previousElementSibling;if(!l)return;var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());[].forEach.call(l.querySelectorAll('[data-due]'),function(li){var p=li.getAttribute('data-due').split('-').map(Number),n=Math.round((new Date(p[0],p[1]-1,p[2])-t)/864e5),s=li.querySelector('small');if(n<0){li.hidden=true;return;}if(s)s.textContent=n===0?'Today':n===1?'Tomorrow':'In '+n+' days';});})();</script>`;
 
 module.exports = { pick, rows, shortDate, wordsOf, SCRIPT };

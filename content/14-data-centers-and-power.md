@@ -77,9 +77,9 @@
       "https://epoch.ai/data-insights/hyperscalers-control-most-compute",
       "https://www.usitc.gov/publications/701_731/pub5531.pdf#page=90"
     ],
-    "costSignal": "$580 billion of data center investment expected worldwide in 2025, in the International Energy Agency's November 2025 outlook",
+    "costSignal": "$565 billion of data center investment worldwide in 2025, in the International Energy Agency's November 2026 outlook",
     "costSources": [
-      "https://www.iea.org/reports/world-energy-outlook-2025/executive-summary"
+      "https://www.iea.org/files/c214ef29-fde5-4f8b-889a-4f64ea4bd5e6/WorldEnergyOutlook2026.pdf#page=82"
     ],
     "substitutability": {
       "band": "Moderate",
@@ -133,7 +133,7 @@
       "source": "https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update"
     },
     {
-      "fact": "Amazon's purchases of property and equipment came to $77,259 million in the three months to September 2026",
+      "fact": "Amazon's purchases of property and equipment came to $77.259 billion in the three months to September 2026",
       "source": "https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf#page=6"
     },
     {
@@ -154,7 +154,8 @@
     },
     {
       "fact": "In July 2026 GE Vernova expected annual gas turbine output of 20 GW in the third quarter of 2026 and 24 GW in 2028, and was taking steps to reach 30 GW in 2030",
-      "source": "https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial"
+      "source": "https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial",
+      "forwardChecked": "2026-11-28"
     },
     {
       "fact": "In its November 2026 Short-Term Energy Outlook, the US Energy Information Administration expects US electricity sales of 4,170.8 TWh in 2026 and 4,231.5 TWh in 2027",
@@ -172,7 +173,7 @@
       "id": "hyperscaler-capex",
       "type": "bars",
       "title": "Cash spent on property and equipment by the five US hyperscalers, July to September 2026",
-      "finding": "Amazon spent the most of the five hyperscalers, $77,259 million in the three months to September 2026",
+      "finding": "Amazon spent the most of the five hyperscalers, $77.259 billion in the three months to September 2026",
       "unit": "$M",
       "data": [
         [
@@ -212,7 +213,7 @@
     {
       "id": "turbine-output",
       "type": "columns",
-      "title": "GE Vernova's planned annual gas turbine output",
+      "title": "GE Vernova's planned annual gas turbine output, as of July 2026",
       "finding": "In July 2026 GE Vernova was taking steps to reach 30 GW of annual gas turbine output in 2030",
       "unit": "GW/yr",
       "data": [
@@ -352,7 +353,7 @@ The US Energy Information Administration expects electricity demand to keep risi
 
 By the International Energy Agency's estimate, China accounted for 25 percent of the world's data center electricity use in 2024, second to the United States at 45 percent ([source](https://www.iea.org/reports/energy-and-ai/executive-summary)). Data centers made up around 3 percent of the growth in China's electricity demand from 2022 to 2024, the agency found ([source](https://www.iea.org/reports/electricity-2025/executive-summary)).
 
-The International Energy Agency expected worldwide investment in data centers to reach $580 billion in 2025 ([source](https://www.iea.org/reports/world-energy-outlook-2025/executive-summary)). SemiAnalysis forecast in October 2026 that 50 GW of data center capacity would be added in 2027 ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)). It said that was about as much as the world's data center market had built in total through 2024 ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)). Just 40 campuses in an advanced stage of construction held more than 24 GW, most of it to be delivered in 2027, it found ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)).
+Worldwide investment in data centers reached $565 billion in 2025, the International Energy Agency said in November 2026 ([source](https://www.iea.org/files/c214ef29-fde5-4f8b-889a-4f64ea4bd5e6/WorldEnergyOutlook2026.pdf#page=82)). SemiAnalysis forecast in October 2026 that 50 GW of data center capacity would be added in 2027 ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)). It said that was about as much as the world's data center market had built in total through 2024 ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)). Just 40 campuses in an advanced stage of construction held more than 24 GW, most of it to be delivered in 2027, it found ([source](https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration)).
 
 ## The narrowest step
 
@@ -364,7 +365,7 @@ By September 2026 Texas had paused new connections for large data centers while 
 
 Data center projects also wait on power equipment from makers such as GE Vernova. GE Vernova builds large gas turbines, and its 2025 annual report names Siemens Energy and Mitsubishi Power among the key competitors of its power generation business ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)). Its electrification business makes power transformers and switchgear, and the report names Hitachi Energy, Siemens Energy, Schneider Electric and ABB among that business's key competitors ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)).
 
-- **Gas turbines.** GE Vernova's gas equipment backlog and reserved factory slots grew from 116 GW to 122 GW in the third quarter of 2026 ([source](https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance)). In July 2026 it expected yearly gas turbine output of 20 GW in the third quarter of 2026 and 24 GW in 2028, and it was taking steps to reach 30 GW in 2030 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)).
+- **Gas turbines.** GE Vernova's gas equipment backlog and reserved factory slots grew from 116 GW to 122 GW in the third quarter of 2026 ([source](https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance)). In July 2026 it expected yearly gas turbine output of 20 GW in the third quarter of 2026 and 24 GW in 2028, and it was taking steps to reach 30 GW in 2030 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)). It shipped 5 GW of gas equipment in the third quarter of 2026 ([source](https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf)). {{checked:2026-11-28}}
 - **Grid equipment for data centers.** In the first half of 2026, data center orders for GE Vernova's electrification business passed $5 billion, more than double that business's data center orders for all of 2025 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)).
 
 {{figure:turbine-output}}
@@ -377,4 +378,4 @@ Most large power transformers used in the United States are imported. By a US Co
 
 The research group Epoch AI judges that neoclouds, smaller and newer cloud companies that generally focus on AI, are probably the most important owners of AI chips after the hyperscalers ([source](https://epoch.ai/data/ai-chip-owners)). Cloud companies also rent from one another, and Microsoft supplied about 67 percent of the revenue of the cloud company CoreWeave in 2025 ([source](https://s205.q4cdn.com/133937190/files/doc_financials/2025/ar/2025-Annual-Report.pdf#page=26)). Oracle booked more than $30 billion of new AI cloud contracts in the three months to August 2026, which raised the revenue under contract that it had yet to earn to $664 billion ([source](https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/)).
 
-ERCOT, the grid operator for most of Texas, was tracking about 474 GW of demand from big power users seeking a grid connection in June 2026, roughly 90 percent of it from data centers ([source](https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf#page=6)). In September 2026 ERCOT said it had paused approvals to energize data centers of 75 MW or more until a state audit and a review of their impact on local communities are complete ([source](https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf)). The gas turbine maker GE Vernova held 122 GW of gas equipment backlog and reserved factory slots at the end of September 2026 ([source](https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance)). It planned output of 20 GW a year from the third quarter of 2026 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)).
+ERCOT, the grid operator for most of Texas, was tracking about 474 GW of demand from big power users seeking a grid connection in June 2026, roughly 90 percent of it from data centers ([source](https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf#page=6)). In September 2026 ERCOT said it had paused approvals to energize data centers of 75 MW or more until a state audit and a review of their impact on local communities are complete ([source](https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf)). The gas turbine maker GE Vernova held 122 GW of gas equipment backlog and reserved factory slots at the end of September 2026 ([source](https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance)). In July 2026 it planned output of 20 GW a year from the third quarter of 2026 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)). It shipped 5 GW of gas equipment in that quarter ([source](https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf)). {{checked:2026-11-28}}

@@ -174,6 +174,16 @@ try:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         open(out, 'wb').write(base64.b64decode(pdf['data']))
         set_author(out)
+        # links to the site's own pages open the site, not the preview this was printed from (28 Nov 2026: 72 links in the
+        # sixteen chapter PDFs and the book read http://127.0.0.1:<port>/..., build/pdf_links.py)
+        try:
+            sys.path.insert(0, os.path.join(ROOT, 'build'))
+            import pdf_links
+            n = pdf_links.fix(out, SITE['url']); left = pdf_links.local_links(out)
+            say(f'links: {n} rewritten to {SITE["url"]}, {len(left)} left pointing at a preview')
+            if left: sys.exit('links still point at a preview: ' + json.dumps(left[:5]))
+        except ImportError:
+            print('pypdf is missing, so links to the site keep the preview address', file=sys.stderr)
         say(f'wrote {out} {round(os.path.getsize(out) / 1e6, 2)} MB')
 
     def run_paged():

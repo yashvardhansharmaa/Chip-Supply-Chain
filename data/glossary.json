@@ -304,7 +304,7 @@
     "term": "HBM",
     "aka": "high bandwidth memory, high-bandwidth memory, HBM3E, HBM4, HBM4E, HBM stack, HBM stacks, memory stacks, stacked memory",
     "plain": "Stacked memory built for AI chips. Up to sixteen memory chips are stacked into a cube and wired together through copper-filled holes made in each chip before stacking. The cube sits a few millimeters from the processor. It holds the model the chip is running, the numbers called weights, and hands them to the processor over 1,024 or more wires at once.",
-    "why": "To write each word of an answer, the chip reads the whole model from this memory, along with the record of the conversation so far. A larger model or a longer conversation needs more memory, so the size and speed of HBM usually set how many people one chip can serve. HBM is the largest line in the bill of materials of an Nvidia B200. SK hynix, Samsung and Micron make nearly all of it.",
+    "why": "As the chip writes an answer, the model's weights and the record of the conversation so far must move out of this memory fast enough to keep its arithmetic units busy, Nvidia says. More capacity lets a chip take in more text at once and serve more users at a time. HBM is the largest line in the bill of materials of an Nvidia B200. SK hynix, Samsung and Micron make nearly all of it.",
     "chapter": "memory-and-hbm"
   },
   {
@@ -423,7 +423,7 @@
     "term": "memory wall",
     "aka": "",
     "plain": "The widening gap between how fast a processor can calculate and how fast memory can feed it numbers to work on. The cost of arithmetic has fallen faster than the cost of moving numbers.",
-    "why": "An AI chip reads its whole model from memory for each word it writes, so memory size and speed usually set how many people one chip can serve. Memory is also about half the cost of building an Nvidia B200, on Epoch AI's estimate.",
+    "why": "Nvidia says the phase of inference that writes the answer is bound by the memory system. Memory is also about half the cost of building an Nvidia B200, on Epoch AI's estimate.",
     "chapter": "memory-and-hbm"
   },
   {
@@ -1164,7 +1164,7 @@
   {
     "term": "pitch",
     "aka": "pitches, half-pitch, gate pitch, metal pitch, wire pitch, line pitch",
-    "plain": "Pitch is the distance from one line on a chip to the next, center to center, so it counts the line and the gap together. Half-pitch is half that. A 16 nm pitch means lines 16 nanometers apart. The 2022 US rules set a DRAM threshold at 18 nm half-pitch.",
+    "plain": "Pitch is the distance from one line on a chip to the next, center to center, so it counts the line and the gap together. Half-pitch is half that. A 16 nm pitch means the centers of neighboring lines are 16 nanometers apart. The 2022 US rules set a DRAM threshold at 18 nm half-pitch.",
     "why": "Unlike a node name, pitch measures something physical on the chip. But SemiAnalysis calls a single pitch an incomplete metric for comparing processes.",
     "chapter": "foundries-and-fabs"
   },
@@ -1241,8 +1241,8 @@
   {
     "term": "inference",
     "aka": "inference chip, inference chips, inference accelerator, inference accelerators, training and inference",
-    "plain": "Inference is running a finished AI model to answer requests, such as a prompt. Training, a run of weeks on a cluster of accelerators, builds the model first. To write each word of an answer, the chip reads the whole model from memory, does a little arithmetic and waits for the next read. Training reuses each number it fetches, so it fetches little and computes a lot.",
-    "why": "In inference, memory size and speed usually set how many people one chip can serve.",
+    "plain": "Inference is running a finished AI model to answer requests, such as a prompt. Training, a run of weeks on a cluster of accelerators, builds the model first. As the chip writes an answer, the model's weights and the record of the conversation so far must move out of memory fast enough to keep its arithmetic units busy, Nvidia says. The Institute for Progress calls memory bandwidth the main determinant of inference speed, and processing power the main determinant of training performance.",
+    "why": "Nvidia says more memory capacity lets a chip take in more text at once and serve more users at a time.",
     "chapter": "memory-and-hbm"
   },
   {
@@ -1417,7 +1417,7 @@
     "term": "gallium and germanium",
     "aka": "gallium, germanium, antimony",
     "plain": "Gallium and germanium are metals used in electronics. Gallium goes into compound chips such as radio parts, LEDs and lasers, and germanium into fiber optics, infrared optics, semiconductors and solar cells. Both are recovered as byproducts, gallium from processing bauxite and germanium from certain zinc ores and coal.",
-    "why": "The US Geological Survey put China's share of world production of primary low-purity gallium at 99 percent in February 2026. China has required licenses to export both metals since August 2023. Its December 2024 ban on exports of both to the United States is suspended until 27 November 2026.",
+    "why": "The US Geological Survey put China's share of world production of primary low-purity gallium at 99 percent in February 2026. China has required licenses to export both metals since August 2023. Its December 2024 ban on exports of both to the United States is suspended until 27 January 2027.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {

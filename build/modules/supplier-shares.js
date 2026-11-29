@@ -243,7 +243,8 @@ const STATED = {
 // the segment names the drawing prints, where the matrix's are long
 const SHORTSEG = { 'Leading-edge logic manufacturing (<10 nm)': 'Leading-edge logic, under 10 nm', 'Mature logic manufacturing (≥28 nm)': 'Mature logic, 28 nm and up',
   'Assembly, test and packaging (ATP)': 'Assembly, test and packaging', 'Metrology & inspection tools': 'Metrology and inspection tools',
-  'DRAM manufacturing': 'DRAM', 'Advanced packaging (2.5D/3D)': 'Advanced packaging, 2.5D and 3D' };
+  'DRAM manufacturing': 'DRAM', 'Advanced packaging (2.5D/3D)': 'Advanced packaging, 2.5D and 3D',
+  'Photomasks': 'Merchant photomasks' }; // CSET's 2019 split covers merchant mask shops only, by firm headquarters (28 Nov 2026)
 const segName = (r) => SHORTSEG[r.segment] || r.segment;
 const capacity = (r) => /site location/.test(r.metric || '');
 // the measure and year, as a tip and the Table give them; an estimate or a derived row says so

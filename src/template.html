@@ -198,7 +198,10 @@ html:not(.booted) .tabs .search-btn { visibility: hidden; }
         <p class="dek">{{CONTROLS_DEK}}</p>
         <!-- the head the owner chose on 24 Nov 2026 (mock A): the history strip from 2018 to today (build/ec-strip.js, drawn by
              src/modules/ec-strip.js), then the latest rule and the next date (build/latest-rule.js, filled by build/build.js;
-             Geo.renderLatest in src/app.js counts the days), then the timeline at once, with no list of dates ahead -->
+             Geo.renderLatest in src/app.js counts the days), then the timeline at once, with no list of dates ahead.
+             Each of the two is followed by its own script, which the build writes in with it (28 Nov 2026): the strip is drawn
+             and the days are counted where they stand, so the head paints once, in its final form, and nothing in it or under
+             it moves at boot. Without scripts the strip is its list and the next date shows without a count -->
         {{CONTROLS_STRIP}}
         {{CONTROLS_LATEST}}
       </div>

@@ -5473,13 +5473,14 @@
   },
   {
     "id": "huawei-ascend-950pr",
+    "forwardChecked": "2026-11-28",
     "name": "Ascend 950PR",
     "family": "Ascend 950",
     "vendor": "Huawei (HiSilicon)",
     "vendorCountry": "CN",
     "announced": "2025-09",
-    "shipping": "2026-Q1",
-    "status": "Shipping",
+    "shipping": null,
+    "status": "On sale. Huawei announced on 20 March 2026 that the Atlas 350 card built on this chip was on the market",
     "target": "Inference (prefill, the stage that reads the prompt) and recommendation",
     "process": {
       "foundry": null,
@@ -5498,13 +5499,11 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "HiBL 1.0, Huawei's own high-bandwidth memory",
+      "type": "HiBL 1.0, which Huawei calls its proprietary HBM",
       "stacks": null,
       "capacityGB": 112,
       "bandwidthTBs": 1.4,
-      "suppliers": [
-        "Huawei"
-      ]
+      "suppliers": []
     },
     "compute": {
       "fp16TFLOPS": 425,
@@ -5515,7 +5514,7 @@
         "fp8": "yes",
         "fp4": "yes"
       },
-      "precisionNote": "From Huawei’s spec table for the Atlas 350 card, the shipping 950PR product. The table lists theoretical peaks of 425 TFLOPS FP16/BF16, 804 TFLOPS mxFP8/HiF8 and 1,561 TFLOPS mxFP4. Huawei’s 2025 roadmap gave the 950 die 1,000 TFLOPS FP8 and 2,000 FP4. Huawei's processor page gives the chip’s maximum configuration as 128 GB at 1.6 TB/s. The table uses the card’s figures throughout, because the card’s table is the only Huawei table that ties memory, compute and power together."
+      "precisionNote": "From Huawei’s spec table for the Atlas 350 card, the card Huawei sells with the 950PR. The table lists theoretical peaks of 425 TFLOPS FP16/BF16, 804 TFLOPS mxFP8/HiF8 and 1,561 TFLOPS mxFP4. Huawei’s 2025 roadmap gave the 950 die 1,000 TFLOPS FP8 and 2,000 FP4. Huawei's processor page gives the chip’s maximum configuration as 128 GB at 1.6 TB/s. The table uses the card’s figures throughout, because the card’s table is the only Huawei table that ties memory, compute and power together."
     },
     "tdpW": 600,
     "interconnect": {
@@ -5529,7 +5528,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it. Huawei presents HiBL 1.0 and HiZQ 2.0 as its own HBM for the Ascend 950 chips.",
-    "notes": "The 950PR is the first Huawei accelerator to ship with Huawei's own high-bandwidth memory (HBM) instead of stockpiled Korean HBM. That is the most consequential claim on Huawei's roadmap. Huawei sells the chip as the Atlas 350 card, which it says can run alone or in groups of four linked by UnifiedBus, Huawei's chip-to-chip connection. Huawei dated the 950PR to the first quarter of 2026. Huawei names HiBL 1.0 as the memory. The card's spec table gives 112 GB at 1.4 TB/s, well short of the 144 GB at 4 TB/s Huawei promises for the 950DT. Node, die count, die area, package and price are unpublished.",
+    "notes": "Huawei calls the 950PR's memory, HiBL 1.0, its proprietary high-bandwidth memory (HBM) and has not said who makes it. Huawei sells the chip as the Atlas 350 card, which it says can run alone or in groups of four linked by UnifiedBus, Huawei's chip-to-chip connection. Huawei dated the 950PR to the first quarter of 2026 and announced the card on the market on 20 March 2026. The card's spec table gives 112 GB at 1.4 TB/s, well short of the 144 GB at 4 TB/s Huawei promises for the 950DT. Node, die count, die area, package and price are unpublished.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -5578,7 +5577,7 @@
     "cite": {
       "vendor": "1",
       "announced": "1",
-      "status": "1, 3",
+      "status": "7",
       "target": "1",
       "memtype": "1",
       "fp16": "3",
@@ -5589,10 +5588,7 @@
       "tdp": "3",
       "c2c": "1, 3",
       "scale": "5, 1",
-      "export": "6, 1",
-      "suppliers": {
-        "Huawei": "1"
-      }
+      "export": "6, 1"
     },
     "sources": [
       {
@@ -5618,6 +5614,10 @@
       {
         "label": "Federal Register, 21 May 2019: Huawei added to the Entity List, 84 FR 22961 (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2019-05-21/html/2019-10616.htm"
+      },
+      {
+        "label": "Huawei Ascend: Ascend AI Partner Summit 2026, Atlas 350 card on the market (20 March 2026, in Chinese)",
+        "url": "https://hiascend.com/zh/activities/dynamic-news/20260320-3"
       }
     ]
   },
@@ -5648,13 +5648,11 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "HiZQ 2.0, Huawei’s own high-bandwidth memory",
+      "type": "HiZQ 2.0, which Huawei calls its proprietary HBM",
       "stacks": null,
       "capacityGB": 144,
       "bandwidthTBs": 4,
-      "suppliers": [
-        "Huawei"
-      ]
+      "suppliers": []
     },
     "compute": {
       "fp16TFLOPS": 547,
@@ -5692,10 +5690,7 @@
       "bw": "2",
       "c2c": "1",
       "scale": "3, 1",
-      "export": "4, 1",
-      "suppliers": {
-        "Huawei": "1"
-      }
+      "export": "4, 1"
     },
     "sources": [
       {

@@ -16,6 +16,9 @@ const SOURCE_KEY = `<p class="src-key"><span class="src-key-k">Source tiers</spa
 
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+// a {{checked:YYYY-MM-DD}} marker at the end of a paragraph says its forward dates were checked that day (build/forward-dates.js).
+// It is for the people who keep the site, so it is dropped from every text the build prints or publishes
+const unmarked = (s) => (s == null ? s : String(s).replace(/[ \t]*\{\{checked:\d{4}-\d\d-\d\d\}\}/g, ''));
 const readJSON = (p, fallback) => { const s = read(p); if (!s) return fallback; try { return JSON.parse(s); } catch (e) { warn(`bad JSON in ${path.basename(p)}: ${e.message}`); return fallback; } };
 const warnings = [];
 const warn = (m) => { warnings.push(m); console.warn('warn: ' + m); };
@@ -72,7 +75,7 @@ function parseChapter(src, file) {
   if (!m) { warn(`${file}: no ---json front matter`); return { meta: {}, body: src }; }
   let meta = {};
   try { meta = JSON.parse(m[1]); } catch (e) { warn(`${file}: front matter JSON error: ${e.message}`); }
-  return { meta, body: src.slice(m[0].length) };
+  return { meta, body: unmarked(src.slice(m[0].length)) };
 }
 
 /* ---------------- inline markdown ---------------- */
@@ -1375,7 +1378,7 @@ const timeline = readJSON(path.join(root, 'data', 'export-controls-timeline.json
 const matrix = readJSON(path.join(root, 'data', 'chokepoint-matrix.json'), []);
 // landscape notes: "## <heading>" blocks matched to chips by id or name
 const landscapeNotes = {};
-const notesSrc = read(path.join(root, 'data', 'landscape-notes.md'));
+const notesSrc = unmarked(read(path.join(root, 'data', 'landscape-notes.md')));
 if (notesSrc && landscape.length) {
   const blocks = notesSrc.split(/^##\s+/m).slice(1);
   for (const b of blocks) {
@@ -1387,12 +1390,12 @@ if (notesSrc && landscape.length) {
   const missing = landscape.filter((c) => !landscapeNotes[c.id]).map((c) => c.id);
   if (missing.length) warn('landscape notes missing for: ' + missing.join(', '));
 }
-const matrixNotes = read(path.join(root, 'data', 'chokepoint-matrix-notes.md'));
+const matrixNotes = unmarked(read(path.join(root, 'data', 'chokepoint-matrix-notes.md')));
 const controls = readJSON(path.join(root, 'data', 'control-thresholds.json'), []);
 const flows = readJSON(path.join(root, 'data', 'control-flows.json'), null); // the nine things that move across the chokepoint, with dated states (may not exist yet)
 const exposure = readJSON(path.join(root, 'data', 'exposure.json'), []);
-const controlsNotes = read(path.join(root, 'data', 'control-thresholds-notes.md'));
-const exposureNotes = read(path.join(root, 'data', 'exposure-notes.md'));
+const controlsNotes = unmarked(read(path.join(root, 'data', 'control-thresholds-notes.md')));
+const exposureNotes = unmarked(read(path.join(root, 'data', 'exposure-notes.md')));
 // the China revenue panel joined to the supplier list by build/exposure.js (aliases, divisions, slugs, labels), so src/app.js needs no name logic
 const exposureJoin = require('./exposure.js').exposureIndex(exposure), exSlug = require('./exposure.js').slug;
 /* ---------------- China exposure: one bar chart per firm, China's share of revenue by fiscal year (static SVG; app.js adds the tooltips) ---------------- */
@@ -1643,7 +1646,7 @@ suppliers.forEach((r) => {
 });
 if (revenueOld.length) warn(`revenue: ${revenueOld.length} suppliers have no filed revenue yet and show their earlier dollar figure: ${revenueOld.join(', ')}`);
 // the method note under the Suppliers list: the first paragraph of data/suppliers-revenue-notes.md
-const revNotePara = (read(path.join(root, 'data', 'suppliers-revenue-notes.md')) || '').split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith('#')) || '';
+const revNotePara = (unmarked(read(path.join(root, 'data', 'suppliers-revenue-notes.md'))) || '').split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith('#')) || '';
 const suppliersRevenueNote = revNotePara ? inline(revNotePara.replace(/\s+/g, ' '), { id: 'suppliers-revenue', cites: [], figures: [] }) : '';
 
 // each supplier the China revenue panel covers carries its latest China share, ready to print: label for its detail ("China 29.1% of
@@ -1810,11 +1813,18 @@ fill('CONTROLS_DEK', controlsDek);
 // page is dated (LATEST_NEXT, below): it changes as days pass, never as the data changes, so it must not move the day
 const LATEST_RULE = require('./latest-rule.js'), LATEST_NEXT = '{{LATEST:NEXT}}'; // a colon: the sweep of unfilled placeholders leaves it
 const latestRows = LATEST_RULE.rows(LATEST_RULE.pick(data, today), { esc, safe: safeUrl, cls: 'cf-latest', nextToken: LATEST_NEXT, entryHref: (e) => (e.id ? esc('#/controls/' + encodeURIComponent(e.id)) : '') });
-fill('CONTROLS_LATEST', latestRows.html);
+// the rows' own script counts the days and hides a passed date where the list stands, before the first paint, as on
+// /export-controls/ (28 Nov 2026: counted at boot, the next-date row changed height and a passed one went, under the reader's eyes)
+fill('CONTROLS_LATEST', latestRows.html ? latestRows.html + LATEST_RULE.SCRIPT : '');
 // the history strip from 2018 to today above them (build/ec-strip.js; the owner's choice of mock A, 24 Nov 2026), each mark
-// opening its entry in the timeline as the rows do
-const EC_STRIP = require('./ec-strip.js');
-fill('CONTROLS_STRIP', EC_STRIP.html(data, { esc, warn, href: (e) => (e.id ? esc('#/controls/' + encodeURIComponent(e.id)) : '') }));
+// opening its entry in the timeline as the rows do. Its script (src/modules/ec-strip.js) stands right after it, as on
+// /export-controls/, and draws it before the first paint (28 Nov 2026: in the app's bundle it drew the line at boot, half a
+// second after the list had painted, and everything under it jumped). The bundle leaves the file out (EC_STRIP_JS, below)
+const EC_STRIP = require('./ec-strip.js'), EC_STRIP_JS = 'ec-strip.js';
+const ecStripHTML = EC_STRIP.html(data, { esc, warn, href: (e) => (e.id ? esc('#/controls/' + encodeURIComponent(e.id)) : '') });
+const ecStripJS = read(path.join(root, 'src', 'modules', EC_STRIP_JS)) || '';
+if (ecStripHTML && !ecStripJS) warn('history strip: src/modules/ec-strip.js is missing, so the strip stays a list on the board');
+fill('CONTROLS_STRIP', ecStripHTML + (ecStripHTML && ecStripJS ? `<script>${ecStripJS.replace(/<\/script/gi, '<\\/script')}</script>` : ''));
 const exposureVizHTML = exposureViz(exposure); // the China revenue panels, on Export Controls and, for its firms' entries, in glossary.js (below)
 fill('EXPOSURE_VIZ', exposureVizHTML);
 fill('EXPOSURE_NOTE', exposureNote);
@@ -1923,7 +1933,8 @@ const passagesData = (() => {
   return { chapters: chs, paras };
 })();
 
-const moduleJS = modDir(path.join(root, 'src', 'modules')).filter((f) => f.endsWith('.js')).map((f) => `\n/* module: ${f} */\ntry {\n${read(path.join(root, 'src', 'modules', f))}\n} catch (e) { console.warn('module ${f} failed', e); }`).join('\n');
+// (the history strip's script is not in the bundle: the home page inlines it after the strip, above)
+const moduleJS = modDir(path.join(root, 'src', 'modules')).filter((f) => f.endsWith('.js') && f !== EC_STRIP_JS).map((f) => `\n/* module: ${f} */\ntry {\n${read(path.join(root, 'src', 'modules', f))}\n} catch (e) { console.warn('module ${f} failed', e); }`).join('\n');
 
 /* ---------------- the shared files ----------------
    What every page shares is written once to dist/assets/, so a reader's browser fetches it once and keeps it: the styles, the
@@ -2179,13 +2190,20 @@ fs.writeFileSync(path.join(root, 'dist', 'sitemap.xml'), `<?xml version="1.0" en
 fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });
 const dataFiles = fs.readdirSync(path.join(root, 'data')).filter((f) => /\.(json|md)$/.test(f));
 fs.readdirSync(path.join(root, 'dist', 'data')).forEach((f) => { if (!dataFiles.includes(f)) fs.unlinkSync(path.join(root, 'dist', 'data', f)); }); // a retired dataset must not linger in the published folder
-dataFiles.forEach((f) => fs.copyFileSync(path.join(root, 'data', f), path.join(root, 'dist', 'data', f)));
+dataFiles.forEach((f) => { // the notes are published without the keepers' {{checked:...}} markers
+  if (/\.md$/.test(f)) fs.writeFileSync(path.join(root, 'dist', 'data', f), unmarked(read(path.join(root, 'data', f))));
+  else fs.copyFileSync(path.join(root, 'data', f), path.join(root, 'dist', 'data', f));
+});
 // and a shared file this build did not write (renamed or retired) leaves dist/assets/
 fs.readdirSync(ASSET_DIR).forEach((f) => { if (!assetURL[f]) fs.unlinkSync(path.join(ASSET_DIR, f)); });
 const tierTotal = tierCounts([].concat(...all.map((c) => c.cites)));
+// sentences that look forward to a period that has ended by the build date (build/forward-dates.js): listed under their own
+// heading at the foot of the report, with file and line. Warnings only: they never stop the build
+let forwardLines = [];
+try { const FD = require('./forward-dates.js'); forwardLines = FD.report(FD(root, today), today); } catch (e) { warn(`forward dates: the check did not run: ${e.message}`); }
 const report = [`built ${new Date().toISOString()}`, `source tiers: A ${tierTotal.A} · B ${tierTotal.B} · disallowed ${tierTotal.C + tierTotal.D} · unclassified ${tierTotal['?']}`, `chapters: ${chapters.length}${geo ? ' + geopolitics' : ''}`, `words: ${totalWords}`, `sources: ${all.reduce((a, c) => a + c.cites.length, 0)}`,
   `landscape: ${landscape.length} chips · suppliers: ${suppliers.length} · timeline: ${timeline.length} · matrix: ${matrix.length} · glossary: ${glossary.length} · controls: ${controls.length} · exposure: ${exposure.length}`, `specimens: ${[...specNames].join(', ')}`,
-  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · suppliers ${(Buffer.byteLength(suppliersPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w)].join('\n');
+  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · suppliers ${(Buffer.byteLength(suppliersPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w), ...forwardLines].join('\n');
 fs.writeFileSync(path.join(root, 'dist', 'build-report.txt'), report);
 console.log(report);
 if (fatal.length) { console.error(`build failed: ${fatal.length} problem${fatal.length === 1 ? '' : 's'}; dist/ is incomplete, do not deploy it`); fatal.forEach((p) => console.error('  ' + p)); process.exit(1); }

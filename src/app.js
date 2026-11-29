@@ -782,7 +782,7 @@
       if (mv && mv.activate) { try { mv.activate(); } catch (err) { console.warn('view module failed', v, err); } }
       if (v === 'landscape') Landscape.activate();
       else if (v === 'suppliers') Suppliers.activate();
-      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); Geo.renderLatest(); } // the next date's countdown is redrawn each visit, from that day
+      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
       // an entry's address (#/controls/<event-id>) opens and marks that entry; leaving it for the board's own address (the tab, a
       // link) is a new place too, so the mark goes, a By subject choice the entry set aside comes back, and the page starts at the top
       var leftEntry = v === 'controls' && !evId && !!this.evId, focused = false;
@@ -2403,8 +2403,8 @@
     },
     /* the state of a flow as of a date: the last state that took effect on or before it, else the flow's
        initial state. Only what the data has confirmed counts: past the day the data was checked (this.checked), a
-       state dated later is shown as due and not applied, and a stay whose end date has come is shown as due to end,
-       "extension not confirmed", never as ended. A stay names what it suspends ("suspends"); the pill keeps the policy
+       state dated later is shown as due and not applied, and a stay whose end date has come keeps its tag with
+       "extension not confirmed" added, never shown as ended. A stay names what it suspends ("suspends"); the pill keeps the policy
        in force meanwhile, and "resumes" is the outcome that returns once the data confirms the stay is over. A stay
        with no "suspends" holds up the state's own outcome, and its pill is drawn back. */
     stateAt: function (f, date) {
@@ -2461,13 +2461,14 @@
       var ck = DATA.flows && DATA.flows.checked;
       return /^\d{4}-\d{2}-\d{2}$/.test(String(ck || '')) ? String(ck) : '';
     },
-    /* the tag beside a stayed state: the measure on hold and until when, or, once that day has passed without the data
-       confirming the end, that it was due to end and no extension is confirmed */
+    /* the tag beside a stayed state: the measure on hold and until when. Once that day has passed without the data
+       confirming what followed, the tag still names the stay and its last day and adds that no extension is confirmed.
+       The end date is the stay's, never the measure's: "Ban suspended until 27 Jan 2027, extension not confirmed"
+       (28 Nov 2026: the old words, "Ban due to end", said the ban was ending when its suspension was) */
     stayText: function (s) {
       if (!s || !s.suspended || !s.suspendedUntil) return '';
       var d = this.fmtDate(s.suspendedUntil), what = s.suspends || '';
-      if (s.unconfirmed) return (what ? what + ' due' : 'Due') + ' to end ' + d + ', extension not confirmed';
-      return (what ? what + ' suspended' : 'Suspended') + ' until ' + d;
+      return (what ? what + ' suspended' : 'Suspended') + ' until ' + d + (s.unconfirmed ? ', extension not confirmed' : '');
     },
     /* the moves that touched a flow: the events that name it, or the events its own states name */
     eventsFor: function (f) {

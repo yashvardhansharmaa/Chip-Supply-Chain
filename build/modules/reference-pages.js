@@ -312,7 +312,7 @@ ${S.shareTags(p, versions)}
       const k = norm(until && !holds && !unconfirmed && s.resumes ? s.resumes : s.status);
       return { status: k, label: s.label || STATE[k], date: out ? out.date : (s.date || null), announced: s.announced || null, published: s.published || null, effective: s.effective || null, compliance: s.compliance || null, suspendedUntil: until, suspends: s.suspends || '', suspended: holds || unconfirmed, unconfirmed, also: alsoOf(s), scope: s.for || '', pending, cite: s.cite || null, event: s.event || null };
     };
-    const stayText = (st) => { if (!st.suspended || !st.suspendedUntil) return ''; const d = shortDate(st.suspendedUntil), w = st.suspends || ''; return st.unconfirmed ? `${w ? w + ' due' : 'Due'} to end ${d}, extension not confirmed` : `${w ? w + ' suspended' : 'Suspended'} until ${d}`; };
+    const stayText = (st) => { if (!st.suspended || !st.suspendedUntil) return ''; const d = shortDate(st.suspendedUntil), w = st.suspends || ''; return `${w ? w + ' suspended' : 'Suspended'} until ${d}${st.unconfirmed ? ', extension not confirmed' : ''}`; }; // the end date is the stay's, never the measure's (src/app.js Geo.stayText)
     const citeText = (c) => (c ? [c.fr, c.cfr].filter(Boolean).join(' · ') : '');
     const cite = (c) => { const t = citeText(c) || (c && c.url ? hostOf(c.url) : ''); return t ? (c && c.url ? ext(c.url, esc(t)) : esc(t)) : ''; };
     const first = timeline.length ? String(timeline[0].date).slice(0, 4) : '2018';
@@ -403,7 +403,9 @@ ${S.shareTags(p, versions)}
     // the latest rule and the next date, under the button (build/latest-rule.js): each row links to its entry in the timeline below
     const lr = LATEST.rows(LATEST.pick(data, today), { esc, safe, cls: 'latest', nextToken: NEXT, entryHref: (e) => '#' + esc(evIds.get(e)) });
     // the history strip from 2018 to today, as the interactive page has it under its standfirst (build/ec-strip.js), drawn by the
-    // same script and sheet (src/modules/ec-strip.js and .css), each mark linking to its entry below
+    // same script and sheet (src/modules/ec-strip.js and .css), each mark linking to its entry below. The script follows the
+    // strip and draws it where it stands, before the first paint (28 Nov 2026; it waited for the whole file until then, and
+    // the page had painted the list by that time)
     const stripHTML = STRIP.html(data, { esc, warn, href: (e) => '#' + esc(evIds.get(e)) });
     const stripJS = ctx.read(path.join(root, 'src', 'modules', 'ec-strip.js')) || '';
     return page({

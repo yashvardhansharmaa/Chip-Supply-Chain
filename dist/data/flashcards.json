@@ -259,7 +259,7 @@
    },
    {
     "q": "Why does an AI chip need such fast memory?",
-    "a": "To write each word of an answer, it reads the whole model from memory.",
+    "a": "As it writes an answer, it must move the model's weights out of memory fast enough to keep its arithmetic units busy.",
     "section": "How it works"
    },
    {
@@ -275,7 +275,7 @@
   ],
   "takeaways": [
    "HBM is memory stacked into a cube beside the processor and wired to pass data fast.",
-   "An AI chip reads its whole model from memory for each word, so memory speed limits it.",
+   "As an AI chip writes an answer, it is limited by how fast its memory can hand over the model's weights.",
    "SK hynix, Samsung and Micron make nearly all HBM.",
    "Since December 2024 US controls have covered the HBM stacks then in production, with two exceptions. The Institute for Progress estimated that China made virtually no HBM in 2025."
   ]

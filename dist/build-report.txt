@@ -1,24 +1,32 @@
-built 2026-11-26T13:43:03.535Z
-source tiers: A 727 · B 37 · disallowed 0 · unclassified 0
+built 2026-11-29T01:47:07.926Z
+source tiers: A 736 · B 37 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 40672
-sources: 764
-landscape: 38 chips · suppliers: 224 · timeline: 77 · matrix: 20 · glossary: 208 · controls: 42 · exposure: 127
+words: 40882
+sources: 773
+landscape: 38 chips · suppliers: 224 · timeline: 78 · matrix: 20 · glossary: 208 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 173 KB · introduction 131 KB · suppliers 443 KB · glossary 547 KB
+size: home 186 KB · introduction 131 KB · suppliers 444 KB · glossary 547 KB
   01 design-and-eda: 2478 words, 32 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2153 words, 31 sources (D 0, ? 0), 3 figures
-  03 chemicals-gases-and-photoresist: 3415 words, 73 sources (D 0, ? 0), 3 figures
+  03 chemicals-gases-and-photoresist: 3430 words, 74 sources (D 0, ? 0), 3 figures
   04 lithography: 2789 words, 57 sources (D 0, ? 0), 7 figures
-  05 photomasks-and-pellicles: 2221 words, 34 sources (D 0, ? 0), 2 figures
+  05 photomasks-and-pellicles: 2224 words, 34 sources (D 0, ? 0), 1 figures
   06 deposition-and-etch: 2549 words, 62 sources (D 0, ? 0), 4 figures
   07 metrology-and-inspection: 2272 words, 38 sources (D 0, ? 0), 4 figures
-  08 foundries-and-fabs: 3594 words, 62 sources (D 0, ? 0), 5 figures
-  09 memory-and-hbm: 2113 words, 25 sources (D 0, ? 0), 4 figures
+  08 foundries-and-fabs: 3623 words, 63 sources (D 0, ? 0), 5 figures
+  09 memory-and-hbm: 2142 words, 26 sources (D 0, ? 0), 4 figures
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
-  11 substrates-and-pcbs: 2171 words, 50 sources (D 0, ? 0), 3 figures
-  12 test-and-assembly: 1872 words, 43 sources (D 0, ? 0), 4 figures
+  11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
+  12 test-and-assembly: 1909 words, 43 sources (D 0, ? 0), 4 figures
   13 systems-and-networking: 2164 words, 47 sources (D 0, ? 0), 2 figures
-  14 data-centers-and-power: 2602 words, 59 sources (D 0, ? 0), 5 figures
+  14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 2194 words, 35 sources (D 0, ? 0), 3 figures
-  16 geopolitics: 3671 words, 80 sources (D 0, ? 0), 4 figures
+  16 geopolitics: 3712 words, 83 sources (D 0, ? 0), 4 figures
+forward dates that have passed: 7 sentences look forward to a period that had ended by 2026-11-28 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
+  content/09-memory-and-hbm.md:144: "June 2026" ended 2026-06-30: China's strongest DRAM maker, CXMT, was still struggling to make HBM in steady supply by June 2026.
+  data/chokepoint-matrix-notes.md:3: "September 2026" ended 2026-09-30: This matrix extends the format to twenty segments and updates each one to the newest figure available in September 2026.
+  data/control-thresholds-notes.md:19: "9 November 2026" ended 2026-11-09: Six weeks later BIS stayed the rule until 9 November 2026 under the truce with Beijing.
+  data/control-thresholds-notes.md:25: "9 November 2026" ended 2026-11-09: The stay ends on 9 November 2026, and the rule returns on 10 November unless BIS extends the stay.
+  data/control-thresholds.json:1078: "1 July 2026" ended 2026-07-01: The Secretary was directed to report by 1 July 2026 on whether the data-center treatment should change.
+  data/export-controls-timeline.json:1000: "1 July 2026" ended 2026-07-01: The proclamation ordered a review of data-center chips by 1 July 2026 and signaled a second phase with higher rates and tariff relief for companies that invest in US chip production.
+  data/landscape-notes.md:274: "10 September 2026" ended 2026-09-10: They replace Epoch AI's 450 TFLOPS BF16, which the spec table carried until 10 September 2026.

@@ -59,7 +59,7 @@
  "id": "pc-segments",
  "type": "bars",
  "title": "Process control market by tool family, 2025",
- "finding": "Defect inspection was the largest tool family in 2025, at $6,700 million",
+ "finding": "Defect inspection was the largest tool family in 2025, at $6.7 billion",
  "unit": "$M",
  "data": [["Defect inspection", 6700], ["Film and shape metrology", 2600], ["Mask inspection and repair", 2200], ["E-beam metrology", 1300], ["CD metrology", 1200], ["Overlay metrology", 991.4], ["Defect review", 729.1]],
  "source": {"label": "ETO Supply Chain Explorer, CSET", "url": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"}

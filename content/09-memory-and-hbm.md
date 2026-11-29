@@ -23,7 +23,7 @@
       {"code": "JP", "note": "Micron Hiroshima, 1-gamma DRAM"},
       {"code": "SG", "note": "Micron HBM advanced packaging plant, adding capacity from 2027"}
     ],
-    "chinaStatus": "The Institute for Progress estimated in October 2025 that China would make virtually no HBM that year. Huawei said in September 2025 that its Ascend 950 chips would use two HBM designs of its own, without saying who would manufacture the memory.",
+    "chinaStatus": "The Institute for Progress estimated in October 2025 that China would make virtually no HBM that year. Huawei said in September 2025 that its Ascend 950 chips would use two proprietary HBMs, without saying who would manufacture the memory.",
     "chinaSources": ["https://ifp.org/the-b30a-decision/", "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"],
     "usStatus": "Micron is the only American HBM maker. As of October 2026, License Exception HBM lets US and allied exporters ship HBM below 3.3 GB per second per square millimeter without a license, including to China when the chip designer buys it directly and it goes straight to the packaging site.",
     "usSources": ["https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm", "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/section-740.25"],
@@ -92,7 +92,7 @@ An HBM3E cube has a 1,024-bit interface, meaning it exchanges data with the proc
 
 {{figure:hbm-inside}}
 
-A chip needs the width most when it answers a prompt. Training reuses each stored number across a huge multiplication, so a chip can fetch little and compute a lot. But to generate one word of an answer, the chip reads the whole model from memory, plus the whole record of the conversation so far. Then it does a little arithmetic and waits for the next read. That record grows with the length of the conversation and the number of users served at once. So memory size and speed usually set how many people one chip can serve.
+The Institute for Progress calls memory bandwidth the main determinant of AI inference speed, and processing power the main determinant of training performance ([source](https://ifp.org/the-b30a-decision/)). Inference is running a trained model to answer a prompt. Nvidia says decode, the phase of inference that writes the answer one token at a time, is bound by the memory system ([source](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/)). A token is a short chunk of text. During decode, the model's weights and the record of the conversation so far, called the KV cache, must move fast enough to keep the chip's arithmetic units busy, Nvidia says ([source](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/)). More memory capacity supports larger context windows, the amount of text a model can take in at once, larger KV caches and more users at a time ([source](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/)).
 
 ## Variants and trade-offs
 
@@ -155,7 +155,7 @@ The think tank CSIS said in December 2024 that the rules still allowed HBM2, a g
 
 In December 2024 CSIS called CXMT one of only two Chinese firms with a credible path to producing advanced HBM, though it did not name the other ([source](https://www.csis.org/analysis/understanding-biden-administrations-updated-export-controls)). The Institute for Progress reported in October 2025 that CXMT was planning to produce HBM3 in 2026 ([source](https://ifp.org/the-b30a-decision/)). It also estimated that China would make virtually no HBM in 2025 ([source](https://ifp.org/the-b30a-decision/)).
 
-Huawei plans to use HBM of its own design in its Ascend 950 AI chips, but when it announced the designs in September 2025 it did not say who would make the memory ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). The two designs are called HiBL 1.0 and HiZQ 2.0 ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). Huawei said the 950DT, due in the fourth quarter of 2026, would carry 144 GB of HiZQ 2.0 at 4 TB/s ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)).
+Huawei said in September 2025 that its Ascend 950 AI chips would use two proprietary HBMs, HiBL 1.0 and HiZQ 2.0 ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). It did not say who would make them ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). On 20 March 2026 Huawei announced that its Atlas 350 card, which carries the Ascend 950PR chip, was on the market ([source](https://hiascend.com/zh/activities/dynamic-news/20260320-3)). Huawei said the 950DT, due in the fourth quarter of 2026, would carry 144 GB of HiZQ 2.0 at 4 TB/s ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)).
 
 ## Takeaways
 

@@ -13,10 +13,14 @@
    - "chokepoint" in a name that covers every stage ("chokepoint card", "chokepoint level"), in the same files: since 23 Nov
      2026 the word names only the chokepoint stages (the stage card, the suppliers' "Market position"); and a stage's
      section "The chokepoint" in a stage that is not a chokepoint, or "The narrowest step" in one that is;
-   - a {{...}} marker in a chapter's body that is not a {{figure:<id>}} line naming one of the chapter's figures;
+   - a {{...}} marker in a chapter's body that is not a {{figure:<id>}} line naming one of the chapter's figures, or a
+     {{checked:YYYY-MM-DD}} marker at the end of a paragraph (build/forward-dates.js);
    - a figure with no data: a bars, stack or timeline figure with no rows, an animation with no rendered steps in media/,
      or a figure of a type the build cannot draw.
-   The allowed words match BANDS and SUBS in build/build.js; change both together. */
+   The allowed words match BANDS and SUBS in build/build.js; change both together.
+   One more check only warns and never stops a build: sentences that look forward to a period that has ended ("due in the
+   fourth quarter of 2026" once 2026 is over), build/forward-dates.js. Run from the command line, this file prints that
+   list above its last line; --today YYYY-MM-DD sets the build date for it. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -158,6 +162,10 @@ function checkChapters(root, problems) {
     body.split('\n').forEach((line, i) => {
       const at = `${rel} line ${src.slice(0, m[0].length).split('\n').length + i}`;
       for (const mk of line.matchAll(/\{\{([^}]*)\}\}/g)) {
+        if (/^checked:\d{4}-\d\d-\d\d$/.test(mk[1])) { // a paragraph's forward dates, checked on that day (build/forward-dates.js)
+          if (line.trim() === mk[0]) problems.push(`${at}: ${mk[0]} stands alone; put it at the end of the paragraph it checks`);
+          continue;
+        }
         const fm = /^\s*figure:\s*([\w-]+)\s*$/.exec(mk[1]);
         if (!fm) problems.push(`${at}: ${mk[0]} is not a figure marker; write {{figure:<id>}} on a line of its own`);
         else if (line.trim() !== mk[0]) problems.push(`${at}: ${mk[0]} must sit on a line of its own, or the figure is not drawn`);
@@ -219,8 +227,13 @@ function validate(root) {
 module.exports = validate;
 
 if (require.main === module) {
-  const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+  const args = process.argv.slice(2), ti = args.indexOf('--today');
+  const today = ti >= 0 ? args[ti + 1] : null;
+  if (ti >= 0) args.splice(ti, 2);
+  const root = path.resolve(args[0] || path.join(__dirname, '..'));
   const problems = validate(root);
+  // warnings only, printed before the result so the last line stays the content check's
+  try { const FD = require('./forward-dates.js'), day = today || FD.today(); console.log(FD.report(FD(root, day), day).join('\n')); } catch (e) { console.log(`forward dates: the check did not run: ${e.message}`); }
   if (problems.length) {
     console.error(`content check: ${problems.length} problem${problems.length === 1 ? '' : 's'}`);
     problems.forEach((p) => console.error('  ' + p));

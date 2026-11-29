@@ -187,7 +187,8 @@
       "source": {
         "label": "GAO-26-107882, Semiconductors: Information on Projects Funded to Strengthen U.S. Supply Chain",
         "url": "https://files.gao.gov/reports/GAO-26-107882/index.html"
-      }
+      },
+      "note": "Awards as of July 2025. In August 2025 the US government agreed to buy $8.9 billion of Intel stock, and $5.7 billion of that was to come from CHIPS Act grants that Intel had been awarded but not yet paid."
     },
     {
       "id": "control-timeline",
@@ -245,7 +246,7 @@
 
 Export controls work only when a country's own firms sell something the buyer cannot get elsewhere, so few governments can use them to much effect. An export control is a rule that requires a government's permission to send an item abroad, or to pass it on once it is there. A government names an item, or the technology to make it, and a country or a buyer. From then on anyone who sends that item to that country or buyer, or passes it on to them, must hold a license. The United States extends some of these rules to American items already abroad and to goods made abroad with American technology. The machines, software and chemicals used to make an advanced chip come from a short list of firms in the United States, the Netherlands and Japan, so those three governments can control who gets them.
 
-China cannot yet make the most advanced lithography machines, which print a chip's finest circuits ([source](https://www.csis.org/blogs/strategic-technologies-blog/breakthroughs-or-boasts-assessing-recent-chinese-lithography)). China's leading lithography maker, SMEE, produces only older, less precise machines, among them some deep-ultraviolet types ([source](https://www.csis.org/blogs/strategic-technologies-blog/breakthroughs-or-boasts-assessing-recent-chinese-lithography)). China has also yet to show it can make high-bandwidth memory, the stacked memory beside an AI chip, in volume.
+China cannot yet make the most advanced lithography machines, which print a chip's finest circuits ([source](https://www.csis.org/blogs/strategic-technologies-blog/breakthroughs-or-boasts-assessing-recent-chinese-lithography)). China's leading lithography maker, SMEE, produces only older, less precise machines, among them some deep-ultraviolet types ([source](https://www.csis.org/blogs/strategic-technologies-blog/breakthroughs-or-boasts-assessing-recent-chinese-lithography)). China's leading memory maker, CXMT, and the smaller XMC were only beginning to ramp up production of high-bandwidth memory, the stacked memory beside an AI chip, Epoch AI said in September 2026 ([source](https://epoch.ai/publications/huaweis-roadmap-to-2031)).
 
 In September 2022 US National Security Advisor Jake Sullivan said the United States had previously aimed to stay "only a couple of generations ahead" in some key technologies ([source](https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2022/09/16/remarks-by-national-security-advisor-jake-sullivan-at-the-special-competitive-studies-project-global-emerging-technologies-summit/)). He said it must now keep "as large of a lead as possible" in foundational technologies such as advanced logic and memory chips ([source](https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2022/09/16/remarks-by-national-security-advisor-jake-sullivan-at-the-special-competitive-studies-project-global-emerging-technologies-summit/)). The export rules of October 2022 were the first to apply his doctrine of a small yard with a high fence, meaning strict controls on a narrow set of technologies ([source](https://www.csis.org/analysis/where-chips-fall-us-export-controls-under-biden-administration-2022-2024)). The Center for Strategic and International Studies (CSIS), a research institute in Washington, judged that those rules went beyond the old aim of staying two technology nodes ahead of China and tried to push China's capability back below the level it had already reached ([source](https://www.csis.org/analysis/choking-chinas-access-future-ai)).
 
@@ -263,7 +264,7 @@ US license rules can target a single buyer or a whole country, and in 2022 the r
 | Photoresist | Japan | 78% | revenue, 2023 |
 | Silicon wafers | Japan | 53% | revenue, 2023 |
 | Leading-edge logic, below 10 nm | Taiwan | 69% | capacity, 2022 |
-| Foundry, all nodes | Taiwan | 81.9% | market share, 2025 |
+| Foundry, all nodes | Taiwan | 81.9% | pure-play foundry revenue, 2025 |
 | HBM | South Korea | 82.5% | revenue, 2025: SK hynix 63.2, Samsung 19.3, Micron 17.4 |
 | Logic chip design | United States | 65% | sales, 2022 |
 | Mature logic, 28 nm and above | China | 33% | capacity, 2022 |
@@ -328,7 +329,7 @@ China's Ministry of Commerce (MOFCOM) has also restricted exports of minerals.
 - **3 December 2024.** MOFCOM banned exports of gallium, germanium, antimony and superhard materials to the United States, one day after the American chip rules ([source](https://cset.georgetown.edu/publication/china-rare-earth-export-ban/)).
 - **4 April 2025.** It required export licenses for seven medium and heavy rare earths ([source](https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html)).
 - **9 October 2025.** It announced that from 1 December 2025 foreign firms would need its license to export listed goods made abroad with Chinese rare earths worth 0.1 percent or more of their value ([source](https://cset.georgetown.edu/wp-content/uploads/t0656_china_rare_earth_controls_2025_61_EN.pdf)). MOFCOM suspended that rule on 7 November 2025 ([source](https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html)). On 9 November 2026 MOFCOM extended the suspension to 10 January 2027 ([source](http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html)).
-- **9 November 2025.** MOFCOM suspended its ban on exports of gallium, germanium, antimony and superhard materials to the United States until 27 November 2026 ([source](https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html)). It acted after Donald Trump and Xi Jinping met at the Asia-Pacific summit in October 2025 ([source](https://www.csis.org/analysis/us-china-trade-truce-has-not-solved-gallium-problem)).
+- **9 November 2025.** MOFCOM suspended its ban on exports of gallium, germanium, antimony and superhard materials to the United States ([source](https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html)). It acted after Donald Trump and Xi Jinping met at the Asia-Pacific summit in October 2025 ([source](https://www.csis.org/analysis/us-china-trade-truce-has-not-solved-gallium-problem)). On 24 November 2026 it extended the suspension to 27 January 2027 ([source](https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html)).
 
 China's suspension of its October 2025 controls did not cover the April 2025 licensing rules for seven rare earths ([source](https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html)).
 
@@ -342,7 +343,7 @@ SemiAnalysis judged that memory would limit China's output of AI chips before lo
 
 {{figure:ascend-memory}}
 
-Huawei said in September 2025 that its Ascend 950 chips, due in 2026, would carry high-bandwidth memory of its own design ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). It gave no figure for how much of that memory it would make ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)).
+Huawei said in September 2025 that its Ascend 950 chips, due in 2026, would carry high-bandwidth memory that it called proprietary ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)). It did not say who would make that memory or how much of it ([source](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)).
 
 {{figure:china-tool-revenue}}
 
@@ -364,7 +365,7 @@ CSIS puts China's cumulative state funding for chips since 2014 at an estimated 
 
 ## Taiwan
 
-The world relies on Taiwan for most of its advanced chips. Taiwan's foundries held 81.9 percent of the world's contract chipmaking market in 2025, according to the Taiwan Semiconductor Industry Association's August 2026 report ([source](https://www.tsia.org.tw/api/DownloadOverview?ID=36#page=9)). TSMC makes its 2 nm chips only in Taiwan ([source](https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield/)). Taiwan held 69 percent of the world's logic capacity below 10 nm in 2022 ([source](https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf#page=14)).
+The world relies on Taiwan for most of its advanced chips. Taiwan's foundries held 81.9 percent of the world's contract chipmaking market in 2025, according to the Taiwan Semiconductor Industry Association's August 2026 report ([source](https://www.tsia.org.tw/api/DownloadOverview?ID=36#page=9)). The association counts that share in the revenue of pure-play foundries, firms that make chips only for other companies ([source](https://www.tsia.org.tw/api/DownloadOverview?ID=36#page=3)). TSMC makes its 2 nm chips only in Taiwan ([source](https://www.stimson.org/2025/why-taiwan-fears-america-first-risks-eroding-its-silicon-shield/)). Taiwan held 69 percent of the world's logic capacity below 10 nm in 2022 ([source](https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf#page=14)).
 
 TSMC's advanced packaging capacity could not keep up with demand. Asked in October 2025 how much CoWoS packaging capacity he would add, TSMC's chairman said only that the company was "working very hard to narrow the gap between the demand and supply" ([source](https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/6860312f04fd291d0f26b46c1234f84e6332717e/TSMC%203Q25%20Transcript.pdf#page=7)). He called wafer and packaging capacity both "very tight" ([source](https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/6860312f04fd291d0f26b46c1234f84e6332717e/TSMC%203Q25%20Transcript.pdf#page=7)).
 

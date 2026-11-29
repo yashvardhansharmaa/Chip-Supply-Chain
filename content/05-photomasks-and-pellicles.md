@@ -53,16 +53,7 @@
  {"fact": "Photronics calls itself a leading worldwide maker of photomasks for chips and flat panel displays. It had $849.3 million of revenue in fiscal 2025, $615.1 million of it from chip masks", "source": "https://www.globenewswire.com/news-release/2025/12/10/3203040/0/en/Photronics-Reports-Full-Year-and-Fourth-Quarter-Fiscal-2025-Results.html"}
  ],
  "figures": [
- {"id": "mask-mirror", "type": "animation", "src": "mask", "title": "How a photomask prints its pattern", "note": "Simplified. The mask is drawn face down, as it sits in the scanner. The mirror layers and the dark pattern are drawn far thicker than they are, and the light's path through the scanner's mirrors is cut to one bounce."},
- {
- "id": "mask-set-cost",
- "type": "bars",
- "title": "What one photomask set costs, by node, 2022 ($M). The 28 nm and 7 nm figures are minimums, and 3 nm was a forecast",
- "finding": "In 2022 SemiAnalysis forecast a 3 nm mask set at $40 million",
- "unit": "$M",
- "data": [["28 nm", 1], ["7 nm", 10], ["3 nm", 40]],
- "source": {"label": "SemiAnalysis, The Dark Side of the Semiconductor Design Renaissance, July 2022. SemiAnalysis's May 2026 EDA Market Primer puts a leading-edge mask set at $40 million", "url": "https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor"}
- }
+ {"id": "mask-mirror", "type": "animation", "src": "mask", "title": "How a photomask prints its pattern", "note": "Simplified. The mask is drawn face down, as it sits in the scanner. The mirror layers and the dark pattern are drawn far thicker than they are, and the light's path through the scanner's mirrors is cut to one bounce."}
  ]
 }
 ---
@@ -132,11 +123,9 @@ Mitsui Chemicals began commercial production of silicon-based EUV pellicles unde
 
 ## Cost and design economics
 
-A mask set costs more at each newer node, by SemiAnalysis's figures. In July 2022 SemiAnalysis put mask sets above $1 million at 28 nm and above $10 million at 7 nm ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). It expected 3 nm mask sets to reach the $40 million range ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). Its May 2026 primer still puts a leading-edge mask set at $40 million ([source](https://newsletter.semianalysis.com/p/eda-market-primer)). The same primer puts a single respin, remaking a chip after a design flaw, at $50 million to $100 million at leading-edge nodes ([source](https://newsletter.semianalysis.com/p/eda-market-primer)).
+A mask set costs more at each newer node, by SemiAnalysis's figures. In July 2022 SemiAnalysis put mask sets above $1 million at 28 nm and above $10 million at 7 nm ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). It expected 3 nm mask sets to reach the $40 million range (see [figure 01.2](#fig-design-and-eda-mask-cost)) ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). Its May 2026 primer still puts a leading-edge mask set at $40 million ([source](https://newsletter.semianalysis.com/p/eda-market-primer)). The same primer puts a single respin, remaking a chip after a design flaw, at $50 million to $100 million at leading-edge nodes ([source](https://newsletter.semianalysis.com/p/eda-market-primer)).
 
 Mask costs restrict which firms can use a node. SemiAnalysis wrote that at 5 nm and 3 nm, only firms with large wafer volume see the cost per transistor fall ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). It wrote that more companies will lack the volume to spread the fixed cost of mask sets ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)). It expected failed chip designs to show up first among AI chip startups, which work on much tighter budgets ([source](https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor)).
-
-{{figure:mask-set-cost}}
 
 ## Who makes it
 

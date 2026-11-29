@@ -7303,5 +7303,60 @@
     "date": "2026-11-09",
     "type": "regulation",
     "accessed": "2026-11-23"
+  },
+  "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html": {
+    "title": "商务部公告2026年第59号 公布继续调整实施商务部公告2024年第46号的决定",
+    "publisher": "Ministry of Commerce of the People's Republic of China",
+    "date": "2026-11-24",
+    "type": "page",
+    "accessed": "2026-11-28"
+  },
+  "https://hiascend.com/zh/activities/dynamic-news/20260320-3": {
+    "title": "技术创新赋能千行万业 昇腾人工智能伙伴峰会2026圆满举办",
+    "publisher": "Huawei Ascend",
+    "date": "2026-03-20",
+    "type": "press release",
+    "accessed": "2026-11-28"
+  },
+  "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf": {
+    "title": "GE Vernova reports strong third quarter 2026 financial performance, raises 2026 guidance, and increases share repurchase authorization (full release)",
+    "publisher": "GE Vernova",
+    "date": "2026-10-28",
+    "type": "press release",
+    "accessed": "2026-11-28"
+  },
+  "https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results": {
+    "title": "Samsung Electronics Announces Fourth Quarter and FY 2025 Results",
+    "publisher": "Samsung Electronics",
+    "date": "2026-01-29",
+    "type": "press release",
+    "accessed": "2026-11-28"
+  },
+  "https://www.iea.org/files/c214ef29-fde5-4f8b-889a-4f64ea4bd5e6/WorldEnergyOutlook2026.pdf": {
+    "title": "World Energy Outlook 2026",
+    "publisher": "International Energy Agency",
+    "date": "2026-11-19",
+    "type": "report",
+    "accessed": "2026-11-28"
+  },
+  "https://investors.ttm.com/news-events/press-releases/detail/407/ttm-technologies-opens-ultra-hdi-manufacturing-facility-in": {
+    "title": "TTM Technologies Opens Ultra-HDI Manufacturing Facility in Syracuse, NY, Advancing America's Defense Electronics Industrial Base",
+    "publisher": "TTM Technologies",
+    "date": "2026-06-22",
+    "type": "press release",
+    "accessed": "2026-11-28"
+  },
+  "https://investors.ttm.com/sec-filings/all-sec-filings/content/0001193125-26-337923/d142017dex992.htm": {
+    "title": "TTM Technologies second quarter 2026 earnings conference call, Exhibit 99.2 to Form 8-K/A",
+    "publisher": "TTM Technologies",
+    "date": "2026-08-06",
+    "type": "transcript",
+    "accessed": "2026-11-28"
+  },
+  "https://www.vertiv.com/493c85/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design---rd0019.pdf": {
+    "title": "Vertiv 360AI High Density Reference Design for AI, AI Reference Design #0019: 1.2 MW NVIDIA Blackwell DGX SuperPODs",
+    "publisher": "Vertiv",
+    "type": "pdf",
+    "accessed": "2026-11-28"
   }
 }

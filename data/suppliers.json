@@ -875,7 +875,7 @@
       "country": "CN",
       "kind": "subsidiary"
     },
-    "role": "Huawei's chip design arm. It designs the Ascend 910C and the announced 950 and 960 accelerators. SMIC makes its chips without EUV lithography tools, and that limits yield and volume.",
+    "role": "Huawei's chip design arm. It designs Huawei's Ascend accelerators, among them the 910C, the 950 series and the announced 960. SMIC makes its chips without EUV lithography tools, and that limits yield and volume.",
     "chokepoint": "Contested",
     "shareNote": null,
     "customers": [
@@ -887,7 +887,13 @@
     "aiRelevance": "Ascend is the main measure of how far China has gone in replacing foreign AI accelerators with its own.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.hisilicon.com/"
+    "source": "https://www.hisilicon.com/",
+    "moreSources": [
+      {
+        "label": "Huawei Ascend on the Atlas 350 card, March 2026 (in Chinese)",
+        "url": "https://hiascend.com/zh/activities/dynamic-news/20260320-3"
+      }
+    ]
   },
   {
     "name": "Cambricon Technologies",
@@ -4317,8 +4323,14 @@
       "Chinese module makers",
       "Domestic AI accelerator vendors"
     ],
-    "aiRelevance": "China's AI chain still lacks a domestic HBM supply, and CXMT is the main candidate to provide it.",
+    "aiRelevance": "Epoch AI said in September 2026 that CXMT was only beginning to ramp up HBM production and that China's own supply could not meet demand from its chip designers.",
     "source": "https://www.cxmt.com/en/",
+    "moreSources": [
+      {
+        "label": "Epoch AI on Huawei's roadmap, September 2026",
+        "url": "https://epoch.ai/publications/huaweis-roadmap-to-2031"
+      }
+    ],
     "revenue": {
       "amount": 61799321546.81,
       "unit": "one",
@@ -5494,7 +5506,7 @@
     "founded": 1978,
     "ticker": "TTMI",
     "ownership": "Public",
-    "role": "Makes printed circuit boards for data center, aerospace and defense customers, including high-layer-count boards for AI and networking systems. By its own description it is one of the largest technology manufacturers in North America. It also offers IC substrates and is building an ultra-high-density circuit board plant in Syracuse, New York, with volume production expected in the second half of 2026.",
+    "role": "Makes printed circuit boards for data center, aerospace and defense customers, including high-layer-count boards for AI and networking systems. By its own description it is one of the largest technology manufacturers in North America. It also offers IC substrates, and in June 2026 it opened an ultra-high-density circuit board plant in Syracuse, New York.",
     "chokepoint": "Important",
     "shareNote": null,
     "customers": [
@@ -5505,6 +5517,12 @@
     ],
     "aiRelevance": "Provides PCB capacity in the United States for AI systems whose buyers care where the boards are made.",
     "source": "https://www.ttm.com/",
+    "moreSources": [
+      {
+        "label": "Syracuse plant opening, June 2026",
+        "url": "https://investors.ttm.com/news-events/press-releases/detail/407/ttm-technologies-opens-ultra-hdi-manufacturing-facility-in"
+      }
+    ],
     "revenue": {
       "amount": 2906345,
       "unit": "thousand",
@@ -6760,8 +6778,14 @@
       "CoreWeave",
       "Digital Realty"
     ],
-    "aiRelevance": "A 132 kW rack cannot be air cooled, so it needs a coolant distribution unit to pump liquid through its servers.",
+    "aiRelevance": "Vertiv's reference design for Nvidia's GB200 NVL72, the rack before the GB300, sets eight racks at 132 kW each. Its cooling is 76 percent direct-to-chip liquid, fed by a Vertiv coolant distribution unit, and 24 percent air.",
     "source": "https://www.vertiv.com/",
+    "moreSources": [
+      {
+        "label": "Vertiv 360AI reference design #0019",
+        "url": "https://www.vertiv.com/493c85/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design---rd0019.pdf"
+      }
+    ],
     "revenue": {
       "amount": 10229.9,
       "unit": "million",
