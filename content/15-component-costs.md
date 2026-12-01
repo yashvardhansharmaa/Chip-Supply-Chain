@@ -341,7 +341,7 @@
           "url": "https://www.honhai.com/en-us/press-center/press-releases/latest-news/2154"
         }
       ],
-      "note": "Each figure is for the whole company, including products outside AI. Marvell's quarter ended on 1 August 2026, Micron's on 3 September, AMD's on 26 September, Nvidia's on 25 October and Dell's on 30 October. TSMC's, Wiwynn's and Hon Hai's are the third quarter of 2026, and Supermicro's is its first quarter of fiscal 2027. The six US firms' figures are under US accounting rules, known as GAAP."
+      "note": "Each figure is for the whole company, including products outside AI. The quarters are Marvell's to 1 August 2026, Micron's to 3 September, AMD's to 26 September, Nvidia's to 25 October and Dell's to 30 October. TSMC's, Wiwynn's and Hon Hai's are the third quarter of 2026, and Supermicro's is its first quarter of fiscal 2027. The six US firms' figures are under US accounting rules, known as GAAP."
     },
     {
       "id": "b200-bom",
