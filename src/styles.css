@@ -1247,6 +1247,11 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .anim-state { flex: none; font-family: var(--font-mono); font-size: var(--fs-cap-s); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line-2); padding: 2px 7px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .figure--anim.is-paused .anim-state { opacity: 1; }
 .anim-cap { margin: 12px 0 6px; min-height: 3em; font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
+/* every step's caption sits unseen in the caption's own grid cell, so the longest one sets its height (build.js animCaps, 1 Dec 2026) */
+.anim-caps { display: grid; }
+.anim-caps > .anim-cap { grid-area: 1 / 1; min-width: 0; }
+.anim-cap-g { visibility: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.anim-cap-g::before { content: attr(data-c); }
 .anim-transcript { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 700px) { .figure--anim .anim-steps { gap: 0 12px; } .anim-cap { min-height: 4.5em; font-size: var(--fs-small); } }
 @media (prefers-reduced-motion: reduce) { .anim-state { transition: none; } }

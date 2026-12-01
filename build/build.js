@@ -31,6 +31,10 @@ const warn = (m) => { warnings.push(m); console.warn('warn: ' + m); };
 // failures found later (a build module that throws) are collected here; the build finishes its report, then exits 1
 const fatal = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// a film's caption: the one shown, and every step's caption laid unseen in the same grid cell, so the longest sets the
+// caption's room and the text under a film holds still from step to step (visual QA, 1 Dec 2026). The unseen ones carry
+// their words in an attribute, drawn by CSS, so no reader, search or word count meets them twice.
+const animCaps = (steps, on, attrs) => `<div class="anim-caps"><p class="anim-cap"${attrs}>${esc(steps[on].cap)}</p>${steps.map((st) => `<p class="anim-cap anim-cap-g" aria-hidden="true" data-c="${esc(st.cap)}"></p>`).join('')}</div>`;
 /* Still pages (1 Dec 2026): what a script adds to the page as it boots, and that takes room, stands in the built page from the
    first paint, so nothing under it moves when the script comes.
    PRE(words): a control's words as data-pre on an empty span, which the style sheet prints (src/styles.css [data-pre]::before)
@@ -484,7 +488,7 @@ function figure(f, ctx) {
     if (room.stage) liveClass = ` lv-${live}`;
     body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-i="${i}"${i === on ? ' aria-current="step"' : ''}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol>${timed ? '<span class="anim-state" aria-hidden="true">Paused</span>' : ''}</div>`
       + `<div class="anim-stage" data-live="${live}"${timed ? ' role="button" tabindex="0" aria-label="Pause the animation"' : ''}>${room.stage}<img class="anim-print" src="media/${live}-print-end.jpg" alt="" loading="lazy"></div>${room.after}`
-      + `<p class="anim-cap"${timed ? ' aria-hidden="true"' : ' aria-live="polite"'}>${esc(steps[on].cap)}</p>`
+      + animCaps(steps, on, timed ? ' aria-hidden="true"' : ' aria-live="polite"')
       + `<ol class="anim-transcript">${steps.map((st) => `<li><b>${esc(st.k)}.</b> ${esc(st.cap)}</li>`).join('')}</ol>`;
   } else if (isAnim) {
     // an explainer animation rendered by build/animate.py: the step names and captions are page text, kept in time
@@ -500,7 +504,7 @@ function figure(f, ctx) {
       + `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${m}"${phone ? ` data-src-phone="${m}-nolabels"` : ''}></video>` // no poster attribute: app.js sets it (theme-matched) once the figure nears the screen, and for print
       + (phone || '') // a phone's labels, set by the page over the label-free film (phoneLabels, above)
       + `<img class="anim-print" src="${m}-print-end.jpg" alt="" loading="lazy"></div>`
-      + `<p class="anim-cap" aria-hidden="true">${esc(steps[0].cap)}</p>`
+      + animCaps(steps, 0, ' aria-hidden="true"')
       + `<ol class="anim-transcript">${steps.map((st) => `<li><b>${esc(st.k)}.</b> ${esc(st.cap)}</li>`).join('')}</ol>`;
   } else if (f.type === 'timeline') {
     // a row's date is a day (2019-05-16), a month (2028-03) or a bare year (2028), written as the source gave it; a year sits
