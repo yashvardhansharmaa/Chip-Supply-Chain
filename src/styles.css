@@ -662,6 +662,11 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
   .cp-search-results .k { grid-row: auto; padding-top: 0; font-size: var(--fs-cap-s); }
   .cp-search-results .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+/* Still pages (1 Dec 2026, build/build.js PRE and WAIT): a control the scripts wire at boot stands in the built page from the
+   first paint, so nothing under it moves as it comes. Its words are printed from data-pre until the script writes them as
+   text, and data-wait keeps it unseen, with its room, until its script has wired it. Without scripts it never shows. */
+[data-pre]::before { content: attr(data-pre); }
+[data-wait] { visibility: hidden; }
 .permalink { margin-left: 8px; font-family: var(--font-mono); font-size: 0.65em; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
 .chapter h2:hover .permalink, .chapter h3:hover .permalink, .permalink:focus, .permalink[data-done] { opacity: 1; } /* the permalinks are a chapter's sections' and subsections' (src/app.js) */
 .permalink[data-done] { color: var(--accent); }

@@ -24,6 +24,9 @@
   .ft-cite-btn { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
     font-family: var(--font-mono); font-size: var(--fs-cap); font-weight: 500; line-height: 21px; letter-spacing: 0; color: var(--ink-2); }
   .ft-cite-btn[hidden] { display: none; }
+  /* before the script names it (src/app.js), the toggle holds the room of the name it will take, unseen (build/build.js footer) */
+  .ft-cite-btn > .ft-pre::before { content: "How to cite"; }
+  html[data-page="chapter"] .ft-cite-btn > .ft-pre::before { content: "How to cite this chapter"; }
   /* (a 44 px target round the line, without moving it) */
   .ft-cite-btn { position: relative; }
   .ft-cite-btn::before { content: ""; position: absolute; inset: -12px -8px; }

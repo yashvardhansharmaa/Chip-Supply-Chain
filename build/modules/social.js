@@ -220,7 +220,7 @@ const { masthead, mastheadCSS, NAV, TILE: MH_TILE } = require('../masthead.js');
 // the thin footer's tile (src/modules/footer.css), as build.js puts it first in the app's footers, for the static pages' footers
 const FT_MARK = `<span class="ft-mark" aria-hidden="true">${MH_TILE}</span>`;
 // a static page's footer: the thin row without the citation's toggle and place, which only the app fills (src/app.js)
-const staticFooter = (f) => String(f || '').replace(/<button type="button" class="ft-cite-btn"[^>]*><\/button>/, '').replace(/<div class="ft-cite" hidden><\/div>/, '');
+const staticFooter = (f) => String(f || '').replace(/<button type="button" class="ft-cite-btn"[^>]*>(?:<span class="ft-pre"><\/span>)?<\/button>/, '').replace(/<div class="ft-cite" hidden><\/div>/, '');
 // the thin footer's sheet, for the static pages to inline after their own (the reference pages, the 404 page)
 const footerCSS = (root) => { try { return require('fs').readFileSync(require('path').join(root, 'src', 'modules', 'footer.css'), 'utf8'); } catch (e) { return ''; } };
 const MASTHEAD = masthead('');

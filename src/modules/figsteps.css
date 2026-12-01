@@ -21,6 +21,11 @@
 
 /* 13.2: the racks and one GPU's two links (figsteps.js draws the svg at the column's width) */
 .sf-draw { position: relative; margin: 0 0 18px; }
+/* 13.2's drawing is made by the script at the column's width (src/modules/figsteps.js DRAW 'scale-up-out': H = yR + rh + 30,
+   362 px where the column is 520 px or wider and 335 px under that). Its room stands from the first paint (1 Dec 2026), so the
+   bars under it do not move as it comes. A padding's percentage is the column's width, which picks the height at 520 px.
+   On screen only: the book, which never draws it, prints without the room, as before. */
+@media screen { .sf-draw[data-draw="scale-up-out"]:empty { padding-top: clamp(335px, calc((100% - 519.5px) * 1000 + 335px), 362px); } }
 .sf-draw svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sy-frame { fill: var(--bg); stroke: var(--line-2); stroke-width: 1; transition: stroke 500ms var(--ease), stroke-width 500ms var(--ease); }
 .sy-frame.held { stroke: var(--ink); stroke-width: 1.5; }

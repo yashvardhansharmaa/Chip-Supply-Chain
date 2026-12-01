@@ -141,6 +141,9 @@
     wrap.innerHTML =
       '<div class="yd-wafer lv-screen"><canvas role="img" aria-label="A simulated wafer of chips, with the specks that land on it and the chips they spoil"></canvas></div>' +
       '<div class="yd-read lv-screen" aria-live="polite"><p class="yd-k">The model’s output</p>' + row('percent flawless') + row('percent flawless') + row('times the cost') + '</div>';
+    // (the stage's room and the sliders', which build/explore.js SIZE.yield wrote for the first paint, go as the drawing comes:
+    // they are as tall, so nothing under the figure moves. Whatever changes the markup here must change SIZE.yield there)
+    Array.prototype.forEach.call(fig.querySelectorAll('.xp-size'), function (e) { e.parentNode.removeChild(e); });
     while (wrap.firstChild) stage.insertBefore(wrap.firstChild, stage.querySelector('.anim-print'));
     var ctls = document.createElement('div');
     ctls.className = 'yd-ctls lv-screen';

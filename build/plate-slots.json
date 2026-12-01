@@ -1,0 +1,187 @@
+{
+ "boule-and-wafer": {
+  "src": "f5b94a6b03cf8447",
+  "cap": 470,
+  "join": "flat",
+  "lines": [],
+  "worst": 0
+ },
+ "cowos-exploded": {
+  "src": "7b4b52aa1304b78a",
+  "cap": 362,
+  "join": "one",
+  "lines": [
+   [
+    0.9341,
+    -259.81
+   ]
+  ],
+  "worst": 0.46
+ },
+ "die-floorplan": {
+  "src": "81a19dab9b7bb5fc",
+  "cap": 470,
+  "join": "one",
+  "lines": [
+   [
+    0.9605,
+    -167
+   ]
+  ],
+  "worst": 0.01
+ },
+ "euv-scanner": {
+  "src": "96384cd6df6ae85f",
+  "cap": 470,
+  "join": "one",
+  "lines": [
+   [
+    1.1794,
+    -279.95
+   ]
+  ],
+  "worst": 0.47
+ },
+ "gaa-transistor": {
+  "src": "63d382fbf5d2275b",
+  "cap": 375,
+  "join": "one",
+  "lines": [
+   [
+    0.9605,
+    -264
+   ]
+  ],
+  "worst": 0.01
+ },
+ "gas-cabinet": {
+  "src": "549fbbc321a9394f",
+  "cap": 348,
+  "join": "one",
+  "lines": [
+   [
+    1.1721,
+    -432.25
+   ]
+  ],
+  "worst": 0.47
+ },
+ "globe": {
+  "src": "ad98ccda595d4f40",
+  "cap": 430,
+  "join": "one",
+  "lines": [
+   [
+    0.9954,
+    -219.51
+   ]
+  ],
+  "worst": 0.39
+ },
+ "gpu-baseboard": {
+  "src": "0cf5b0fbec1f2add",
+  "cap": 322,
+  "join": "one",
+  "lines": [
+   [
+    0.651,
+    -111.43
+   ]
+  ],
+  "worst": 0.43
+ },
+ "hbm-stack": {
+  "src": "c9bae2293db85ff8",
+  "cap": 470,
+  "join": "min",
+  "lines": [
+   [
+    1.0291,
+    -193.8
+   ],
+   [
+    0.9056,
+    -116.9
+   ]
+  ],
+  "worst": 0.3
+ },
+ "photomask": {
+  "src": "104b01e6979a1d1c",
+  "cap": 430,
+  "join": "max",
+  "lines": [
+   [
+    0.7272,
+    -58.2
+   ],
+   [
+    0.8037,
+    -104.29
+   ]
+  ],
+  "worst": 0.84
+ },
+ "probe-card": {
+  "src": "36463886067a054e",
+  "cap": 470,
+  "join": "one",
+  "lines": [
+   [
+    1.1833,
+    -306.65
+   ]
+  ],
+  "worst": 0.5
+ },
+ "process-chamber": {
+  "src": "82eb83703bdc3a97",
+  "cap": 470,
+  "join": "flat",
+  "lines": [],
+  "worst": 0
+ },
+ "rack": {
+  "src": "252c2dfd36c2e709",
+  "cap": 470,
+  "join": "one",
+  "lines": [
+   [
+    1.7838,
+    -592
+   ]
+  ],
+  "worst": 0.03
+ },
+ "sem-column": {
+  "src": "2346123974b3bb82",
+  "cap": 470,
+  "join": "flat",
+  "lines": [],
+  "worst": 0
+ },
+ "substrate-layers": {
+  "src": "91a9740a88cf19b9",
+  "cap": 339,
+  "join": "one",
+  "lines": [
+   [
+    0.6434,
+    -89.31
+   ]
+  ],
+  "worst": 0.51
+ },
+ "wafer-cost": {
+  "src": "d0ee347ac1d1f783",
+  "cap": 470,
+  "join": "one",
+  "lines": [
+   [
+    0.5488,
+    146
+   ]
+  ],
+  "worst": 0.03
+ }
+}

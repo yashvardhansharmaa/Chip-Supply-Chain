@@ -103,10 +103,6 @@
    here, so they wrap as the drawn words do and add nothing to the page's text. The module takes the copy out as it draws. */
 .xp-size { visibility: hidden; pointer-events: none; }
 .xp-size [data-t]::before { content: attr(data-t); }
-/* an explorable's Table is added to its source line by the figure actions at boot (build/build.js FIG_JS, which marks the
-   actions data-ready). Its room is kept from the first paint, the middle dot's 17 px and the word, so the sources beside it
-   do not wrap again when it comes (30 Nov 2026) */
-@media screen { .figure--explore .fig-strip .fs-acts[data-kind="explore"]:not([data-ready])::after { content: "Table"; padding: 3px 0 3px 17px; visibility: hidden; } }
 .chapter .figure--explore.is-table table.fig-table thead th { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .chapter .figure--explore.is-table table.fig-table thead th + th { text-align: right; }
 
@@ -284,7 +280,7 @@
   .figure--live .lv-screen { display: none !important; }
   /* an explorable prints the still of the step its "print" names, with that step's sentence and source (10.3 the 40 fields of
      2029 with the 2028 plan's 14 inside them, 04.2 ArF immersion's 38 nm lines inside one 193 nm wave) */
-  .figure--explore .xp-list, .figure--explore .xp-why, .figure--explore .xp-stage:empty, .figure--explore .xp-size { display: none !important; }
+  .figure--explore .xp-list, .figure--explore .xp-why, .figure--explore .xp-stage:empty, .xp-size { display: none !important; }
   .chapter .figure--explore .xp-stage { break-inside: avoid; }
   .lv-reticle .xp-still { display: grid !important; grid-template-columns: 46mm minmax(0, 1fr); gap: 0 6mm; padding: 0; border: 0; background: none; }
   .lv-reticle .xr-svg { width: 46mm; }
@@ -316,7 +312,9 @@
   .lv-light .pl-cap { font-size: calc(8.4pt * var(--text-scale)); line-height: 1.38; color: var(--ink); }
   .lv-light .pl-src { font-family: var(--font-code); font-size: 6.8pt; }
   .lv-light .pl-src a { color: var(--ink); text-decoration: none; }
-  .figure--live .anim-stage { display: block !important; padding: 0 !important; cursor: auto; }
+  /* (04.3 and 07.1 carry .lv-saqp and .lv-yield from the built page, before their module marks them .figure--live: a page printed
+     before it, or without scripts, prints the still as before, 1 Dec 2026) */
+  .figure--live .anim-stage, .lv-saqp .anim-stage, .lv-yield .anim-stage { display: block !important; padding: 0 !important; cursor: auto; }
   /* 04.3's still is near square: held to 100 mm tall (about 105 mm wide), so the figure and its first steps share a page */
   .chapter .figure--live.figure--anim .anim-print { width: auto; max-width: 134mm; max-height: 100mm; }
 }

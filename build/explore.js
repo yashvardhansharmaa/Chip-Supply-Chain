@@ -29,6 +29,8 @@
 'use strict';
 
 module.exports = function (esc, safeUrl) {
+  const fs = require('fs'), path = require('path');
+  const src = (name) => { try { return fs.readFileSync(path.join(__dirname, '..', 'src', 'modules', name), 'utf8'); } catch (e) { return ''; } };
   const srcs = (s) => (Array.isArray(s && s.sources) ? s.sources : s && s.source ? [s.source] : []).filter((x) => x && x.url);
   const steps = (f) => (Array.isArray(f && f.steps) ? f.steps.filter((s) => s && s.k && s.cap && srcs(s).length) : []);
   const at = (f) => { const n = steps(f).length, p = Math.round(+f.print); return p >= 1 && p <= n ? p : n; };
@@ -64,6 +66,31 @@ module.exports = function (esc, safeUrl) {
         + (y ? t('p', 'pl-why', y.text.trim()) : '')
         + `<div class="pl-hold">${s.map(how).join('')}</div></div></div>`;
     },
+    // 04.3 (live-saqp.js mount): the two lanes, each its name, its drawing and its row of tiles, and the key under them. A
+    // lane's drawing is as tall as its share of the stage's width (the module's X0, X1 and each lane's h, read from its file,
+    // so the two cannot drift apart). The tiles come one by one as it plays, in a row that keeps its height
+    saqp() {
+      const js = src('live-saqp.js'), x = /var X0 = (-?[\d.]+), X1 = (-?[\d.]+)/.exec(js), hd = /duv: \{[^}]*\bh: ([\d.]+)/.exec(js), he = /euv: \{[^}]*\bh: ([\d.]+)/.exec(js);
+      if (!x || !hd || !he) return null;
+      const span = +x[2] - +x[1];
+      const lane = (cls, h) => `<div class="lv-draw sq-draw${cls}"><div style="aspect-ratio:${span} / ${+h}"></div></div><ol class="sq-tiles"></ol>`;
+      const key = (w) => `<span><span class="sq-tile sq-tile-s"></span>${t('span', '', w)}</span>`;
+      return { stage: `<div class="xp-size" aria-hidden="true">`
+        + `<p class="sq-lane-k">${t('span', '', 'Deep ultraviolet immersion scanner, 193 nm light')}<span class="sq-ghostkey"><svg viewBox="0 0 12 16"></svg>${t('span', '', 'The lines the chip needs')}</span></p>${lane('', hd[1])}`
+        + `<p class="sq-lane-k sq-lane-euv">${t('span', '', 'Extreme ultraviolet scanner, 13.5 nm light')}</p>${lane(' sq-draw-euv', he[1])}`
+        + `<p class="sq-legend">${key('Exposure')}${key('Deposition')}${key('Etch')}</p></div>`, after: '' };
+    },
+    // 07.1 (live-yield.js mount, readout): the wafer's square, the three rows of the model's output, and under the stage the
+    // two sliders. The rows' numbers are the model's, made in the page; here each holds the room of four figures (the face
+    // sets every figure to one width), which is what it prints at any setting below a hundred
+    yield() {
+      const nb = (s) => s.replace(/(\d) × (\d)/g, '$1\u00a0×\u00a0$2').replace(/(\d) (mm|cm)\b/g, '$1\u00a0$2');
+      const row = (unit, name) => `<div class="yd-row">${t('span', 'yd-num', '00.0')}${t('span', 'yd-unit', unit)}${t('span', 'yd-name', nb(name))}</div>`;
+      const ctl = (k, out) => `<div class="yd-ctl"><label class="yd-ctl-h">${t('span', 'yd-ctl-k', k)}${t('output', '', out)}</label><div class="yd-track"><input type="range" tabindex="-1"></div><div class="yd-ticks"></div></div>`;
+      return { stage: `<div class="yd-wafer xp-size" aria-hidden="true"><canvas></canvas></div>`
+        + `<div class="yd-read xp-size" aria-hidden="true">${t('p', 'yd-k', 'The model’s output')}${row('percent flawless', 'Small chips, 1 × 1 cm')}${row('percent flawless', 'Chips, 20 × 20 mm')}${row('times the cost', 'Per good chip, against 1 × 1 cm')}</div>`,
+        after: `<div class="yd-ctls xp-size" aria-hidden="true">${ctl('Chip size', '20 × 20 mm')}${ctl('Defects per square centimeter', '0.8')}</div>` };
+    },
     // 10.3 (live-reticle.js panel, say and its controls): the wafer's square with its width mark and key, the number, name,
     // sentence and source of the first step, which the page opens on, and the scrubber's three rows (its ticks stand in a row
     // of fixed height, so none is copied). This figure's height follows the step, so the room is the first step's
@@ -89,6 +116,9 @@ module.exports = function (esc, safeUrl) {
   }
   return {
     steps, srcs, at, fill, why,
+    // the room of a live explainer (an animation figure a module draws, 04.3 and 07.1): what stands in its stage, and after
+    // its stage, before the module has drawn it; null for a module with none
+    room(live) { const r = (live === 'saqp' || live === 'yield') && SIZE[live] ? SIZE[live]() : null; return r || null; },
     body(f) {
       const s = steps(f);
       const y = why(f);

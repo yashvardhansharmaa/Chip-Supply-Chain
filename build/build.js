@@ -31,6 +31,15 @@ const warn = (m) => { warnings.push(m); console.warn('warn: ' + m); };
 // failures found later (a build module that throws) are collected here; the build finishes its report, then exits 1
 const fatal = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* Still pages (1 Dec 2026): what a script adds to the page as it boots, and that takes room, stands in the built page from the
+   first paint, so nothing under it moves when the script comes.
+   PRE(words): a control's words as data-pre on an empty span, which the style sheet prints (src/styles.css [data-pre]::before)
+   until the script writes them as text. They give the control its size and add nothing to the page's text, so the search
+   index and the page dates (contentKey, below) are as they were, and the booted page is the one the script always made.
+   WAIT: the control is unseen, with its room kept, until its script wires it and takes the attribute off (src/styles.css
+   [data-wait]). Without scripts it never shows, so nothing that needs a script looks broken. */
+const PRE = (words) => `<span data-pre="${esc(words)}"></span>`;
+const WAIT = ' data-wait';
 // a URL from a data file may only be http(s), mailto, a fragment or a site-relative path; anything else becomes a dead fragment
 const safeUrl = (u) => { const v = String(u == null ? '' : u).trim(); return /^(https?:|mailto:|#|\/)/i.test(v) ? esc(v) : '#'; };
 const slug = (s) => String(s).toLowerCase().replace(/[’'"]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -214,6 +223,7 @@ const markText = (m, unit) => (m.hi != null ? spanText(m.v, m.hi, unit, !m.span)
    address and Cite gives it in full. A figure without a finding shows its title as the large line and nothing under it. */
 function figure(f, ctx) {
   if (!f) return '';
+  let liveClass = ''; // a live explainer's module class, where the figure carries its stage's room (below)
   ctx.figNo = (ctx.figNo || 0) + 1;
   const num = `${String(ctx.number || 0).padStart(2, "0")}.${ctx.figNo}`, fid = `fig-${ctx.id}-${f.id}`;
   const shortUnit = unitOnValue(f.unit);
@@ -328,8 +338,12 @@ function figure(f, ctx) {
     USED_MEDIA.add(f.live);
     kick += timed ? ` · Explainer, ${Math.round(+f.seconds)} seconds` : ' · Interactive explainer';
     const on = timed ? 0 : steps.length - 1;
+    // the stage's room before its module draws it (build/explore.js SIZE, 1 Dec 2026): unseen, set by the module's own rules,
+    // which is why the figure carries the module's class from here (liveClass, below)
+    const room = XP.room(f.live) || { stage: '', after: '' };
+    if (room.stage) liveClass = ` lv-${live}`;
     body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-i="${i}"${i === on ? ' aria-current="step"' : ''}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol>${timed ? '<span class="anim-state" aria-hidden="true">Paused</span>' : ''}</div>`
-      + `<div class="anim-stage" data-live="${live}"${timed ? ' role="button" tabindex="0" aria-label="Pause the animation"' : ''}><img class="anim-print" src="media/${live}-print-end.jpg" alt="" loading="lazy"></div>`
+      + `<div class="anim-stage" data-live="${live}"${timed ? ' role="button" tabindex="0" aria-label="Pause the animation"' : ''}>${room.stage}<img class="anim-print" src="media/${live}-print-end.jpg" alt="" loading="lazy"></div>${room.after}`
       + `<p class="anim-cap"${timed ? ' aria-hidden="true"' : ' aria-live="polite"'}>${esc(steps[on].cap)}</p>`
       + `<ol class="anim-transcript">${steps.map((st) => `<li><b>${esc(st.k)}.</b> ${esc(st.cap)}</li>`).join('')}</ol>`;
   } else if (isAnim) {
@@ -379,13 +393,19 @@ function figure(f, ctx) {
   const figURL = SITE.url + ctx.id + '/#' + fid;
   const csv = data.length && !isAnim ? `<a class="fs-csv" href="${figCSV(f, data, { num, source: srcName, when: srcWhen, url: allSrc.filter((x) => x.url).map((x) => String(x.url)).join('; '), page: figURL })}" download="chip-supply-chain-figure-${num.replace('.', '-')}-${esc(f.id)}.csv">CSV</a>` : '';
   // an explainer animation has no Cite (owner, 27 Oct): it explains a process and holds no figures of its own to cite
-  const acts = isAnim ? '' : `<span class="fs-acts" data-kind="${esc(f.type)}"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite</button>${csv}</span>`;
+  // Table and PNG are the script's (FIG_JS). They stand in the page from the first paint, unseen and with their room kept
+  // (WAIT), so the source line beside them does not wrap again as the script wires them (1 Dec 2026). The kinds that take
+  // each are FIG_JS's own: no Table for a timeline, no PNG for an explorable
+  const takesActs = ['bars', 'stack', 'columns', 'change', 'timeline', 'within', 'explore'].includes(f.type);
+  const tabBtn = takesActs && f.type !== 'timeline' ? `<button type="button" class="fs-tab" aria-pressed="false"${WAIT}>${PRE('Table')}</button>` : '';
+  const pngBtn = takesActs && f.type !== 'explore' ? `<button type="button" class="fs-png" aria-label="Save the figure as a PNG picture"${WAIT}>${PRE('PNG')}</button>` : '';
+  const acts = isAnim ? '' : `<span class="fs-acts" data-kind="${esc(f.type)}"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite</button>${tabBtn}${csv}${pngBtn}</span>`;
   // the citation names the figure by its title's first sentence (the sentences after it, and the note, are not its title) and
   // ends on the data it shows: "Data: <source>, <date>." (28 Oct 2026)
   const dataLine = srcName ? ` Data: ${esc(srcName)}${srcWhen ? ', ' + esc(srcWhen) : ''}.` : '';
   const citeText = isAnim ? '' : `<div class="ch-cite-box fig-cite-box" id="${box}" role="region" aria-label="Citation for figure ${num}" hidden><p class="ch-cite-text">Sharma, Yashvardhan. “Figure ${num}: ${esc(figShort(f))}.” <i>${CITE_WORK}</i>. Updated ${CITE_DAY(ctx.id)}. <a href="${esc(figURL)}">${esc(figURL)}</a>.${dataLine}</p></div>`;
   const strip = `<div class="fig-strip">${src}${acts}${note}${citeText}</div>`;
-  return `<figure class="figure${isAnim ? ' figure--anim' : ''}${f.type === 'explore' ? ' figure--explore' : ''}${FS.figClass(f)}" id="${fid}" data-num="${num}"${FS.figAttrs(f)}>${head}<div class="fig-body">${body}</div>${strip}</figure>`;
+  return `<figure class="figure${isAnim ? ' figure--anim' : ''}${f.type === 'explore' ? ' figure--explore' : ''}${FS.figClass(f)}${liveClass}" id="${fid}" data-num="${num}"${FS.figAttrs(f)}>${head}<div class="fig-body">${body}</div>${strip}</figure>`;
 }
 // A date in a figure: { key, the day it sorts as; iso, for <time datetime>; label, what the reader sees }. A full day reads day
 // first, "16 May 2019" (final QA B8: never the data's ISO form); a month reads "March 2028"; a bare year reads "2028" and sorts as
@@ -422,6 +442,11 @@ function markdown(src, ctx) {
   // a page's h2), and h3 for any other Markdown (the AI Chips notes); "###" and "####" sit one and two levels below it
   const top = ctx.sectionLevel || 3;
   const renamed = SECTION_HEADINGS[ctx.id] || {};
+  // a chapter's sections and subsections end on their permalink, the "#" that shows on hover (src/app.js wires its click, which
+  // copies the address). It is in the page from the first paint (1 Dec 2026), so a heading that fills its line does not take
+  // a second one as the script adds it; without scripts it is an ordinary link to the section. Its "#" is printed by the
+  // style sheet from data-pre until the script writes it as text (PRE, below), so the page's text is as it was
+  const perma = (id) => (ctx.sectionLevel === 2 ? `<a class="permalink" href="#${id}" aria-label="Copy a link to this section" title="Copy link">${PRE('#')}</a>` : '');
   let i = 0, inTakeaways = false, para = [];
   const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '), ctx)}</p>`); para = []; } };
   const closeTakeaways = () => { if (inTakeaways) { out.push('</div>'); inTakeaways = false; } };
@@ -446,8 +471,8 @@ function markdown(src, ctx) {
         named.push(text);
         // data-k: the section's name in plain words, for its kicker ("05 · The chokepoint", src/modules/chapter.css)
         const kick = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').trim();
-        out.push(`<h${top} id="${id}" data-k="${esc(kick)}">${inline(shown, ctx)}</h${top}>`);
-      } else if (level === 3) { named.push(text); subs.push(id); out.push(`<h${top + 1} id="${id}">${inline(shown, ctx)}</h${top + 1}>`); }
+        out.push(`<h${top} id="${id}" data-k="${esc(kick)}">${inline(shown, ctx)}${perma(id)}</h${top}>`);
+      } else if (level === 3) { named.push(text); subs.push(id); out.push(`<h${top + 1} id="${id}">${inline(shown, ctx)}${perma(id)}</h${top + 1}>`); }
       else { named.push(text); out.push(`<h${top + 2} id="${id}">${inline(shown, ctx)}</h${top + 2}>`); }
       i++; continue;
     }
@@ -881,11 +906,18 @@ function reviewHTML(ch) {
     return anchor ? { href: '#' + anchor, text: 'Reread: ' + (typeof shown === 'string' && shown.trim() ? shown.trim() : c.section) } : null;
   } });
 }
+// the days a card marked "Knew it" for the first time stays away, from the app's own table (src/app.js FC_DAYS)
+const FC_FIRST_DAYS = (() => { const m = /var FC_DAYS = \[(\d+)/.exec(read(path.join(root, 'src', 'app.js'))); if (!m) warn('flashcards: src/app.js gives no FC_DAYS, so the cards keep 3 days in their unseen line'); return m ? +m[1] : 3; })();
 // one deck, wherever it sits: o.id makes its address ("<id>--flashcards"), o.title its label, o.more(card, i) the link that
 // ends a card's reason ({ href, text } or null), o.attrs any attributes of its own (Start here's names its storage key),
 // o.sub the line beside its title and o.level its title's heading level (h3, or a chapter's h2), the things to remember one below
 function deckHTML(fc, o) {
   const n = fc.cards.length, lv = o.level || 3;
+  // a chapter's deck is spaced (src/app.js FC.spaced: every deck but one with a data-deck of its own), and the script writes a
+  // line over each card's two marks, when each brings the card back. The line stands in the card from the first paint with
+  // the words a first reading gets, unseen (PRE, WAIT), so the card is as tall before the script as after
+  const spaced = !/\sdata-deck=/.test(o.attrs || '');
+  const when = spaced ? `<p class="fc-when"${WAIT}>${PRE(`Knew it: back in ${FC_FIRST_DAYS} days. Didn’t know: back tomorrow.`)}</p>` : '';
   const cards = fc.cards.map((c, i) => {
     if (!c.q || !c.a) warn(`flashcards ${o.id} #${i + 1}: needs q and a`);
     const link = o.more(c, i);
@@ -895,7 +927,7 @@ function deckHTML(fc, o) {
     const count = `<span class="fc-n">Card ${i + 1} of ${n}. </span>`;
     return `<div class="fc-card" data-i="${i}"${i ? ' hidden' : ''}>`
       + `<div class="fc-face fc-front"><div class="fc-row">${count}<span class="label">Question</span></div><p class="fc-q">${esc(c.q)}</p><div class="fc-row fc-row--end"><button type="button" class="fc-btn fc-btn--solid fc-show">Show answer</button></div></div>`
-      + `<div class="fc-face fc-back" inert><div class="fc-row">${count}<span class="label">Answer</span></div><p class="fc-a">${esc(c.a)}</p>${c.why || more ? `<p class="fc-why">${esc(c.why || '')}${more}</p>` : ''}<div class="fc-row fc-row--foot"><button type="button" class="fc-link fc-flipback">Show question</button><span class="fc-marks"><button type="button" class="fc-btn fc-mark" data-known="0">Didn’t know</button><button type="button" class="fc-btn fc-btn--solid fc-mark" data-known="1">Knew it</button></span></div></div>`
+      + `<div class="fc-face fc-back" inert><div class="fc-row">${count}<span class="label">Answer</span></div><p class="fc-a">${esc(c.a)}</p>${c.why || more ? `<p class="fc-why">${esc(c.why || '')}${more}</p>` : ''}${when}<div class="fc-row fc-row--foot"><button type="button" class="fc-link fc-flipback">Show question</button><span class="fc-marks"><button type="button" class="fc-btn fc-mark" data-known="0">Didn’t know</button><button type="button" class="fc-btn fc-btn--solid fc-mark" data-known="1">Knew it</button></span></div></div>`
       + `</div>`;
   }).join('');
   const dots = `<span class="fc-dots" aria-hidden="true">${fc.cards.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>`;
@@ -1091,13 +1123,14 @@ function add(acts){
 if(acts.getAttribute('data-ready'))return;acts.setAttribute('data-ready','1');
 var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore'].indexOf(kind)<0)return;
 var tl=kind==='timeline'; /* a timeline takes a PNG but no Table: it is already its rows, each date beside its event (28 Oct 2026) */
-var tb=tl?null:el('button','fs-tab','Table');if(tb){tb.type='button';tb.setAttribute('aria-pressed','false');
+var tb=tl?null:(acts.querySelector('.fs-tab')||el('button','fs-tab')); /* in the page from the first paint, unseen (figure(), 1 Dec 2026): it takes its word and shows as it is wired */
+if(tb){tb.type='button';tb.textContent='Table';tb.removeAttribute('data-wait');tb.setAttribute('aria-pressed','false');
 tb.addEventListener('click',function(){var on=!fig.classList.contains('is-table'),t=fig.querySelector('table.fig-table');fig.classList.toggle('is-table',on);if(t)t.classList.toggle('sr-only',!on);tb.setAttribute('aria-pressed',on?'true':'false');});}
-var cite=acts.querySelector('.ch-cite-btn');if(tb)acts.insertBefore(tb,cite?cite.nextSibling:acts.firstChild);
+var cite=acts.querySelector('.ch-cite-btn');if(tb&&!tb.parentNode)acts.insertBefore(tb,cite?cite.nextSibling:acts.firstChild);
 if(kind==='explore')return; /* an explorable (21 Nov 2026) takes Cite and Table: its drawing is the step the reader chose, and a PNG of one step would leave the others out */
-var pb=el('button','fs-png','PNG');pb.type='button';pb.setAttribute('aria-label','Save the figure as a PNG picture');
+var pb=acts.querySelector('.fs-png')||el('button','fs-png');pb.type='button';pb.textContent='PNG';pb.removeAttribute('data-wait');pb.setAttribute('aria-label','Save the figure as a PNG picture');
 pb.addEventListener('click',function(){var go=function(){png(fig);};if(D.fonts&&D.fonts.ready)D.fonts.ready.then(go);else go();});
-acts.appendChild(pb);
+if(!pb.parentNode)acts.appendChild(pb);
 }
 [].forEach.call(D.querySelectorAll('.figure .fs-acts'),add);
 })();`;
@@ -1168,6 +1201,63 @@ try {
 const PLATE_DIR = path.join(root, 'build', 'assets', 'plates');
 const plateStills = readJSON(path.join(PLATE_DIR, 'plates.json'), {});
 const plateHash = (spec) => require('crypto').createHash('sha256').update((read(path.join(root, 'src', 'plate.js')) || '') + (read(path.join(root, 'plates', spec + '.js')) || '')).digest('hex').slice(0, 16);
+/* The slot's height where the column is narrower than 666 px (1 Dec 2026). From a 640 px window to about 744 px the slot is the
+   window less the page's two margins, and src/app.js Stage.fit gives it the height the plate asks for at that width, up to
+   97 px under the 666 px height the page was built with, so everything under the slot moved up as the plate drew. The kit
+   is run here at 14 such widths, and the heights are given to the page as one or two straight lines under a cap, written
+   as the slot's --draw-h in terms of its own width (slotH), so the slot stands at the plate's height from the first paint.
+   A line is kept when it is within 1 px of every height sampled; a plate no line fits keeps its 666 px height, as before.
+   The answers are kept in build/plate-slots.json by the plate's code (plateHash), so a build draws only plates that changed. */
+const slotFile = path.join(root, 'build', 'plate-slots.json');
+const slotKept = readJSONSafe(slotFile) || {}, slotFit = {};
+try {
+  const PL = platesKit.load();
+  const slotW = (V) => Math.min(666, V - 2 * Math.max(16, Math.min(64, 0.0445 * V))); // the page's --margin, clamp(16px, 4.45vw, 64px)
+  const line = (pts) => { const m = pts.length; if (m < 2) return null; const sx = pts.reduce((a, p) => a + p[0], 0), sy = pts.reduce((a, p) => a + p[1], 0), sxx = pts.reduce((a, p) => a + p[0] * p[0], 0), sxy = pts.reduce((a, p) => a + p[0] * p[1], 0), d = m * sxx - sx * sx; if (!d) return null; const a = (m * sxy - sx * sy) / d; return [a, (sy - a * sx) / m]; };
+  platesKit.names.forEach((n) => {
+    const cap = plateH[n], src = plateHash(n);
+    if (!cap) return;
+    if (slotKept[n] && slotKept[n].src === src && slotKept[n].cap === cap) { slotFit[n] = slotKept[n]; return; }
+    try {
+      const pts = []; for (let V = 640; V <= 744; V += 8) { const w = slotW(V), pl = new PL.Plate(n, {}); pl.svg(w, pl.heightFor(w, 160, 470)); pts.push([w, pl.heightFor(w, 160, 470)]); }
+      const free = pts.filter((p) => p[1] < cap - 0.01);
+      const worstOf = (f) => pts.reduce((x, p) => Math.max(x, Math.abs(Math.min(cap, f(p[0])) - p[1])), 0);
+      let best = { lines: [], join: 'flat', worst: worstOf(() => cap) };
+      // one height under the cap (a plate that fills its 666 px height from just past 640 px): the line from it to the first capped one
+      if (free.length === 1) { const k = pts.indexOf(free[0]), nx = pts[k + 1] || pts[k - 1], one = nx ? line([free[0], nx]) : null; if (one) { const w1 = worstOf((w) => one[0] * w + one[1]); if (w1 < best.worst) best = { lines: [one], join: 'one', worst: w1 }; } }
+      if (free.length >= 2) {
+        const one = line(free);
+        if (one) { const w1 = worstOf((w) => one[0] * w + one[1]); if (w1 < best.worst) best = { lines: [one], join: 'one', worst: w1 }; }
+        // a plate whose labels change its floor part way takes two lines, joined at the higher or at the lower of them
+        for (let k = 2; k <= free.length - 2 && best.worst > 0.6; k++) {
+          const l1 = line(free.slice(0, k)), l2 = line(free.slice(k)); if (!l1 || !l2) continue;
+          [['max', Math.max], ['min', Math.min]].forEach(([join, pick]) => { const w2 = worstOf((w) => pick(l1[0] * w + l1[1], l2[0] * w + l2[1])); if (w2 < best.worst) best = { lines: [l1, l2], join, worst: w2 }; });
+        }
+      }
+      // in the 666 px column, where nearly every reader meets it, the slot must be its 666 px height to the pixel: a line that
+      // ends a hair under the cap there is lifted by that hair (and the worst miss is counted again)
+      if (best.lines.length) {
+        const val = (ls, w) => (ls.length === 1 ? ls[0][0] * w + ls[0][1] : (best.join === 'max' ? Math.max : Math.min)(ls[0][0] * w + ls[0][1], ls[1][0] * w + ls[1][1]));
+        let ls = best.lines.map((l) => [+l[0].toFixed(4), +l[1].toFixed(2)]);
+        const short = cap + 0.05 - val(ls, 666);
+        if (short > 0) ls = ls.map((l) => [l[0], +(l[1] + short).toFixed(2)]);
+        best = { lines: ls, join: best.join, worst: worstOf((w) => val(ls, w)) };
+      }
+      slotFit[n] = { src, cap, join: best.join, lines: best.lines, worst: +best.worst.toFixed(2) };
+      if (best.worst > 1) warn(`plates: ${n}'s slot height between 640 and 744 px is ${best.worst.toFixed(1)} px off its line at worst, so its page keeps the 666 px height there`);
+    } catch (e) { warn(`plates: ${n}'s slot heights could not be worked out in Node: ${e.message}`); }
+  });
+  fs.writeFileSync(slotFile, JSON.stringify(Object.keys(slotFit).sort().reduce((o, k) => { o[k] = slotFit[k]; return o; }, {}), null, 1) + '\n');
+} catch (e) { warn(`plates: the slot heights were not worked out: ${e.message}`); }
+// a plate's --draw-h for its page: its height in a 666 px column, or, where a narrower column gives it less, the line through
+// those heights in terms of the slot's width (the window less the page's two margins, 666 px at most), capped at that height
+const slotH = (n) => {
+  const f = slotFit[n], cap = plateH[n];
+  if (!f || !f.lines.length || f.worst > 1) return `${cap}px`;
+  const w = 'min(666px, 100vw - 2 * var(--margin))';
+  const one = (l) => `${l[0]} * ${w} ${l[1] < 0 ? '-' : '+'} ${Math.abs(l[1])}px`;
+  return f.lines.length === 1 ? `min(${cap}px, calc(${one(f.lines[0])}))` : `min(${cap}px, ${f.join}(calc(${one(f.lines[0])}), calc(${one(f.lines[1])})))`;
+};
 // a still in both themes: the light one, and the dark one the night edition shows (src/styles.css .pl-dk)
 const plateImg = (id, kind, extra) => {
   const s = plateStills[id], sz = s && s[kind];
@@ -1268,7 +1358,7 @@ function chapterHTML(ch) {
   // the specimen's slot and its caption; the two chapters that are not stages set their drawing on the night ground (data-night)
   // since 20 Nov 2026 chapters 15 and 16 draw on the page's own ground like the stages (owner: "white as well, not black"), so no page sets data-night
   const ps = partsOf(ch), night = false;
-  const spec = `<figure class="ch-spec"${plateH[specimen] ? ` style="--draw-h:${plateH[specimen]}px"` : ''}${night ? ' data-night="1"' : ''}${ps.length ? ` data-parts="${esc(JSON.stringify(ps.map((p) => Object.assign({ n: +p.n, name: p.label || p.name }, Array.isArray(p.light) && p.light.length ? { light: p.light.map((h) => (h.only ? { only: h.only } : {})) } : {}))))}"` : ''}>`
+  const spec = `<figure class="ch-spec"${plateH[specimen] ? ` style="--draw-h:${slotH(specimen)}"` : ''}${night ? ' data-night="1"' : ''}${ps.length ? ` data-parts="${esc(JSON.stringify(ps.map((p) => Object.assign({ n: +p.n, name: p.label || p.name }, Array.isArray(p.light) && p.light.length ? { light: p.light.map((h) => (h.only ? { only: h.only } : {})) } : {}))))}"` : ''}>`
     + `<div class="ch-spec-draw"></div>`
     + `<figcaption class="ch-spec-cap${ch.rendered.parts ? ' has-parts' : ''}"><span class="label">Specimen ${pad(ch.number)} · ${esc(ch.title)}</span>${m.specimenCaption ? `<p>${esc(m.specimenCaption)}</p>` : ''}${ch.rendered.parts}</figcaption></figure>`;
   // On this page: In plain terms, the stage card, the chapter's own sections, the flashcards and the sources. Each section is named
@@ -1521,7 +1611,7 @@ const builtOn = new Date(); const builtStr = `${builtOn.getDate()} ${MONTHS[buil
    "Updated" day and the "How to cite" toggle at the right, the citation under the toggle once it is opened (src/modules/
    footer.css, footer.js). src/app.js names the toggle and writes the citation as it boots, as it always wrote the citation,
    so the words a page is dated by are the credits and the day alone, as before */
-const footer = `<p class="credits">${credits}</p><p class="ft-meta"><span class="updated">Updated ${builtStr}</span><button type="button" class="ft-cite-btn" aria-expanded="false" hidden></button></p><div class="ft-cite" hidden></div>`;
+const footer = `<p class="credits">${credits}</p><p class="ft-meta"><span class="updated">Updated ${builtStr}</span><button type="button" class="ft-cite-btn" aria-expanded="false"${WAIT}><span class="ft-pre"></span></button></p><div class="ft-cite" hidden></div>`;
 
 /* ---------------- page dates ----------------
    The day each page last changed. build/page-dates.json keeps, for each page, a hash of its content, the day that hash
