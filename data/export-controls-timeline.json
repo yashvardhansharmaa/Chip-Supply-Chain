@@ -721,6 +721,7 @@
     "source": "https://www.bis.gov/press-release/department-commerce-rescinds-biden-era-artificial-intelligence-diffusion-rule-strengthens-chip-related",
     "gist": "The US said it would not enforce the rule and struck deals country by country, but every line of it stayed in the regulations until November 2026.",
     "id": "2025-05-13-diffusion-rescinded",
+    "forwardChecked": "2026-12-01",
     "flows": [
       "diffusion"
     ]
@@ -1004,6 +1005,7 @@
     "source": "https://www.whitehouse.gov/presidential-actions/2026/01/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative-products-into-the-united-states/",
     "gist": "A 25 percent tariff applies to advanced chips that pass through the United States for use elsewhere.",
     "id": "2026-01-14-section-232",
+    "forwardChecked": "2026-12-01",
     "flows": [
       "industrial"
     ]

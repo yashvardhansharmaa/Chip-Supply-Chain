@@ -271,7 +271,7 @@ MTIA v2 has no HBM at all. It carries 128 GB of LPDDR5, the low-power memory use
 
 With Gaudi 2, Intel made the Ethernet choice that Gaudi 3 inherited. Gaudi 2 puts 24 RDMA network interfaces on the package, so a Gaudi cluster needs no proprietary cable plant and no InfiniBand. It also carries 48 MB of local SRAM and hardware video decoders that let it run its own pre-processing.
 
-Intel positioned Gaudi 2 against the A100 and never gave it a datasheet. But the comparison table in Intel’s Gaudi 3 white paper records it at 432 TFLOPS BF16 and 865 TFLOPS FP8 on the matrix engines, and those are the figures above. They replace Epoch AI's 450 TFLOPS BF16, which the spec table carried until 10 September 2026. Epoch AI also supplies the foundry, TSMC, which Intel does not name. Epoch AI's 826 mm² die figure is left out, because it is exactly the A100 figure and its citation is an archived page with no primary document behind it.
+Intel positioned Gaudi 2 against the A100 and never gave it a datasheet. But the comparison table in Intel’s Gaudi 3 white paper records it at 432 TFLOPS BF16 and 865 TFLOPS FP8 on the matrix engines, and those are the figures above. They replace Epoch AI's 450 TFLOPS BF16, which the spec table carried until 10 September 2026. Epoch AI also supplies the foundry, TSMC, which Intel does not name. Epoch AI's 826 mm² die figure is left out, because it is exactly the A100 figure and its citation is an archived page with no primary document behind it. {{checked:2026-12-01}}
 
 ## Ascend 910B
 `huawei-ascend-910b`

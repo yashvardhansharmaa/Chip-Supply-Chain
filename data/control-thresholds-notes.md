@@ -16,13 +16,13 @@ Three dates did the work.
 
 On 2 December 2024 the Bureau of Industry and Security (BIS) added export classification 3A090.c and set the line for high-bandwidth memory at a bandwidth density above 2 GB/s per mm² of package or stack area. BIS said every HBM stack in production exceeded it. License Exception HBM, at 15 CFR 740.25(c), admits only stacks below 3.3 GB/s per mm². The same rule replaced the DRAM half-pitch test of 18 nm with a cell area below 0.0019 µm² or a density above 0.288 Gb/mm². On 16 January 2025 BIS revised those to a cell area below 0.0026 µm² or a density above 0.20 Gb/mm², and added a third test of more than 3,000 through-silicon vias per die.
 
-On 29 September 2025 the affiliates rule extended the Entity List to any company owned 50 percent or more, in aggregate, by a listed entity. Six weeks later BIS stayed the rule until 9 November 2026 under the truce with Beijing. China had suspended its own 0.1 percent rare-earth de minimis rule three days earlier, on 7 November.
+On 29 September 2025 the affiliates rule extended the Entity List to any company owned 50 percent or more, in aggregate, by a listed entity. Six weeks later BIS stayed the rule for one year under the truce with Beijing. China had suspended its own 0.1 percent rare-earth de minimis rule three days earlier, on 7 November. On 9 November 2026 both suspensions were extended to 10 January 2027. {{checked:2026-12-01}}
 
 On 15 January 2026 two instruments took effect together. BIS moved chips below 21,000 points of total processing performance and below 6,500 GB/s of memory bandwidth from presumption of denial to case-by-case review for China and Macau, capping shipments at 50 percent of what the same product ships for American use. A national-security proclamation under Section 232 put a 25 percent tariff on covered chips entering the country.
 
 ## The three most likely to move next
 
-**The affiliates rule stay, 9 November 2026.** The stay ends on 9 November 2026, and the rule returns on 10 November unless BIS extends the stay. China's suspension of its rare-earth rules runs to 10 November 2026.
+**The affiliates rule stay, 10 January 2027.** On 9 November 2026 BIS extended the stay until 10 January 2027. China extended the suspension of its rare-earth rules the same day, also to 10 January 2027. {{checked:2026-12-01}}
 
 **The EU's 10^25 FLOP threshold for general-purpose models.** Article 51(3) of the AI Act lets the Commission change it by delegated act, without going back to a legislature. It sits an order of magnitude below the American figure, and Commission enforcement powers over model providers began on 2 August 2026.
 
