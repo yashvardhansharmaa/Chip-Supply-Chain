@@ -525,6 +525,7 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
 .chapter .fig-strip .fs-src a:hover { color: var(--ink); text-decoration-color: var(--accent); }
 /* the source's footnote number, in brackets on the line (it opens the same card as the marks in the text) */
 .chapter .fig-strip sup.cite { font-size: var(--ui-s); vertical-align: baseline; line-height: inherit; margin-left: 2px; }
+.chapter .fig-strip sup.cite-sep { vertical-align: baseline; font-size: var(--ui-s); }
 .chapter .fig-strip sup.cite a { font-family: var(--font-ui); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .chapter .fig-strip sup.cite a::after { content: "]"; }
 .chapter .fig-strip sup.cite a::before { content: "["; position: static; width: auto; height: auto; transform: none; }

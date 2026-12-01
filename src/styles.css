@@ -326,7 +326,8 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
 .prose .takeaways { margin: 2.4em 0 1em; padding: 16px 0 8px; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); background: none; border-radius: 0; }
 .chapter .prose .takeaways h2 { margin: 0 0 0.6em; font-size: var(--fs-cap); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .prose .takeaways p { font-size: var(--t-text); }
-sup.cite { font-size: max(11px, 0.62em); line-height: 0; vertical-align: 0.55em; margin-left: 1px; } /* no space before it (inline() in build.js): the mark sits on its word */
+sup.cite { font-size: max(11px, 0.62em); line-height: 0; vertical-align: 0.55em; margin-left: 1px; }
+sup.cite-sep { font-family: var(--font-mono); font-size: max(11px, 0.62em); line-height: 0; vertical-align: 0.55em; color: var(--muted); } /* the comma between two numbers cited at one point */ /* no space before it (inline() in build.js): the mark sits on its word */
 sup.cite a { position: relative; font-family: var(--font-mono); font-weight: 500; color: var(--muted); text-decoration: none; padding: 0 1px; border-radius: 0; } /* the ::before box below keeps the 24 px target */
 /* the footnote number in the label gray, wine on hover and focus: wine is kept for the signal (design round nine, revision 2) */
 sup.cite a:hover, sup.cite a:focus-visible { color: var(--accent-ink); background: var(--accent-soft); text-decoration: none; }

@@ -23,7 +23,7 @@ module.exports = function (ctx) {
   const across = chapters.filter((c) => !stageIds.has(c.id)).concat(geo ? [geo] : []);
   const url = (id) => `${SITE.url}${id}/`;
   const short = (id) => `${SITE.host}/${id}/`;
-  const noCites = (h) => String(h || '').replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s+([.,;:])/g, '$1');
+  const noCites = (h) => String(h || '').replace(/<sup class="cite(?:-sep)?"[^>]*>[\s\S]*?<\/sup>/g, '').replace(/\s+([.,;:])/g, '$1');
   const firstPara = (h) => (noCites(h).match(/<p>[\s\S]*?<\/p>/) || [''])[0];
   const COUNTRY = { US: 'United States', NL: 'Netherlands', JP: 'Japan', KR: 'South Korea', TW: 'Taiwan', CN: 'China', DE: 'Germany', GB: 'United Kingdom', FR: 'France', AT: 'Austria', IL: 'Israel', CH: 'Switzerland', MY: 'Malaysia', SG: 'Singapore', BE: 'Belgium', IT: 'Italy', IE: 'Ireland', IN: 'India', MX: 'Mexico' };
   // readers see one rating word (owner, 22 Nov 2026): a stage in the Extreme band is a chokepoint, and any other stage carries
@@ -106,7 +106,7 @@ ${ch.inShort ? `<div class="short">${firstPara(ch.inShort)}</div>` : ''}
 <div class="grid">${stageCards}</div>
 </section>
 <section class="across-s" aria-labelledby="across-h">
-<div class="sec-head"><h2 id="across-h">Across the chain</h2><p>Two chapters that are not stages. They look across all ${word(stages.length)}, at what a chip costs and at the contest over who controls them.</p></div>
+<div class="sec-head"><h2 id="across-h">Across the chain</h2><p>Two chapters that are not stages. They look across all ${word(stages.length)}, at how the money for AI moves down the chain and at the contest over who controls it.</p></div>
 <div class="grid two">${acrossCards}</div>
 </section>
 </main>
@@ -176,7 +176,7 @@ ${ch.inShort ? `<div class="short">${firstPara(ch.inShort)}</div>` : ''}
 <tbody>${rows}</tbody>
 </table>
 <h2>Across the chain</h2>
-<p class="h2-note">Two chapters look across all ${word(stages.length)} stages, at what a chip costs and at the contest over who controls them.</p>
+<p class="h2-note">Two chapters look across all ${word(stages.length)} stages, at how the money for AI moves down the chain and at the contest over who controls it.</p>
 <div class="across">${acrossHTML}</div>
 <h2 class="stages-h">The ${word(stages.length)} stages</h2>
 <p class="h2-note">In the order a chip is made.</p>

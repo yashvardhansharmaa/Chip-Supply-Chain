@@ -101,6 +101,8 @@ function inline(text, ctx) {
   // never breaks between them (the readable pages already set it so, plainCites in build/modules/social.js)
   s = s.replace(/\s*\(\s*\[(?:source|Source|src)\]\((https?:[^)\s]+)\)\s*\)/g, (_, url) => cite(url, ctx));
   s = s.replace(/\s*\[(?:source|Source|src)\]\((https?:[^)\s]+)\)/g, (_, url) => cite(url, ctx));
+  // two sources cited at one point get a comma between their numbers, or "24" and "82" read as "2482" (1 Dec 2026)
+  s = s.replace(/<\/sup>(?=<sup class="cite">)/g, '</sup><sup class="cite-sep" aria-hidden="true">,</sup>');
   // links
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t, url) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`);
   // internal anchors [text](#id); a link whose words are a date ("1 September 2023", to its rule on Export Controls) never
@@ -922,7 +924,7 @@ const word = (n) => WORDS[n] || String(n);
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const isStage = (ch) => STAGES.isStage(ch); // every chapter but the economics chapter and the essay is a stage (build/stages.js)
 const stages = chapters.filter(isStage);
-const textOf = (html) => String(html || '').replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const textOf = (html) => String(html || '').replace(/<sup class="cite(?:-sep)?"[^>]*>[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const norm = (t) => textOf(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // Pull the Takeaways block out of the body so it can lead the chapter as "In short" (its heading is a section's, h2).
 function splitTakeaways(html) {
@@ -997,7 +999,7 @@ function glossaryWrap(html, used) {
 // a term button is an atomic inline, so a line may break after it and start with its footnote mark. On every written page
 // (writePage, below) the button, its marks and any closing punctuation stay on one line. The card's marks go in after
 // glossaryWrap has run, so this waits for the finished page (design10 chapter P1.2, 29 Oct 2026; 21 October's P1.2 had come back)
-const keepMarks = (h) => h.replace(/(?<!<span class="nw">)(<button type="button" class="gl-term" data-term="[^"]*">[^<]*<\/button>)((?:<sup class="cite">[\s\S]*?<\/sup>)+[,.;:!?)\]]*)/g, '<span class="nw">$1$2</span>');
+const keepMarks = (h) => h.replace(/(?<!<span class="nw">)(<button type="button" class="gl-term" data-term="[^"]*">[^<]*<\/button>)((?:<sup class="cite(?:-sep)?"[^>]*>[\s\S]*?<\/sup>)+[,.;:!?)\]]*)/g, '<span class="nw">$1$2</span>');
 
 // The reading spine: the numbered chapters, then the geopolitics essay, which sits on its own route.
 const chapterHref = (c) => '#' + esc(c.id); // the essay is the last chapter inside the chain
@@ -1021,7 +1023,7 @@ function chapterDoor(ch, attrs, tag, media) {
   const ex = st ? `<span class="ex">${media ? st.replace(/src="media\//g, `src="${media}`) : st}</span>` : '';
   const nx = next
     ? `<a class="pn next" ${attrs(next)}><span class="label">Next · ${where(next)}</span><span class="t">${esc(next.title)}</span>${next.meta.oneLiner ? `<span class="ol">${esc(next.meta.oneLiner)}</span>` : ''}${go('Continue reading')}${ex}</a>`
-    : `<a class="pn next" href="#/chain"><span class="label">Contents</span><span class="t">All ${word(seq.length)} chapters</span><span class="ol">The ${word(stages.length)} stages run from chip design to the data center. The last ${word(seq.length - stages.length)} chapters cover what a chip costs and who controls the chain.</span>${go('Back to the contents')}</a>`;
+    : `<a class="pn next" href="#/chain"><span class="label">Contents</span><span class="t">All ${word(seq.length)} chapters</span><span class="ol">The ${word(stages.length)} stages run from chip design to the data center. The last ${word(seq.length - stages.length)} chapters cover how the money for AI moves down the chain and who controls it.</span>${go('Back to the contents')}</a>`;
   const pv = prev ? `<a class="pn prev" ${attrs(prev)}><span class="label">Previous · ${where(prev)}</span><span class="t">${esc(prev.title)}</span></a>` : '';
   return tag === 'div' ? `<div class="prevnext">${nx}${pv}</div>` : `<nav class="prevnext" aria-label="Next chapter">${nx}${pv}</nav>`;
 }
@@ -1607,7 +1609,7 @@ const contentsItem = (ch) => {
 const contentsHTML = (() => {
   const n = stages.length, half = Math.ceil(n / 2);
   const col = (list, from) => `<ol class="contents-grid ct-col"${from > 1 ? ` start="${from}"` : ''}>${list.map(contentsItem).join('')}</ol>`;
-  const note = `These ${word(acrossChapters.length)} chapters are not stages. They look across all ${word(n)}, at what a chip costs and at the contest over who controls each stage.`;
+  const note = `These ${word(acrossChapters.length)} chapters are not stages. They look across all ${word(n)}, at how the money for AI moves down the chain and at the contest over who controls each stage.`;
   // the book's own heads (print only): the stages with the key, then Across the chain with its note
   const bookK = `<div class="contents-kr print-only"><h3 class="contents-k">The ${word(n)} stages of the chain</h3>${stages.some((c) => isChoke(bandOf(c))) ? `<p class="ct-key">${chokeMark()}</p>` : ''}</div>`;
   const list = `<section class="ct-st" aria-label="The ${word(n)} stages">${col(stages.slice(0, half), 1)}${col(stages.slice(half), half + 1)}</section>`;
@@ -1770,7 +1772,7 @@ const briefingHTML = all.map((ch) => {
 <div class="brief-head"><span class="n">${pad(ch.number)}</span><a href="${href}" class="t">${esc(ch.title)}</a>
 <span class="brief-meta">${isChoke(c.concentration) ? chokeMark() : ''}</span></div>
 ${ch.meta.oneLiner ? `<p class="brief-lede">${esc(ch.meta.oneLiner)}</p>` : ''}
-${ch.inShort ? `<div class="brief-short">${ch.inShort.replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s+([.,;:])/g, '$1')}</div>` : ''}
+${ch.inShort ? `<div class="brief-short">${ch.inShort.replace(/<sup class="cite(?:-sep)?"[^>]*>[\s\S]*?<\/sup>/g, '').replace(/\s+([.,;:])/g, '$1')}</div>` : ''}
 ${leaders ? `<p class="brief-leaders"><span class="label">Who leads</span> ${leaders}</p>` : ''}
 </article>`;
 }).join('');
