@@ -7,9 +7,17 @@
      wafer strip, both on one scale in nanometers (800 nm across, 560 on a narrow screen) with a 100 nm ruler, and a faint
      column one wavelength wide on both rows, so the lines that fit inside one wave can be counted. Lines are drawn at the
      finest feature ASML gives for the light, with gaps of the same width. Changing the light eases the wave and the lines to
-     the new size (at once under reduced motion). Under the drawing: the wavelength, the finest line, a small drawing of the
-     source, optics and medium, the light's sentence and its source. ?light=1 to 6 opens on that light;
-   - for paper and the PDF (.xp-still), the light the figure's "print" names, whatever the reader last chose. */
+     the new size (at once under reduced motion). Under the drawing: the wavelength, the numerical aperture and the finest
+     line, in the order of the relation between them; the relation in words (the figure's "why", which build/explore.js
+     writes as page text, .xp-why), the same on every light; then a small drawing of the source, optics and medium, the
+     light's sentence and its source. ?light=1 to 6 opens on that light;
+   - for paper and the PDF (.xp-still), the light the figure's "print" names, whatever the reader last chose.
+   The numerical aperture and the relation are the owner's "why a line can be finer than its light" (mock 5, option A, 28 Nov
+   2026, built 30 Nov). The panel is as tall on every light as on the light with the longest sentence (.pl-hold: each light's
+   text is set once, unseen, in the place the shown one takes), so nothing under the figure moves when the light changes.
+   Before this module has drawn the stage it holds an unseen copy of the same parts, which build/explore.js writes into the
+   page (.xp-size), so the stage is as tall at the first paint as it will be drawn; mount() takes the copy out. Whatever
+   changes the markup of pick(), panel(), say() or words() here must change SIZE.light there. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', HW = 46, HL = 40;
@@ -41,6 +49,7 @@
   var ALL = {};
   function mount(stage) {
     var fig = stage.closest('.figure'); if (!fig || stage._live) return;
+    var whyEl = fig.querySelector('.xp-why-t'), WHY = whyEl ? whyEl.textContent : '';
     var L = Array.prototype.map.call(fig.querySelectorAll('.xp-list > li'), function (li) {
       var o = {}; try { o = JSON.parse(li.getAttribute('data-x') || '{}'); } catch (e) { }
       var cap = li.querySelector('.xp-li-cap');
@@ -57,13 +66,25 @@
       var p = h('div', 'pl-panel ' + (live ? 'lv-screen' : 'xp-still'));
       if (!live) p.setAttribute('aria-hidden', 'true');
       var plot = function (row, svg, br) { return '<div class="pl-row ' + row + '"><span class="pl-lab">' + (row === 'pl-row-light' ? 'Light' : 'Finest line printed') + '</span><div class="pl-plot"><span class="pl-span" aria-hidden="true"></span>' + svg + '<span class="pl-br ' + br + '" aria-hidden="true"><i></i><em></em></span></div></div>'; };
+      var fact = function (k, cls) { return '<div class="pl-fact"><span class="pl-k">' + k + '</span><span class="pl-num ' + cls + '"></span></div>'; };
+      var how = '<div class="pl-how"><svg class="pl-glyph" viewBox="0 0 132 64" aria-hidden="true"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div></div>';
       p.innerHTML =
         '<div class="pl-draw"' + (live ? ' role="img" aria-label="One wave of the light and the finest lines it prints, drawn to one scale in nanometers"' : '') + '>' +
           plot('pl-row-light', '<svg class="pl-svg pl-wave" preserveAspectRatio="none" aria-hidden="true"><path class="pl-wave-p"/></svg>', 'pl-br-wave') +
           plot('pl-row-lines', '<svg class="pl-svg pl-lines" preserveAspectRatio="none" aria-hidden="true"><rect class="pl-wafer" x="0" y="31" height="9"/><g class="pl-g"></g></svg>', 'pl-br-line') +
           '<div class="pl-ruler" aria-hidden="true"><i></i><span>100 nm</span></div></div>' +
-        '<div class="pl-facts"><div class="pl-fact"><span class="pl-k">Wavelength</span><span class="pl-num pl-f-wl"></span></div><div class="pl-fact"><span class="pl-k">Finest line</span><span class="pl-num pl-f-ft"></span></div></div>' +
-        '<div class="pl-how"><svg class="pl-glyph" viewBox="0 0 132 64" aria-hidden="true"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div></div>';
+        '<div class="pl-facts">' + fact('Wavelength', 'pl-f-wl') + fact('Numerical aperture', 'pl-f-na') + fact('Finest line', 'pl-f-ft') + '</div>' +
+        (WHY ? '<p class="pl-why"></p>' : '') +
+        (live ? '<div class="pl-hold">' + how + '</div>' : how);
+      if (WHY) p.querySelector('.pl-why').textContent = WHY;
+      // on screen, every light's text is set once, unseen, in the place the shown one takes, so the panel is as tall on every
+      // light as on the one with the longest sentence
+      if (live) L.forEach(function (o) {
+        var z = h('div', 'pl-how pl-size', '<svg class="pl-glyph" viewBox="0 0 132 64"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div>');
+        z.setAttribute('aria-hidden', 'true');
+        words(z, o, true);
+        p.querySelector('.pl-hold').appendChild(z);
+      });
       return p;
     }
     function pick(live, on) {
@@ -106,20 +127,35 @@
       em.style.left = (br.offsetWidth + 8 + em.offsetWidth <= box) ? 'calc(100% + 8px)' : '0';
       em.classList.toggle('under', em.style.left === '0px' || em.style.left === '0');
     }
-    function say(p, o) {
-      var q = function (sel) { return p.querySelector(sel); };
-      q('.pl-f-wl').innerHTML = ''; q('.pl-f-wl').appendChild(document.createTextNode(nm(o.wl))); q('.pl-f-wl').appendChild(h('small', '', 'nm'));
-      q('.pl-f-ft').innerHTML = ''; q('.pl-f-ft').appendChild(document.createTextNode(nm(o.ft))); var u = h('small'); u.textContent = o.ftU || 'nm'; q('.pl-f-ft').appendChild(u);
+    // a light's words under the numbers: what it is made with, its sentence and its sources (bare: as text alone, for the
+    // unseen copies that hold the panel's height, which take no link)
+    function words(w, o, bare) {
+      var q = function (sel) { return w.querySelector(sel); };
       q('.pl-mech').textContent = o.mech || ''; q('.pl-cap').textContent = o.cap;
       q('.pl-src .fs-k').textContent = o.src.length > 1 ? 'Sources:' : 'Source:';
       var a = q('.pl-src-a'); a.innerHTML = '';
-      o.src.forEach(function (x, i, all) { if (i) a.appendChild(document.createTextNode(i === all.length - 1 ? ' and ' : ', ')); var l = document.createElement('a'); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x.label; a.appendChild(l); });
-      q('.pl-glyph').innerHTML = glyph(o.g);
+      o.src.forEach(function (x, i, all) {
+        if (i) a.appendChild(document.createTextNode(i === all.length - 1 ? ' and ' : ', '));
+        var l = document.createElement(bare ? 'span' : 'a'); l.textContent = x.label;
+        if (!bare) { l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; }
+        a.appendChild(l);
+      });
+      if (!bare) q('.pl-glyph').innerHTML = glyph(o.g);
+    }
+    function say(p, o) {
+      var q = function (sel) { return p.querySelector(sel); };
+      q('.pl-f-wl').innerHTML = ''; q('.pl-f-wl').appendChild(document.createTextNode(nm(o.wl))); q('.pl-f-wl').appendChild(h('small', '', 'nm'));
+      // (the aperture has no unit: an empty one keeps its numeral on the line of the two beside it where the unit sits under)
+      q('.pl-f-na').innerHTML = ''; q('.pl-f-na').appendChild(document.createTextNode(String(o.na == null ? '' : o.na))); q('.pl-f-na').appendChild(h('small', 'pl-nou', '&nbsp;'));
+      q('.pl-f-ft').innerHTML = ''; q('.pl-f-ft').appendChild(document.createTextNode(nm(o.ft))); var u = h('small'); u.textContent = o.ftU || 'nm'; q('.pl-f-ft').appendChild(u);
+      words(q('.pl-how'), o, false);
     }
 
     var tabs = pick(true), live = panel(true), stillPick = pick(false, P), still = panel(false), sayEl = h('p', 'sr-only pl-say');
     sayEl.setAttribute('aria-live', 'polite');
     live.appendChild(sayEl);
+    // (the stage's room, which build/explore.js wrote for the first paint, goes as the drawing comes: the two are as tall)
+    var room = stage.querySelector('.xp-size'); if (room) stage.removeChild(room);
     stage.appendChild(tabs); stage.appendChild(live); stage.appendChild(stillPick); stage.appendChild(still);
     var spanOf = function () { var w = live.querySelector('.pl-plot').clientWidth; return w && w < 480 ? 560 : 800; };
     // the still: the light "print" names, on the wide scale
@@ -133,7 +169,7 @@
       var o = L[i], from = { wl: shown.wl, ft: shown.ft }; cur = i;
       btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
       cancelAnimationFrame(raf); clearTimeout(swapT);
-      if (!quiet) sayEl.textContent = o.k + ': light at ' + nm(o.wl) + ' nm, finest line ' + nm(o.ft) + ' ' + (o.ftU || 'nm') + '. ' + o.cap;
+      if (!quiet) sayEl.textContent = o.k + ': light at ' + nm(o.wl) + ' nm, numerical aperture ' + o.na + ', finest line ' + nm(o.ft) + ' ' + (o.ftU || 'nm') + '. ' + o.cap;
       if (quiet || reduced()) { shown = { wl: o.wl, ft: o.ft }; live.classList.remove('swap'); paint(live, spanOf(), o.wl, o.ft, o.wl, o.ft); say(live, o); return; }
       live.classList.add('swap'); swapT = setTimeout(function () { say(live, o); live.classList.remove('swap'); }, 170);
       var t0 = performance.now(), D = 700;

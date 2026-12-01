@@ -12,7 +12,10 @@
    - 04.2, pick the light, and 10.3, reticle fields (the explorables, build/explore.js): where each sits, its number and the
      rail's, the kicker and title; every step's numbers, sentence and sources as content/04 and content/10 give them; 10.3's
      squares at every step (only the squares a step adds are wine, counted from the step before it) and its H100 die; 04.2's
-     wave and lines on one nm scale; the controls by keyboard (arrow keys on the slider and the tabs, Home and End) with a
+     wave and lines on one nm scale, its three numbers (wavelength, numerical aperture, finest line) and the relation in words
+     under them, the figure as tall on every light as on the longest, and each explorable as tall before its module draws it as
+     after (the stage's room, .xp-size, 1 Dec 2026);
+     the controls by keyboard (arrow keys on the slider and the tabs, Home and End) with a
      visible focus ring, previous and next, the ticks; ?step= and ?light=; motion (the squares grow, the wave eases) and reduced
      motion (at once); 44 px targets, labels at 11.5 px or more and no sideways scroll at 390; dark; Cite and Table, no CSV or
      PNG; print: the live parts hidden and the still of the step "print" names, with its sentence. No page errors.
@@ -28,6 +31,12 @@ const check = (name, pass, info) => { n++; if (!pass) bad++; console.log(`${pass
 const SIZES = (sel) => `(function(){var f=document.querySelector('${sel}'),min=99,at='';
   f.querySelectorAll('*').forEach(function(e){if(e.closest('.anim-transcript')||e.closest('.anim-state'))return;var own=[].some.call(e.childNodes,function(x){return x.nodeType===3&&x.nodeValue.trim();});if(!own)return;var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||!e.getClientRects().length)return;var s=parseFloat(cs.fontSize);if(s<min){min=s;at=(e.className||e.tagName)+': '+e.textContent.trim().slice(0,30);}});
   return {min:min,at:at,wide:document.documentElement.scrollWidth-document.documentElement.clientWidth};})()`;
+// an explorable before its module draws it against the drawn one: the stage's room, read again from the page's own HTML, is set
+// in an empty stage in the drawn stage's place, and the Table the figure actions add at boot is taken away for the reading
+const ROOM = (sel) => `fetch(location.pathname).then(function(r){return r.text()}).then(function(h){var id='${sel}'.slice(1),room=new DOMParser().parseFromString(h,'text/html').getElementById(id).querySelector('.xp-stage').innerHTML;
+  var f=document.getElementById(id),s=f.querySelector('.xp-stage'),booted=f.getBoundingClientRect().height,c=s.cloneNode(false);c.innerHTML=room;s.parentNode.insertBefore(c,s);s.style.display='none';
+  var a=f.querySelector('.fs-acts'),tb=a.querySelector('.fs-tab');a.removeAttribute('data-ready');tb.remove();var first=f.getBoundingClientRect().height;
+  a.insertBefore(tb,a.querySelector('.ch-cite-btn').nextSibling);a.setAttribute('data-ready','1');c.remove();s.style.display='';return {booted:booted,first:first,room:room.length};})`;
 // the colour at a point of a lane's canvas, in units of the drawing (x from -10 to 10, y down from the lane's top)
 const PIX = (lane, x, y) => `(function(){var c=document.querySelector('${SAQP} .sq-draw[data-lane="${lane}"] canvas'),g=c.getContext('2d'),w=c.width,K=w/20;var d=g.getImageData(Math.round((${x}+10)*K),Math.round(${y}*K),1,1).data;return [d[0],d[1],d[2],d[3]];})()`;
 // a figure's front matter, as content/*.md gives it
@@ -129,7 +138,8 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
     // 04.2: the light shown, read off the page
     const PLREAD = `(function(){var f=document.querySelector('${PL}'),p=f.querySelector('.pl-panel.lv-screen'),T=function(s){var e=p.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():''};
       var on=f.querySelector('.pl-pick.lv-screen [aria-checked="true"]'),vb=p.querySelector('.pl-lines').getAttribute('viewBox').split(' ').map(Number),r=p.querySelectorAll('.pl-g rect');
-      return {on:on?on.querySelector('b').textContent:null,focus:document.activeElement===on,wl:T('.pl-f-wl'),ft:T('.pl-f-ft'),mech:T('.pl-mech'),cap:T('.pl-cap'),
+      return {on:on?on.querySelector('b').textContent:null,focus:document.activeElement===on,wl:T('.pl-f-wl'),na:T('.pl-f-na'),ft:T('.pl-f-ft'),why:T('.pl-why'),mech:T('.pl-mech'),cap:T('.pl-cap'),
+        facts:[].map.call(p.querySelectorAll('.pl-fact .pl-k'),function(e){return e.textContent}).join(' | '),figH:f.getBoundingClientRect().height,say:T('.pl-say'),
         src:[].map.call(p.querySelectorAll('.pl-src a'),function(a){return a.textContent.replace(/\\s+/g,' ').trim()+' '+a.getAttribute('href')}).join(' | '),
         span:vb[2],lines:r.length,lw:r.length?+r[0].getAttribute('width'):0,gap:r.length>1?+r[1].getAttribute('x')-+r[0].getAttribute('x'):0,
         col:parseFloat(p.querySelector('.pl-span').style.width),brW:parseFloat(p.querySelector('.pl-br-wave').style.width),brL:parseFloat(p.querySelector('.pl-br-line').style.width),ruler:parseFloat(p.querySelector('.pl-ruler i').style.width),
@@ -150,18 +160,33 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
       check(`${W}: Cite and Table, no CSV or PNG`, P.acts === 'Cite Table', P.acts);
       if (width === 390) check(`${W}: every tab a 44 px target`, P.tab44);
       const r0 = await t.ev(PLREAD);
-      check(`${W}: it opens on ArF immersion, the light paper prints (193 nm light, 38 nm lines)`, r0.on === 'ArF immersion' && r0.wl === '193nm' && r0.ft === '38nm or less', JSON.stringify(r0));
+      check(`${W}: it opens on ArF immersion, the light paper prints (193 nm light, numerical aperture 1.35, 38 nm lines)`, r0.on === 'ArF immersion' && r0.wl === '193nm' && r0.na === '1.35' && r0.ft === '38nm or less', JSON.stringify(r0));
+      check(`${W}: three numbers in the order of the relation: wavelength, numerical aperture, finest line`, r0.facts === 'Wavelength | Numerical aperture | Finest line', r0.facts);
+      const heights = [];
       // every light: its numbers, sentence and sources as content/04 gives them, drawn to one scale
       for (let i = 0; i < PLS.steps.length; i++) {
         const st = PLS.steps[i];
         await t.ev(`(document.querySelectorAll('${PL} .pl-pick.lv-screen .pl-opt')[${i}].click(),1)`); await sleep(80);
         const r = await t.ev(PLREAD), span = width === 390 ? 560 : 800, pc = (v) => Math.min(v, span) / span * 100;
-        const okNums = r.on === st.k && r.wl === `${st.wl}nm` && r.ft === `${st.ft}${st.ftU}` && r.mech === st.mech && q(r.cap) === q(st.cap) && q(r.src) === srcOf(st);
+        const okNums = r.on === st.k && r.wl === `${st.wl}nm` && r.na === String(st.na) && r.ft === `${st.ft}${st.ftU}` && r.mech === st.mech && q(r.cap) === q(st.cap) && q(r.src) === srcOf(st);
+        heights.push(r.figH);
         const okDraw = r.span === span && Math.abs(r.lw - st.ft) < 0.01 && (r.lines < 2 || Math.abs(r.gap - 2 * st.ft) < 0.01) && r.lines === Math.ceil(span / (2 * st.ft)) && Math.abs(r.col - pc(st.wl)) < 0.01 && Math.abs(r.brW - pc(st.wl)) < 0.01 && Math.abs(r.brL - pc(st.ft)) < 0.01 && Math.abs(r.ruler - pc(100)) < 0.01 && Math.abs(r.shown.wl - st.wl) < 1e-9;
-        check(`${W}: ${st.k}: ${st.wl} nm light and ${st.ft} ${st.ftU} lines, its sentence and sources as content/04 gives them`, okNums, JSON.stringify(r));
+        check(`${W}: ${st.k}: ${st.wl} nm light, numerical aperture ${st.na} and ${st.ft} ${st.ftU} lines, its sentence and sources as content/04 gives them`, okNums, JSON.stringify(r));
+        check(`${W}: ${st.k}: the relation in words under the numbers, as content/04 gives it, and the aperture in the words read out`, q(r.why) === q(PLS.why.text) && r.say.indexOf(`numerical aperture ${st.na}, finest line`) > 0, `${r.why} / ${r.say}`);
         check(`${W}: ${st.k}: drawn to one scale (${span} nm across): lines ${st.ft} nm wide with ${st.ft} nm gaps, the wavelength column, brackets and the 100 nm ruler`, okDraw, JSON.stringify(r));
         check(`${W}: ${st.k}: the bracket labels name the light's values, stay inside the panel and clear the row under them`, r.labs === `One wavelength, ${st.wl} nm | One line, ${st.ft} nm` && !r.over, `${r.labs} over ${r.over}`);
       }
+      // the hold: the figure is as tall on every light as on the one with the longest sentence, and the stage holds that room
+      // from the first paint (the unseen copy build/explore.js writes into the stage, .xp-size, which the module takes out)
+      check(`${W}: the figure is the same height on all six lights`, heights.length === 6 && heights.every((h) => Math.abs(h - heights[0]) < 0.05), heights.join(' '));
+      for (const vw of width === 390 ? [320, 360, 375, 390, 414, 430] : [1440, 1024, 768, 700, 640]) {
+        await t.s('Emulation.setDeviceMetricsOverride', { width: vw, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
+        await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
+        const hh = await t.ev(ROOM(PL));
+        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room as the page carries it, no Table yet) is as tall as the drawn one`, hh.room > 100 && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
+      }
+      await t.s('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
+      await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
       const s1 = await t.ev(SIZES(PL));
       check(`${W}: every label 11.5 px or more, no sideways scroll (at High-NA EUV and, below, i-line)`, s1.min >= 11.5 && s1.wide <= 0, JSON.stringify(s1));
       await t.ev(`(document.querySelectorAll('${PL} .pl-pick.lv-screen .pl-opt')[0].click(),1)`); await sleep(80);
@@ -182,16 +207,16 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
       // Table swaps the drawing for the rows, and back
       await t.ev(`(document.querySelector('${PL} .fs-tab').click(),1)`); await sleep(200);
       const tb = await t.ev(`(function(){var f=document.querySelector('${PL}'),tb=f.querySelector('table.fig-table');return {stage:getComputedStyle(f.querySelector('.xp-stage')).display,rows:[].map.call(tb.querySelectorAll('tbody tr'),function(r){return [].map.call(r.children,function(c){return c.textContent}).join(' / ')}),head:[].map.call(tb.querySelectorAll('thead th'),function(c){return c.textContent}).join(' / '),h:tb.getBoundingClientRect().height}})()`);
-      check(`${W}: Table shows the six lights' rows in place of the drawing`, tb.stage === 'none' && tb.h > 100 && tb.head === 'Light / Wavelength / Finest line' && tb.rows.join(' | ') === PLS.steps.map((s) => `${s.k} / ${s.wl} nm / ${s.ft} ${s.ftU}`).join(' | '), JSON.stringify(tb));
+      check(`${W}: Table shows the six lights' rows in place of the drawing`, tb.stage === 'none' && tb.h > 100 && tb.head === 'Light / Wavelength / Numerical aperture / Finest line' && tb.rows.join(' | ') === PLS.steps.map((s) => `${s.k} / ${s.wl} nm / ${s.na} / ${s.ft} ${s.ftU}`).join(' | '), JSON.stringify(tb));
       await t.ev(`(document.querySelector('${PL} .fs-tab').click(),1)`); await sleep(200);
       check(`${W}: and back to the drawing`, await t.ev(`getComputedStyle(document.querySelector('${PL} .xp-stage')).display!=='none'`));
       // print: the still of ArF immersion, whatever the reader chose (i-line now)
       await t.s('Emulation.setEmulatedMedia', { media: 'print' }); await sleep(300);
       const pr = await t.ev(`(function(){var f=document.querySelector('${PL}'),st=f.querySelector('.pl-panel.xp-still'),T=function(s){return st.querySelector(s).textContent.replace(/\\s+/g,' ').trim()};
         return {live:[].map.call(f.querySelectorAll('.lv-screen'),function(e){return getComputedStyle(e).display}).join(','),still:getComputedStyle(st).display,pick:getComputedStyle(f.querySelector('.pl-pick.xp-still')).display,on:(f.querySelector('.pl-pick.xp-still .on')||{}).textContent,
-          wl:T('.pl-f-wl'),ft:T('.pl-f-ft'),cap:T('.pl-cap'),lines:st.querySelectorAll('.pl-g rect').length,list:getComputedStyle(f.querySelector('.xp-list')).display,k:f.querySelector('.fig-k').textContent,h:Math.round(st.getBoundingClientRect().height)}})()`);
+          wl:T('.pl-f-wl'),na:T('.pl-f-na'),ft:T('.pl-f-ft'),why:T('.pl-why'),hold:st.querySelectorAll('.pl-size').length,cap:T('.pl-cap'),lines:st.querySelectorAll('.pl-g rect').length,list:getComputedStyle(f.querySelector('.xp-list')).display,k:f.querySelector('.fig-k').textContent,h:Math.round(st.getBoundingClientRect().height)}})()`);
       const ps = PLS.steps[PLS.print - 1];
-      check(`${W}: in print, the still of ${ps.k} with its sentence in place of the live parts, "Figure 04.2" kept`, pr.live === 'none,none' && pr.still === 'block' && pr.pick === 'grid' && pr.on === `${ps.k}${ps.wl} nm` && pr.wl === `${ps.wl}nm` && pr.ft === `${ps.ft}${ps.ftU}` && q(pr.cap) === q(ps.cap) && pr.lines === Math.ceil(800 / (2 * ps.ft)) && pr.list === 'none' && /^Figure 04\.2/.test(pr.k) && pr.h > 150, JSON.stringify(pr));
+      check(`${W}: in print, the still of ${ps.k} with its sentence in place of the live parts, "Figure 04.2" kept`, pr.live === 'none,none' && pr.still === 'block' && pr.pick === 'grid' && pr.on === `${ps.k}${ps.wl} nm` && pr.wl === `${ps.wl}nm` && pr.na === String(ps.na) && pr.ft === `${ps.ft}${ps.ftU}` && q(pr.why) === q(PLS.why.text) && pr.hold === 0 && q(pr.cap) === q(ps.cap) && pr.lines === Math.ceil(800 / (2 * ps.ft)) && pr.list === 'none' && /^Figure 04\.2/.test(pr.k) && pr.h > 150, JSON.stringify(pr));
       await t.s('Emulation.setEmulatedMedia', { media: 'screen', features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       check(`${W}: reduced motion changes the light at once`, await t.ev(`(function(){document.querySelectorAll('${PL} .pl-pick.lv-screen .pl-opt')[4].click();var s=CP_LIVE.light.figs['fig-lithography-pick-the-light'].shown();return s.wl===13.5&&s.ft===13;})()`));
       check(`${W}: no page errors`, !t.errors.length, t.errors.join(' | '));
@@ -245,6 +270,15 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
       check(`${W}: "Figure 10.3 · Interactive explainer", the explainer title the owner approved, the rail by its title`, P.k === 'Figure 10.3 · Interactive explainer' && P.title === 'How big a package gets, counted in reticle fields' && P.sub === 'From one exposure to TSMC’s 2029 plans, drawn to scale on a 300 mm wafer.' && P.railT === '10.3How big a package gets, counted in reticle fields', `${P.k} / ${P.title} / ${P.sub} / ${P.railT}`);
       check(`${W}: the chapter's figures keep their numbers, 10.1 to 10.4`, P.rail === '10.1=package-build 10.2=cowos-buyers 10.3=cowos-reticles 10.4=china-backend-tools', P.rail);
       check(`${W}: a 300 mm wafer (radius 150) under a grid of 26 by 33 mm fields; eight ticks`, P.r === 150 && /^x-169 x-143 x-117$/.test(P.grid) && P.ticks === XRS.steps.map((s) => s.k + (width < 700 ? '' : '') + s.sub).join(' | '), `${P.r} ${P.grid} ${P.ticks}`);
+      // before the module draws it, the stage holds the room of the first step, which the page opens on (.xp-size)
+      for (const vw of width === 390 ? [320, 360, 390, 430] : [1440, 1024, 768, 640]) {
+        await t.s('Emulation.setDeviceMetricsOverride', { width: vw, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
+        await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
+        const hh = await t.ev(ROOM(XR));
+        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room as the page carries it, no Table yet) is as tall as the drawn one`, hh.room > 100 && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
+      }
+      await t.s('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
+      await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
       check(`${W}: Cite and Table, no CSV or PNG`, P.acts === 'Cite Table', P.acts);
       if (width < 700) check(`${W}: previous, next, the ticks and the slider are 44 px targets`, P.t44);
       // every step, by Next: its numbers, sentence and sources; the squares drawn to scale; only the squares it adds in wine

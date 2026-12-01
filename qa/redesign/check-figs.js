@@ -134,7 +134,7 @@ const num = (s) => (s == null || s === '' ? null : +s);
           acts:[].map.call(f.querySelectorAll('.fs-acts > *'),T).join(' '),csv:!!f.querySelector('.fs-csv'),png:!!f.querySelector('.fs-png'),cite:T(f.querySelector('.fig-cite-box .ch-cite-text')),k:T(f.querySelector('.fig-k'))};})()`);
       check(`${tag}: drawn by its module, ${f.steps.length} steps`, !!got.steps && got.steps.length === f.steps.length, JSON.stringify(got.steps && got.steps.length));
       if (!got.steps) { await t.close(); continue; }
-      const keys = live === 'light' ? ['k', 'wl', 'ft', 'ftU', 'mech'] : ['k', 'sub', 'v', 'num', 'unit', 'what', 'die'];
+      const keys = live === 'light' ? ['k', 'wl', 'na', 'ft', 'ftU', 'mech'] : ['k', 'sub', 'v', 'num', 'unit', 'what', 'die'];
       const mism = [];
       f.steps.forEach((st, i) => {
         const g = got.steps[i] || {};

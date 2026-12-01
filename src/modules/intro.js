@@ -88,17 +88,14 @@
     var h = pl.heightFor(w, 220, hi - grow) + grow + 'px';
     if (cv.style.height !== h) cv.style.height = h;
   };
-  /* The specimen changes as a step's top crosses the walk's reading line, the line the rail and the ledger's wine number follow
-     (src/modules/walk.js line: the masthead and 62 px, or 8 px under the place a step lands), so the specimen, the rail and the
-     stage number change together (24 Nov 2026; it changed at 42 percent of the window) */
+  /* The specimen is the one of the stage the walk names (src/modules/walk.js pick, through CP.Walk.current), so the specimen,
+     the rail and the stage number change together: on a wide screen as the earlier stage's paragraph leaves the screen, on a
+     phone at 55 percent of the window (30 Nov 2026, the repair of mock 9 (a). From 24 Nov it changed as a step's top crossed
+     the walk's reading line near the top of the window, where nothing met it once the plate was centred in its panel; before
+     that at 42 percent of the window). Sections (src/app.js) asks here in place of finding the item itself. */
   var Sec = CP.Sections;
   var onWalk = function () { return !!(CP.Router && CP.Router.current === 'walk') && !CP.narrow(); };
-  var firstStep = function () { return document.querySelector('.view[data-view="walk"] .wk-step'); };
-  if (Sec) Sec.probeAt = function () {
-    if (!onWalk()) return null;
-    var st = firstStep(), mh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--masthead')) || 56;
-    return Math.max(mh + 62, (st ? CP.landAt(st) : 0) + 8);
-  };
+  if (Sec) Sec.pick = function () { return CP.Walk && CP.Router && CP.Router.current === 'walk' ? CP.Walk.current() : null; };
   /* The turn (24 Nov 2026, owner: "rotating on the center right", as the live home's specimen turned slowly on its own). A
      plate's numbered labels are laid out for its drawn view, and the Stage fades them while the plate stands more than about
      4 degrees off it, so a plate that never stopped turning would never show them. The calmest way to keep both: each plate

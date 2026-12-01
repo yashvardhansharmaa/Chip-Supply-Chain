@@ -113,6 +113,10 @@
       '<div class="xr-track"><input type="range" min="0" max="' + (S.length - 1) + '" step="1" value="0" aria-label="Package size, step through"></div>' +
       '<div class="xr-ticks" aria-hidden="true"></div><p class="sr-only xr-say" aria-live="polite"></p>';
     live.appendChild(ctl);
+    // (the stage's room, which build/explore.js wrote for the first paint from the first step, goes as the drawing comes: the
+    // two are as tall, so nothing under the figure moves. Whatever changes the markup of panel(), say() or the controls here
+    // must change SIZE.reticle there; qa/redesign/check-explain.js fails when the two stand at different heights)
+    var room = stage.querySelector('.xp-size'); if (room) stage.removeChild(room);
     stage.appendChild(live); stage.appendChild(still);
     var range = ctl.querySelector('input'), ticks = ctl.querySelector('.xr-ticks'), prev = ctl.querySelector('.xr-prev'), next = ctl.querySelector('.xr-next'), sayEl = ctl.querySelector('.xr-say');
     S.forEach(function (s, i) {

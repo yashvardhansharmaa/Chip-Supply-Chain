@@ -5,7 +5,7 @@
   var CP = window.CP;
   if (!CP) return;
 
-  var rail, fill, num, label, list, steps = [], total = 0, deck = null, deckHash = '';
+  var rail, fill, num, label, list, steps = [], total = 0, deck = null, deckHash = '', back = null, on = null;
   var setUp = false, queued = false, at = -1, first = true;
   /* Back from a chapter returns the reader to the same place: while the walk is read, the address follows the step on
      screen (#/walk/<chapter>, replaced, never pushed), or past the last step the flashcards (#/walk/flashcards), and the
@@ -51,8 +51,14 @@
     num = rail.querySelector('.wk-rail-n');
     label = rail.querySelector('.wk-rail-t');
     rail.hidden = false;
+    back = rail.querySelector('.wk-rail-back'); on = rail.querySelector('.wk-rail-on');
+    if (back && on) {
+      back.addEventListener('click', function () { step(targets().back, -1); });
+      on.addEventListener('click', function () { step(targets().on, 1); });
+    }
+    landmark();
     window.addEventListener('scroll', tick, { passive: true });
-    window.addEventListener('resize', tick, { passive: true });
+    window.addEventListener('resize', function () { lineH = 0; landmark(); tick(); }, { passive: true }); // (the reading size differs by width)
     return true;
   }
 
@@ -66,6 +72,87 @@
     soon(update);
   }
 
+  /* The stage being read (30 Nov 2026, the repair the owner approved on mock 9 (a): the drawing changes with its stage).
+     On a wide screen it is the first stage whose paragraph still has a full line on screen under the bars, so the drawing
+     beside the walk (Sections in src/app.js asks here, through src/modules/intro.js), the rail's line, the wine numeral and
+     the address change together as the earlier stage's paragraph leaves the screen. Until then they changed as the next
+     heading reached the reading line near the top, 250 to 390 px of scrolling later, with the earlier paragraph long gone.
+     On a phone it is the last stage whose top has passed 55 percent of the window, the line the dock's drawing has always
+     changed at, so the rail and the dock name the same stage. */
+  var paras = null, lineH = 0;
+  var PHONE_LINE = 0.55;
+  // the foot of the bars that cover the top of the window: the masthead (gone while it is up on a phone) and the rail
+  function edge() {
+    var mh = document.querySelector('.masthead');
+    return Math.max(0, mh ? mh.getBoundingClientRect().bottom : 0) + (getComputedStyle(rail).position === 'fixed' ? rail.offsetHeight : 0);
+  }
+  function measure() {
+    if (!paras) paras = steps.map(function (s) { return s.querySelector('.wk-p'); });
+    if (!lineH) { var p0 = paras.filter(Boolean)[0]; lineH = (p0 && parseFloat(getComputedStyle(p0).lineHeight)) || 28; }
+  }
+  function pick() {
+    var i, c = 0;
+    if (CP.narrow()) {
+      var at55 = window.innerHeight * PHONE_LINE;
+      for (i = 0; i < total; i++) if (steps[i].getBoundingClientRect().top <= at55) c = i;
+      return c;
+    }
+    measure();
+    var e = edge();
+    for (i = 0; i < total; i++) { c = i; if (paras[i] && paras[i].getBoundingClientRect().bottom >= e + lineH) break; }
+    return c;
+  }
+  /* the spine's wine fill, as a share of the current stage. A stage now becomes current while its top is still far below the
+     reading line, so on a wide screen the fill is the share of the stage's own turn that has been scrolled, from the moment
+     it became current (the paragraph before it left) to the moment the next one will (its own paragraph leaves): it starts
+     at the stage's top. On a phone it runs from the stage's top to the 55 percent line. */
+  function filled(cur, ln, r) {
+    if (CP.narrow()) return Math.max(0, Math.min(1, (window.innerHeight * PHONE_LINE - r.top) / Math.max(1, r.height)));
+    measure();
+    if (!paras[cur]) return Math.max(0, Math.min(1, (ln - r.top) / Math.max(1, r.height)));
+    var e = edge(), prev = cur > 0 ? paras[cur - 1] : null;
+    var done = prev ? e + lineH - prev.getBoundingClientRect().bottom : ln - r.top;
+    var left = paras[cur].getBoundingClientRect().bottom - (e + lineH);
+    return Math.max(0, Math.min(1, done / Math.max(1, done + left)));
+  }
+
+  /* The rail's two arrows, a phone's way to step between the stages (30 Nov 2026, option 2 of mock 9 (b), in place of the
+     rows of Previous and Next boxes):
+     - back: to the start of the stage being read, or, while that stage's head is still on screen, to the start of the
+       stage before it;
+     - on: to the start of the next stage, and from the last stage to the flashcards, as the last Next box went.
+     An arrow with nowhere to go is disabled, and each names where it goes. On a phone the rail is a navigation landmark
+     ("Stages", build/modules/walk.js); on a wide screen, where the arrows do not show, it stays hidden from a screen reader. */
+  var calm = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  // (a landmark only where it has something to offer: on a phone, while the rail is on screen)
+  function landmark() { if (!rail || !back) return; if (CP.narrow() && rail.getAttribute('data-show') === '1') rail.removeAttribute('aria-hidden'); else rail.setAttribute('aria-hidden', 'true'); }
+  function targets() {
+    var i = Math.max(0, Math.min(total - 1, at < 0 ? pick() : at));
+    // (the stage being read counts as begun once its head has left the top of the screen)
+    return { back: steps[i].getBoundingClientRect().top < 0 ? steps[i] : steps[i - 1] || null, on: steps[i + 1] || deck || null };
+  }
+  function step(el, dir) {
+    if (!el) return;
+    var glide = !calm();
+    // on the way down the masthead goes up (src/app.js Rail.update), so the stage lands under the rail alone. A jump
+    // (reduced motion) and the way up both bring the masthead back, so the stage lands under both bars
+    var top = glide && dir > 0 ? rail.offsetHeight + 16 : CP.landAt(el);
+    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - top));
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    if (!glide) root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: y, behavior: glide ? 'smooth' : 'auto' });
+    if (!glide) root.style.scrollBehavior = prev;
+  }
+  var nameOf = function (el) { return el ? (el.getAttribute('data-title') || 'Flashcards') : ''; };
+  function arrows() {
+    if (!back || !on) return;
+    var t = targets(), b = t.back ? 'Back to the start of ' + nameOf(t.back) : 'Back', o = t.on ? 'On to ' + nameOf(t.on) : 'On';
+    if (back.disabled !== !t.back) back.disabled = !t.back;
+    if (on.disabled !== !t.on) on.disabled = !t.on;
+    if (back.getAttribute('aria-label') !== b) back.setAttribute('aria-label', b);
+    if (on.getAttribute('aria-label') !== o) on.setAttribute('aria-label', o);
+  }
+
   function update() {
     queued = false;
     if (!rail || CP.Router.current !== 'walk') return;
@@ -73,18 +160,18 @@
     var box = list.getBoundingClientRect();
     var inDeck = !!deck && deck.getBoundingClientRect().top <= ln; // the flashcards have reached the reading line: the rail, which names a step, goes
 
-    rail.setAttribute('data-show', !inDeck && box.top < ln && box.bottom > ln - 60 ? '1' : '0');
+    var show = !inDeck && box.top < ln && box.bottom > ln - 60 ? '1' : '0';
+    if (rail.getAttribute('data-show') !== show) { rail.setAttribute('data-show', show); landmark(); }
     var p = Math.max(0, Math.min(1, (ln - box.top) / Math.max(1, box.height)));
     fill.style.width = (p * 100).toFixed(1) + '%';
 
-    var cur = 0;
-    for (var i = 0; i < total; i++) if (steps[i].getBoundingClientRect().top <= ln) cur = i;
-    // the spine fills to the reading line: past steps in full, the current step to the fraction read
-    var r = steps[cur].getBoundingClientRect(), f = Math.max(0, Math.min(1, (ln - r.top) / Math.max(1, r.height)));
+    var cur = pick();
+    // the spine: past steps in full, the current step to the share of its turn that has been read
+    var r = steps[cur].getBoundingClientRect(), f = filled(cur, ln, r);
     steps[cur].style.setProperty('--wk-fill', (f * 100).toFixed(1) + '%');
     // above the first step the address is the page's own; just after a landing the page may still reflow under it, so wait
     if (!pending && Date.now() > hold) remember(inDeck ? -2 : steps[0].getBoundingClientRect().top <= ln ? cur : -1);
-    if (cur === at) return;
+    if (cur === at) { arrows(); return; }
     at = cur;
     for (var j = 0; j < total; j++) {
       steps[j].classList.toggle('is-past', j < cur);
@@ -92,6 +179,7 @@
     }
     num.textContent = (cur + 1) + ' / ' + total;
     label.textContent = steps[cur].getAttribute('data-title') || '';
+    arrows();
   }
 
   /* #/walk/<chapter> is a step anchor: the router reads the hash as the walk view, and the step's own
@@ -168,6 +256,9 @@
       });
     });
   })();
+
+  /* the stage being read, for the drawing: one function decides for the rail, the wine numeral, the address and the specimen */
+  CP.Walk = { current: function () { return setup() && total && CP.Router.current === 'walk' ? steps[pick()] : null; } };
 
   CP.register('walk', {
     /* the router leaves the page where this view puts it: a step to land on, or the place the reader left */

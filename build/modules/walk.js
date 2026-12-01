@@ -149,8 +149,6 @@ ${nChoke ? `<p class="wk-gl-p"><b>${nChoke} of the ${stages.length} stages</b> a
   const list = steps.map((ch, i) => {
     const c = card[ch.id] || {};
     const si = stageIndex(ch.id);
-    const prev = steps[i - 1];
-    const next = steps[i + 1];
     const stage = si >= 0 ? `Stage ${si + 1} of ${stages.length}` : '';
     return `<li class="wk-step" id="${esc(stepId(ch.id))}" data-title="${esc(ch.title)}" data-number="${pad(ch.number)}" data-specimen="${esc((ch.meta && ch.meta.specimen) || '')}" data-caption="${esc((ch.meta && ch.meta.specimenCaption) || '')}"${partsAttr(ch)}>
 <div class="wk-mark" aria-hidden="true"><span class="wk-n">${pad(ch.number)}</span></div>
@@ -161,12 +159,6 @@ ${ctx.glossaryWrap ? ctx.glossaryWrap(`<p class="wk-p">${esc(plainOf(ch.id))}</p
 ${ctx.glossaryWrap ? ctx.glossaryWrap(factsHTML(ch)) : factsHTML(ch)}
 ${leadersHTML(c)}
 <div class="wk-foot">${bandHTML(c)}<a class="wk-read" ${pageLink(ch.id)}>Read the chapter</a></div>
-<nav class="wk-pn" aria-label="Step ${i + 1} of ${steps.length}">${
-      prev ? `<a class="wk-prev" href="#${esc(stepId(prev.id))}"><span class="label">Previous</span><span class="wk-pn-t">${esc(prev.title)}</span></a>` : '<span></span>'
-    }${
-      next ? `<a class="wk-next" href="#${esc(stepId(next.id))}"><span class="label">Next</span><span class="wk-pn-t">${esc(next.title)}</span></a>`
-        : hasDeck ? `<a class="wk-next" href="#${esc(stepId('flashcards'))}"><span class="label">Next</span><span class="wk-pn-t">Flashcards</span></a>` : '<span></span>'
-    }</nav>
 </div>
 </li>`;
   }).join('\n');
@@ -215,8 +207,14 @@ ${KEY_HOME}
 
   // the Introduction's walk view (its page, introduction/): its head names the page and the read's length; its first specimen
   // is chip design's, beside the head
+  /* The rail (src/modules/walk.js shows it; without scripts it stays hidden). On a phone it takes taps (30 Nov 2026, the owner's
+     choice of option 2 on mock 9 (b)): two arrows at its end step back and on between the stages, in place of the row of
+     Previous and Next boxes each stage ended on, and there the rail is a navigation landmark named "Stages", its bar, count
+     and name kept from a screen reader, since each arrow names the stage it goes to (the script writes the names as the
+     reader moves). On a wide screen the arrows do not show and the rail stays hidden from a screen reader, as it was. */
+  const railArrow = (cls, d) => `<button type="button" class="wk-rail-b ${cls}" disabled><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${d}"/></svg></button>`;
   const WALK_INTRO = `<div class="wk">
-<div class="wk-rail" id="wk-rail" data-show="0" aria-hidden="true" hidden><div class="wk-rail-bar"><i></i></div><p class="wk-rail-line"><span class="wk-rail-n"></span><span class="wk-rail-t"></span></p></div>
+<div class="wk-rail" id="wk-rail" data-show="0" role="navigation" aria-label="Stages" aria-hidden="true" hidden><div class="wk-rail-bar" aria-hidden="true"><i></i></div><p class="wk-rail-line"><span class="wk-rail-n" aria-hidden="true"></span><span class="wk-rail-t" aria-hidden="true"></span>${railArrow('wk-rail-back', 'M10 3.5 5.5 8l4.5 4.5')}${railArrow('wk-rail-on', 'M6 3.5 10.5 8 6 12.5')}</p></div>
 <header class="wk-head" id="wk-hero" data-specimen="${esc(firstSpec.spec)}" data-number="${first.id ? pad(SHOW_FIRST + 1) : ''}" data-title="${esc(first.title || '')}" data-caption="${esc(firstSpec.cap)}">
 <h1 class="wk-title">Introduction</h1>
 <p class="wk-dek">An introduction to the entire semiconductor supply chain.</p>

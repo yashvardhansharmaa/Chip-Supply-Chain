@@ -94,8 +94,19 @@
 /* ---------- the explorables (21 Nov 2026): what they share ---------- */
 .figure--explore .xp-stage:empty { min-height: 480px; }   /* the room the module fills, so the page does not jump when it does */
 @media screen { .figure--explore .xp-still { display: none !important; } }   /* the still is for paper */
-.figure--explore .xp-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.figure--explore .xp-list, .figure--explore .xp-why { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .chapter .figure--explore.is-table .xp-stage { display: none; }
+/* The stage's room before its module draws it (1 Dec 2026: nothing under the figure moves when the module draws the stage).
+   build/explore.js writes into the stage an unseen copy of the parts that give the drawn stage its height, under the
+   module's own class, so the same rules set it and the stage is as tall at first paint as it will be drawn, at any width,
+   with any scrollbar and at any text size; no height is kept by number. The copy's words are in data-t attributes, printed
+   here, so they wrap as the drawn words do and add nothing to the page's text. The module takes the copy out as it draws. */
+.xp-size { visibility: hidden; pointer-events: none; }
+.xp-size [data-t]::before { content: attr(data-t); }
+/* an explorable's Table is added to its source line by the figure actions at boot (build/build.js FIG_JS, which marks the
+   actions data-ready). Its room is kept from the first paint, the middle dot's 17 px and the word, so the sources beside it
+   do not wrap again when it comes (30 Nov 2026) */
+@media screen { .figure--explore .fig-strip .fs-acts[data-kind="explore"]:not([data-ready])::after { content: "Table"; padding: 3px 0 3px 17px; visibility: hidden; } }
 .chapter .figure--explore.is-table table.fig-table thead th { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .chapter .figure--explore.is-table table.fig-table thead th + th { text-align: right; }
 
@@ -103,7 +114,6 @@
 /* fields from earlier steps sit in the neutral, and only the fields a step adds take the wine */
 :root { --xr-s0: #f1f0ec; --xr-s1: #d9d8d2; --xr-grid: rgba(23,23,22,0.13); --xr-tile: rgba(23,23,22,0.09); --xr-tile-edge: rgba(23,23,22,0.42); --xr-tile-new: rgba(122,31,43,0.46); }
 :root[data-theme="dark"] { --xr-s0: #2a2a27; --xr-s1: #1e1e1c; --xr-grid: rgba(232,231,227,0.12); --xr-tile: rgba(232,231,227,0.10); --xr-tile-edge: rgba(232,231,227,0.42); --xr-tile-new: rgba(217,138,149,0.46); }
-.lv-reticle .xp-stage:empty { min-height: 590px; }
 .lv-reticle .xr-s0 { stop-color: var(--xr-s0); } .lv-reticle .xr-s1 { stop-color: var(--xr-s1); }
 .lv-reticle .xr-panel { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr auto; grid-template-areas: "draw ." "draw top" "draw more" "draw ." "ctl ctl"; gap: 0 30px; padding: 20px 22px 10px; border: 1px solid var(--line); background: var(--bg); }
 .lv-reticle .xp-still { grid-template-rows: auto auto auto auto; grid-template-areas: "draw ." "draw top" "draw more" "draw ."; padding-bottom: 20px; }
@@ -160,7 +170,6 @@
 .lv-reticle .xr-tick.on b { color: var(--accent-ink); font-weight: 700; }
 .lv-reticle .xr-tick:hover b { color: var(--ink); }
 @media (max-width: 600px) {
-  .lv-reticle .xp-stage:empty { min-height: 760px; }
   .lv-reticle .xr-panel { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "draw" "top" "ctl" "more"; padding: 14px 12px 4px; gap: 0; }
   .lv-reticle .xp-still { grid-template-areas: "draw" "top" "more"; }
   .lv-reticle .xr-draw { width: 100%; margin: 0; }
@@ -191,7 +200,7 @@
 /* ---------- 04.2, pick the light (the mockup pick-the-light as the designer refined it) ---------- */
 :root { --pl-violet: #5a4bb0; --pl-wafer: #2b2b29; --pl-film: #c98f2e; --pl-water: #9cc3dd; }
 :root[data-theme="dark"] { --pl-violet: #a99cff; --pl-wafer: #3a3935; --pl-film: #d9a145; --pl-water: #3d6f8f; }
-.lv-light .xp-stage:empty { min-height: 560px; }
+/* (the stage's room before the module draws it is an unseen copy of its parts, .xp-size, among the explorables' shared rules) */
 .lv-light .pl-pick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 2px 0 12px; border-bottom: 1px solid var(--line); }
 .lv-light .pl-opt { display: block; padding: 6px 4px 7px; margin: 0 0 -1px; background: none; border: 0; border-bottom: 2px solid transparent; text-align: left; cursor: pointer; font-family: var(--font-ui); color: var(--muted); }
 .lv-light .pl-opt b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
@@ -220,11 +229,19 @@
 .lv-light .pl-br em.under { top: 9px; }
 .lv-light .pl-ruler { display: flex; align-items: center; gap: 8px; margin: -6px 0 0; font-family: var(--font-ui); font-size: 12px; color: var(--muted); }
 .lv-light .pl-ruler i { display: block; height: 7px; border: 1.5px solid var(--muted); border-top: 0; }
-.lv-light .pl-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
-.lv-light .pl-fact { display: grid; row-gap: 6px; align-content: start; }
-.lv-light .pl-k { font-family: var(--font-ui); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.lv-light .pl-num { font-family: var(--font-display); font-variation-settings: var(--opsz-numeral); font-weight: 300; font-size: 40px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* three numbers in the order of the relation between them: wavelength, numerical aperture, finest line (30 Nov 2026) */
+.lv-light .pl-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 24px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.lv-light .pl-fact { display: grid; grid-template-rows: 1fr auto; row-gap: 6px; align-content: start; }
+.lv-light .pl-k { align-self: end; font-family: var(--font-ui); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }   /* a label that wraps (a phone's "Numerical aperture") still sits on its numeral */
+.lv-light .pl-num { align-self: end; font-family: var(--font-display); font-variation-settings: var(--opsz-numeral); font-weight: 300; font-size: 40px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lv-light .pl-num small { margin-left: 6px; font-family: var(--font-ui); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+/* the relation in words, the same on every light */
+.lv-light .pl-why { margin: 14px 0 0; max-width: 39em; font-family: var(--font-body); font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+/* every light's words stand in one place, the shown one seen and the rest unseen (.pl-size), so the panel is as tall on every
+   light as on the one with the longest sentence and nothing under the figure moves when the light changes */
+.lv-light .pl-hold { display: grid; }
+.lv-light .pl-hold > .pl-how { grid-area: 1 / 1; align-self: start; min-width: 0; }
+.lv-light .pl-size { visibility: hidden; pointer-events: none; }
 .lv-light .pl-how { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 20px; align-items: start; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
 .lv-light .pl-glyph { width: 132px; height: 64px; display: block; margin-top: 2px; grid-row: 1 / 3; }
 .lv-light .pl-txt { grid-column: 2; }
@@ -243,13 +260,11 @@
 .lv-light .g-film { fill: var(--pl-film); }
 .lv-light .g-src { fill: var(--pl-violet); }
 @media (max-width: 600px) {
-  .lv-light .xp-stage:empty { min-height: 760px; }
   .lv-light .pl-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2px; }
   .lv-light .pl-opt { min-height: 44px; }
   .lv-light .pl-opt b { font-size: 12.5px; }
   .lv-light .pl-panel { padding: 14px 12px 14px; }
   .lv-light .pl-row-light { margin-bottom: 42px; }   /* room under the wave for its label, which drops under the bracket where the right has none (i-line) */
-  .lv-light .pl-facts { gap: 6px 12px; }
   .lv-light .pl-num { font-size: 30px; }
   .lv-light .pl-num small { display: block; margin: 4px 0 0; font-size: 12px; }
   .lv-light .pl-k { letter-spacing: 0.02em; }
@@ -258,6 +273,10 @@
   .lv-light .pl-mech { font-size: 13.5px; line-height: 1.35; }
   .lv-light .pl-txt { grid-column: 1 / -1; }
 }
+@media (max-width: 640px) {
+  .lv-light .pl-facts { gap: 6px 10px; }
+  .lv-light .pl-k { line-height: 1.25; }
+}
 @media (prefers-reduced-motion: reduce) { .lv-light .pl-facts > *, .lv-light .pl-how > p, .lv-light .pl-txt > * { transition: none; } }
 
 /* on paper and in the PDF: the still in place of the live parts (styles.css and print.css print the still and the steps) */
@@ -265,7 +284,7 @@
   .figure--live .lv-screen { display: none !important; }
   /* an explorable prints the still of the step its "print" names, with that step's sentence and source (10.3 the 40 fields of
      2029 with the 2028 plan's 14 inside them, 04.2 ArF immersion's 38 nm lines inside one 193 nm wave) */
-  .figure--explore .xp-list, .figure--explore .xp-stage:empty { display: none !important; }
+  .figure--explore .xp-list, .figure--explore .xp-why, .figure--explore .xp-stage:empty, .figure--explore .xp-size { display: none !important; }
   .chapter .figure--explore .xp-stage { break-inside: avoid; }
   .lv-reticle .xp-still { display: grid !important; grid-template-columns: 46mm minmax(0, 1fr); gap: 0 6mm; padding: 0; border: 0; background: none; }
   .lv-reticle .xr-svg { width: 46mm; }
@@ -290,6 +309,7 @@
   .lv-light .pl-facts { margin-top: 3mm; padding-top: 2.4mm; }
   .lv-light .pl-num { font-size: 20pt; }
   .lv-light .pl-num small { font-size: 7.4pt; }
+  .lv-light .pl-why { margin-top: 2.4mm; max-width: none; font-size: calc(8.4pt * var(--text-scale)); line-height: 1.38; color: var(--ink); }
   .lv-light .pl-how { grid-template-columns: 26mm minmax(0, 1fr); margin-top: 3mm; padding-top: 2.4mm; gap: 1mm 4mm; }
   .lv-light .pl-glyph { width: 26mm; height: 12.6mm; }
   .lv-light .pl-mech { font-size: 8pt; }

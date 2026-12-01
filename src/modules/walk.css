@@ -124,8 +124,6 @@
 .wk-facts .wk-src::before { width: calc(100% + 12px); height: 32px; } /* a fingertip's target round a short link */
 .wk-read:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 
-.wk-pn { display: none; }
-
 /* ---------- the walk: the end, Other pages (its own ink rule opens it) ---------- */
 .wk-tabs { display: block; margin: 30px 0 4px; padding: 0; background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); border-radius: 0; }
 .wk-tabs-k { margin: 0; padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
@@ -166,6 +164,7 @@
 .wk-rail-line { display: flex; gap: 12px; align-items: baseline; margin: 6px 0 0; font-family: var(--font-ui); font-size: 13px; letter-spacing: 0; color: var(--muted); }
 .wk-rail-n { flex: 0 0 auto; font-family: var(--font-ui); font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .wk-rail-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk-rail-b { display: none; } /* the rail's two arrows are a phone's (below) */
 
 /* ---------- start here: the landing-page chooser (START_HERE, not placed on the page today) ---------- */
 .wk-sh { border-top: 1px solid var(--line); padding: 15px 0 20px; }
@@ -217,8 +216,6 @@
 
   .wk-list { margin-top: 64px; }
   .wk-step { scroll-margin-top: calc(var(--masthead) + 60px); }
-  .wk-block { padding-bottom: 40px; }
-  .wk-n { display: block; right: 8px; top: -4px; font-size: 26px; }
   .wk-t { font-size: var(--t-block); max-width: none; }
   .wk-foot { gap: 10px 14px; }
   .wk-read { margin-left: 0; }
@@ -227,12 +224,38 @@
   .wk-tabs .wk-tab { font-size: var(--t-small); }
   .wk-tabs span { font-size: var(--fs-small); }
 
-  .wk-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 0; }
-  .wk-pn a { display: block; min-width: 0; text-decoration: none; border: 1px solid var(--line-2); border-radius: 4px; background: none; padding: 9px 11px 10px; }
-  .wk-pn a:hover { border-color: var(--ink); }
-  .wk-pn .wk-next { text-align: right; }
-  .wk-pn .label { display: block; margin-bottom: 3px; }
-  .wk-pn-t { display: block; font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); font-size: var(--t-small); line-height: 1.25; overflow-wrap: anywhere; }
+
+  /* The Introduction on a phone (30 Nov 2026, the owner's choice of option 2 on mock 9 (b)).
+     The bars as on a chapter: the masthead goes up on the way down and returns on the way up (src/app.js Rail.mast,
+     src/modules/chapter.css html.mast-up .masthead), and the rail takes the top of the screen as a chapter's slim bar does. */
+  .wk-rail { transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), top 0.25s var(--ease, ease); }
+  html.mast-up .wk-rail { top: 0; }
+  /* The numeral leaves the gutter for the stage's own head: a hairline, then the numeral with the stage line set against it
+     at the column's far edge (the stage card's head is set the same way, src/modules/chapter.css). The text takes the page's
+     full column, as a chapter's does. */
+  .wk-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; align-items: baseline; border-top: 1px solid var(--line-2); padding-top: 14px; }
+  .wk-list .wk-step:first-child { border-top-color: var(--ink); }
+  .wk-mark { position: static; grid-column: 1; grid-row: 1; }
+  .wk-mark::before { display: none; }
+  .wk-n { position: static; display: block; font-size: 30px; line-height: 1; }
+  .wk-block { display: contents; }
+  .wk-block > * { grid-column: 1 / -1; }
+  .wk-block > .wk-where { grid-column: 2; grid-row: 1; justify-content: flex-end; margin: 0; }
+  .wk-block > .wk-t { margin-top: 14px; }
+  .wk-block > .wk-foot { margin-bottom: 44px; }
+  /* The rail takes taps: two arrows at its end step back and on between the stages (src/modules/walk.js), so the rows of
+     Previous and Next boxes are gone. An arrow is out of reach while the rail is away (above the first stage, in the
+     flashcards), and comes back with it. */
+  .wk-rail { padding-right: 8px; }
+  .wk-rail-bar { margin-right: 10px; }
+  .wk-rail-line { align-items: center; gap: 10px; }
+  .wk-rail-t { flex: 1 1 auto; }
+  .wk-rail-b { flex: none; display: grid; place-items: center; width: 40px; height: 36px; margin: -8px 0 -9px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; visibility: hidden; transition: visibility 0s linear 0.3s; }
+  .wk-rail[data-show="1"] .wk-rail-b { visibility: visible; transition-delay: 0s; }
+  .wk-rail-b + .wk-rail-b { margin-left: -6px; }
+  .wk-rail-b svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .wk-rail-b[disabled] { color: var(--line-2); cursor: default; }
+  .wk-rail-b:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 }
 @media (max-width: 380px) { /* a 360 px phone: a narrower mark keeps most names on one line */
   .wk-gl-c { gap: 5px; min-width: 86px; font-size: 12px; }
@@ -240,12 +263,11 @@
 }
 @media (max-width: 420px) {
   .wk-t { font-size: var(--t-block); }
-  .wk-pn-t { font-size: var(--t-note); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wk-rail { transition: none; }
 }
 @media print {
-  .wk-rail, .wk-pn { display: none !important; }
+  .wk-rail { display: none !important; }
   .wk-step { break-inside: avoid; }
 }

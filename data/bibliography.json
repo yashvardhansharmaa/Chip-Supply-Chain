@@ -7358,5 +7358,29 @@
     "publisher": "Vertiv",
     "type": "pdf",
     "accessed": "2026-11-28"
+  },
+  "https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion": {
+    "title": "The Rayleigh criterion for resolution",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.asml.com/en/products/duv-lithography-systems/twinscan-xt-400l": {
+    "title": "TWINSCAN XT:400L",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.asml.com/en/products/duv-lithography-systems/twinscan-xt-1060k": {
+    "title": "TWINSCAN XT:1060K",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/duv-lithography.html": {
+    "title": "DUV lithography for chip manufacturing",
+    "publisher": "Carl Zeiss",
+    "type": "page",
+    "accessed": "2026-11-30"
   }
 }
