@@ -1076,6 +1076,7 @@
     "alternative": "Exempt uses include US data centers, repairs and replacements performed in the US, US research and development, startups, non-data-center consumer and civil industrial applications, and US public-sector applications",
     "destinations": "All imports into the United States",
     "licensePolicy": "Not a license: a duty. The Secretary was directed to report by 1 July 2026 on whether the data-center treatment should change.",
+    "forwardChecked": "2026-12-01",
     "effectiveDate": "2026-01-15",
     "status": "In force",
     "amendedBy": [],

@@ -437,29 +437,51 @@
  "component-costs": {
   "cards": [
    {
-    "q": "Where does most of the cost of building an Nvidia B200 go?",
-    "a": "To its stacked memory and its packaging, which a few firms supply.",
+    "q": "What were Anthropic's revenue and its compute and infrastructure expense in the first nine months of 2026?",
+    "a": "Unaudited revenue of $33,242 million and compute and infrastructure expense of $18,808 million.",
+    "section": "The labs"
+   },
+   {
+    "q": "What is run-rate revenue?",
+    "a": "Recent sales scaled up to a year, a figure for a single date. Anthropic multiplies its usage fees for the latest 28 days by 13 and adds its monthly subscription fees multiplied by 12.",
     "section": "How it works"
    },
    {
-    "q": "What is the most expensive part of a B200?",
-    "a": "Its stacked memory, about half of what it costs to build.",
-    "section": "Memory is the largest line"
+    "q": "How far ahead does Anthropic contract most of its computing power?",
+    "a": "Typically 12 to 18 months before the capacity arrives, under multi-year commitments, it says.",
+    "section": "The labs"
    },
    {
-    "q": "How does a B200's price compare with its cost to build?",
-    "a": "It sells for far more. Epoch AI put the build cost at about $6,400, and reports put the price at $30,000 to $40,000."
+    "q": "What made up most of Anthropic's $104,039 million net loss in the first nine months of 2026?",
+    "a": "Changes in the fair value of its convertible notes and similar instruments, $94,324 million, which rose with its valuation and used no cash. Its operating loss was $1,260 million.",
+    "section": "The labs"
    },
    {
-    "q": "Which three numbers set the cost of a die?",
-    "a": "The price of the wafer, how many dies fit on it, and the share of those dies that work.",
+    "q": "How does Anthropic count sales made through the cloud marketplaces?",
+    "a": "At their full price, as revenue, paying the platforms a fee. OpenAI books only the share it receives, Epoch AI notes.",
     "section": "How it works"
+   },
+   {
+    "q": "How much revenue does Nvidia say it can earn from each gigawatt of data center capacity?",
+    "a": "$40 billion with Vera Rubin, up from $25 billion with Blackwell and roughly $18 billion with Hopper, by its account of August 2026.",
+    "section": "The chip designers"
+   },
+   {
+    "q": "Among nine firms from memory to server assembly, which had the highest and lowest company-wide gross margins in late 2026?",
+    "a": "The memory maker Micron, at 86.8 percent, and the electronics assembler Hon Hai, at 6.02 percent, in quarters ended August to October 2026.",
+    "section": "The parts makers"
+   },
+   {
+    "q": "What is a lease that has not yet started?",
+    "a": "A signed lease whose term has not begun, so it is not yet recorded on the balance sheet. Alphabet had $152 billion of such leases and other obligations at the end of September 2026, a maximum that it says could fall.",
+    "section": "Financing the data centers"
    }
   ],
   "takeaways": [
-   "Epoch AI estimated in December 2025 that a B200 cost about $6,400 to build, against a selling price of $30,000 to $40,000 per chip reported in March 2024.",
-   "The stacked memory is the most expensive part, about half of the cost.",
-   "Packaging costs more than the logic chips, and each package that fails wastes the chips and memory inside it."
+   "Anthropic's run-rate revenue, a figure for one date, was about $81 billion on 31 October 2026, and its revenue for the first nine months of 2026 was $33,242 million.",
+   "Anthropic's committed spending was about $900.9 billion in November 2026, of which about $451.6 billion is expected before the end of 2030.",
+   "Across nine firms from memory to server assembly, company-wide gross margins ran from 86.8 percent at Micron to 6.02 percent at Hon Hai in quarters ended August to October 2026.",
+   "Free cash flow was negative at Alphabet, Meta and Oracle in their latest quarters and positive at Microsoft, while over twelve months Alphabet's was positive and Amazon's negative."
   ]
  },
  "geopolitics": {

@@ -782,7 +782,7 @@
       if (mv && mv.activate) { try { mv.activate(); } catch (err) { console.warn('view module failed', v, err); } }
       if (v === 'landscape') Landscape.activate();
       else if (v === 'suppliers') Suppliers.activate();
-      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
+      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); else Geo.terms(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
       // an entry's address (#/controls/<event-id>) opens and marks that entry; leaving it for the board's own address (the tab, a
       // link) is a new place too, so the mark goes, a By subject choice the entry set aside comes back, and the page starts at the top
       var leftEntry = v === 'controls' && !evId && !!this.evId, focused = false;
@@ -894,15 +894,19 @@
       if (Router.current !== 'stack' && Router.current !== 'walk') return;
       var items = Router.current === 'walk' ? this.walkItems : this.items;
       if (!items || !items.length) return; // before init, or a view with nothing to track
-      // (a page may set its own line, probeAt: the Introduction's is the walk's reading line, level with its plate's top, src/modules/intro.js)
-      var vh = window.innerHeight, own = this.probeAt ? this.probeAt() : null, probe = own != null ? own : narrow() ? vh * 0.55 : vh * 0.42, best = null, bestTop = -Infinity;
+      // (a page may name the item itself, pick: on the Introduction the walk names the stage being read, so the specimen changes
+      // with the rail and the wine numeral, src/modules/intro.js and src/modules/walk.js)
+      var vh = window.innerHeight, probe = narrow() ? vh * 0.55 : vh * 0.42, best = null, bestTop = -Infinity;
+      var named = this.pick ? this.pick() : null;
+      if (named && items.indexOf(named) < 0) named = null;
       var first = null;
       for (var i = 0; i < items.length; i++) {
         var r = items[i].getBoundingClientRect();
         if (!r.width && !r.height) continue; // not laid out (The Chain shows one chapter; ?only= hides the others): its top reads 0 and would win
         if (!first) first = items[i];
-        if (r.top <= probe && r.top > bestTop) { best = items[i]; bestTop = r.top; }
+        if (!named && r.top <= probe && r.top > bestTop) { best = items[i]; bestTop = r.top; }
       }
+      if (named) best = named;
       if (!best) best = first || items[0];
       // a pick in the home hero's list (src/modules/walk.js sets hold) keeps the hero on the stage while any of the hero is on
       // screen, so the row marked in wine is always the specimen shown, even once the walk's first step has crossed the probe
@@ -917,6 +921,9 @@
       // (src/modules/chapter.css .ch-spec-draw); on a phone it stays in the strip and follows the chapter, as before
       var inSlot = Router.current === 'stack' && slotWide(); // from 640 px up (22 Nov 2026: a tablet held upright had only the strip)
       if (inSlot) this.hostSpec(); else if (Stage.hostEl) Stage.host(null);
+      // (the page's head marks the strip hosted from the first paint on a chapter's page from 640 px, src/template.html; under
+      // 640 px, where no plate stands in the page, a mark the app did not make goes: a phone turned upright after loading)
+      else if (Band.el && Band.el.hasAttribute('data-hosted')) Band.el.removeAttribute('data-hosted');
       var id = none ? null : best.id || best.getAttribute('data-specimen');
       // the home hero keeps one id while the reader picks its specimen (src/modules/walk.js), so the specimen it names counts too
       var key = id + '|' + (best.getAttribute('data-specimen') || '');
@@ -987,7 +994,13 @@
     update: function () {
       var html = document.documentElement, y = window.pageYOffset;
       var ch = Router.current === 'stack' && Sections.currentId ? document.getElementById(Sections.currentId) : null;
-      if (!ch || !ch.classList || !ch.classList.contains('chapter')) { this.set(null); html.classList.remove('mast-up'); this.lastY = y; return; }
+      if (!ch || !ch.classList || !ch.classList.contains('chapter')) {
+        this.set(null);
+        // the Introduction on a phone (30 Nov 2026, option 2 of mock 9 (b)): its masthead goes up and comes back by the chapter's
+        // own rules, below, and the walk's rail takes the top of the screen while it is up (src/modules/walk.css)
+        if (Router.current === 'walk' && PAGE.kind === INTRO && narrow()) { this.mast(y); return; }
+        html.classList.remove('mast-up'); this.lastY = y; return;
+      }
       if (!ch._rail) ch._rail = $$('.rail-toc a', ch).map(function (a) { return [a, document.getElementById(dec(a.getAttribute('href').slice(1)))]; }).filter(function (x) { return x[1]; });
       var line = Math.max(window.innerHeight * 0.3, headerH() + 40), cur = null;
       ch._rail.forEach(function (x) { if (x[1].getBoundingClientRect().top < line) cur = x; });
@@ -995,8 +1008,11 @@
       if (!narrow()) { this.set(null); html.classList.remove('mast-up'); this.lastY = y; return; }
       var open = $('.ch-open', ch), past = open && open.getBoundingClientRect().bottom < 0;
       this.set(past ? ch : null, cur);
-      // the masthead: up while the reader scrolls down past the top of the page, back as soon as they scroll up
-      var dy = y - this.lastY;
+      this.mast(y);
+    },
+    // the masthead: up while the reader scrolls down past the top of the page, back as soon as they scroll up
+    mast: function (y) {
+      var html = document.documentElement, dy = y - this.lastY;
       // a jump (a link, a search result, the page landing on an anchor) moves hundreds of pixels at once: the masthead stays; so
       // does the page settling after a landing, before the reader has moved it (Router.settle)
       if (Router.settling && Date.now() < Router.settling) { this.lastY = y; return; }
@@ -1291,11 +1307,13 @@
       else l1 = r.who ? '<b>' + r.who + '</b>' + (det ? ', ' + (/^[A-Z][a-z]+[\s,-]/.test(det) ? det.charAt(0).toLowerCase() + det.slice(1) : det) : '') : (det ? cap1(det) : '');
       return '<span class="l1">' + (l1 ? l1 + r.mk : '<span class="nil">–</span>') + '</span>' + (r.l2 ? '<span class="l2">' + r.l2 + '</span>' : '');
     };
+    // the way back from a card (owner, 30 Nov 2026): each part's label opens the chapter of the stage that makes it
+    var PART_CHAPTER = { die: 'foundries-and-fabs', hbm: 'memory-and-hbm', pkg: 'advanced-packaging' };
     var partsHTML = function (c) {
       var P = partsData(c), dp = drawnParts(c), num = { die: 1, hbm: 2, pkg: 3 };
       var li = P.rows.map(function (r) {
-        var has = dp[r.key];
-        return '<li><span class="no' + (has ? '' : ' none') + '" aria-hidden="true">' + (has ? num[r.key] : '') + '</span><span class="k">' + esc(r.k) + '</span><span class="v">' + partLine(c, r) + '</span></li>';
+        var has = dp[r.key], ch = PART_CHAPTER[r.key];
+        return '<li><span class="no' + (has ? '' : ' none') + '" aria-hidden="true">' + (has ? num[r.key] : '') + '</span><span class="k">' + (ch ? '<a href="' + safeUrl(addr('#' + ch)) + '">' + esc(r.k) + '</a>' : esc(r.k)) + '</span><span class="v">' + partLine(c, r) + '</span></li>';
       }).join('');
       return { list: '<ol class="parts">' + li + '</ol>', said: npSentence(P.np) };
     };
@@ -1642,7 +1660,7 @@
     };
     var headHTML = function () {
       var mk = S.measure || 'fp16', cap = chartSaid(mk);
-      return '<header class="head"><div class="head-grid"><div class="head-l"><p class="vt" role="heading" aria-level="1">AI Chips</p><p class="dek">' + DEK + '</p><p class="finding">' + chartFinding(mk) + '</p>' + keyHTML(shelfK()) + '</div>' +
+      return '<header class="head"><div class="head-grid"><div class="head-l"><p class="vt" role="heading" aria-level="1">AI Chips</p><p class="dek">' + DEK + '</p><p class="finding">' + Codes.html(chartFinding(mk), Codes.CHIPS) + '</p>' + keyHTML(shelfK()) + '</div>' +
         '<figure class="hfig"><p class="fig-h">' + measureSelect(mk, 'aic-m-head') + ' <span>of each chip, by the month it was announced</span></p><div class="chart-host" id="aic-c-head"></div>' +
         (cap.length ? '<figcaption class="fcap">' + cap.join(' ') + '</figcaption>' : '') + '</figure></div></header>';
     };
@@ -2156,10 +2174,30 @@
       $('.sup-panel-in', panel).innerHTML = this.detail(this.rows[+btn.parentNode.getAttribute('data-r')]);
       btn.setAttribute('aria-expanded', 'true');
       panel.setAttribute('data-open', '1');
+      this.segLink(rung, true);
     },
     closePanel: function (rung) {
       var p = $('.sup-panel', rung); if (p) p.removeAttribute('data-open');
       $$('.sup-name[aria-expanded="true"]', rung).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      this.segLink(rung, false);
+    },
+    /* the way back from a firm's card (owner, 30 Nov 2026): while a card is open, the name of its segment, which stands beside
+       it, links to the chapter of that stage. At rest the name is plain. Two segments serve several stages and have no one
+       chapter, so they stay plain: Equipment subsystems and components, and Optics and photonics. By country the name
+       beside the card is the country, which has no chapter */
+    SEG_CHAPTER: {
+      'Design and EDA': 'design-and-eda', 'IP and architecture': 'design-and-eda', 'AI accelerator vendors': 'design-and-eda',
+      'Silicon and wafers': 'silicon-and-wafers', 'Photoresist and materials': 'chemicals-gases-and-photoresist', 'Chemicals and gases': 'chemicals-gases-and-photoresist',
+      'Lithography': 'lithography', 'Photomasks': 'photomasks-and-pellicles', 'Metrology and inspection': 'metrology-and-inspection',
+      'Deposition and etch': 'deposition-and-etch', 'Foundry': 'foundries-and-fabs', 'Memory': 'memory-and-hbm',
+      'Advanced packaging and OSAT': 'advanced-packaging', 'Substrates and PCBs': 'substrates-and-pcbs', 'Test': 'test-and-assembly',
+      'Interconnect and networking': 'systems-and-networking', 'Systems and servers': 'systems-and-networking', 'Power and cooling': 'data-centers-and-power'
+    },
+    segLink: function (rung, on) {
+      var h = rung && rung.closest('#sup-ladder') ? $('.sup-rung-name', rung) : null; if (!h) return;
+      var name = h.textContent, to = this.SEG_CHAPTER[name], a = $('a', h);
+      if (on && to && !a) h.innerHTML = '<a href="' + safeUrl(addr('#' + to)) + '">' + esc(name) + '</a>';
+      else if (!on && a) h.textContent = name;
     },
     detail: function (r) {
       if (!r) return '';
@@ -2379,7 +2417,8 @@
       } else {
       }
       window.addEventListener('scroll', function () { if (Router.current === 'controls') self.spy(); }, { passive: true });
-      window.addEventListener('resize', function () { clearTimeout(self.rz); self.rz = setTimeout(function () { self.headW = 0; self.sync(); }, 160); }, { passive: true });
+      // (a new width can show or hide the board and the strip's last words, so the codes' first places are found again)
+      window.addEventListener('resize', function () { clearTimeout(self.rz); self.rz = setTimeout(function () { self.headW = 0; self.sync(); if (window.innerWidth !== self.termsW) { self.termsW = window.innerWidth; self.terms(); } }, 160); }, { passive: true });
       this.renderTimeline();
       this.setMode(this.flows ? (this.readMode() || 'date') : 'date');
     },
@@ -2522,7 +2561,37 @@
       if (remember) { this.saveMode(this.mode); this.modeBack = null; } // the reader's own choice stands
       if (this.mode === 'subject') this.setAsOf(this.now, [this.now, this.now]); // back to now, without flashing the whole board
       this.at = -1;
+      this.terms(); // the order decides what shows (the list or the board's full rows), so each code's first place is found again
       this.sync();
+    },
+    /* Term help on the codes (owner, 30 Nov 2026; Codes, below): the chapters' term mark on each code's first place in a view.
+       The views are the dated list as it reads closed (each entry's date line, title and sentence), each opened entry, and
+       the board with its key. The head strip is the fourth, and the build writes its marks (build/ec-strip.js). Only what
+       shows is read, so By date, By subject and a phone each get their own first places, and the marks are written in the
+       step that draws or shows a view, never after it. part: 'list', 'board', an opened entry's panel, or none for all */
+    terms: function (part) {
+      var self = this, view = $('.view[data-view="controls"]'), list = $('#timeline'), side = $('#cf-side');
+      if (!view || view.hidden || !this.built) return;
+      if (part && part.nodeType) { // an opened entry
+        if (Codes.held(part)) { Codes.later(part.id, function () { self.terms(part); }); return; }
+        Codes.clear(part); Codes.mark($$(':scope > p', part), Codes.RULES);
+        return;
+      }
+      if ((!part || part === 'list') && list) {
+        if (Codes.held(list, '.tl-panel')) Codes.later('cf-list', function () { self.terms('list'); });
+        else {
+          var els = [];
+          $$('#timeline > .tl-e').forEach(function (li) { $$(':scope > .d, :scope > .tl-body > h4, :scope > .tl-body > .tl-gist', li).forEach(function (el) { Codes.clear(el); els.push(el); }); });
+          Codes.mark(els, Codes.RULES);
+        }
+        if (!part) $$('#timeline .tl-panel').forEach(function (p) { if (Codes.shown(p)) self.terms(p); });
+      }
+      if ((!part || part === 'board') && side) {
+        if (Codes.held(side)) { Codes.later('cf-board', function () { self.terms('board'); }); return; }
+        var rows = $$('#cf-board .cf-rowh, .cf-legend', side);
+        rows.forEach(function (el) { Codes.clear(el); });
+        Codes.mark(rows, Codes.RULES);
+      }
     },
     /* one sentence per entry: the data's own gist, or the first sentence of the summary */
     gistOf: function (e) {
@@ -2562,6 +2631,7 @@
       });
       list.innerHTML = html || '<li class="tl-empty"><p>No events in this category.</p></li>';
       this.items = $$('.tl-e', list);
+      if (this.mode) this.terms('list'); // (the first drawing is marked by setMode, which build() calls next)
       if (this.full) this.setFull(true);
       this.reveal();
       this.pad();
@@ -2591,6 +2661,7 @@
       btn.textContent = open ? 'Less' : 'More';
       var p = document.getElementById(btn.getAttribute('aria-controls'));
       if (p) p.hidden = !open;
+      if (p && open && p.closest && p.closest('#timeline')) this.terms(p); // an opened entry is a view of its own: its codes are marked in it
       if (btn.closest && btn.closest('#timeline') && !this.padQ) { var self = this; this.padQ = true; setTimeout(function () { self.padQ = false; self.pad(); }, 0); }
     },
     setFull: function (on) {
@@ -2651,6 +2722,7 @@
         list._wired = true;
         var again = function (e) {
           var a = e.target.closest ? e.target.closest('a.cf-latest-row, .ec-m a') : null;
+          if (e.defaultPrevented) return; // a touch on a code's mark inside the link opened its panel (Tip.init)
           if (a && a.getAttribute('href') === location.hash && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) { e.preventDefault(); Router.route(); }
         };
         list.addEventListener('click', again);
@@ -2770,6 +2842,7 @@
         self.keys[f.id] = key;
         if (span && !reduced && self.movedIn(f, span)) { row.classList.remove('is-changed'); void row.offsetWidth; row.classList.add('is-changed'); }
       });
+      if (changed) { Tip.lost(); this.terms('board'); } // a row's state has new words: a panel open on a word that went with the old ones shuts, and the board's first places are found again
       return changed;
     },
     movedIn: function (f, span) {
@@ -3112,6 +3185,89 @@
     }
   };
 
+  /* ---------------- term help on the codes of the data pages ----------------
+     Export Controls and AI Chips print the rules' own codes (D:5, FDPR, TPP, 3A090, FP16, TFLOPS). Each code's first place in
+     a view carries the chapters' term mark, which opens the Glossary's entry in the panel below (Tip), so the code is kept
+     and explained where it stands (owner, 30 Nov 2026; the mock and its reviews are in MAIN/qa/builds-nov/round-28nov/mocks/
+     8-links/). One mark for each entry in a view. The A groups and the D groups share the entry Country Groups and are
+     marked once each. A code inside a legal citation is a reference to follow and is left alone. Codes with no entry stay
+     plain, and so do BIS, MOFCOM and METI, which always stand beside their country.
+     build/ec-strip.js marks the head strip with the same list (its CODES): change both together. */
+  var Codes = {
+    // [the code as printed, the entry it opens (data/glossary.json "term", lower case), its family, a test of the place]
+    RULES: [
+      [/Country Groups? A:\d|A:\d and A:\d|A:\d/, 'country groups', 'A'],
+      [/Country Groups? D:\d(?:, D:\d)*(?: and D:\d)?|D:\d(?:, D:\d)* and D:\d|D:\d/, 'country groups', 'D'],
+      [/Foreign Direct Product Rule|foreign direct product rule|FDPR/, 'foreign direct product rule'],
+      [/Entity List/, 'entity list'],
+      // TPP is the US rules' measure, so in the dated list its mark waits for the first US entry (the first "TPP" there is in
+      // Japan's rule of March 2025, and the entry speaks of US rules; expert review, 28 Nov 2026)
+      [/aggregate TPP|TPP/, 'tpp', '', function (el) { var li = el.closest('.tl-e'), d = li && li.querySelector(':scope > .d'); return !li || !d || /US \(/.test(d.textContent); }],
+      [/Validated End[- ]User(?: status)?|VEU/, 'veu'],
+      [/ECCN 3A090(?:\.[a-c])?|3A090(?:\.[a-c])?/, '3a090'],
+      [/HBM/, 'hbm']
+    ],
+    CHIPS: [[/FP16|FP8|FP4/, 'fp16, fp8 and fp4'], [/TFLOPS/, 'flops']],
+    shown: function (el) { return !!(el && el.getClientRects().length && !el.closest('[hidden]')); },
+    /* each code's first match in one piece of text, as [{ at, len, term }]: whole words only, no two over the same letters, and
+       none for an entry this view has already marked (done) or the Glossary does not hold */
+    find: function (text, codes, done, el) {
+      var hits = [], word = /[A-Za-z0-9]/;
+      codes.forEach(function (c) {
+        var key = c[1] + (c[2] || '');
+        if (done[key] || (c[2] && done[c[1]]) || !Tip.def(c[1])) return;
+        if (c[3] && el && !c[3](el)) return;
+        var m = c[0].exec(text);
+        if (!m || word.test(text.charAt(m.index - 1)) || word.test(text.charAt(m.index + m[0].length))) return;
+        if (hits.some(function (h) { return m.index < h.at + h.len && h.at < m.index + m[0].length; })) return;
+        done[key] = 1;
+        hits.push({ at: m.index, len: m[0].length, term: c[1] });
+      });
+      return hits.sort(function (a, b) { return b.at - a.at; }); // from the end back, so writing one mark moves no other
+    },
+    // the marks in a sentence the app is about to draw (escaped text with no tag in it)
+    html: function (text, codes) {
+      this.find(text, codes, {}).forEach(function (h) {
+        text = text.slice(0, h.at) + '<button type="button" class="gl-term" data-term="' + esc(h.term) + '" data-code="1">' + text.substr(h.at, h.len) + '</button>' + text.slice(h.at + h.len);
+      });
+      return text;
+    },
+    // the marks in one view that is already on the page: els in the page's order, read only where they show
+    mark: function (els, codes) {
+      var self = this, done = {};
+      els.forEach(function (el) {
+        if (!self.shown(el)) return;
+        // an entry the page already marks here (a term in a state's label on the board) counts as its first place
+        $$('.gl-term', el).forEach(function (m) { if (self.shown(m)) done[m.getAttribute('data-term')] = 1; });
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), nodes = [], n;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(function (node) {
+          var par = node.parentElement;
+          if (!par || par.closest('.gl-term, sup, .sr-only, select, svg, .cf-cite, .cf-ev-cite') || !self.shown(par)) return;
+          var text = node.nodeValue;
+          self.find(text, codes, done, par).forEach(function (h) {
+            // inside a link or a row that is one button, the mark is a span: a button may not nest in either
+            var inside = !!par.closest('a, button, .cf-row'), t = document.createElement(inside ? 'span' : 'button');
+            if (inside) t.className = 'gl-term gl-term--inline'; else { t.className = 'gl-term'; t.type = 'button'; }
+            t.setAttribute('data-term', h.term); t.setAttribute('data-code', '1');
+            var rest = node.splitText(h.at); rest.nodeValue = rest.nodeValue.slice(h.len);
+            t.textContent = text.substr(h.at, h.len); node.parentNode.insertBefore(t, rest);
+          });
+        });
+      });
+    },
+    // take a view's marks back out, leaving its text as it was drawn
+    clear: function (scope) {
+      $$('.gl-term[data-code]', scope).forEach(function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    },
+    /* A panel open on a mark in this view (but for the part named by not): the view's marks wait until the panel shuts, or
+       the panel would lose its word. later() keeps one redo for each view, and Tip.hide runs them */
+    held: function (scope, not) { var b = Tip.btn; return !!(b && Tip.el && !Tip.el.hidden && b.hasAttribute('data-code') && scope.contains(b) && !(not && b.closest(not))); },
+    waits: {},
+    later: function (key, fn) { this.waits[key] = fn; },
+    flush: function () { var w = this.waits; this.waits = {}; Object.keys(w).forEach(function (k) { w[k](); }); }
+  };
+
   var Tip = {
     el: null, btn: null, defs: null, timer: null, at: 0,
     def: function (term) {
@@ -3153,24 +3309,35 @@
     place: function (btn) {
       var t = this.panel();
       if (narrow()) { // a sheet at the foot of the screen, clear of the specimen strip
-        t.classList.add('is-sheet');
+        t.classList.add('is-sheet'); t.style.maxHeight = ''; t.style.overflowY = '';
         var st = $('.stage'), h = st ? st.getBoundingClientRect().height : 0;
         t.style.left = ''; t.style.top = ''; t.style.bottom = Math.round(h + 10) + 'px';
         return;
       }
-      t.classList.remove('is-sheet'); t.style.bottom = '';
+      t.classList.remove('is-sheet'); t.style.bottom = ''; t.style.maxHeight = ''; t.style.overflowY = '';
       var r = btn.getBoundingClientRect(), w = t.offsetWidth, hh = t.offsetHeight;
       var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
-      var top = r.top - hh - 10;
-      if (top < 8) top = r.bottom + 10; // no room above: sit below
-      top = Math.max(8, Math.min(top, window.innerHeight - hh - 8)); // and never off the screen
+      /* Above its word, clear of the masthead. Where that would cross the masthead, below its word (design review, 28 Nov
+         2026: from the Export Controls strip the panel opened up over the page's title and ran under the masthead). A word in
+         a page's head (that strip, the AI Chips sentence) always opens below, clear of the title. A panel with room on
+         neither side takes the larger one and scrolls inside it */
+      var mast = $('.masthead'), top0 = (mast ? Math.max(0, mast.getBoundingClientRect().bottom) : 0) + 8;
+      var above = r.top - hh - 10, roomBelow = window.innerHeight - 8 - (r.bottom + 10), roomAbove = (r.top - 10) - top0, top;
+      var head = !!(btn.closest && btn.closest('.ec-a, .aic .head'));
+      if (!head && above >= top0) top = above;
+      else if (hh <= roomBelow) top = r.bottom + 10;
+      else if (head || roomBelow >= roomAbove) { top = r.bottom + 10; t.style.maxHeight = Math.max(120, roomBelow) + 'px'; t.style.overflowY = 'auto'; }
+      else { top = top0; t.style.maxHeight = Math.max(120, roomAbove) + 'px'; t.style.overflowY = 'auto'; }
       t.style.left = Math.round(left) + 'px'; t.style.top = Math.round(top) + 'px';
     },
     hide: function () {
       clearTimeout(this.timer);
       if (this.btn) { this.btn.removeAttribute('aria-describedby'); this.btn = null; }
       if (this.el) this.el.hidden = true;
+      Codes.flush(); // the marks that waited for the panel to shut (Codes.held)
     },
+    // the word under the panel has left the page (the board redrew its row as the list scrolled): the panel goes with it
+    lost: function () { if (this.btn && !document.body.contains(this.btn)) this.hide(); },
     later: function () { var self = this; clearTimeout(this.timer); this.timer = setTimeout(function () { self.hide(); }, 220); },
     /* the panel sits at the end of the page, so Tab from a term would never reach its link. While it is open, Tab from the term
        goes into the panel; from its link, Tab goes on to whatever follows the term and Shift+Tab goes back to the term
@@ -3199,6 +3366,10 @@
         if (!self.el || self.el.hidden || !self.el.classList.contains('is-sheet') || !self.el.contains(e.target) || e.detail === 0) return;
         if (Date.now() - self.at < 500) { e.preventDefault(); e.stopPropagation(); }
       }, true);
+      /* a code's mark inside a link (the Export Controls strip, whose rows are links): on a touch screen a tap on the mark
+         opens its panel and does not follow the link, and a tap on the rest of the row follows it (design review, 28 Nov 2026) */
+      var touch = window.matchMedia ? window.matchMedia('(hover: none)') : null;
+      document.addEventListener('click', function (e) { var b = term(e); if (b && touch && touch.matches && b.hasAttribute('data-code') && b.closest('a')) e.preventDefault(); }, true);
       document.addEventListener('mouseover', function (e) { var b = term(e); if (b) self.show(b); });
       document.addEventListener('mouseout', function (e) { if (term(e)) self.later(); });
       // quiet: Escape hands focus back to the term with the panel shut, so that focus must not open it again
@@ -3218,6 +3389,7 @@
       // follow the term while the page scrolls; let go once it has left the screen
       window.addEventListener('scroll', function () {
         if (!self.btn || !self.el || self.el.hidden || self.el.classList.contains('is-sheet')) return;
+        if (!document.body.contains(self.btn)) { self.hide(); return; }
         var r = self.btn.getBoundingClientRect(), gone = r.bottom < 0 || r.top > window.innerHeight;
         // a term reached by keyboard is scrolled into view after it opens, so give that scroll a moment
         if (gone && Date.now() - self.at > 600) self.hide(); else self.place(self.btn);
@@ -3623,10 +3795,11 @@
         // the answer side's line over the two marks: when each brings this card back (the marks are described by it)
         hints: function (fc) {
           FC.parts(fc).cards.forEach(function (c, j) {
-            var foot = $('.fc-back .fc-row--foot', c); if (!foot || $('.fc-when', c)) return;
-            var w = document.createElement('p'); w.className = 'fc-when'; w.id = fc.id + '-when-' + (j + 1);
+            // (the line stands in the built card, unseen, so the card is as tall before this as after: build/build.js deckHTML)
+            var foot = $('.fc-back .fc-row--foot', c), w = $('.fc-when', c); if (!foot || (w && !w.hasAttribute('data-wait'))) return;
+            if (!w) { w = document.createElement('p'); w.className = 'fc-when'; foot.parentNode.insertBefore(w, foot); }
+            w.removeAttribute('data-wait'); w.id = fc.id + '-when-' + (j + 1);
             w.textContent = 'Knew it: back in ' + FC_DAYS[FC.next(fc, j, true).step - 1] + ' days. Didn’t know: back tomorrow.';
-            foot.parentNode.insertBefore(w, foot);
             $$('.fc-mark', foot).forEach(function (b) { b.setAttribute('aria-describedby', w.id); });
           });
         },
@@ -3637,6 +3810,7 @@
           var s = FC.read(fc), p = FC.parts(fc), at = -1;
           fc._q = null; fc._due = false;
           if (FC.spaced(fc)) { fc._plan = FC.plan(fc, s); fc._was = { due: fc._plan.due.slice(), step: fc._plan.step.slice() }; FC.hints(fc); }
+          else $$('.fc-when[data-wait]', fc).forEach(function (w) { w.parentNode.removeChild(w); }); // (no storage to space the deck with: the line and its place go, as before)
           if (!s) return;
           p.cards.forEach(function (c, j) { var k = s.marks[j]; if (k === '1' || k === '0') c.setAttribute('data-known', k); else if (at < 0) at = j; });
           var today = localISO(), d = fc._plan ? fc._plan.due : [];
@@ -3761,7 +3935,9 @@
       // heading permalinks: the "#" that appears on hover copies the section's full address and sets the hash. A chapter's
       // sections are h2 and its subsections h3 since 29 Oct 2026 (build/build.js markdown(); h3 and h4 before)
       var canon = $('link[rel="canonical"]'), base = canon && canon.href ? canon.href.replace(/#.*$/, '') : location.href.replace(/#.*$/, '');
-      $$('.chapter .prose h2[id], .chapter .prose h3[id]').forEach(function (h) { var a = document.createElement('a'); a.className = 'permalink'; a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy a link to this section'); a.title = 'Copy link'; a.textContent = '#'; h.appendChild(a); });
+      // (each is in the built page from the first paint, its "#" printed by the style sheet, so no heading takes another line as
+      // this runs: build/build.js markdown(), PRE. Here it takes its "#" as text; a heading without one gets it made)
+      $$('.chapter .prose h2[id], .chapter .prose h3[id]').forEach(function (h) { var a = $('.permalink', h); if (!a) { a = document.createElement('a'); a.className = 'permalink'; h.appendChild(a); } a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy a link to this section'); a.title = 'Copy link'; a.textContent = '#'; });
       document.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('.permalink') : null;
         if (!a) return;
@@ -3836,7 +4012,7 @@
       // footer of the earlier shape takes the folded block
       $$('.site-footer').forEach(function (foot) {
         var name = chTitle ? 'How to cite this chapter' : 'How to cite', btn = $('.ft-cite-btn', foot), box = $('.ft-cite', foot), two = '<pre>' + esc(plain) + '</pre><pre>' + esc(bib) + '</pre>';
-        if (btn && box) { box.innerHTML = two; btn.textContent = name; btn.hidden = false; return; }
+        if (btn && box) { box.innerHTML = two; btn.textContent = name; btn.hidden = false; btn.removeAttribute('data-wait'); return; } // (unseen, with its room kept, until here: build/build.js footer, WAIT)
         foot.insertAdjacentHTML('beforeend', '<details class="cite"><summary>' + name + '</summary>' + two + '</details>');
       });
     }
@@ -3856,14 +4032,78 @@
       }
       var theme = function () { return Theme.current() === 'dark' ? 'dark' : 'light'; };
       var still = function (fig) { return reduced || fig._user; };
+      /* On a phone (600 px and under) a film's own labels display at about 5 px. So a phone loads the label-free film
+         (data-src-phone) and the page sets the labels over it as text: .anim-labels, written by build.js phoneLabels with each
+         label's place and its opacity on the poster, so nothing moves when this starts. The timing (data-track, one small file
+         per film) says how each label fades, counts, moves and changes ink, sampled from the film's own code ten times a second.
+         A film with no layer, a wider screen, or a track that will not load keeps the film with its own labels. */
+      var phoneMQ = window.matchMedia ? matchMedia('(max-width: 600px)') : null;
+      // below 390 px the labels scale with the film, which takes container-query units. A browser without them (Safari before 16)
+      // gets today's film there, as src/styles.css hides the layer for it
+      var smallMQ = window.matchMedia ? matchMedia('(max-width: 389.98px)') : null, cqw = !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw'));
+      var fadeEase = function (p) { p = Math.max(0, Math.min(1, p)); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }; // the film's own ease back to its first frame (animations/lib.js)
+      // a label at time t: [opacity, words, left, top, ink], between the samples. A key is [t, opacity] or [t, opacity, words, left, top, ink]
+      var labelAt = function (k, t, hold) {
+        var f = k[0], l = k[k.length - 1], a, b, u, i;
+        if (t <= f[0]) return [t > f[0] - 0.1 ? f[1] * (1 - (f[0] - t) / 0.1) : 0, f[2], f[3], f[4], f[5]];
+        if (t >= l[0]) return [l[0] >= hold - 0.05 ? l[1] : Math.max(0, l[1] * (1 - (t - l[0]) / 0.1)), l[2], l[3], l[4], l[5]];
+        for (i = k.length - 2; i > 0; i--) if (k[i][0] <= t) break;
+        a = k[i]; b = k[i + 1];
+        if (b[0] - a[0] > 0.11) return [a[1], a[2], a[3], a[4], a[5]]; // a held stretch: only its two ends are kept
+        u = (t - a[0]) / (b[0] - a[0]);
+        return [a[1] + (b[1] - a[1]) * u, a[2], a[2] === b[2] && a.length > 2 ? a[3] + (b[3] - a[3]) * u : a[3], a[2] === b[2] && a.length > 2 ? a[4] + (b[4] - a[4]) * u : a[4], a[5]];
+      };
       figs.forEach(function (fig) {
         var v = $('video', fig), stage = $('.anim-stage', fig), btns = $$('.anim-steps button', fig), cap = $('.anim-cap', fig);
         var caps = $$('.anim-transcript li', fig).map(function (li) { return li.textContent.replace(/^[^.]*\.\s*/, ''); });
         var t0s = btns.map(function (b) { return +b.getAttribute('data-t'); }), cur = 0, raf = 0;
         fig._v = v;
-        var src = function () { return v.getAttribute('data-src') + '-' + theme(); };
+        var layer = $('.anim-labels', fig), L = null, shown = false; // the phone's labels, their timing once fetched, and whether the film (not its poster) is showing
+        var phone = function () { return !!(layer && phoneMQ && phoneMQ.matches && !fig._plain && (cqw || !smallMQ.matches)); };
+        var src = function () { return v.getAttribute(phone() ? 'data-src-phone' : 'data-src') + '-' + theme(); };
+        fig._base = src;
+        // the labels at the film's time; before the film shows a frame, at the poster's (its first frame, or its last under reduced motion)
+        var labels = function (at) {
+          if (!L || !phone()) return;
+          var t = typeof at === 'number' ? at : shown ? v.currentTime : fig._end ? L.hold - 0.001 : 0, p = 0;
+          if (t > L.hold) { p = fadeEase((t - L.hold) / L.fade); t = L.hold; }
+          L.items.forEach(function (it) {
+            var s = labelAt(it.k, t, L.hold), z;
+            if (p > 0) {
+              // the film fades back to its first frame: a label that is the same there fades with it, any other goes out and comes back
+              z = labelAt(it.k, 0, L.hold);
+              if (z[0] < 0.004 || (z[1] === s[1] && z[2] === s[2] && z[3] === s[3] && z[4] === s[4])) s[0] = s[0] * (1 - p) + z[0] * p;
+              else if (p < 0.5) s[0] = s[0] * (1 - 2 * p);
+              else { z[0] = z[0] * (2 * p - 1); s = z; }
+            }
+            var o = s[0] < 0.004 ? '0' : s[0].toFixed(3);
+            if (o !== it.o) { it.el.style.opacity = it.o = o; if (it.lead) it.lead.style.opacity = o; }
+            if (!it.w) return;
+            if (s[1] !== it.wi) { it.wi = s[1]; it.el.textContent = it.w[s[1]]; }
+            if (s[4] !== it.ci) { it.ci = s[4]; it.el.className = it.c[s[4]]; }
+            if (s[2] !== it.x) { it.x = s[2]; it.el.style.left = s[2].toFixed(3) + '%'; }
+            if (s[3] !== it.y) { it.y = s[3]; it.el.style.top = s[3].toFixed(3) + '%'; }
+          });
+        };
+        fig._labels = labels;
+        // the timing is fetched once, with the poster; what waits for it (the film's first load on a phone) runs when it is in
+        var withTrack = function (fn) {
+          if (!phone() || L) { fn(); return; }
+          (fig._wait = fig._wait || []).push(fn);
+          if (fig._wait.length > 1) return;
+          var done = function () { var w = fig._wait; fig._wait = null; labels(); (w || []).forEach(function (f) { f(); }); };
+          var plain = function () { fig._plain = true; fig.classList.add('anim-plain'); if (fig._poster) poster(); }; // no timing: the film keeps its own labels
+          if (!window.fetch) { plain(); done(); return; }
+          fetch(layer.getAttribute('data-track')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+            var els = $$('span', layer);
+            if (!d || !d.items || d.items.length !== els.length) throw new Error('track');
+            d.items.forEach(function (it, i) { it.el = els[i]; if (it.l) it.lead = els[i].previousElementSibling; });
+            L = d;
+          }).catch(plain).then(done);
+        };
+        fig._ready = withTrack;
         // the poster is a still the size of the frame: it is fetched only once its figure nears the screen (see near, below)
-        var poster = function () { fig._poster = true; v.poster = src() + (reduced && !fig._src ? '-end.jpg' : '-start.jpg'); };
+        var poster = function () { fig._poster = true; fig._end = reduced && !fig._src; v.poster = src() + (fig._end ? '-end.jpg' : '-start.jpg'); if (phone() && !L) withTrack(function () { }); };
         fig._setPoster = poster;
         // the whole video (under 1 MB) is fetched once and played from memory, so a click on a step seeks there at once, whether
         // or not the server answers byte ranges; a failed fetch falls back to the file itself
@@ -3883,23 +4123,32 @@
           cap.textContent = caps[i] || '';
         };
         var sync = function () { var t = v.currentTime, i = 0; for (var j = 0; j < t0s.length; j++) if (t >= t0s[j] - 0.05) i = j; show(i); };
-        var tick = function () { sync(); if (!v.paused) raf = requestAnimationFrame(tick); };
+        var tick = function () { sync(); labels(); if (!v.paused) raf = requestAnimationFrame(tick); };
         v.addEventListener('play', function () { cancelAnimationFrame(raf); tick(); fig.classList.remove('is-paused'); stage.setAttribute('aria-label', 'Pause the animation'); });
-        v.addEventListener('pause', function () { cancelAnimationFrame(raf); sync(); stage.setAttribute('aria-label', 'Play the animation'); });
-        v.addEventListener('seeked', sync);
+        v.addEventListener('pause', function () { cancelAnimationFrame(raf); sync(); labels(); stage.setAttribute('aria-label', 'Play the animation'); });
+        v.addEventListener('seeked', function () { sync(); labels(); });
+        if (layer) {
+          // a video shows its poster until it first plays or is sought, and again once a new file is loaded
+          v.addEventListener('playing', function () { shown = true; labels(); });
+          v.addEventListener('seeked', function () { shown = true; labels(); });
+          v.addEventListener('emptied', function () { shown = false; labels(); });
+          v.addEventListener('timeupdate', function () { labels(); });
+        }
         var toggle = function () {
-          load();
-          if (v.paused) { fig._user = false; fig.classList.remove('is-paused'); v.play().catch(function () { }); }
-          else { fig._user = true; fig.classList.add('is-paused'); v.pause(); }
+          if (v.paused) { fig._user = false; fig.classList.remove('is-paused'); } else { fig._user = true; fig.classList.add('is-paused'); }
+          withTrack(function () {
+            load();
+            if (fig._user) v.pause(); else v.play().catch(function () { });
+          });
         };
         stage.addEventListener('click', toggle);
         stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         btns.forEach(function (b, j) {
           b.addEventListener('click', function () {
             // a step is a request to watch from there: it plays at once, even after a pause (the reader asked for it)
-            load(); show(j); fig._user = false; fig.classList.remove('is-paused');
+            show(j); fig._user = false; fig.classList.remove('is-paused');
             var go = function () { try { v.currentTime = t0s[j] + 0.05; } catch (e) { } v.play().catch(function () { }); };
-            if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+            withTrack(function () { load(); if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true }); });
           });
         });
         // under reduced motion the poster is the last frame (the whole picture), so the last step is the one marked and captioned
@@ -3907,17 +4156,20 @@
       });
       var allPosters = function () { figs.forEach(function (fig) { if (!fig._poster && fig._setPoster) fig._setPoster(); }); };
       // theme: swap to the matching video, keeping the place (a poster not yet fetched stays unfetched)
-      new MutationObserver(function () {
-        figs.forEach(function (fig) {
-          var v = fig._v, base = v.getAttribute('data-src') + '-' + theme();
-          if (!fig._src) { if (fig._poster) v.poster = base + (reduced ? '-end.jpg' : '-start.jpg'); return; }
-          var t = v.currentTime, playing = !v.paused;
-          v.poster = base + '-start.jpg';
-          fig._setSrc(base + '.mp4', function () {
-            v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) { } if (playing) v.play().catch(function () { }); }, { once: true });
-          });
+      var swap = function (fig) {
+        var v = fig._v, base = fig._base();
+        if (!fig._src) { if (fig._poster) { fig._end = reduced; v.poster = base + (reduced ? '-end.jpg' : '-start.jpg'); } fig._labels(); return; }
+        var t = v.currentTime, playing = !v.paused;
+        fig._end = false; v.poster = base + '-start.jpg';
+        fig._setSrc(base + '.mp4', function () {
+          v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) { } if (playing) v.play().catch(function () { }); }, { once: true });
         });
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      };
+      new MutationObserver(function () { figs.forEach(swap); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      // a phone turned on its side, or a window drawn across 600 px: the other film (with its labels, or without), keeping the place
+      var turned = function () { figs.forEach(function (fig) { if ($('.anim-labels', fig) && (fig._poster || fig._src)) fig._ready(function () { swap(fig); }); }); };
+      if (phoneMQ) (phoneMQ.addEventListener ? phoneMQ.addEventListener.bind(phoneMQ, 'change') : phoneMQ.addListener.bind(phoneMQ))(turned);
+      if (smallMQ && !cqw) (smallMQ.addEventListener ? smallMQ.addEventListener.bind(smallMQ, 'change') : smallMQ.addListener.bind(smallMQ))(turned);
       // nothing to fetch for print: the animations are left out of paper and the PDF (styles.css), so neither their posters nor
       // their stills are fetched as the page is laid out, and the line stays free for the cover art
       // play only while on screen, and never on its own when the reader asked for reduced motion
@@ -3930,7 +4182,10 @@
         entries.forEach(function (en) {
           var fig = en.target, v = fig._v;
           fig._seen = en.isIntersecting;
-          if (en.isIntersecting && !still(fig)) { if (!fig._poster) fig._setPoster(); if (!fig._src) fig._setSrc(v.getAttribute('data-src') + '-' + theme() + '.mp4', function () { if (fig._seen && !still(fig)) v.play().catch(function () { }); }); else v.play().catch(function () { }); }
+          if (en.isIntersecting && !still(fig)) fig._ready(function () {
+            if (!fig._seen || still(fig)) return; // (the wait for a phone's label timing is over, and the reader has not moved on)
+            if (!fig._poster) fig._setPoster(); if (!fig._src) fig._setSrc(fig._base() + '.mp4', function () { if (fig._seen && !still(fig)) v.play().catch(function () { }); }); else v.play().catch(function () { });
+          });
           else if (!v.paused) v.pause();
         });
       }, { threshold: 0.45 });
@@ -4048,7 +4303,7 @@ try {
       var W = Math.round(host.clientWidth); if (!W) return false;
       var wide = W >= 520, p = wide ? 8 : 7, rw = wide ? 96 : 74, nr = wide ? 3 : 2, u = wide ? 2 : 1.6;
       var L = 30, R = 34, gap = (W - L - R - nr * rw) / (nr - 1);
-      var yNet = 70, yR = 108, rh = 27 * p + 8, H = yR + rh + 30;
+      var yNet = 70, yR = 108, rh = 27 * p + 8, H = yR + rh + 30; // (362 wide, 335 narrow: src/modules/figsteps.css keeps this room before the drawing is made)
       var X = function (k) { return L + k * (rw + gap); };
       var tY = function (i) { return yR + 4 + i * p; };
       var th = p - 1.6, gw = (rw - 8 - 15) / 4;
@@ -4217,6 +4472,7 @@ try {
     if (!panel.querySelector('pre')) return; // the citation is not written yet: the footer is wired once it is
     foot._ft = true;
     if (!btn.textContent.trim()) btn.textContent = 'How to cite';
+    btn.removeAttribute('data-wait'); // (in the page from the first paint, unseen, with its room kept: build/build.js footer)
     if (!panel.id) panel.id = 'ft-cite-' + (++n);
     btn.setAttribute('aria-controls', panel.id);
     btn.hidden = false;
@@ -4295,7 +4551,7 @@ try {
    after the package (final test). Both link to its one chapter. Final test has no balloon of its own: its label reads
    "12 · Final test" in the lighter label style and its leader leaves from the label's edge nearest the station (the reader
    test, 24 Nov 2026).
-   The two chapters that run across the chain, 15 (The Economics of AI Chips) and 16 (Who Controls the Chain), are drawn too
+   The two chapters that run across the chain, 15 (The Economics of the AI Buildout) and 16 (Who Controls the Chain), are drawn too
    (home option A, "Coda", chosen by the owner on 24 Nov 2026 from dist/mock/home3/a/): their chapters' own plates (the cost
    column, plates/wafer-cost.js, and the globe, plates/globe.js), smaller than the stages, in the top-right corner past the
    rack, under the "Across the chain" label and its thin rule, each with a numbered balloon. On a phone they stand after the
@@ -4356,8 +4612,8 @@ try {
     var LAB = (location.search.match(/[?&]labels=(full|short|num)/) || [])[1] || 'short';
     var SHORT = { '01': 'Design', '02': 'Wafers', '03': 'Chemicals', '04': 'Lithography', '05': 'Masks', '06': 'Deposition and etch', '07': 'Inspection',
       '08': 'Fabs', '09': 'Memory', '10': 'Packaging', '11': 'Substrates', '12': 'Test', '13': 'Systems', '14': 'Data centers',
-      // (the two across the chain, faithful to their chapters' titles, "The Economics of AI Chips" and "Who Controls the Chain")
-      '15': 'Economics of AI chips', '16': 'Who controls the chain' };
+      // (the two across the chain, faithful to their chapters' titles, "The Economics of the AI Buildout" and "Who Controls the Chain")
+      '15': 'Economics of the buildout', '16': 'Who controls the chain' };
     // the chapters' one-liners keep straight apostrophes in their source: set them as the page's typography does
     var smart = function (s) { return String(s || '').replace(/(\w)'(\w)/g, '$1’$2').replace(/'/g, '’'); };
 
@@ -5314,17 +5570,14 @@ try {
     var h = pl.heightFor(w, 220, hi - grow) + grow + 'px';
     if (cv.style.height !== h) cv.style.height = h;
   };
-  /* The specimen changes as a step's top crosses the walk's reading line, the line the rail and the ledger's wine number follow
-     (src/modules/walk.js line: the masthead and 62 px, or 8 px under the place a step lands), so the specimen, the rail and the
-     stage number change together (24 Nov 2026; it changed at 42 percent of the window) */
+  /* The specimen is the one of the stage the walk names (src/modules/walk.js pick, through CP.Walk.current), so the specimen,
+     the rail and the stage number change together: on a wide screen as the earlier stage's paragraph leaves the screen, on a
+     phone at 55 percent of the window (30 Nov 2026, the repair of mock 9 (a). From 24 Nov it changed as a step's top crossed
+     the walk's reading line near the top of the window, where nothing met it once the plate was centred in its panel; before
+     that at 42 percent of the window). Sections (src/app.js) asks here in place of finding the item itself. */
   var Sec = CP.Sections;
   var onWalk = function () { return !!(CP.Router && CP.Router.current === 'walk') && !CP.narrow(); };
-  var firstStep = function () { return document.querySelector('.view[data-view="walk"] .wk-step'); };
-  if (Sec) Sec.probeAt = function () {
-    if (!onWalk()) return null;
-    var st = firstStep(), mh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--masthead')) || 56;
-    return Math.max(mh + 62, (st ? CP.landAt(st) : 0) + 8);
-  };
+  if (Sec) Sec.pick = function () { return CP.Walk && CP.Router && CP.Router.current === 'walk' ? CP.Walk.current() : null; };
   /* The turn (24 Nov 2026, owner: "rotating on the center right", as the live home's specimen turned slowly on its own). A
      plate's numbered labels are laid out for its drawn view, and the Stage fades them while the plate stands more than about
      4 degrees off it, so a plate that never stopped turning would never show them. The calmest way to keep both: each plate
@@ -5440,9 +5693,17 @@ try {
      wafer strip, both on one scale in nanometers (800 nm across, 560 on a narrow screen) with a 100 nm ruler, and a faint
      column one wavelength wide on both rows, so the lines that fit inside one wave can be counted. Lines are drawn at the
      finest feature ASML gives for the light, with gaps of the same width. Changing the light eases the wave and the lines to
-     the new size (at once under reduced motion). Under the drawing: the wavelength, the finest line, a small drawing of the
-     source, optics and medium, the light's sentence and its source. ?light=1 to 6 opens on that light;
-   - for paper and the PDF (.xp-still), the light the figure's "print" names, whatever the reader last chose. */
+     the new size (at once under reduced motion). Under the drawing: the wavelength, the numerical aperture and the finest
+     line, in the order of the relation between them; the relation in words (the figure's "why", which build/explore.js
+     writes as page text, .xp-why), the same on every light; then a small drawing of the source, optics and medium, the
+     light's sentence and its source. ?light=1 to 6 opens on that light;
+   - for paper and the PDF (.xp-still), the light the figure's "print" names, whatever the reader last chose.
+   The numerical aperture and the relation are the owner's "why a line can be finer than its light" (mock 5, option A, 28 Nov
+   2026, built 30 Nov). The panel is as tall on every light as on the light with the longest sentence (.pl-hold: each light's
+   text is set once, unseen, in the place the shown one takes), so nothing under the figure moves when the light changes.
+   Before this module has drawn the stage it holds an unseen copy of the same parts, which build/explore.js writes into the
+   page (.xp-size), so the stage is as tall at the first paint as it will be drawn; mount() takes the copy out. Whatever
+   changes the markup of pick(), panel(), say() or words() here must change SIZE.light there. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg', HW = 46, HL = 40;
@@ -5474,6 +5735,7 @@ try {
   var ALL = {};
   function mount(stage) {
     var fig = stage.closest('.figure'); if (!fig || stage._live) return;
+    var whyEl = fig.querySelector('.xp-why-t'), WHY = whyEl ? whyEl.textContent : '';
     var L = Array.prototype.map.call(fig.querySelectorAll('.xp-list > li'), function (li) {
       var o = {}; try { o = JSON.parse(li.getAttribute('data-x') || '{}'); } catch (e) { }
       var cap = li.querySelector('.xp-li-cap');
@@ -5490,13 +5752,25 @@ try {
       var p = h('div', 'pl-panel ' + (live ? 'lv-screen' : 'xp-still'));
       if (!live) p.setAttribute('aria-hidden', 'true');
       var plot = function (row, svg, br) { return '<div class="pl-row ' + row + '"><span class="pl-lab">' + (row === 'pl-row-light' ? 'Light' : 'Finest line printed') + '</span><div class="pl-plot"><span class="pl-span" aria-hidden="true"></span>' + svg + '<span class="pl-br ' + br + '" aria-hidden="true"><i></i><em></em></span></div></div>'; };
+      var fact = function (k, cls) { return '<div class="pl-fact"><span class="pl-k">' + k + '</span><span class="pl-num ' + cls + '"></span></div>'; };
+      var how = '<div class="pl-how"><svg class="pl-glyph" viewBox="0 0 132 64" aria-hidden="true"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div></div>';
       p.innerHTML =
         '<div class="pl-draw"' + (live ? ' role="img" aria-label="One wave of the light and the finest lines it prints, drawn to one scale in nanometers"' : '') + '>' +
           plot('pl-row-light', '<svg class="pl-svg pl-wave" preserveAspectRatio="none" aria-hidden="true"><path class="pl-wave-p"/></svg>', 'pl-br-wave') +
           plot('pl-row-lines', '<svg class="pl-svg pl-lines" preserveAspectRatio="none" aria-hidden="true"><rect class="pl-wafer" x="0" y="31" height="9"/><g class="pl-g"></g></svg>', 'pl-br-line') +
           '<div class="pl-ruler" aria-hidden="true"><i></i><span>100 nm</span></div></div>' +
-        '<div class="pl-facts"><div class="pl-fact"><span class="pl-k">Wavelength</span><span class="pl-num pl-f-wl"></span></div><div class="pl-fact"><span class="pl-k">Finest line</span><span class="pl-num pl-f-ft"></span></div></div>' +
-        '<div class="pl-how"><svg class="pl-glyph" viewBox="0 0 132 64" aria-hidden="true"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div></div>';
+        '<div class="pl-facts">' + fact('Wavelength', 'pl-f-wl') + fact('Numerical aperture', 'pl-f-na') + fact('Finest line', 'pl-f-ft') + '</div>' +
+        (WHY ? '<p class="pl-why"></p>' : '') +
+        (live ? '<div class="pl-hold">' + how + '</div>' : how);
+      if (WHY) p.querySelector('.pl-why').textContent = WHY;
+      // on screen, every light's text is set once, unseen, in the place the shown one takes, so the panel is as tall on every
+      // light as on the one with the longest sentence
+      if (live) L.forEach(function (o) {
+        var z = h('div', 'pl-how pl-size', '<svg class="pl-glyph" viewBox="0 0 132 64"></svg><p class="pl-mech"></p><div class="pl-txt"><p class="pl-cap"></p><p class="pl-src"><span class="fs-k"></span> <span class="pl-src-a"></span></p></div>');
+        z.setAttribute('aria-hidden', 'true');
+        words(z, o, true);
+        p.querySelector('.pl-hold').appendChild(z);
+      });
       return p;
     }
     function pick(live, on) {
@@ -5539,20 +5813,35 @@ try {
       em.style.left = (br.offsetWidth + 8 + em.offsetWidth <= box) ? 'calc(100% + 8px)' : '0';
       em.classList.toggle('under', em.style.left === '0px' || em.style.left === '0');
     }
-    function say(p, o) {
-      var q = function (sel) { return p.querySelector(sel); };
-      q('.pl-f-wl').innerHTML = ''; q('.pl-f-wl').appendChild(document.createTextNode(nm(o.wl))); q('.pl-f-wl').appendChild(h('small', '', 'nm'));
-      q('.pl-f-ft').innerHTML = ''; q('.pl-f-ft').appendChild(document.createTextNode(nm(o.ft))); var u = h('small'); u.textContent = o.ftU || 'nm'; q('.pl-f-ft').appendChild(u);
+    // a light's words under the numbers: what it is made with, its sentence and its sources (bare: as text alone, for the
+    // unseen copies that hold the panel's height, which take no link)
+    function words(w, o, bare) {
+      var q = function (sel) { return w.querySelector(sel); };
       q('.pl-mech').textContent = o.mech || ''; q('.pl-cap').textContent = o.cap;
       q('.pl-src .fs-k').textContent = o.src.length > 1 ? 'Sources:' : 'Source:';
       var a = q('.pl-src-a'); a.innerHTML = '';
-      o.src.forEach(function (x, i, all) { if (i) a.appendChild(document.createTextNode(i === all.length - 1 ? ' and ' : ', ')); var l = document.createElement('a'); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x.label; a.appendChild(l); });
-      q('.pl-glyph').innerHTML = glyph(o.g);
+      o.src.forEach(function (x, i, all) {
+        if (i) a.appendChild(document.createTextNode(i === all.length - 1 ? ' and ' : ', '));
+        var l = document.createElement(bare ? 'span' : 'a'); l.textContent = x.label;
+        if (!bare) { l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; }
+        a.appendChild(l);
+      });
+      if (!bare) q('.pl-glyph').innerHTML = glyph(o.g);
+    }
+    function say(p, o) {
+      var q = function (sel) { return p.querySelector(sel); };
+      q('.pl-f-wl').innerHTML = ''; q('.pl-f-wl').appendChild(document.createTextNode(nm(o.wl))); q('.pl-f-wl').appendChild(h('small', '', 'nm'));
+      // (the aperture has no unit: an empty one keeps its numeral on the line of the two beside it where the unit sits under)
+      q('.pl-f-na').innerHTML = ''; q('.pl-f-na').appendChild(document.createTextNode(String(o.na == null ? '' : o.na))); q('.pl-f-na').appendChild(h('small', 'pl-nou', '&nbsp;'));
+      q('.pl-f-ft').innerHTML = ''; q('.pl-f-ft').appendChild(document.createTextNode(nm(o.ft))); var u = h('small'); u.textContent = o.ftU || 'nm'; q('.pl-f-ft').appendChild(u);
+      words(q('.pl-how'), o, false);
     }
 
     var tabs = pick(true), live = panel(true), stillPick = pick(false, P), still = panel(false), sayEl = h('p', 'sr-only pl-say');
     sayEl.setAttribute('aria-live', 'polite');
     live.appendChild(sayEl);
+    // (the stage's room, which build/explore.js wrote for the first paint, goes as the drawing comes: the two are as tall)
+    var room = stage.querySelector('.xp-size'); if (room) stage.removeChild(room);
     stage.appendChild(tabs); stage.appendChild(live); stage.appendChild(stillPick); stage.appendChild(still);
     var spanOf = function () { var w = live.querySelector('.pl-plot').clientWidth; return w && w < 480 ? 560 : 800; };
     // the still: the light "print" names, on the wide scale
@@ -5566,7 +5855,7 @@ try {
       var o = L[i], from = { wl: shown.wl, ft: shown.ft }; cur = i;
       btns.forEach(function (b, k) { b.setAttribute('aria-checked', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
       cancelAnimationFrame(raf); clearTimeout(swapT);
-      if (!quiet) sayEl.textContent = o.k + ': light at ' + nm(o.wl) + ' nm, finest line ' + nm(o.ft) + ' ' + (o.ftU || 'nm') + '. ' + o.cap;
+      if (!quiet) sayEl.textContent = o.k + ': light at ' + nm(o.wl) + ' nm, numerical aperture ' + o.na + ', finest line ' + nm(o.ft) + ' ' + (o.ftU || 'nm') + '. ' + o.cap;
       if (quiet || reduced()) { shown = { wl: o.wl, ft: o.ft }; live.classList.remove('swap'); paint(live, spanOf(), o.wl, o.ft, o.wl, o.ft); say(live, o); return; }
       live.classList.add('swap'); swapT = setTimeout(function () { say(live, o); live.classList.remove('swap'); }, 170);
       var t0 = performance.now(), D = 700;
@@ -5720,6 +6009,10 @@ try {
       '<div class="xr-track"><input type="range" min="0" max="' + (S.length - 1) + '" step="1" value="0" aria-label="Package size, step through"></div>' +
       '<div class="xr-ticks" aria-hidden="true"></div><p class="sr-only xr-say" aria-live="polite"></p>';
     live.appendChild(ctl);
+    // (the stage's room, which build/explore.js wrote for the first paint from the first step, goes as the drawing comes: the
+    // two are as tall, so nothing under the figure moves. Whatever changes the markup of panel(), say() or the controls here
+    // must change SIZE.reticle there; qa/redesign/check-explain.js fails when the two stand at different heights)
+    var room = stage.querySelector('.xp-size'); if (room) stage.removeChild(room);
     stage.appendChild(live); stage.appendChild(still);
     var range = ctl.querySelector('input'), ticks = ctl.querySelector('.xr-ticks'), prev = ctl.querySelector('.xr-prev'), next = ctl.querySelector('.xr-next'), sayEl = ctl.querySelector('.xr-say');
     S.forEach(function (s, i) {
@@ -5893,6 +6186,9 @@ try {
       '<div class="lv-draw sq-draw sq-draw-euv" data-lane="euv"><canvas aria-hidden="true"></canvas><span class="lv-lab sq-dim sq-reflect" data-l="reflect">Light reflected off a mirror mask</span></div>' +
       '<ol class="sq-tiles" aria-hidden="true">' + EUV.map(function (d, i) { return tileHtml(d, 1, i); }).join('') + '</ol>' +
       '<p class="sq-legend" aria-hidden="true"><span>' + legendTile('x', KIND.x) + 'Exposure</span><span>' + legendTile('d', KIND.d1) + 'Deposition</span><span>' + legendTile('e', KIND.e) + 'Etch</span></p>';
+    // (the stage's room, which build/explore.js SIZE.saqp wrote for the first paint, goes as the drawing comes: the two are as
+    // tall, so nothing under the figure moves. Whatever changes the markup above must change SIZE.saqp there)
+    Array.prototype.forEach.call(fig.querySelectorAll('.xp-size'), function (e) { e.parentNode.removeChild(e); });
     stage.insertBefore(screen, stage.firstChild);
     screen.querySelectorAll('.sq-draw').forEach(function (d) { var cv = d.querySelector('canvas'); lanes[d.getAttribute('data-lane')] = { cv: cv, ctx: cv.getContext('2d'), w: 0, K: 1 }; });
     screen.querySelectorAll('.lv-lab').forEach(function (el) { labs[el.getAttribute('data-l')] = el; });
@@ -6206,6 +6502,9 @@ try {
     wrap.innerHTML =
       '<div class="yd-wafer lv-screen"><canvas role="img" aria-label="A simulated wafer of chips, with the specks that land on it and the chips they spoil"></canvas></div>' +
       '<div class="yd-read lv-screen" aria-live="polite"><p class="yd-k">The model’s output</p>' + row('percent flawless') + row('percent flawless') + row('times the cost') + '</div>';
+    // (the stage's room and the sliders', which build/explore.js SIZE.yield wrote for the first paint, go as the drawing comes:
+    // they are as tall, so nothing under the figure moves. Whatever changes the markup here must change SIZE.yield there)
+    Array.prototype.forEach.call(fig.querySelectorAll('.xp-size'), function (e) { e.parentNode.removeChild(e); });
     while (wrap.firstChild) stage.insertBefore(wrap.firstChild, stage.querySelector('.anim-print'));
     var ctls = document.createElement('div');
     ctls.className = 'yd-ctls lv-screen';
@@ -7065,8 +7364,9 @@ try {
      letter (#letter-s) and a list (#list-firms) take the Glossary's own address, in place */
   var OLD = { 'list-firms': 'a-z/firms', 'list-chips': 'a-z/ai-chips', 'list-countries': 'a-z/countries' };
   /* a term folded into another keeps its old addresses: its #gl-, its #lk-term- and the static copy's bare anchor open the term
-     that holds it now, in place (22 Nov 2026: Concentration into Chokepoint, when readers came to see one rating word) */
-  var RENAMED = { concentration: 'chokepoint' };
+     that holds it now, in place (22 Nov 2026: Concentration into Chokepoint, when readers came to see one rating word). A
+     retitled entry keeps its old addresses the same way (30 Nov 2026: "FP8 and FP4" became "FP16, FP8 and FP4") */
+  var RENAMED = { concentration: 'chokepoint', 'fp8-and-fp4': 'fp16-fp8-and-fp4' };
   /* a firm folded into its parent keeps its old #lk-firm- address, which opens the parent's entry in place, as /suppliers/#ansys
      opens Synopsys (data/suppliers.json "folded", 24 Nov 2026: Ansys into Synopsys, ZT Systems into AMD) */
   var lkSlug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }; // build/build.js lkSlug
@@ -8723,7 +9023,7 @@ try {
   var CP = window.CP;
   if (!CP) return;
 
-  var rail, fill, num, label, list, steps = [], total = 0, deck = null, deckHash = '';
+  var rail, fill, num, label, list, steps = [], total = 0, deck = null, deckHash = '', back = null, on = null;
   var setUp = false, queued = false, at = -1, first = true;
   /* Back from a chapter returns the reader to the same place: while the walk is read, the address follows the step on
      screen (#/walk/<chapter>, replaced, never pushed), or past the last step the flashcards (#/walk/flashcards), and the
@@ -8769,8 +9069,14 @@ try {
     num = rail.querySelector('.wk-rail-n');
     label = rail.querySelector('.wk-rail-t');
     rail.hidden = false;
+    back = rail.querySelector('.wk-rail-back'); on = rail.querySelector('.wk-rail-on');
+    if (back && on) {
+      back.addEventListener('click', function () { step(targets().back, -1); });
+      on.addEventListener('click', function () { step(targets().on, 1); });
+    }
+    landmark();
     window.addEventListener('scroll', tick, { passive: true });
-    window.addEventListener('resize', tick, { passive: true });
+    window.addEventListener('resize', function () { lineH = 0; landmark(); tick(); }, { passive: true }); // (the reading size differs by width)
     return true;
   }
 
@@ -8784,6 +9090,87 @@ try {
     soon(update);
   }
 
+  /* The stage being read (30 Nov 2026, the repair the owner approved on mock 9 (a): the drawing changes with its stage).
+     On a wide screen it is the first stage whose paragraph still has a full line on screen under the bars, so the drawing
+     beside the walk (Sections in src/app.js asks here, through src/modules/intro.js), the rail's line, the wine numeral and
+     the address change together as the earlier stage's paragraph leaves the screen. Until then they changed as the next
+     heading reached the reading line near the top, 250 to 390 px of scrolling later, with the earlier paragraph long gone.
+     On a phone it is the last stage whose top has passed 55 percent of the window, the line the dock's drawing has always
+     changed at, so the rail and the dock name the same stage. */
+  var paras = null, lineH = 0;
+  var PHONE_LINE = 0.55;
+  // the foot of the bars that cover the top of the window: the masthead (gone while it is up on a phone) and the rail
+  function edge() {
+    var mh = document.querySelector('.masthead');
+    return Math.max(0, mh ? mh.getBoundingClientRect().bottom : 0) + (getComputedStyle(rail).position === 'fixed' ? rail.offsetHeight : 0);
+  }
+  function measure() {
+    if (!paras) paras = steps.map(function (s) { return s.querySelector('.wk-p'); });
+    if (!lineH) { var p0 = paras.filter(Boolean)[0]; lineH = (p0 && parseFloat(getComputedStyle(p0).lineHeight)) || 28; }
+  }
+  function pick() {
+    var i, c = 0;
+    if (CP.narrow()) {
+      var at55 = window.innerHeight * PHONE_LINE;
+      for (i = 0; i < total; i++) if (steps[i].getBoundingClientRect().top <= at55) c = i;
+      return c;
+    }
+    measure();
+    var e = edge();
+    for (i = 0; i < total; i++) { c = i; if (paras[i] && paras[i].getBoundingClientRect().bottom >= e + lineH) break; }
+    return c;
+  }
+  /* the spine's wine fill, as a share of the current stage. A stage now becomes current while its top is still far below the
+     reading line, so on a wide screen the fill is the share of the stage's own turn that has been scrolled, from the moment
+     it became current (the paragraph before it left) to the moment the next one will (its own paragraph leaves): it starts
+     at the stage's top. On a phone it runs from the stage's top to the 55 percent line. */
+  function filled(cur, ln, r) {
+    if (CP.narrow()) return Math.max(0, Math.min(1, (window.innerHeight * PHONE_LINE - r.top) / Math.max(1, r.height)));
+    measure();
+    if (!paras[cur]) return Math.max(0, Math.min(1, (ln - r.top) / Math.max(1, r.height)));
+    var e = edge(), prev = cur > 0 ? paras[cur - 1] : null;
+    var done = prev ? e + lineH - prev.getBoundingClientRect().bottom : ln - r.top;
+    var left = paras[cur].getBoundingClientRect().bottom - (e + lineH);
+    return Math.max(0, Math.min(1, done / Math.max(1, done + left)));
+  }
+
+  /* The rail's two arrows, a phone's way to step between the stages (30 Nov 2026, option 2 of mock 9 (b), in place of the
+     rows of Previous and Next boxes):
+     - back: to the start of the stage being read, or, while that stage's head is still on screen, to the start of the
+       stage before it;
+     - on: to the start of the next stage, and from the last stage to the flashcards, as the last Next box went.
+     An arrow with nowhere to go is disabled, and each names where it goes. On a phone the rail is a navigation landmark
+     ("Stages", build/modules/walk.js); on a wide screen, where the arrows do not show, it stays hidden from a screen reader. */
+  var calm = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  // (a landmark only where it has something to offer: on a phone, while the rail is on screen)
+  function landmark() { if (!rail || !back) return; if (CP.narrow() && rail.getAttribute('data-show') === '1') rail.removeAttribute('aria-hidden'); else rail.setAttribute('aria-hidden', 'true'); }
+  function targets() {
+    var i = Math.max(0, Math.min(total - 1, at < 0 ? pick() : at));
+    // (the stage being read counts as begun once its head has left the top of the screen)
+    return { back: steps[i].getBoundingClientRect().top < 0 ? steps[i] : steps[i - 1] || null, on: steps[i + 1] || deck || null };
+  }
+  function step(el, dir) {
+    if (!el) return;
+    var glide = !calm();
+    // on the way down the masthead goes up (src/app.js Rail.update), so the stage lands under the rail alone. A jump
+    // (reduced motion) and the way up both bring the masthead back, so the stage lands under both bars
+    var top = glide && dir > 0 ? rail.offsetHeight + 16 : CP.landAt(el);
+    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - top));
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    if (!glide) root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top: y, behavior: glide ? 'smooth' : 'auto' });
+    if (!glide) root.style.scrollBehavior = prev;
+  }
+  var nameOf = function (el) { return el ? (el.getAttribute('data-title') || 'Flashcards') : ''; };
+  function arrows() {
+    if (!back || !on) return;
+    var t = targets(), b = t.back ? 'Back to the start of ' + nameOf(t.back) : 'Back', o = t.on ? 'On to ' + nameOf(t.on) : 'On';
+    if (back.disabled !== !t.back) back.disabled = !t.back;
+    if (on.disabled !== !t.on) on.disabled = !t.on;
+    if (back.getAttribute('aria-label') !== b) back.setAttribute('aria-label', b);
+    if (on.getAttribute('aria-label') !== o) on.setAttribute('aria-label', o);
+  }
+
   function update() {
     queued = false;
     if (!rail || CP.Router.current !== 'walk') return;
@@ -8791,18 +9178,18 @@ try {
     var box = list.getBoundingClientRect();
     var inDeck = !!deck && deck.getBoundingClientRect().top <= ln; // the flashcards have reached the reading line: the rail, which names a step, goes
 
-    rail.setAttribute('data-show', !inDeck && box.top < ln && box.bottom > ln - 60 ? '1' : '0');
+    var show = !inDeck && box.top < ln && box.bottom > ln - 60 ? '1' : '0';
+    if (rail.getAttribute('data-show') !== show) { rail.setAttribute('data-show', show); landmark(); }
     var p = Math.max(0, Math.min(1, (ln - box.top) / Math.max(1, box.height)));
     fill.style.width = (p * 100).toFixed(1) + '%';
 
-    var cur = 0;
-    for (var i = 0; i < total; i++) if (steps[i].getBoundingClientRect().top <= ln) cur = i;
-    // the spine fills to the reading line: past steps in full, the current step to the fraction read
-    var r = steps[cur].getBoundingClientRect(), f = Math.max(0, Math.min(1, (ln - r.top) / Math.max(1, r.height)));
+    var cur = pick();
+    // the spine: past steps in full, the current step to the share of its turn that has been read
+    var r = steps[cur].getBoundingClientRect(), f = filled(cur, ln, r);
     steps[cur].style.setProperty('--wk-fill', (f * 100).toFixed(1) + '%');
     // above the first step the address is the page's own; just after a landing the page may still reflow under it, so wait
     if (!pending && Date.now() > hold) remember(inDeck ? -2 : steps[0].getBoundingClientRect().top <= ln ? cur : -1);
-    if (cur === at) return;
+    if (cur === at) { arrows(); return; }
     at = cur;
     for (var j = 0; j < total; j++) {
       steps[j].classList.toggle('is-past', j < cur);
@@ -8810,6 +9197,7 @@ try {
     }
     num.textContent = (cur + 1) + ' / ' + total;
     label.textContent = steps[cur].getAttribute('data-title') || '';
+    arrows();
   }
 
   /* #/walk/<chapter> is a step anchor: the router reads the hash as the walk view, and the step's own
@@ -8887,6 +9275,9 @@ try {
     });
   })();
 
+  /* the stage being read, for the drawing: one function decides for the rail, the wine numeral, the address and the specimen */
+  CP.Walk = { current: function () { return setup() && total && CP.Router.current === 'walk' ? steps[pick()] : null; } };
+
   CP.register('walk', {
     /* the router leaves the page where this view puts it: a step to land on, or the place the reader left */
     owns: function () { return !!pending; },
@@ -8956,7 +9347,7 @@ y+=20;g.fillStyle='#45443f';g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source:
 g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
 save(cv,fig,k);
 }
-/* parts inside a whole (15.3, 29 Oct 2026): the whole's bracket and words, the total's, the bar (an outline to the whole's low
+/* parts inside a whole (15.7, numbered 15.3 until 1 Dec 2026; 29 Oct 2026): the whole's bracket and words, the total's, the bar (an outline to the whole's low
    end, hatched to its high end) with the parts carved inside it, and each part named under it on a leader, as the page draws them */
 function pngWithin(fig){
 var pw=fig.querySelector('.fig-body .pw');if(!pw)return;
@@ -8998,11 +9389,50 @@ g.fillStyle='#45443f';g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source: '+src
 g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
 save(cv,fig,k);
 }
-/* hovering a part, or its name, lights both and dims the rest (15.3) */
+/* hovering a part, or its name, lights both and dims the rest (15.7) */
 function pwLit(pw,key){[].forEach.call(pw.querySelectorAll('[data-k]'),function(x){x.classList.toggle('lit',x.getAttribute('data-k')===key);});pw.classList.toggle('has-lit',key!=null);}
 D.addEventListener('pointerover',function(e){var pw=e.target.closest?e.target.closest('.figure .pw'):null;if(!pw)return;var t=e.target.closest('[data-k]');pwLit(pw,t&&pw.contains(t)?t.getAttribute('data-k'):null);});
 D.addEventListener('pointerout',function(e){var pw=e.target.closest?e.target.closest('.figure .pw'):null;if(pw&&!(e.relatedTarget&&pw.contains(e.relatedTarget)))pwLit(pw,null);});
+/* two series side by side (the pairs mode of columns, 1 Dec 2026): the legend, the gridlines and their labels, two columns a
+   group in the series' gray and tint (the marked one wine), the printed values over their groups, the labels under the baseline */
+function pngPairs(fig){
+var cs=[].slice.call(fig.querySelectorAll('.cols.pairs .col.pair')),labs=fig.querySelectorAll('.cols-lab span');if(!cs.length)return;
+var keys=[].map.call(fig.querySelectorAll('.cols-key span'),txt),hv=function(e){return e?parseFloat(e.style.getPropertyValue('--h'))||0:0;};
+var rows=cs.map(function(r,i){var bs=r.querySelectorAll('.pv:not(.pv-off) b'),is=r.querySelectorAll('.pb i');return{l:txt(labs[i]),ha:hv(is[0]),hb:hv(is[1]),va:txt(bs[0]),vb:txt(bs[1]),ta:!!(is[0]&&is[0].classList.contains('top')),tb:!!(is[1]&&is[1].classList.contains('top'))};});
+var grid=[].map.call(fig.querySelectorAll('.cols-grid'),function(s){return{g:parseFloat(s.style.getPropertyValue('--g'))||0,t:s.getAttribute('data-t')||''};});
+var k=txt(fig.querySelector('.fig-k')),t1=txt(fig.querySelector('.fig-title')),t2=txt(fig.querySelector('.fig-sub'));
+var src=fig.querySelector('.fs-src'),sc=src?src.cloneNode(true):null;if(sc)[].forEach.call(sc.querySelectorAll('.fs-k'),function(x){x.remove();});
+var dl=(/Data: (.+)\.$/.exec(txt(fig.querySelector('.fig-cite-box .ch-cite-text')))||[])[1];
+var srcT=dl||(sc?txt(sc).replace(/\s*\d+$/,''):''),addr=txt(fig.querySelector('.fig-cite-box a')).replace(/^https?:\/\//,'');
+var W=800,P=40,S=2,cv=el('canvas'),g=cv.getContext('2d');
+var FD='"Fraunces",Georgia,serif',FB='"Source Serif 4",Georgia,serif',FU='"Hanken Grotesk","Helvetica Neue",Arial,sans-serif',FM='"Fragment Mono",Menlo,monospace';
+var WINE='#7a1f2b',TINT='#d2d1cc',INK='#171716',INK2='#45443f',GRAY='#8c8a84',LINE='#e1e0db';
+g.font='500 24px '+FD;var L1=wrap(g,t1,W-2*P);g.font='400 16px '+FB;var L2=t2?wrap(g,t2,W-2*P):[];
+var x0=P+(grid.length?70:0),n=rows.length,cw=Math.min(120,(W-P-x0-(n-1)*18)/n),sp=(W-P-x0-n*cw)/(n+1),bw=(cw-4)/2;
+g.font='400 13.5px '+FU;var LL=rows.map(function(r){return wrap(g,r.l,cw+sp-6);});
+var chartH=26+44+190+10+Math.max.apply(null,LL.map(function(l){return l.length;}))*18;
+g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source: '+srcT:''),W-2*P).slice(0,2);
+var H=P+18+L1.length*31+(L2.length?6+L2.length*21:0)+24+chartH+20+56+(Math.max(sl.length,1)-1)*17;
+cv.width=W*S;cv.height=H*S;g.scale(S,S);g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+var y=P;g.textBaseline='alphabetic';g.fillStyle='#56554f';g.font='400 13px '+FM;g.fillText(k,P,y+12);y+=22;
+g.fillStyle=INK;g.font='500 24px '+FD;L1.forEach(function(s){y+=28;g.fillText(s,P,y);y+=3;});
+if(L2.length){y+=6;g.fillStyle=INK2;g.font='400 16px '+FB;L2.forEach(function(s){y+=19;g.fillText(s,P,y);y+=2;});}
+y+=24;
+var lx=P;g.font='400 13px '+FU;keys.forEach(function(s,i){g.fillStyle=i?TINT:GRAY;g.fillRect(lx,y+2,12,12);g.fillStyle=INK2;g.fillText(s,lx+18,y+13);lx+=18+g.measureText(s).width+24;});
+var yb=y+26+44+190;
+grid.forEach(function(q){var gy=Math.round(yb-q.g*190);g.fillStyle=LINE;g.fillRect(x0,gy,W-P-x0,1);g.fillStyle='#56554f';g.font='400 12px '+FU;g.textAlign='right';g.fillText(q.t,x0-8,gy+4);g.textAlign='left';});
+rows.forEach(function(r,i){var x=x0+sp*(i+1)+cw*i,cx=x+cw/2,h1=Math.max(1,r.ha*190),h2=Math.max(1,r.hb*190);
+g.fillStyle=r.ta?WINE:GRAY;g.fillRect(x,yb-h1,bw,h1);g.fillStyle=r.tb?WINE:TINT;g.fillRect(x+bw+4,yb-h2,bw,h2);
+if(r.va||r.vb){var vt=yb-Math.max(h1,h2)-27;[[r.va,r.ta,GRAY],[r.vb,r.tb,TINT]].forEach(function(v,j){if(!v[0])return;g.font=v[1]?'700 14px '+FU:'400 13px '+FU;var w=g.measureText(v[0]).width,tx=cx-w/2+7;g.fillStyle=v[1]?WINE:v[2];g.fillRect(tx-14,vt+j*17-9,9,9);g.fillStyle=v[1]?WINE:INK2;g.fillText(v[0],tx,vt+j*17);});}
+g.textAlign='center';g.fillStyle=(r.ta||r.tb)?INK:INK2;g.font=((r.ta||r.tb)?'600 ':'400 ')+'13.5px '+FU;LL[i].forEach(function(s,j){g.fillText(s,cx,yb+20+j*18);});g.textAlign='left';});
+g.fillStyle=INK;g.fillRect(x0,yb,W-P-x0,1);y+=chartH;
+y+=14;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,1);y+=22;
+g.fillStyle='#45443f';g.font='400 12.5px '+FU;sl.forEach(function(s,j){g.fillText(s,P,y+j*17);});y+=(Math.max(sl.length,1)-1)*17;
+g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
+save(cv,fig,k);
+}
 function png(fig){
+if(fig.querySelector('.fig-body .cols.pairs'))return pngPairs(fig);
 if(fig.querySelector('.fig-body .tl'))return pngTl(fig);
 if(fig.querySelector('.fig-body .pw'))return pngWithin(fig);
 var hb=[].slice.call(fig.querySelectorAll('.hbars .hb')),cl=[].slice.call(fig.querySelectorAll('.cols-plot .col')),cg=[].slice.call(fig.querySelectorAll('.cg-row:not(.cg-axis)'));
@@ -9066,13 +9496,14 @@ function add(acts){
 if(acts.getAttribute('data-ready'))return;acts.setAttribute('data-ready','1');
 var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore'].indexOf(kind)<0)return;
 var tl=kind==='timeline'; /* a timeline takes a PNG but no Table: it is already its rows, each date beside its event (28 Oct 2026) */
-var tb=tl?null:el('button','fs-tab','Table');if(tb){tb.type='button';tb.setAttribute('aria-pressed','false');
+var tb=tl?null:(acts.querySelector('.fs-tab')||el('button','fs-tab')); /* in the page from the first paint, unseen (figure(), 1 Dec 2026): it takes its word and shows as it is wired */
+if(tb){tb.type='button';tb.textContent='Table';tb.removeAttribute('data-wait');tb.setAttribute('aria-pressed','false');
 tb.addEventListener('click',function(){var on=!fig.classList.contains('is-table'),t=fig.querySelector('table.fig-table');fig.classList.toggle('is-table',on);if(t)t.classList.toggle('sr-only',!on);tb.setAttribute('aria-pressed',on?'true':'false');});}
-var cite=acts.querySelector('.ch-cite-btn');if(tb)acts.insertBefore(tb,cite?cite.nextSibling:acts.firstChild);
+var cite=acts.querySelector('.ch-cite-btn');if(tb&&!tb.parentNode)acts.insertBefore(tb,cite?cite.nextSibling:acts.firstChild);
 if(kind==='explore')return; /* an explorable (21 Nov 2026) takes Cite and Table: its drawing is the step the reader chose, and a PNG of one step would leave the others out */
-var pb=el('button','fs-png','PNG');pb.type='button';pb.setAttribute('aria-label','Save the figure as a PNG picture');
+var pb=acts.querySelector('.fs-png')||el('button','fs-png');pb.type='button';pb.textContent='PNG';pb.removeAttribute('data-wait');pb.setAttribute('aria-label','Save the figure as a PNG picture');
 pb.addEventListener('click',function(){var go=function(){png(fig);};if(D.fonts&&D.fonts.ready)D.fonts.ready.then(go);else go();});
-acts.appendChild(pb);
+if(!pb.parentNode)acts.appendChild(pb);
 }
 [].forEach.call(D.querySelectorAll('.figure .fs-acts'),add);
 })();

@@ -7358,5 +7358,459 @@
     "publisher": "Vertiv",
     "type": "pdf",
     "accessed": "2026-11-28"
+  },
+  "https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion": {
+    "title": "The Rayleigh criterion for resolution",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.asml.com/en/products/duv-lithography-systems/twinscan-xt-400l": {
+    "title": "TWINSCAN XT:400L",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.asml.com/en/products/duv-lithography-systems/twinscan-xt-1060k": {
+    "title": "TWINSCAN XT:1060K",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/duv-lithography.html": {
+    "title": "DUV lithography for chip manufacturing",
+    "publisher": "Carl Zeiss",
+    "type": "page",
+    "accessed": "2026-11-30"
+  },
+  "https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf": {
+    "title": "Prospectus for the global offering of Class A common stock (EU prospectus)",
+    "publisher": "Anthropic",
+    "date": "2026-11-11",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://www.anthropic.com/document/prospectus-financial-statements": {
+    "title": "Consolidated financial statements, prospectus",
+    "publisher": "Anthropic",
+    "date": "2026-11-10",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf": {
+    "title": "NVIDIA Q2 fiscal 2027 earnings call, corrected transcript",
+    "publisher": "Nvidia",
+    "date": "2026-08-26",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/data-insights/ai-datacenter-cost-breakdown": {
+    "title": "Servers account for 60% of the total cost of ownership of a one-gigawatt AI data center",
+    "publisher": "Epoch AI",
+    "date": "2026-05-14",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf": {
+    "title": "CFO commentary on third quarter fiscal 2027 results",
+    "publisher": "Nvidia",
+    "date": "2026-11-17",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://gpu-index.semianalysis.com/": {
+    "title": "H100 daily and contract pricing index",
+    "publisher": "SemiAnalysis",
+    "type": "dataset",
+    "accessed": "2026-12-01"
+  },
+  "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/f83780000ddc0c3b48e57a87eab6814c4ab35058/3Q26%20ManagementReport.pdf": {
+    "title": "3Q26 management report",
+    "publisher": "TSMC",
+    "date": "2026-10-15",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results": {
+    "title": "AMD reports third quarter 2026 financial results",
+    "publisher": "AMD",
+    "date": "2026-11-03",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://investor.marvell.com/news-events/press-releases/detail/1031/mar": {
+    "title": "Marvell second quarter fiscal 2027 financial results",
+    "publisher": "Marvell",
+    "date": "2026-08-27",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results": {
+    "title": "Dell Technologies delivers third quarter fiscal 2027 financial results",
+    "publisher": "Dell Technologies",
+    "date": "2026-11-24",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://s204.q4cdn.com/707617056/files/content_files/FQ127-Prepared-Remarks.pdf": {
+    "title": "First quarter fiscal 2027 earnings call, prepared remarks",
+    "publisher": "Supermicro",
+    "date": "2026-11-03",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://www.wiwynn.com/news/wiwynn-reports-third-quarter-2026-financial-results": {
+    "title": "Wiwynn reports third quarter 2026 financial results",
+    "publisher": "Wiwynn",
+    "date": "2026-11-09",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://www.honhai.com/en-us/press-center/press-releases/latest-news/2154": {
+    "title": "Hon Hai third quarter 2026 results",
+    "publisher": "Hon Hai Technology Group (Foxconn)",
+    "date": "2026-11-12",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://www.microsoft.com/investor/reports/ar26/index.html": {
+    "title": "Microsoft 2026 annual report",
+    "publisher": "Microsoft",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s23.q4cdn.com/440135859/files/doc_financials/2026/q2/Q2FY2026_10Q.pdf": {
+    "title": "Oracle Form 10-Q, quarter ended November 30, 2025",
+    "publisher": "Oracle",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf": {
+    "title": "Alphabet Form 10-Q, quarter ended September 30, 2026",
+    "publisher": "Alphabet",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326801/b919eb05-86d9-4412-a8ff-308be1afb070.pdf": {
+    "title": "Meta Platforms Form 10-K, year ended December 31, 2025",
+    "publisher": "Meta",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf": {
+    "title": "Amazon 2025 annual report",
+    "publisher": "Amazon",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf": {
+    "title": "CoreWeave Form 10-Q, quarter ended September 30, 2026",
+    "publisher": "CoreWeave",
+    "date": "2026-11-10",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf": {
+    "title": "Alphabet Q3 2026 earnings call transcript",
+    "publisher": "Alphabet",
+    "date": "2026-10-28",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/openai-submits-confidential-s-1": {
+    "title": "Confidential submission of draft S-1 to the SEC",
+    "publisher": "OpenAI",
+    "date": "2026-06-08",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth": {
+    "title": "Anthropic’s compute spending is increasing by 4x per year, outpacing OpenAI’s 3x",
+    "publisher": "Epoch AI",
+    "date": "2026-11-18",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/": {
+    "title": "A business that scales with the value of intelligence",
+    "publisher": "OpenAI",
+    "date": "2026-01-18",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/accelerating-the-next-phase-ai/": {
+    "title": "OpenAI raises $122 billion to accelerate the next phase of AI",
+    "publisher": "OpenAI",
+    "date": "2026-03-31",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/": {
+    "title": "A milestone in expanding access to AI",
+    "publisher": "OpenAI",
+    "date": "2026-08-31",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/next-phase-of-microsoft-partnership/": {
+    "title": "The next phase of the Microsoft OpenAI partnership",
+    "publisher": "OpenAI",
+    "date": "2026-04-27",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf": {
+    "title": "SpaceX reports third quarter 2026 results",
+    "publisher": "SpaceX",
+    "date": "2026-10-20",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://s21.q4cdn.com/184289198/files/doc_financials/2026/q2/SpaceX-Reports-Second-Quarter-2026-Results.pdf": {
+    "title": "SpaceX reports second quarter 2026 results",
+    "publisher": "SpaceX",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf": {
+    "title": "Knowledge Atlas Technology (Zhipu) prospectus",
+    "publisher": "Hong Kong Exchanges and Clearing",
+    "date": "2025-12-30",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf": {
+    "title": "MiniMax Group prospectus",
+    "publisher": "Hong Kong Exchanges and Clearing",
+    "date": "2025-12-31",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101539.pdf": {
+    "title": "Knowledge Atlas Technology (Zhipu) interim results announcement, six months ended June 30, 2026",
+    "publisher": "Hong Kong Exchanges and Clearing",
+    "date": "2026-08-31",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600680.pdf": {
+    "title": "MiniMax interim results announcement, six months ended June 30, 2026",
+    "publisher": "Hong Kong Exchanges and Clearing",
+    "date": "2026-08-26",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://data.alibabagroup.com/ecms-files/1532295521/e676aff4-e76d-489b-960a-47b9cf36485d/Alibaba%20Group%20Announces%20September%20Quarter%202026%20Results%20and%20Interim%20Results%20for%20the%20Six%20Months%20Ended%20September%2030,%202026.pdf": {
+    "title": "Alibaba Group announces September quarter 2026 results",
+    "publisher": "Alibaba Group",
+    "date": "2026-11-19",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/gradient-updates/r-and-d-vs-training-compute": {
+    "title": "Final training runs are a small share of AI labs’ R&D compute (Gradient Updates)",
+    "publisher": "Epoch AI",
+    "date": "2026-03-23",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/publications/the-plunging-price-of-thought": {
+    "title": "The plunging price of thought",
+    "publisher": "Epoch AI",
+    "date": "2026-09-22",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://aistudio.google.com/docs/pricing": {
+    "title": "Gemini Developer API pricing",
+    "publisher": "Google",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://platform.claude.com/docs/en/about-claude/pricing": {
+    "title": "Pricing, Claude API documentation",
+    "publisher": "Anthropic",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2": {
+    "title": "Microsoft Fiscal Year 2026 Second Quarter Earnings Conference Call",
+    "publisher": "Microsoft",
+    "date": "2026-01-28",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4": {
+    "title": "Microsoft Fiscal Year 2026 Fourth Quarter Earnings Conference Call",
+    "publisher": "Microsoft",
+    "date": "2026-07-29",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://s23.q4cdn.com/440135859/files/doc_downloads/2026/10/Oracle-Investor-Day-Meeting/vFinal/2026-Investor-Day-CFO-presentation.pdf": {
+    "title": "2026 Investor Day, CFO presentation",
+    "publisher": "Oracle",
+    "date": "2026-10-28",
+    "type": "pdf",
+    "accessed": "2026-12-01"
+  },
+  "https://assets.nebius.com/assets/51f8e479-732f-4e56-bade-a6bde21024ab/SHL%20%282%29.pdf": {
+    "title": "Nebius third quarter 2026 shareholder letter",
+    "publisher": "Nebius",
+    "date": "2026-11-12",
+    "type": "pdf",
+    "accessed": "2026-12-01"
+  },
+  "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Supplemental-Financial-Information-NVDA-2027-Q3.pdf": {
+    "title": "Supplemental financial information, third quarter fiscal 2027",
+    "publisher": "Nvidia",
+    "date": "2026-11-17",
+    "type": "filing",
+    "accessed": "2026-12-01"
+  },
+  "https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf": {
+    "title": "NVIDIA Q3 fiscal 2027 earnings call transcript",
+    "publisher": "Nvidia",
+    "date": "2026-11-17",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/data-insights/chip-performance-per-dollar": {
+    "title": "The performance per dollar of AI chips purchased each quarter has grown by an average of 49% per year",
+    "publisher": "Epoch AI",
+    "date": "2026-08-13",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial": {
+    "title": "Broadcom Inc. announces third quarter fiscal year 2026 financial results",
+    "publisher": "Broadcom",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q2/earnings-result/AMZN-Q2-2026-Earnings-Release.pdf": {
+    "title": "Amazon.com announces second quarter results",
+    "publisher": "Amazon",
+    "date": "2026-07-30",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories": {
+    "title": "Rethinking AI TCO: why cost per token is the only metric that matters",
+    "publisher": "Nvidia",
+    "date": "2026-04-15",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://news.skhynix.com/en/q3-2026-business-results/": {
+    "title": "SK hynix third quarter 2026 business results",
+    "publisher": "SK hynix",
+    "date": "2026-10-28",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results": {
+    "title": "Samsung Electronics announces third quarter 2026 results",
+    "publisher": "Samsung Electronics",
+    "date": "2026-10-29",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://www.anthropic.com/news/ipo-close": {
+    "title": "Anthropic announces closing of initial public offering and concurrent private placement",
+    "publisher": "Anthropic",
+    "date": "2026-11-20",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus": {
+    "title": "AMD and OpenAI announce strategic partnership to deploy 6 gigawatts of AMD GPUs",
+    "publisher": "AMD",
+    "date": "2025-10-06",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf": {
+    "title": "Global Financial Stability Report, October 2026, chapter 1",
+    "publisher": "International Monetary Fund",
+    "date": "2026-10-13",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf": {
+    "title": "Financial Stability Report, November 2026",
+    "publisher": "Federal Reserve Board",
+    "date": "2026-11-13",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://www.federalreserve.gov/newsevents/speech/files/cook20260527a.pdf": {
+    "title": "Speech by Governor Lisa D. Cook",
+    "publisher": "Federal Reserve Board",
+    "date": "2026-05-27",
+    "type": "pdf",
+    "accessed": "2026-12-01"
+  },
+  "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html": {
+    "title": "Financial Stability Review, November 2026",
+    "publisher": "European Central Bank",
+    "date": "2026-11-18",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf": {
+    "title": "Financial Stability Report, November 2026",
+    "publisher": "Bank of England",
+    "date": "2026-11-26",
+    "type": "report",
+    "accessed": "2026-12-01"
+  },
+  "https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q1/earnings-result/AMZN-Q1-2026-Earnings-Release.pdf": {
+    "title": "Amazon.com announces first quarter results",
+    "publisher": "Amazon",
+    "date": "2026-04-29",
+    "type": "release",
+    "accessed": "2026-12-01"
+  },
+  "https://openai.com/index/scaling-ai-for-everyone/": {
+    "title": "Scaling AI for everyone",
+    "publisher": "OpenAI",
+    "date": "2026-02-27",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://developers.openai.com/api/docs/pricing": {
+    "title": "Pricing, OpenAI API documentation",
+    "publisher": "OpenAI",
+    "type": "page",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number": {
+    "title": "An update on AI's most important number",
+    "publisher": "Epoch AI",
+    "date": "2026-08-27",
+    "type": "article",
+    "accessed": "2026-12-01"
+  },
+  "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-01/51d09df96cd89ac19d65af39032b038dc2896a24/TSMC%204Q25%20Transcript.pdf": {
+    "title": "TSMC fourth quarter 2025 earnings conference call, edited transcript",
+    "publisher": "TSMC",
+    "date": "2026-01-15",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q3": {
+    "title": "Microsoft Fiscal Year 2026 Third Quarter Earnings Conference Call",
+    "publisher": "Microsoft",
+    "date": "2026-04-29",
+    "type": "transcript",
+    "accessed": "2026-12-01"
+  },
+  "https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-july-2026.pdf": {
+    "title": "Financial Stability Report, July 2026",
+    "publisher": "Bank of England",
+    "date": "2026-07",
+    "type": "report",
+    "accessed": "2026-12-01"
   }
 }
