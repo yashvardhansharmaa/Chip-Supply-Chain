@@ -24,6 +24,7 @@
     if (!panel.querySelector('pre')) return; // the citation is not written yet: the footer is wired once it is
     foot._ft = true;
     if (!btn.textContent.trim()) btn.textContent = 'How to cite';
+    btn.removeAttribute('data-wait'); // (in the page from the first paint, unseen, with its room kept: build/build.js footer)
     if (!panel.id) panel.id = 'ft-cite-' + (++n);
     btn.setAttribute('aria-controls', panel.id);
     btn.hidden = false;

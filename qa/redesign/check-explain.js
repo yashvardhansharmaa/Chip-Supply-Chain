@@ -32,11 +32,11 @@ const SIZES = (sel) => `(function(){var f=document.querySelector('${sel}'),min=9
   f.querySelectorAll('*').forEach(function(e){if(e.closest('.anim-transcript')||e.closest('.anim-state'))return;var own=[].some.call(e.childNodes,function(x){return x.nodeType===3&&x.nodeValue.trim();});if(!own)return;var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||!e.getClientRects().length)return;var s=parseFloat(cs.fontSize);if(s<min){min=s;at=(e.className||e.tagName)+': '+e.textContent.trim().slice(0,30);}});
   return {min:min,at:at,wide:document.documentElement.scrollWidth-document.documentElement.clientWidth};})()`;
 // an explorable before its module draws it against the drawn one: the stage's room, read again from the page's own HTML, is set
-// in an empty stage in the drawn stage's place, and the Table the figure actions add at boot is taken away for the reading
-const ROOM = (sel) => `fetch(location.pathname).then(function(r){return r.text()}).then(function(h){var id='${sel}'.slice(1),room=new DOMParser().parseFromString(h,'text/html').getElementById(id).querySelector('.xp-stage').innerHTML;
+// in an empty stage in the drawn stage's place. (Table stands in the source line from the first paint, unseen, since 1 Dec 2026,
+// build/build.js figure(), so the line is as the drawn page has it.)
+const ROOM = (sel) => `fetch(location.pathname).then(function(r){return r.text()}).then(function(h){var id='${sel}'.slice(1),src=new DOMParser().parseFromString(h,'text/html').getElementById(id),room=src.querySelector('.xp-stage').innerHTML;
   var f=document.getElementById(id),s=f.querySelector('.xp-stage'),booted=f.getBoundingClientRect().height,c=s.cloneNode(false);c.innerHTML=room;s.parentNode.insertBefore(c,s);s.style.display='none';
-  var a=f.querySelector('.fs-acts'),tb=a.querySelector('.fs-tab');a.removeAttribute('data-ready');tb.remove();var first=f.getBoundingClientRect().height;
-  a.insertBefore(tb,a.querySelector('.ch-cite-btn').nextSibling);a.setAttribute('data-ready','1');c.remove();s.style.display='';return {booted:booted,first:first,room:room.length};})`;
+  var first=f.getBoundingClientRect().height;c.remove();s.style.display='';return {booted:booted,first:first,room:room.length,table:!!src.querySelector('.fs-acts .fs-tab[data-wait]')};})`;
 // the colour at a point of a lane's canvas, in units of the drawing (x from -10 to 10, y down from the lane's top)
 const PIX = (lane, x, y) => `(function(){var c=document.querySelector('${SAQP} .sq-draw[data-lane="${lane}"] canvas'),g=c.getContext('2d'),w=c.width,K=w/20;var d=g.getImageData(Math.round((${x}+10)*K),Math.round(${y}*K),1,1).data;return [d[0],d[1],d[2],d[3]];})()`;
 // a figure's front matter, as content/*.md gives it
@@ -183,7 +183,7 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
         await t.s('Emulation.setDeviceMetricsOverride', { width: vw, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
         await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
         const hh = await t.ev(ROOM(PL));
-        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room as the page carries it, no Table yet) is as tall as the drawn one`, hh.room > 100 && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
+        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room and the unseen Table, as the page carries them) is as tall as the drawn one`, hh.room > 100 && hh.table && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
       }
       await t.s('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
       await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
@@ -275,7 +275,7 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
         await t.s('Emulation.setDeviceMetricsOverride', { width: vw, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
         await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');
         const hh = await t.ev(ROOM(XR));
-        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room as the page carries it, no Table yet) is as tall as the drawn one`, hh.room > 100 && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
+        check(`${W}: at ${vw} px the figure before the module draws it (the stage's room and the unseen Table, as the page carries them) is as tall as the drawn one`, hh.room > 100 && hh.table && Math.abs(hh.booted - hh.first) < 0.05, JSON.stringify(hh));
       }
       await t.s('Emulation.setDeviceMetricsOverride', { width, height: width === 390 ? 844 : 900, deviceScaleFactor: width === 390 ? 2 : 1, mobile: width === 390 });
       await t.ev('new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(r,80)})})})');

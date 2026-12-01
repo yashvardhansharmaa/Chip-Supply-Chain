@@ -23,7 +23,7 @@
       var W = Math.round(host.clientWidth); if (!W) return false;
       var wide = W >= 520, p = wide ? 8 : 7, rw = wide ? 96 : 74, nr = wide ? 3 : 2, u = wide ? 2 : 1.6;
       var L = 30, R = 34, gap = (W - L - R - nr * rw) / (nr - 1);
-      var yNet = 70, yR = 108, rh = 27 * p + 8, H = yR + rh + 30;
+      var yNet = 70, yR = 108, rh = 27 * p + 8, H = yR + rh + 30; // (362 wide, 335 narrow: src/modules/figsteps.css keeps this room before the drawing is made)
       var X = function (k) { return L + k * (rw + gap); };
       var tY = function (i) { return yR + 4 + i * p; };
       var th = p - 1.6, gw = (rw - 8 - 15) / 4;

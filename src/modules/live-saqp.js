@@ -118,6 +118,9 @@
       '<div class="lv-draw sq-draw sq-draw-euv" data-lane="euv"><canvas aria-hidden="true"></canvas><span class="lv-lab sq-dim sq-reflect" data-l="reflect">Light reflected off a mirror mask</span></div>' +
       '<ol class="sq-tiles" aria-hidden="true">' + EUV.map(function (d, i) { return tileHtml(d, 1, i); }).join('') + '</ol>' +
       '<p class="sq-legend" aria-hidden="true"><span>' + legendTile('x', KIND.x) + 'Exposure</span><span>' + legendTile('d', KIND.d1) + 'Deposition</span><span>' + legendTile('e', KIND.e) + 'Etch</span></p>';
+    // (the stage's room, which build/explore.js SIZE.saqp wrote for the first paint, goes as the drawing comes: the two are as
+    // tall, so nothing under the figure moves. Whatever changes the markup above must change SIZE.saqp there)
+    Array.prototype.forEach.call(fig.querySelectorAll('.xp-size'), function (e) { e.parentNode.removeChild(e); });
     stage.insertBefore(screen, stage.firstChild);
     screen.querySelectorAll('.sq-draw').forEach(function (d) { var cv = d.querySelector('canvas'); lanes[d.getAttribute('data-lane')] = { cv: cv, ctx: cv.getContext('2d'), w: 0, K: 1 }; });
     screen.querySelectorAll('.lv-lab').forEach(function (el) { labs[el.getAttribute('data-l')] = el; });

@@ -921,6 +921,9 @@
       // (src/modules/chapter.css .ch-spec-draw); on a phone it stays in the strip and follows the chapter, as before
       var inSlot = Router.current === 'stack' && slotWide(); // from 640 px up (22 Nov 2026: a tablet held upright had only the strip)
       if (inSlot) this.hostSpec(); else if (Stage.hostEl) Stage.host(null);
+      // (the page's head marks the strip hosted from the first paint on a chapter's page from 640 px, src/template.html; under
+      // 640 px, where no plate stands in the page, a mark the app did not make goes: a phone turned upright after loading)
+      else if (Band.el && Band.el.hasAttribute('data-hosted')) Band.el.removeAttribute('data-hosted');
       var id = none ? null : best.id || best.getAttribute('data-specimen');
       // the home hero keeps one id while the reader picks its specimen (src/modules/walk.js), so the specimen it names counts too
       var key = id + '|' + (best.getAttribute('data-specimen') || '');
@@ -3792,10 +3795,11 @@
         // the answer side's line over the two marks: when each brings this card back (the marks are described by it)
         hints: function (fc) {
           FC.parts(fc).cards.forEach(function (c, j) {
-            var foot = $('.fc-back .fc-row--foot', c); if (!foot || $('.fc-when', c)) return;
-            var w = document.createElement('p'); w.className = 'fc-when'; w.id = fc.id + '-when-' + (j + 1);
+            // (the line stands in the built card, unseen, so the card is as tall before this as after: build/build.js deckHTML)
+            var foot = $('.fc-back .fc-row--foot', c), w = $('.fc-when', c); if (!foot || (w && !w.hasAttribute('data-wait'))) return;
+            if (!w) { w = document.createElement('p'); w.className = 'fc-when'; foot.parentNode.insertBefore(w, foot); }
+            w.removeAttribute('data-wait'); w.id = fc.id + '-when-' + (j + 1);
             w.textContent = 'Knew it: back in ' + FC_DAYS[FC.next(fc, j, true).step - 1] + ' days. Didn’t know: back tomorrow.';
-            foot.parentNode.insertBefore(w, foot);
             $$('.fc-mark', foot).forEach(function (b) { b.setAttribute('aria-describedby', w.id); });
           });
         },
@@ -3806,6 +3810,7 @@
           var s = FC.read(fc), p = FC.parts(fc), at = -1;
           fc._q = null; fc._due = false;
           if (FC.spaced(fc)) { fc._plan = FC.plan(fc, s); fc._was = { due: fc._plan.due.slice(), step: fc._plan.step.slice() }; FC.hints(fc); }
+          else $$('.fc-when[data-wait]', fc).forEach(function (w) { w.parentNode.removeChild(w); }); // (no storage to space the deck with: the line and its place go, as before)
           if (!s) return;
           p.cards.forEach(function (c, j) { var k = s.marks[j]; if (k === '1' || k === '0') c.setAttribute('data-known', k); else if (at < 0) at = j; });
           var today = localISO(), d = fc._plan ? fc._plan.due : [];
@@ -3930,7 +3935,9 @@
       // heading permalinks: the "#" that appears on hover copies the section's full address and sets the hash. A chapter's
       // sections are h2 and its subsections h3 since 29 Oct 2026 (build/build.js markdown(); h3 and h4 before)
       var canon = $('link[rel="canonical"]'), base = canon && canon.href ? canon.href.replace(/#.*$/, '') : location.href.replace(/#.*$/, '');
-      $$('.chapter .prose h2[id], .chapter .prose h3[id]').forEach(function (h) { var a = document.createElement('a'); a.className = 'permalink'; a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy a link to this section'); a.title = 'Copy link'; a.textContent = '#'; h.appendChild(a); });
+      // (each is in the built page from the first paint, its "#" printed by the style sheet, so no heading takes another line as
+      // this runs: build/build.js markdown(), PRE. Here it takes its "#" as text; a heading without one gets it made)
+      $$('.chapter .prose h2[id], .chapter .prose h3[id]').forEach(function (h) { var a = $('.permalink', h); if (!a) { a = document.createElement('a'); a.className = 'permalink'; h.appendChild(a); } a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy a link to this section'); a.title = 'Copy link'; a.textContent = '#'; });
       document.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('.permalink') : null;
         if (!a) return;
@@ -4005,7 +4012,7 @@
       // footer of the earlier shape takes the folded block
       $$('.site-footer').forEach(function (foot) {
         var name = chTitle ? 'How to cite this chapter' : 'How to cite', btn = $('.ft-cite-btn', foot), box = $('.ft-cite', foot), two = '<pre>' + esc(plain) + '</pre><pre>' + esc(bib) + '</pre>';
-        if (btn && box) { box.innerHTML = two; btn.textContent = name; btn.hidden = false; return; }
+        if (btn && box) { box.innerHTML = two; btn.textContent = name; btn.hidden = false; btn.removeAttribute('data-wait'); return; } // (unseen, with its room kept, until here: build/build.js footer, WAIT)
         foot.insertAdjacentHTML('beforeend', '<details class="cite"><summary>' + name + '</summary>' + two + '</details>');
       });
     }

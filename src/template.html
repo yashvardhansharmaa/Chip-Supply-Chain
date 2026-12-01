@@ -126,6 +126,9 @@ html:not(.booted)[data-page="home"][data-route="walk"] #wk-hero > :not(.wk-title
    pushed the tabs left by its width half a second in). It does nothing before boot, so it stays out of sight until then, and
    without scripts for good */
 html:not(.booted) .tabs .search-btn { visibility: hidden; }
+/* The strip's tag names the specimen once the app has drawn one. Until then its place holds, unseen (1 Dec 2026: it read
+   "Specimen 00" for half a second) */
+html:not(.booted) .stage .stage-tag { visibility: hidden; }
 </style>
 <style>
 /* The Chain shows one chapter at a time. html[data-chain] names what it shows: "contents" (the head of The Chain and the
@@ -169,8 +172,15 @@ html:not(.booted) .tabs .search-btn { visibility: hidden; }
     <figcaption id="stage-caption"></figcaption>
     <span class="stage-read" aria-hidden="true"></span>
   </figure>
-  <script>/* before boot the strip matches the routed view: a view with no specimen starts without one (Router.route keeps it so) */
-  (function(f){var r=document.documentElement.getAttribute('data-route');if(f&&r&&!/^(walk|stack)$/.test(r))f.setAttribute('data-hidden','1');})(document.currentScript&&document.currentScript.previousElementSibling);</script>
+  <script>/* before boot the strip matches the routed view: a view with no specimen starts without one (Router.route keeps it so).
+  It also stands as the app will set it (1 Dec 2026: on a phone it was 135 px tall at first paint and 64 px booted): closed,
+  as Strip.init leaves it, and on a chapter's page from 640 px, where the plate stands in the page, keeping Contents alone, as
+  Stage.host leaves it (src/app.js). The page keeps the strip's own height at its foot (--strip-h), as the app's observer sets it */
+  (function(f){var h=document.documentElement,r=h.getAttribute('data-route');if(!f)return;if(r&&!/^(walk|stack)$/.test(r))f.setAttribute('data-hidden','1');
+  f.setAttribute('data-collapsed','1');
+  try{if(r==='stack'&&h.getAttribute('data-page')==='chapter'&&matchMedia('(min-width: 640px)').matches)f.setAttribute('data-hosted','1');
+  if(!matchMedia('(min-width: 900px)').matches){var b=Math.round(f.getBoundingClientRect().height);if(b>0)h.style.setProperty('--strip-h',b+'px');}}catch(e){}
+  })(document.currentScript&&document.currentScript.previousElementSibling);</script>
 
   <main id="main" tabindex="-1">
     <!--home-->
