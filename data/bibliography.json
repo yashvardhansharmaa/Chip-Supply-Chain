@@ -7812,5 +7812,19 @@
     "date": "2026-07",
     "type": "report",
     "accessed": "2026-12-01"
+  },
+  "https://www.aboutamazon.com/news/company-news/aws-growth-ai-demand-q3-2026-earnings": {
+    "title": "Q3 Earnings: Andy Jassy on why AWS growth keeps accelerating",
+    "publisher": "Amazon News",
+    "date": "2026-10-30",
+    "type": "press release",
+    "accessed": "2026-12-01"
+  },
+  "https://epoch.ai/data/ai-chip-sales-documentation/changelog": {
+    "title": "AI chip sales documentation: Changelog",
+    "publisher": "Epoch AI",
+    "date": "2026-09-30",
+    "type": "page",
+    "accessed": "2026-12-01"
   }
 }
