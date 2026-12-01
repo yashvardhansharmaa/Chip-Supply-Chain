@@ -298,6 +298,18 @@
   .chapter .col.top > b { font-family: var(--font-ui); font-size: 7.8pt; font-weight: 700; color: var(--accent-ink); }
   .chapter .col.top > i { background: var(--accent-fill); }
   .chapter .col.range > i { background: linear-gradient(0deg, var(--fill) 0 var(--lo), transparent var(--lo)), repeating-linear-gradient(135deg, var(--edge) 0 0.6pt, transparent 0.6pt 1.5mm); }
+  /* two series side by side (the pairs mode, 1 Dec 2026): as on screen, at print sizes; every labelled group's values print */
+  .chapter .cols.pairs { --cw: 18mm; --cg: 2.5mm; }
+  .chapter .cols.pairs.has-axis { --ag: 15mm; }
+  .chapter .cols-key { margin-bottom: 1.5mm; font-size: 7.4pt; column-gap: 4mm; }
+  .chapter .cols-key em, .chapter .pv em { width: 2.2mm; height: 2.2mm; border-radius: 0; }
+  .chapter .cols-grid { border-top-width: 0.4pt; }
+  .chapter .cols-grid::before { right: calc(100% + 1.5mm); font-size: 6.6pt; }
+  .chapter .pv { margin-bottom: 1mm; }
+  .chapter .pv b { gap: 1mm; font-family: var(--font-code); font-size: 6.8pt; }
+  .chapter .pv b.top { font-family: var(--font-ui); font-size: 7.4pt; }
+  .chapter .pb { gap: 0.6mm; }
+  .chapter .pb i { border-radius: 0; }
   .chapter .col.rest > i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 0.5pt, transparent 0.5pt 1.4mm); box-shadow: inset 0 0 0 0.5pt var(--rule-ink); }
   .chapter .col-ref { left: -1mm; right: -1mm; height: 0.9pt; margin-bottom: -0.45pt; }
   .chapter .col-ref span { left: calc(100% + 1.2mm); font-size: 6.8pt; }

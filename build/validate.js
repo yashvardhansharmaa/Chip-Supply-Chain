@@ -202,7 +202,20 @@ function checkChapters(root, problems) {
       // a figure's mark and range name its rows; a change figure takes its rows in pairs (figure() in build/build.js)
       const labels = new Set(rows.map((d) => String(d[0])));
       if (fig.range) ['low', 'high', 'ref'].forEach((k) => { if (fig.range[k] != null && !labels.has(String(fig.range[k]))) problems.push(`${rel}: ${name}'s range ${k} "${fig.range[k]}" names no row`); });
-      if (fig.mark != null && fig.type !== 'change' && !labels.has(String(fig.mark)) && !(fig.range && fig.range.label === fig.mark)) problems.push(`${rel}: ${name}'s mark "${fig.mark}" names no row`);
+      // two series side by side (the pairs mode of columns, 1 Dec 2026, isPairs in build/build.js): "series" names two, each row
+      // gives a number for each, the mark is [row, series], "labels" names rows and "axis" lists positive values
+      const pairs = fig.type === 'columns' && fig.series != null;
+      if (pairs) {
+        const S = Array.isArray(fig.series) ? fig.series.map(String) : [];
+        if (!(S.length === 2 && S.every((s) => s.trim()))) problems.push(`${rel}: ${name}'s "series" must name two series`);
+        rows.forEach((d) => { if (!(typeof d[1] === 'number' && typeof d[2] === 'number')) problems.push(`${rel}: ${name} row "${d[0]}" needs a number for each series, ["label", number, number]`); });
+        if (fig.mark != null && !(Array.isArray(fig.mark) && fig.mark.length === 2 && labels.has(String(fig.mark[0])) && S.includes(String(fig.mark[1])))) problems.push(`${rel}: ${name}'s mark must be [row label, series name], naming a row and a series it has`);
+        if (fig.labels != null && !Array.isArray(fig.labels)) problems.push(`${rel}: ${name}'s "labels" must be a list of row labels`);
+        (Array.isArray(fig.labels) ? fig.labels : []).forEach((l) => { if (!labels.has(String(l))) problems.push(`${rel}: ${name}'s labels name "${l}", which is not a row`); });
+        if (fig.axis != null && !(Array.isArray(fig.axis) && fig.axis.every((t) => typeof t === 'number' && t > 0))) problems.push(`${rel}: ${name}'s "axis" must be a list of positive numbers`);
+        Object.keys(fig.shown || {}).forEach((k) => { const m = String(k).match(/^(.*)\|([12])$/); if (!m || !labels.has(m[1])) problems.push(`${rel}: ${name}'s "shown" key "${k}" must be "<row label>|1" or "<row label>|2" for a row it has`); });
+      }
+      if (!pairs && fig.mark != null && fig.type !== 'change' && !labels.has(String(fig.mark)) && !(fig.range && fig.range.label === fig.mark)) problems.push(`${rel}: ${name}'s mark "${fig.mark}" names no row`);
       if (fig.type === 'within') { // its first "parts" rows are the parts; "total" names the row that totals them and "whole" a range row
         const np = +fig.parts, whole = rows.find((d) => String(d[0]) === String(fig.whole));
         if (!(np >= 1 && np < rows.length)) problems.push(`${rel}: ${name} is a within figure; "parts" must count its first rows, the parts`);
@@ -211,7 +224,7 @@ function checkChapters(root, problems) {
         if (Array.isArray(fig.about)) fig.about.forEach((a) => { if (!labels.has(String(a))) problems.push(`${rel}: ${name}'s about "${a}" names no row`); });
       }
       if (fig.type === 'change' && rows.length % 2) problems.push(`${rel}: ${name} is a change figure with ${rows.length} rows; it needs them in pairs, earlier then later`);
-      rows.forEach((d) => { if (d.length > 2 && typeof d[2] === 'number' && !(d[2] > d[1])) problems.push(`${rel}: ${name} row "${d[0]}" has a range whose high end ${d[2]} is not above its low end ${d[1]}`); });
+      if (!pairs) rows.forEach((d) => { if (d.length > 2 && typeof d[2] === 'number' && !(d[2] > d[1])) problems.push(`${rel}: ${name} row "${d[0]}" has a range whose high end ${d[2]} is not above its low end ${d[1]}`); });
     });
   }
   Object.keys(numbers).filter((n) => numbers[n].length > 1).forEach((n) => problems.push(`content/: chapter number ${n} is used by ${numbers[n].join(' and ')}`));

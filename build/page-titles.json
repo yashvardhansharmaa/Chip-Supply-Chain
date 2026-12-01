@@ -87,8 +87,8 @@
   },
   {
     "path": "/component-costs/",
-    "title": "What Nvidia's B200 AI chip costs to make",
-    "description": "Epoch AI estimated in December 2025 that Nvidia's B200 cost about $6,400 to build, mostly for memory and packaging. Its processor silicon cost about $900."
+    "title": "The economics of the AI buildout, from labs to chipmakers",
+    "description": "How money moves from AI labs to clouds, chip designers and parts makers, from their own filings. Anthropic booked $33.2 billion of revenue in nine months of 2026."
   },
   {
     "path": "/geopolitics/",
@@ -118,6 +118,6 @@
   {
     "path": "/glossary/",
     "title": "Semiconductor and AI chip glossary",
-    "description": "Plain definitions of 208 terms from the AI chip supply chain, such as CoWoS, EUV and HBM, each linked to the chapters that use it."
+    "description": "Plain definitions of 215 terms from the AI chip supply chain, such as CoWoS, EUV and HBM, each linked to the chapters that use it."
   }
 ]

@@ -381,6 +381,36 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
 .chapter .cols-lab { padding-top: 7px; }
 .chapter .cols-lab span { min-width: 0; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); }
 .chapter .cols-lab span.top { color: var(--ink); font-weight: 600; }
+.chapter .col:first-child > b { margin-left: 0; } /* the end columns' values stay inside the figure (charts review, 2 Dec 2026) */
+.chapter .col:last-child > b { margin-right: 0; }
+/* two series side by side (the pairs mode, isPairs in build/build.js, 1 Dec 2026): series 1 in --bar-4, series 2 in --ctx,
+   the marked column wine; a legend above; hairline gridlines labelled in a gutter at the left; values over the labelled groups,
+   each after a swatch of its series */
+.chapter .cols.pairs { --ag: 0px; width: auto; padding-left: var(--ag); }
+.chapter .cols.pairs.has-axis { --ag: 68px; }
+.chapter .cols-key { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 4px; margin: 0 0 10px calc(-1 * var(--ag)); font-size: 13.5px; line-height: 1.3; color: var(--ink-2); }
+.chapter .cols-key span { display: inline-flex; align-items: baseline; gap: 7px; }
+.chapter .cols-key em, .chapter .pv em { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 1px; background: var(--bar-4); }
+.chapter .cols-key em.s2, .chapter .pv .v2 em { background: var(--ctx); }
+.chapter .pv b.top em { background: var(--accent-fill); }
+.chapter .cols.pairs .cols-plot { position: relative; padding-top: 0; }
+.chapter .cols.pairs .cols-plot, .chapter .cols.pairs .cols-lab { justify-content: space-evenly; } /* the groups spread along the baseline, as the PNG spaces them */
+.chapter .pv.pv-off { visibility: hidden; } /* kept in the flow, so nothing moves when hover shows it */
+.chapter .cols.pairs .col.pair:hover .pv { visibility: visible; }
+.chapter .cols.pairs .cols-plot:hover .col.pair:not(:hover) .pb i { opacity: .45; }
+.chapter .cols-grid { position: absolute; left: 0; right: 0; bottom: calc(var(--g) * var(--ch)); height: 0; border-top: 1px solid var(--line); z-index: 0; }
+.chapter .cols-grid::before { content: attr(data-t); position: absolute; right: calc(100% + 8px); top: 0; transform: translateY(-50%); font-size: 12px; line-height: 1; color: var(--muted); white-space: nowrap; }
+.chapter .col.pair { position: relative; z-index: 1; }
+.chapter .pv { display: block; margin: 0 calc(-0.5 * var(--cg)) 6px; text-align: center; }
+.chapter .col.pair:first-child .pv { margin-left: 0; }
+.chapter .col.pair:last-child .pv { margin-right: 0; }
+.chapter .pv b { display: flex; justify-content: center; align-items: baseline; gap: 5px; font-size: 13px; font-weight: 400; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.chapter .pv b.top { font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+.chapter .pb { display: flex; align-items: flex-end; gap: 3px; }
+.chapter .pb i { display: block; flex: 1 1 0; min-width: 0; height: calc(var(--h) * var(--ch)); background: var(--bar-4); border-radius: 2px 2px 0 0; }
+.chapter .pb i.s2 { background: var(--ctx); }
+.chapter .pb i.top { background: var(--accent-fill); }
+.chapter .figure.is-table table.fig-table--pairs thead th { font-weight: 600; text-align: right; padding-left: 12px; }
 /* the chart rule as the owner amended it on 28 Oct 2026 (figure() in build/build.js): wine on the value the title names, the
    largest by default, the largest change on a change chart. A range is a solid bar to its low end (--lo) and a hatched span to
    its high end inside a 1.5 px outline; the solid part is the mark's wine, or the tint when the span alone is what the title
@@ -422,6 +452,13 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
   .chapter .cols { --ch: 150px; --cw: 96px; --cg: 10px; }
   .chapter .col > b, .chapter .cols-lab span { font-size: 12.5px; }
   .chapter .col.top > b { font-size: 13.5px; }
+  .chapter .cols.pairs { --cg: 6px; }
+  .chapter .cols.pairs.has-axis { --ag: 58px; }
+  .chapter .pv b { font-size: 12px; }
+  .chapter .pv b.top { font-size: 12.5px; }
+  .chapter .cols.many .col.pair:not(:last-child) .pv { visibility: hidden; } /* on a phone only the last group's values print; the rest are in the Table and on hover */
+  .chapter .cols.many .col.pair:last-child .pv { margin: 0 0 6px -120px; }
+  .chapter .cols.many .col.pair:last-child .pv b { justify-content: flex-end; }
   .chapter .cg-row { grid-template-columns: minmax(0, 1fr) var(--vw, 7em); column-gap: 12px; } /* one width for every row's change, so the axes line up */
   .chapter .cg-axis .cg-t span:first-child { transform: none; } /* the axis's end labels stay inside the column */
   .chapter .cg-axis .cg-t span:last-child { transform: translateX(-100%); }
