@@ -1247,6 +1247,11 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .anim-state { flex: none; font-family: var(--font-mono); font-size: var(--fs-cap-s); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line-2); padding: 2px 7px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .figure--anim.is-paused .anim-state { opacity: 1; }
 .anim-cap { margin: 12px 0 6px; min-height: 3em; font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
+/* every step's caption sits unseen in the caption's own grid cell, so the longest one sets its height (build.js animCaps, 1 Dec 2026) */
+.anim-caps { display: grid; }
+.anim-caps > .anim-cap { grid-area: 1 / 1; min-width: 0; }
+.anim-cap-g { visibility: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.anim-cap-g::before { content: attr(data-c); }
 .anim-transcript { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 700px) { .figure--anim .anim-steps { gap: 0 12px; } .anim-cap { min-height: 4.5em; font-size: var(--fs-small); } }
 @media (prefers-reduced-motion: reduce) { .anim-state { transition: none; } }
@@ -1656,8 +1661,6 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
 .chapter .cols-lab { padding-top: 7px; }
 .chapter .cols-lab span { min-width: 0; text-align: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-2); }
 .chapter .cols-lab span.top { color: var(--ink); font-weight: 600; }
-.chapter .col:first-child > b { margin-left: 0; } /* the end columns' values stay inside the figure (charts review, 2 Dec 2026) */
-.chapter .col:last-child > b { margin-right: 0; }
 /* two series side by side (the pairs mode, isPairs in build/build.js, 1 Dec 2026): series 1 in --bar-4, series 2 in --ctx,
    the marked column wine; a legend above; hairline gridlines labelled in a gutter at the left; values over the labelled groups,
    each after a swatch of its series */
@@ -1727,11 +1730,17 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
   .chapter .cols { --ch: 150px; --cw: 96px; --cg: 10px; }
   .chapter .col > b, .chapter .cols-lab span { font-size: 12.5px; }
   .chapter .col.top > b { font-size: 13.5px; }
+  .chapter .col:first-child > b { margin-left: 0; } /* on a phone the end columns' values stay inside the figure; wider, they sit centered over their columns */
+  .chapter .col:last-child > b { margin-right: 0; }
   .chapter .cols.pairs { --cg: 6px; }
   .chapter .cols.pairs.has-axis { --ag: 58px; }
   .chapter .pv b { font-size: 12px; }
   .chapter .pv b.top { font-size: 12.5px; }
   .chapter .cols.many .col.pair:not(:last-child) .pv { visibility: hidden; } /* on a phone only the last group's values print; the rest are in the Table and on hover */
+  .chapter .cols.many .col.pair:not(:last-child):hover { z-index: 2; } /* above the next group, whose faded bars would otherwise lie over its values */
+  .chapter .cols.many .col.pair:not(:last-child):hover .pv { visibility: visible; } /* a tapped or pointed group shows its values, and the last group's step aside for them */
+  .chapter .cols.many .col.pair:not(:last-child):hover .pv b { width: max-content; padding-right: 4px; background: var(--bg); } /* on the page's ground, so they read over the next group's bars */
+  .chapter .cols.many .cols-plot:has(.col.pair:not(:last-child):hover) .col.pair:last-child .pv { visibility: hidden; }
   .chapter .cols.many .col.pair:last-child .pv { margin: 0 0 6px -120px; }
   .chapter .cols.many .col.pair:last-child .pv b { justify-content: flex-end; }
   .chapter .cg-row { grid-template-columns: minmax(0, 1fr) var(--vw, 7em); column-gap: 12px; } /* one width for every row's change, so the axes line up */

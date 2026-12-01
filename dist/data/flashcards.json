@@ -437,9 +437,9 @@
  "component-costs": {
   "cards": [
    {
-    "q": "What were Anthropic's revenue and its compute and infrastructure expense in the first nine months of 2026?",
-    "a": "Unaudited revenue of $33,242 million and compute and infrastructure expense of $18,808 million.",
-    "section": "The labs"
+    "q": "Why does much of the spending on AI come before the revenue?",
+    "a": "Labs contract computing power in advance, and cloud companies buy chips and buildings in advance. Anthropic says it typically signs multi-year commitments 12 to 18 months before the capacity arrives.",
+    "section": "How it works"
    },
    {
     "q": "What is run-rate revenue?",
@@ -447,9 +447,9 @@
     "section": "How it works"
    },
    {
-    "q": "How far ahead does Anthropic contract most of its computing power?",
-    "a": "Typically 12 to 18 months before the capacity arrives, under multi-year commitments, it says.",
-    "section": "The labs"
+    "q": "In Epoch AI's model of a one-gigawatt AI data center, what is the largest up-front cost?",
+    "a": "Servers, $21,188 million of the $37,883 million total. The facility is $11,433 million and network infrastructure $4,925 million.",
+    "section": "The chip designers"
    },
    {
     "q": "What made up most of Anthropic's $104,039 million net loss in the first nine months of 2026?",
@@ -473,12 +473,12 @@
    },
    {
     "q": "What is a lease that has not yet started?",
-    "a": "A signed lease whose term has not begun, so it is not yet recorded on the balance sheet. Alphabet had $152 billion of such leases and other obligations at the end of September 2026, a maximum that it says could fall.",
+    "a": "A signed lease whose term has not begun, so it is not yet recorded on the balance sheet. Alphabet had $152 billion of such leases and other obligations at the end of September 2026.",
     "section": "Financing the data centers"
    }
   ],
   "takeaways": [
-   "Anthropic's run-rate revenue, a figure for one date, was about $81 billion on 31 October 2026, and its revenue for the first nine months of 2026 was $33,242 million.",
+   "Anthropic's run-rate revenue, a figure for one date, was about $81 billion on 31 October 2026, and its unaudited revenue for the first nine months of 2026 was $33,242 million.",
    "Anthropic's committed spending was about $900.9 billion in November 2026, of which about $451.6 billion is expected before the end of 2030.",
    "Across nine firms from memory to server assembly, company-wide gross margins ran from 86.8 percent at Micron to 6.02 percent at Hon Hai in quarters ended August to October 2026.",
    "Free cash flow was negative at Alphabet, Meta and Oracle in their latest quarters and positive at Microsoft, while over twelve months Alphabet's was positive and Amazon's negative."
