@@ -297,7 +297,7 @@
     "term": "gross margin",
     "aka": "",
     "plain": "The share of a sale left over after paying what it cost to make the thing, before research, sales and overheads are counted. A 70 percent gross margin means $70 of every $100 of revenue is left after manufacturing cost.",
-    "why": "Gross margin shows which firms have pricing power. In quarters ending June to September 2026, Micron's was 86.8 percent and Nvidia's 75.0 percent. The assembly and test houses Amkor and ASE were at 16.8 to 27.3 percent, counting ASE's packaging and test segment alone.",
+    "why": "It differs widely along the chip supply chain. Across nine firms from memory to server assembly, company-wide gross margins in quarters ended August to October 2026 ran from 86.8 percent at Micron, a memory maker, to 6.02 percent at Hon Hai, which assembles servers and other electronics.",
     "chapter": "component-costs"
   },
   {
@@ -1207,7 +1207,7 @@
     "term": "operating margin",
     "aka": "operating profit, operating loss, operating income",
     "plain": "Operating margin is the share of revenue left after paying both the cost of making the product and the cost of running the company, research and sales included. It is lower than gross margin, which counts only the cost of making.",
-    "why": "SK hynix's earnings release gives no gross margin, only an operating margin, which was 76 percent in the June 2026 quarter.",
+    "why": "SK hynix's earnings release gives no gross margin, only an operating margin, which was 80 percent in the third quarter of 2026.",
     "chapter": "component-costs"
   },
   {
@@ -1461,5 +1461,54 @@
     "plain": "TC-NCF and MR-MUF are two ways of joining the thinned memory chips in an HBM stack. In TC-NCF, thermocompression with non-conductive film, each chip is pressed onto the one below under heat, with a thin insulating film between them. Samsung uses it for its twelve-high HBM3E. In MR-MUF, used by SK hynix, the chips are stacked first, and a liquid protective material is injected between them and hardened.",
     "why": "Thinner chips and taller stacks warp more easily, and both methods aim to control that. SK hynix says its Advanced MR-MUF also dissipates heat well.",
     "chapter": "memory-and-hbm"
+  },
+  {
+    "term": "run-rate revenue",
+    "aka": "run-rate, run rate, annualized revenue run rate",
+    "plain": "A company's recent sales scaled up to a full year, a snapshot of how fast it is selling. Anthropic multiplies its usage fees for the latest 28 days by 13 and adds its monthly subscription fees multiplied by 12.",
+    "why": "Run-rate moves ahead of reported revenue when sales are growing. Anthropic's was about $81 billion on 31 October 2026, a figure for that one date, and its unaudited revenue for the first nine months of 2026 was $33,242 million.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "cost of revenue",
+    "aka": "cost of sales, cost of goods sold",
+    "plain": "What it cost a company to deliver what it sold in a period. Revenue minus cost of revenue is gross profit.",
+    "why": "At Anthropic, cost of revenue is substantially all compute used to serve customers. It was $4,812 million in the first nine months of 2026.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "capital spending",
+    "aka": "capex, capital expenditure, capital expenditures",
+    "plain": "Money a company spends on assets that last for years, such as servers, chips and buildings. It is recorded as an asset, and its cost reaches profit gradually through depreciation.",
+    "why": "Capital spending by the largest cloud companies pays for most AI data centers. Amazon's purchases of property and equipment came to $77,259 million in the three months to September 2026.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "depreciation",
+    "aka": "useful life, useful lives, depreciate, depreciated",
+    "plain": "The way a company spreads the cost of a long-lived asset over the years it expects to use it, the asset's useful life, charging a share of the cost against profit each year.",
+    "why": "The useful life a company chooses sets how fast spending on AI servers reaches its profits. In 2025 Amazon shortened the useful life of some servers from six years to five, and Meta lengthened most of its servers' to 5.5 years.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "remaining performance obligations",
+    "aka": "RPO, revenue backlog",
+    "plain": "Revenue a company has under signed contracts but has not yet earned, because it has still to deliver the goods or services.",
+    "why": "They show how much future revenue is already under contract. Microsoft's commercial remaining performance obligations were $677 billion on 30 September 2026.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "free cash flow",
+    "aka": "FCF",
+    "plain": "The cash a business generates from its operations minus what it spends on capital equipment.",
+    "why": "When it is negative, a company pays for its spending from cash it already holds, from borrowing or from selling shares. Alphabet's was minus $9,065 million in the third quarter of 2026.",
+    "chapter": "component-costs"
+  },
+  {
+    "term": "leases not yet commenced",
+    "aka": "lease not yet commenced, leases not yet started, leases that have not yet started",
+    "plain": "Leases a company has signed whose terms have not yet begun, such as a lease on a data center still being built. They are not yet recorded on the balance sheet, so companies disclose them in the notes to their accounts.",
+    "why": "They show rent a company has already committed to. Microsoft had $329.1 billion of them on 30 June 2026, primarily for data centers.",
+    "chapter": "component-costs"
   }
 ]

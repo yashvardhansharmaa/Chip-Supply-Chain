@@ -162,21 +162,35 @@ const STACK_REST = /^(other|others|all others|everyone else|rest of world|.* and
 // a unit that moves onto the values leaves the title, and so does any copy of it the title spells out ("2022 ($M)", "price in Europe ($/kg)", decision 11)
 const figTitle = (f) => (unitOnValue(f.unit) ? String(f.title || '').split(` (${f.unit})`).join('') : String(f.title || ''));
 // the figure's short name in the chapter's contents rail, its citation and its CSV: its title's first sentence, or its own
-// "short" where that sentence would not name it (15.3's title opens "One B200, drawn to scale", 29 Oct 2026)
+// "short" where that sentence would not name it (the B200 figure's title, 15.7 since 1 Dec 2026, opens "One B200, drawn to scale", 29 Oct 2026)
 const figFirst = (f) => figTitle(f).split(/(?<=[a-z0-9)%])\.\s+(?=[A-Z])/)[0].replace(/\.$/, '');
 const figShort = (f) => (f.short ? String(f.short) : figFirst(f));
 // the figure's data as a CSV file, a data: link the browser saves without any script (the readable pages carry it too)
 // The table comes first, so a spreadsheet reads its header row as one; under it, after a blank row, what the file is: the
 // figure, its title, its source and the source's date, any note (an estimate says so there) and the figure's address
 // (28 Oct 2026). A first column of years is headed Year.
+/* Two series side by side (the pairs mode of columns, 1 Dec 2026: 15.1's revenue and compute by quarter, 15.8's financing beside
+   commitments): "series" names the two, each row is ["label", value of series 1, value of series 2], both on one axis from zero.
+   Series 1 is drawn in --bar-4 and series 2 in --ctx, always in that order; the one column the figure's "mark" names, [row label,
+   series name], is wine (the chart rule above). A legend names the series. "axis" draws hairline gridlines at those values,
+   labelled at the left. Values print over the rows "labels" names (the last row by default; on a phone, where more than four groups
+   leave each too narrow for them, only the last of them); every other group's values show while the pointer is on it, and the rest
+   dim (the hover grammar of 15.7, 2 Dec 2026),
+   and every column carries its own value as a title, for hover. The Table and the CSV give one column to each series. A value the
+   source words more exactly than fmtNum keeps ("$42.0 billion") is "shown" under "<row label>|1" or "<row label>|2". */
+const isPairs = (f) => !!f && f.type === 'columns' && Array.isArray(f.series) && f.series.length === 2;
+const pairText = (f, d, i) => FS.shown(f, `${d[0]}|${i}`) || withUnit(d[i], f.unit);
 function figCSV(f, data, meta) {
   const q = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const years = data.length && data.every((d) => /^(FY ?)?\d{4}$/.test(String(d[0]).trim()));
   const head = f.type === 'timeline' ? ['Date', 'Event'] : [years ? 'Year' : 'Item', f.unit ? `Value (${f.unit})` : 'Value'];
-  // a row with its own range (["High-NA EUV", 350, 400]) gives its high end in a third column
-  const hasHi = f.type !== 'timeline' && data.some((d) => typeof d[2] === 'number');
+  // a row with its own range (["High-NA EUV", 350, 400]) gives its high end in a third column; a figure of two series (pairs,
+  // below) gives one column to each series, headed by its name
+  const pair = isPairs(f);
+  if (pair) head.splice(1, 1, ...f.series.map((s) => (f.unit ? `${s} (${f.unit})` : String(s))));
+  const hasHi = !pair && f.type !== 'timeline' && data.some((d) => typeof d[2] === 'number');
   if (hasHi) head.push(f.unit ? `High end of range (${f.unit})` : 'High end of range');
-  const rows = [head].concat(data.map((d) => (hasHi ? [d[0], d[1], typeof d[2] === 'number' ? d[2] : ''] : [d[0], d[1]])));
+  const rows = [head].concat(data.map((d) => (pair ? [d[0], d[1], d[2]] : hasHi ? [d[0], d[1], typeof d[2] === 'number' ? d[2] : ''] : [d[0], d[1]])));
   const m = meta || {};
   const about = [['Figure', m.num ? `Figure ${m.num}` : ''], ['Title', figShort(f)], ['Source', m.source || ''], ['Source date', m.when || ''], ['Source address', m.url || ''], ['Note', noteText(f.note)], ['Figure address', m.page || '']].filter((r) => r[1]);
   const all = about.length ? rows.concat([[]], about) : rows;
@@ -361,6 +375,20 @@ function figure(f, ctx) {
       }).join('')
       + `</div>` + FS.tail(f) + tableFallback(data, f);
     body = FS.rows(f, body, marks, f.unit && !unitOnValue(f.unit) ? ' ' + esc(f.unit) : '');
+  } else if (isPairs(f)) {
+    // two series side by side, one group of two columns a row (isPairs above)
+    const S = f.series.map(String), mk = Array.isArray(f.mark) ? [String(f.mark[0]), S.indexOf(String(f.mark[1])) + 1] : null;
+    const ticks = Array.isArray(f.axis) ? f.axis.filter((t) => typeof t === 'number' && t > 0) : [];
+    const max = Math.max(...data.map((d) => Math.max(+d[1] || 0, +d[2] || 0)), ...ticks, 1e-9);
+    const lab = Array.isArray(f.labels) ? f.labels.map(String) : data.length ? [String(data[data.length - 1][0])] : [];
+    const top = (d, i) => !!mk && mk[0] === String(d[0]) && mk[1] === i;
+    body = `<div class="cols pairs${ticks.length ? ' has-axis' : ''}${data.length > 4 ? ' many' : ''}" aria-hidden="true" style="--n:${data.length}"><div class="cols-key">${S.map((s, i) => `<span><em class="s${i + 1}"></em>${esc(s)}</span>`).join('')}</div><div class="cols-plot">`
+      + ticks.map((t) => `<span class="cols-grid" style="--g:${(t / max).toFixed(3)}" data-t="${withUnit(t, f.unit)}"></span>`).join('')
+      + data.map((d) => {
+        const on = lab.includes(String(d[0])), pv = `<span class="pv${on ? '' : ' pv-off'}">${[1, 2].map((i) => `<b class="v${i}${top(d, i) ? ' top' : ''}"><em></em>${pairText(f, d, i)}</b>`).join('')}</span>`;
+        return `<div class="col pair${on ? ' has-v' : ''}" data-v="${+d[1] || 0}" data-v2="${+d[2] || 0}">${pv}<span class="pb">${[1, 2].map((i) => `<i class="s${i}${top(d, i) ? ' top' : ''}" style="--h:${Math.max(0.004, (+d[i] || 0) / max).toFixed(3)}" title="${esc(S[i - 1])}, ${esc(d[0])}: ${pairText(f, d, i)}"></i>`).join('')}</span></div>`;
+      }).join('')
+      + `</div><div class="cols-lab">` + data.map((d) => `<span${mk && mk[0] === String(d[0]) ? ' class="top"' : ''}>${esc(d[0])}</span>`).join('') + `</div></div>` + tableFallback(data, f);
   } else if (f.type === 'columns') {
     // a series over time or generations (revision 5, 28 Oct 2026): columns in the data's order, years left to right, on an ink
     // baseline, each value over its column and each label under it; the marked column wine (the chart rule above). A range is
@@ -372,9 +400,12 @@ function figure(f, ctx) {
         const hi = m.hi != null ? m.hi : m.v, cls = (m.rest ? ' rest' : m.top ? ' top' : '') + (m.hi != null ? ' range' : '') + (m.span ? ' span' : '');
         const lo = m.hi != null ? `;--lo:${(m.v / hi * 100).toFixed(1)}%` : '';
         const ref = m.ref != null ? `<span class="col-ref" style="bottom:${(m.ref / hi * 100).toFixed(1)}%"><span>${esc(m.refLabel)} ${fmtNum(m.ref)}</span></span>` : '';
-        return `<div class="col${cls}" data-v="${m.v}"${m.hi != null ? ` data-hi="${m.hi}"` : ''}${m.ref != null ? ` data-ref="${m.ref}"` : ''}><b>${markText(m, f.unit)}</b><i style="--h:${Math.max(0.004, hi / max).toFixed(3)}${lo}">${ref}</i></div>`;
+        // a value the source words more exactly than the one decimal fmtNum keeps ("shown", as a bars figure has it: 15.3's
+        // H100 rental prices, "$6.57") prints in those words, on the column, in the Table and in the PNG (1 Dec 2026)
+        return `<div class="col${cls}" data-v="${m.v}"${m.hi != null ? ` data-hi="${m.hi}"` : ''}${m.ref != null ? ` data-ref="${m.ref}"` : ''}><b>${FS.shown(f, m.label) || markText(m, f.unit)}</b><i style="--h:${Math.max(0.004, hi / max).toFixed(3)}${lo}">${ref}</i></div>`;
       }).join('')
       + `</div><div class="cols-lab">` + marks.map((m) => `<span${m.top ? ' class="top"' : ''}>${esc(m.label)}</span>`).join('') + `</div></div>` + tableFallback(data, f);
+    body = FS.rows(f, body, marks, f.unit && !unitOnValue(f.unit) ? ' ' + esc(f.unit) : '');
   } else if (f.type === 'change') {
     // a change, before and after (revision 5, 28 Oct 2026): one row per subject, the data's rows taken in pairs ("ASML,
     // FY2024" then "ASML, FY2025"). An open circle marks the earlier value and an arrow runs to the later one, on one axis
@@ -409,7 +440,7 @@ function figure(f, ctx) {
       }).join('')
       + `</div>` + tableFallback(data, f);
   } else if (f.type === 'within') {
-    // parts inside a whole, on one scale (quick win A, 29 Oct 2026: 15.3, one B200's build cost inside its selling price). The
+    // parts inside a whole, on one scale (quick win A, 29 Oct 2026: 15.7 since 1 Dec 2026, one B200's build cost inside its selling price). The
     // data's first rows ("parts" of them) are the parts, from the left; then the row that totals them ("total"), a bracket over
     // the parts, and the whole ("whole"), a range drawn as one bar: an outline to its low end, hatched to its high end, with a
     // bracket over it all. The parts are carved inside the bar and named under it, each on a leader, the rightmost first so no
@@ -524,9 +555,11 @@ function figDate(s) {
   if (!m || (m[2] && (+m[2] < 1 || +m[2] > 12)) || (m[3] && (+m[3] < 1 || +m[3] > 31))) return null;
   return { key: `${m[1]}-${m[2] || '01'}-${m[3] || '01'}`, iso: v, label: m[3] ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : m[2] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : m[1] };
 }
-// "about " before a value the figure gives as approximate (its "about" names the rows: 15.3's build cost, "about $6,400")
+// "about " before a value the figure gives as approximate (its "about" names the rows: 15.7's build cost, "about $6,400")
 const aboutOf = (f, label) => (Array.isArray(f.about) && f.about.map(String).includes(String(label)) ? 'about ' : '');
 function tableFallback(data, f) {
+  // two series: a column for each, headed by its name (isPairs above)
+  if (isPairs(f)) return `<table class="sr-only fig-table fig-table--pairs"><caption>${esc(figTitle(f))}</caption><thead><tr><td></td>${f.series.map((s) => `<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${pairText(f, d, 1)}</td><td>${pairText(f, d, 2)}</td></tr>`).join('')}</tbody></table>`;
   return `<table class="sr-only fig-table"><caption>${esc(figTitle(f))}</caption><tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${aboutOf(f, d[0])}${typeof d[2] === 'number' ? spanText(d[1], d[2], f.unit, true) + (unitOnValue(f.unit) || !f.unit ? '' : ' ' + esc(f.unit)) : unitOnValue(f.unit) ? withUnit(d[1], f.unit) : fmtNum(d[1]) + (f.unit ? ' ' + esc(f.unit) : '')}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -1121,7 +1154,7 @@ y+=20;g.fillStyle='#45443f';g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source:
 g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
 save(cv,fig,k);
 }
-/* parts inside a whole (15.3, 29 Oct 2026): the whole's bracket and words, the total's, the bar (an outline to the whole's low
+/* parts inside a whole (15.7, numbered 15.3 until 1 Dec 2026; 29 Oct 2026): the whole's bracket and words, the total's, the bar (an outline to the whole's low
    end, hatched to its high end) with the parts carved inside it, and each part named under it on a leader, as the page draws them */
 function pngWithin(fig){
 var pw=fig.querySelector('.fig-body .pw');if(!pw)return;
@@ -1163,11 +1196,50 @@ g.fillStyle='#45443f';g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source: '+src
 g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
 save(cv,fig,k);
 }
-/* hovering a part, or its name, lights both and dims the rest (15.3) */
+/* hovering a part, or its name, lights both and dims the rest (15.7) */
 function pwLit(pw,key){[].forEach.call(pw.querySelectorAll('[data-k]'),function(x){x.classList.toggle('lit',x.getAttribute('data-k')===key);});pw.classList.toggle('has-lit',key!=null);}
 D.addEventListener('pointerover',function(e){var pw=e.target.closest?e.target.closest('.figure .pw'):null;if(!pw)return;var t=e.target.closest('[data-k]');pwLit(pw,t&&pw.contains(t)?t.getAttribute('data-k'):null);});
 D.addEventListener('pointerout',function(e){var pw=e.target.closest?e.target.closest('.figure .pw'):null;if(pw&&!(e.relatedTarget&&pw.contains(e.relatedTarget)))pwLit(pw,null);});
+/* two series side by side (the pairs mode of columns, 1 Dec 2026): the legend, the gridlines and their labels, two columns a
+   group in the series' gray and tint (the marked one wine), the printed values over their groups, the labels under the baseline */
+function pngPairs(fig){
+var cs=[].slice.call(fig.querySelectorAll('.cols.pairs .col.pair')),labs=fig.querySelectorAll('.cols-lab span');if(!cs.length)return;
+var keys=[].map.call(fig.querySelectorAll('.cols-key span'),txt),hv=function(e){return e?parseFloat(e.style.getPropertyValue('--h'))||0:0;};
+var rows=cs.map(function(r,i){var bs=r.querySelectorAll('.pv:not(.pv-off) b'),is=r.querySelectorAll('.pb i');return{l:txt(labs[i]),ha:hv(is[0]),hb:hv(is[1]),va:txt(bs[0]),vb:txt(bs[1]),ta:!!(is[0]&&is[0].classList.contains('top')),tb:!!(is[1]&&is[1].classList.contains('top'))};});
+var grid=[].map.call(fig.querySelectorAll('.cols-grid'),function(s){return{g:parseFloat(s.style.getPropertyValue('--g'))||0,t:s.getAttribute('data-t')||''};});
+var k=txt(fig.querySelector('.fig-k')),t1=txt(fig.querySelector('.fig-title')),t2=txt(fig.querySelector('.fig-sub'));
+var src=fig.querySelector('.fs-src'),sc=src?src.cloneNode(true):null;if(sc)[].forEach.call(sc.querySelectorAll('.fs-k'),function(x){x.remove();});
+var dl=(/Data: (.+)\\.$/.exec(txt(fig.querySelector('.fig-cite-box .ch-cite-text')))||[])[1];
+var srcT=dl||(sc?txt(sc).replace(/\\s*\\d+$/,''):''),addr=txt(fig.querySelector('.fig-cite-box a')).replace(/^https?:\\/\\//,'');
+var W=800,P=40,S=2,cv=el('canvas'),g=cv.getContext('2d');
+var FD='"Fraunces",Georgia,serif',FB='"Source Serif 4",Georgia,serif',FU='"Hanken Grotesk","Helvetica Neue",Arial,sans-serif',FM='"Fragment Mono",Menlo,monospace';
+var WINE='#7a1f2b',TINT='#d2d1cc',INK='#171716',INK2='#45443f',GRAY='#8c8a84',LINE='#e1e0db';
+g.font='500 24px '+FD;var L1=wrap(g,t1,W-2*P);g.font='400 16px '+FB;var L2=t2?wrap(g,t2,W-2*P):[];
+var x0=P+(grid.length?70:0),n=rows.length,cw=Math.min(120,(W-P-x0-(n-1)*18)/n),sp=(W-P-x0-n*cw)/(n+1),bw=(cw-4)/2;
+g.font='400 13.5px '+FU;var LL=rows.map(function(r){return wrap(g,r.l,cw+sp-6);});
+var chartH=26+44+190+10+Math.max.apply(null,LL.map(function(l){return l.length;}))*18;
+g.font='400 12.5px '+FU;var sl=wrap(g,(srcT?'Source: '+srcT:''),W-2*P).slice(0,2);
+var H=P+18+L1.length*31+(L2.length?6+L2.length*21:0)+24+chartH+20+56+(Math.max(sl.length,1)-1)*17;
+cv.width=W*S;cv.height=H*S;g.scale(S,S);g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+var y=P;g.textBaseline='alphabetic';g.fillStyle='#56554f';g.font='400 13px '+FM;g.fillText(k,P,y+12);y+=22;
+g.fillStyle=INK;g.font='500 24px '+FD;L1.forEach(function(s){y+=28;g.fillText(s,P,y);y+=3;});
+if(L2.length){y+=6;g.fillStyle=INK2;g.font='400 16px '+FB;L2.forEach(function(s){y+=19;g.fillText(s,P,y);y+=2;});}
+y+=24;
+var lx=P;g.font='400 13px '+FU;keys.forEach(function(s,i){g.fillStyle=i?TINT:GRAY;g.fillRect(lx,y+2,12,12);g.fillStyle=INK2;g.fillText(s,lx+18,y+13);lx+=18+g.measureText(s).width+24;});
+var yb=y+26+44+190;
+grid.forEach(function(q){var gy=Math.round(yb-q.g*190);g.fillStyle=LINE;g.fillRect(x0,gy,W-P-x0,1);g.fillStyle='#56554f';g.font='400 12px '+FU;g.textAlign='right';g.fillText(q.t,x0-8,gy+4);g.textAlign='left';});
+rows.forEach(function(r,i){var x=x0+sp*(i+1)+cw*i,cx=x+cw/2,h1=Math.max(1,r.ha*190),h2=Math.max(1,r.hb*190);
+g.fillStyle=r.ta?WINE:GRAY;g.fillRect(x,yb-h1,bw,h1);g.fillStyle=r.tb?WINE:TINT;g.fillRect(x+bw+4,yb-h2,bw,h2);
+if(r.va||r.vb){var vt=yb-Math.max(h1,h2)-27;[[r.va,r.ta,GRAY],[r.vb,r.tb,TINT]].forEach(function(v,j){if(!v[0])return;g.font=v[1]?'700 14px '+FU:'400 13px '+FU;var w=g.measureText(v[0]).width,tx=cx-w/2+7;g.fillStyle=v[1]?WINE:v[2];g.fillRect(tx-14,vt+j*17-9,9,9);g.fillStyle=v[1]?WINE:INK2;g.fillText(v[0],tx,vt+j*17);});}
+g.textAlign='center';g.fillStyle=(r.ta||r.tb)?INK:INK2;g.font=((r.ta||r.tb)?'600 ':'400 ')+'13.5px '+FU;LL[i].forEach(function(s,j){g.fillText(s,cx,yb+20+j*18);});g.textAlign='left';});
+g.fillStyle=INK;g.fillRect(x0,yb,W-P-x0,1);y+=chartH;
+y+=14;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,1);y+=22;
+g.fillStyle='#45443f';g.font='400 12.5px '+FU;sl.forEach(function(s,j){g.fillText(s,P,y+j*17);});y+=(Math.max(sl.length,1)-1)*17;
+g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
+save(cv,fig,k);
+}
 function png(fig){
+if(fig.querySelector('.fig-body .cols.pairs'))return pngPairs(fig);
 if(fig.querySelector('.fig-body .tl'))return pngTl(fig);
 if(fig.querySelector('.fig-body .pw'))return pngWithin(fig);
 var hb=[].slice.call(fig.querySelectorAll('.hbars .hb')),cl=[].slice.call(fig.querySelectorAll('.cols-plot .col')),cg=[].slice.call(fig.querySelectorAll('.cg-row:not(.cg-axis)'));

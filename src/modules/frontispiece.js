@@ -22,7 +22,7 @@
    after the package (final test). Both link to its one chapter. Final test has no balloon of its own: its label reads
    "12 · Final test" in the lighter label style and its leader leaves from the label's edge nearest the station (the reader
    test, 24 Nov 2026).
-   The two chapters that run across the chain, 15 (The Economics of AI Chips) and 16 (Who Controls the Chain), are drawn too
+   The two chapters that run across the chain, 15 (The Economics of the AI Buildout) and 16 (Who Controls the Chain), are drawn too
    (home option A, "Coda", chosen by the owner on 24 Nov 2026 from dist/mock/home3/a/): their chapters' own plates (the cost
    column, plates/wafer-cost.js, and the globe, plates/globe.js), smaller than the stages, in the top-right corner past the
    rack, under the "Across the chain" label and its thin rule, each with a numbered balloon. On a phone they stand after the
@@ -83,8 +83,8 @@
     var LAB = (location.search.match(/[?&]labels=(full|short|num)/) || [])[1] || 'short';
     var SHORT = { '01': 'Design', '02': 'Wafers', '03': 'Chemicals', '04': 'Lithography', '05': 'Masks', '06': 'Deposition and etch', '07': 'Inspection',
       '08': 'Fabs', '09': 'Memory', '10': 'Packaging', '11': 'Substrates', '12': 'Test', '13': 'Systems', '14': 'Data centers',
-      // (the two across the chain, faithful to their chapters' titles, "The Economics of AI Chips" and "Who Controls the Chain")
-      '15': 'Economics of AI chips', '16': 'Who controls the chain' };
+      // (the two across the chain, faithful to their chapters' titles, "The Economics of the AI Buildout" and "Who Controls the Chain")
+      '15': 'Economics of the buildout', '16': 'Who controls the chain' };
     // the chapters' one-liners keep straight apostrophes in their source: set them as the page's typography does
     var smart = function (s) { return String(s || '').replace(/(\w)'(\w)/g, '$1’$2').replace(/'/g, '’'); };
 

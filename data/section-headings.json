@@ -97,10 +97,12 @@
     "The narrowest step": "Long waits for grid power and equipment"
   },
   "component-costs": {
-    "How it works": "What an Nvidia B200 costs to build",
-    "Variants and trade-offs": "The B200's parts and rack costs",
-    "Who captures the value": "Profit margins along the supply chain",
-    "Where the money goes": "Which stages stay expensive and which get cheaper"
+    "How it works": "How the money moves and is counted",
+    "The labs": "What the AI labs earn and spend",
+    "The clouds": "What the cloud companies charge and keep",
+    "The chip designers": "Nvidia and the custom chip designers",
+    "The parts makers": "Margins at memory, chip and server makers",
+    "One chip's bill": "What one Nvidia B200 costs to build"
   },
   "geopolitics": {
     "The shape of the contest": "How chip export controls work",
