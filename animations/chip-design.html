@@ -164,7 +164,7 @@ function ring(ctx, [x, y], a, left, state, r = 17) {
 function tag(ctx, s, x, y, color, a) {   // a label on a small patch of background, so it reads over the cells
   if (a <= 0) return;
   ctx.font = '600 10.5px "Instrument Sans"'; ctx.letterSpacing = '1.4px'; const w = ctx.measureText(s.toUpperCase()).width; ctx.letterSpacing = '0px';
-  ctx.save(); ctx.globalAlpha *= a * 0.94; ctx.fillStyle = PAL.bg; ctx.beginPath(); ctx.roundRect(x - 5, y - 8, w + 9, 16, 3); ctx.fill(); ctx.restore();
+  if (A.labels) { ctx.save(); ctx.globalAlpha *= a * 0.94; ctx.fillStyle = PAL.bg; ctx.beginPath(); ctx.roundRect(x - 5, y - 8, w + 9, 16, 3); ctx.fill(); ctx.restore(); } // the phone film has no label, so no patch: the page sets both
   label(s, x, y, color, { base: 'middle', alpha: a });
 }
 // one run along a route: launch at t0; returns where the signal is and whether it made the tick
@@ -305,10 +305,12 @@ function render(ctx, t) {
   heads(ctx, t);
   // readouts: billions of switches, then the length of one tick
   const r0 = ease((t - 5.0) / 0.5) * (1 - ease((t - 6.3) / 0.3));
-  readout(ctx, 'Billions', 'switches', 'Each one placed and wired', r0);
-  readout(ctx, '< 1', 'billionth of a second', 'The length of one tick', ease((t - 6.7) / 0.4));
+  // the phone film (A.labels off) sets the number 34 units higher and the dial 11 left and 13 lower: the page's labels there are larger and need the room
+  const ry = A.labels ? 200 : 166, dial = A.labels ? [527, 252] : [516, 265];
+  readout(ctx, 'Billions', 'switches', 'Each one placed and wired', r0, ry);
+  readout(ctx, '< 1', 'billionth of a second', 'The length of one tick', ease((t - 6.7) / 0.4), ry);
   const lg = ease((t - 6.9) / 0.4) * (1 - ease((t - 18.4) / 0.4));
-  if (lg > 0) { ring(ctx, [527, 252], lg * 0.9, 0.7, '', 7); label('Time left in the tick', 548, 252, PAL.muted, { base: 'middle', alpha: lg }); }
+  if (lg > 0) { ring(ctx, dial, lg * 0.9, 0.7, '', 7); label('Time left in the tick', 548, 252, PAL.muted, { base: 'middle', alpha: lg }); }
 }
 A.start({ W, H, duration: 23.2, fade: 0.8, steps: STEPS, render });
 </script></body></html>

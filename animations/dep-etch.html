@@ -87,7 +87,7 @@ function counter(ctx, t, pRep, a) {
   label('Steps to make one chip', X1, 30, PAL.garnet, { align: 'right', alpha: fa });
   text('1,500', X1, 70, f, PAL.garnet, { align: 'right', alpha: fa });
   text('to', X1 - w2 - 6, 70, u, PAL.garnet, { align: 'right', alpha: fa });
-  text('1,000', X1 - w2 - wt - 12, 70, f, PAL.garnet, { align: 'right', alpha: fa });
+  text('1,000', X1 - w2 - wt - 12 - (A.labels ? 0 : 13), 70, f, PAL.garnet, { align: 'right', alpha: fa }); // the phone film opens the gap by 13 units: the page's "to" is larger
   label('SIA estimate, 2025', X1, 90, PAL.muted, { align: 'right', alpha: fa });
 }
 

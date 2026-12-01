@@ -205,6 +205,107 @@ function spanText(a, b, unit, dash) {
   return fmtNum(a) + ' to ' + withUnit(b, u);
 }
 const markText = (m, unit) => (m.hi != null ? spanText(m.v, m.hi, unit, !m.span) : withUnit(m.v, unit));
+/* ---------- explainer films on a phone: the page sets the labels (owner, 30 Nov 2026) ----------
+   On a screen 600 px wide or less a film's own labels display at about 5 px. So a phone loads the label-free film
+   (media/<name>-nolabels-<theme>.mp4, build/animate.py --phone) and the page sets the labels over it as text, at 11.5 px.
+   Where and when each label shows is the film's own: media/<name>-labels.json records every fillText the scene makes.
+   animations/phone/<name>.js is the film's table: it moves, rewraps or merges the labels that would collide at that size,
+   marks the measures and hides what the step tab and the caption already say. A film with no table, or no label-free
+   render, keeps its own labels on a phone, as before. The labels are written into the markup with their place and their
+   opacity on the film's first frame (--a) and on its last (--z, the poster under reduced motion), so the poster has its
+   labels at first paint and nothing moves when the scripts start. The timing goes to dist/media/<name>-phone.json, which
+   app.js Anim fetches on a phone only. Wider screens never show the layer and never fetch the track. */
+const PHONE_TRACKS = {}, PHONE_CACHE = {};
+const FILM_TONE = { '#7a1f2b': 'wine', '#5a4bb0': 'violet', '#14181f': 'ink', '#3b424c': '', '#5c636d': '', '#a4a9b0': 'dim', '#f7f6f2': 'ground' }; // the films' light palette (animations/lib.js) in the page's label inks
+const FILM_KEEP = { ai: 'AI', gpu: 'GPU', hbm3e: 'HBM3E', hbm4: 'HBM4', pc: 'PC', sia: 'SIA', euv: 'EUV', blackwell: 'Blackwell', '°c': '°C' }; // what sentence case must not lower
+const filmSentence = (w) => { if (w !== w.toUpperCase() || !/[A-Z]/.test(w)) return w; const s = w.toLowerCase().replace(/[a-z0-9°]+/g, (m) => FILM_KEEP[m] || m); return s.charAt(0).toUpperCase() + s.slice(1); }; // capitals to sentence case; words set in mixed case stay as they are
+function filmTone(light, dark, changes) {
+  if (light in FILM_TONE) return FILM_TONE[light];
+  if (!changes) return { c: light, cd: dark }; // one color all through, and none of the film's inks: a color of its own
+  const rgb = (c) => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (m) { const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; } const r = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); return r ? [+r[1], +r[2], +r[3]] : null; };
+  const c = rgb(light); if (!c) return '';
+  // a color on its way from one of the film's inks to another (mixc in a scene) takes the nearer of the two.
+  // Anything off those lines is a color of the film's own (a material, a signal), kept as it is in each theme.
+  const inks = Object.keys(FILM_TONE); let best = '', bd = 6;
+  for (const ka of inks) for (const kb of inks) {
+    if (ka === kb) continue;
+    const A = rgb(ka), B = rgb(kb), ab = B.map((v, i) => v - A[i]), p = Math.max(0, Math.min(1, c.reduce((t, v, i) => t + (v - A[i]) * ab[i], 0) / ab.reduce((t, v) => t + v * v, 0)));
+    const d = Math.hypot(...c.map((v, i) => v - (A[i] + ab[i] * p)));
+    if (d < bd) { bd = d; best = FILM_TONE[p < 0.5 ? ka : kb]; }
+  }
+  return bd < 6 ? best : { c: light, cd: dark };
+}
+function phoneLabels(name) {
+  if (name in PHONE_CACHE) return PHONE_CACHE[name];
+  const done = (v) => (PHONE_CACHE[name] = v);
+  const tableFile = path.join(root, 'animations', 'phone', name + '.js'), trackFile = path.join(root, 'media', name + '-labels.json');
+  if (!fs.existsSync(tableFile)) return done(null);
+  if (!fs.existsSync(trackFile) || !['light', 'dark'].every((t) => fs.existsSync(path.join(root, 'media', `${name}-nolabels-${t}.mp4`)))) { warn(`animation ${name} has a phone table but no label-free render (run build/animate.py ${name} --phone)`); return done(null); }
+  const track = readJSON(trackFile, null); let table;
+  try { delete require.cache[require.resolve(tableFile)]; table = require(tableFile); } catch (e) { warn(`animations/phone/${name}.js: ${e.message}`); return done(null); }
+  if (!track || !Array.isArray(track.labels)) return done(null);
+  if (table.held && !process.env.CP_PHONE_HELD) return done(null); // a table kept back (its file says why): the film keeps its own labels on a phone. CP_PHONE_HELD=1 builds it anyway, to look at
+  const W = track.W, H = track.H, hold = track.duration - track.fade, T = table.labels || {};
+  const pct = (v, of) => +(v / of * 100).toFixed(3);
+  const items = [], spans = [];
+  for (const k of Object.keys(T)) if (!track.labels[k]) warn(`animations/phone/${name}.js names label ${k}, which the track does not have`);
+  track.labels.forEach((l, i) => {
+    const o = T[i] || {}, first = l.words[l.keys[0][2]];
+    if (o.is != null && o.is !== first) warn(`animations/phone/${name}.js: label ${i} is "${first}" in the track, and the table expects "${o.is}" (the scene changed: check the table)`);
+    if (l.scale !== 1 || l.turn) warn(`animation ${name}: label ${i} ("${first}") is drawn scaled or turned, which the page's labels do not follow`);
+    // the headline and its line are left to the step tab and the caption, unless the table keeps one (a viewpoint note no caption says)
+    const head = table.heads === 'hide' && l.keys[0][3] === 40 && (l.keys[0][4] === 62 || l.keys[0][4] === 86) && /Fraunces|Source Serif/.test(l.font);
+    if (o.hide || (head && !o.keep)) return;
+    const unit = /^500 13px/.test(l.font) || /^500 14px "Instrument/.test(l.font); // the unit set after a large numeral
+    const mid = l.base === 'middle';
+    const say = (w) => (o.text == null ? filmSentence(w) : typeof o.text === 'string' ? o.text : (w in o.text ? o.text[w] : filmSentence(w)));
+    const words = l.words.map(say);
+    // a table entry may change from a given time on (then: [{ from: seconds, ... }]): the film thins a band, say, and the label no longer fits in it
+    const phases = Array.isArray(o.then) ? o.then : [];
+    const optAt = (t) => { let r = o; for (const ph of phases) if (t >= ph.from - 1e-6) r = Object.assign({}, r, ph); return r; };
+    const lits = new Set();
+    const clsOf = (k) => {
+      const q = optAt(k[0]), c = l.colors[k[5]], tone = q.tone != null ? q.tone : filmTone(c[0], c[1], l.colors.length > 1), align = q.align || l.align, m = q.m != null ? !!q.m : unit;
+      if (tone && typeof tone === 'object') lits.add(tone.c + ' ' + tone.cd);
+      // a unit keeps its number's ink: wine while the number is the current one, the film's gray once the film dims it (.n2)
+      return [align === 'center' ? 'c' : align === 'right' ? 'r' : '', m ? 'm' : '', mid ? 'mid' : '', q.plate ? 'pl' : '', typeof tone === 'object' ? 'lit' : (tone === '' && unit && m ? 'n2' : tone)].filter(Boolean).join(' ');
+    };
+    // the film's place, moved by the table: x and y set a new place, dx and dy shift it, and travel scales how far the film itself moves the label
+    const x0 = l.keys[0][3], y0 = l.keys[0][4];
+    const px = (k) => { const q = optAt(k[0]); return pct((q.x != null ? q.x : x0) + (k[3] - x0) * (q.travel != null ? q.travel : 1) + (q.dx || 0), W); };
+    const py = (k) => { const q = optAt(k[0]); return pct((q.y != null ? q.y : y0) + (k[4] - y0) * (q.travel != null ? q.travel : 1) + (q.dy || 0), H); };
+    // a timed change needs a sample on each side of its moment: the film may hold a label still for seconds there, with no sample between
+    const src = l.keys.slice();
+    for (const ph of phases) for (const t of [+(ph.from - 0.1).toFixed(3), +(+ph.from).toFixed(3)]) {
+      if (t <= src[0][0] || t >= src[src.length - 1][0] || src.some((k) => Math.abs(k[0] - t) < 1e-6)) continue;
+      let n = 0; while (n < src.length - 1 && src[n + 1][0] <= t) n++;
+      const k0 = src[n], k1 = src[n + 1], u = k1[0] - k0[0] > 0.11 ? 0 : (t - k0[0]) / (k1[0] - k0[0]);
+      src.splice(n + 1, 0, [t, +(k0[1] + (k1[1] - k0[1]) * u).toFixed(3), k0[2], k0[3] + (k1[3] - k0[3]) * u, k0[4] + (k1[4] - k0[4]) * u, k0[5]]);
+    }
+    const classes = [], ci = (k) => { const c = clsOf(k); let n = classes.indexOf(c); if (n < 0) { n = classes.length; classes.push(c); } return n; };
+    const keyed = src.map((k) => [k[0], k[1], k[2], px(k), py(k), ci(k)]);
+    if (lits.size > 1) warn(`animation ${name}: label ${i} ("${first}") takes more than one color of the film's own, and the page keeps one`);
+    const full = keyed.some((k) => k[3] !== keyed[0][3] || k[4] !== keyed[0][4] || k[5] !== keyed[0][5] || words[k[2]] !== words[keyed[0][2]]);
+    const keys = keyed.map((k) => (full ? k : [k[0], k[1]]));
+    // the state a key list gives at time t, as app.js reads it (no blending needed here: the first and last frames are samples)
+    const at = (t) => { let k = keyed[0]; for (const q of keyed) if (q[0] <= t + 1e-6) k = q; return t + 1e-6 < keyed[0][0] || t > keyed[keyed.length - 1][0] + 0.11 ? [k[0], 0, k[2], k[3], k[4], k[5]] : k; };
+    const a = at(0), z = at(hold), show = a[1] > 0.004 ? a : z;
+    if (a[1] > 0.004 && z[1] > 0.004 && (words[a[2]] !== words[z[2]] || a[3] !== z[3] || a[4] !== z[4] || a[5] !== z[5])) warn(`animation ${name}: label ${i} ("${first}") shows on the first frame and on the last in two states, so one of the posters cannot have it right at first paint`);
+    const st = [`left:${show[3]}%`, `top:${show[4]}%`];
+    if (a[1] > 0.004) st.push(`--a:${+a[1].toFixed(3)}`);
+    if (z[1] > 0.004) st.push(`--z:${+z[1].toFixed(3)}`);
+    if (lits.size) { const [c, cd] = [...lits][0].split(' '); st.push(`--c:${c}`, `--cd:${cd}`); }
+    let lead = '';
+    const vis = `${a[1] > 0.004 ? `--a:${+a[1].toFixed(3)};` : ''}${z[1] > 0.004 ? `--z:${+z[1].toFixed(3)};` : ''}`;
+    if (o.swatch) lead = `<i class="sw${o.swatch === 'right' ? ' rt' : ''}" style="left:${show[3]}%;top:${show[4]}%;${vis}"></i>`; // a key's swatch: before the first line, or after it ('right') where the label is set flush right
+    if (o.lead) { const [x1, y1, x2, y2] = o.lead; lead = `<i class="ld" style="left:${pct(x1, W)}%;top:${pct(y1, H)}%;width:${pct(Math.hypot(x2 - x1, y2 - y1), W)}%;rotate:${+(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI).toFixed(2)}deg;${vis}"></i>`; }
+    spans.push(`${lead}<span${classes[show[5]] ? ` class="${classes[show[5]]}"` : ''} style="${st.join(';')}">${esc(words[show[2]])}</span>`);
+    const it = { k: keys }; if (full) { it.w = words; it.c = classes; } if (lead) it.l = 1;
+    items.push(it);
+  });
+  PHONE_TRACKS[name] = JSON.stringify({ hold: +hold.toFixed(3), fade: track.fade, items });
+  return done(`<div class="anim-labels" aria-hidden="true" data-track="media/${esc(name)}-phone.json">${spans.join('')}</div>`);
+}
 /* One grammar for every figure (the hybrid's): a head with the figure's number ("Figure 04.5"), a link to the figure's own
    address, a large line and, when the figure has a finding, the title under it; then the chart; then one quiet source line,
    as the live site sets it (the visual pass of 27 Oct 2026): "Source:", the linked title and its footnote number, and the
@@ -338,12 +439,13 @@ function figure(f, ctx) {
     const meta = readJSON(path.join(root, 'media', f.src + '.json'), null);
     if (!meta || !Array.isArray(meta.steps)) { warn(`${ctx.id}: animation ${f.src} has not been rendered (run build/animate.py ${f.src})`); return ''; }
     USED_MEDIA.add(f.src);
-    const m = `media/${esc(f.src)}`, steps = meta.steps;
+    const m = `media/${esc(f.src)}`, steps = meta.steps, phone = phoneLabels(f.src);
     if (meta.duration) kick += ` · Explainer, ${Math.round(meta.duration)} seconds`;
     // the Paused mark sits at the end of the step row, outside the frame, so it never covers a label drawn in the video (28 Oct 2026)
     body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-t="${+st.t0}"${i ? '' : ' aria-current="step"'}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol><span class="anim-state" aria-hidden="true">Paused</span></div>`
       + `<div class="anim-stage" role="button" tabindex="0" aria-label="Pause the animation" style="aspect-ratio:${meta.width}/${meta.height}">`
-      + `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${m}"></video>` // no poster attribute: app.js sets it (theme-matched) once the figure nears the screen, and for print
+      + `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${m}"${phone ? ` data-src-phone="${m}-nolabels"` : ''}></video>` // no poster attribute: app.js sets it (theme-matched) once the figure nears the screen, and for print
+      + (phone || '') // a phone's labels, set by the page over the label-free film (phoneLabels, above)
       + `<img class="anim-print" src="${m}-print-end.jpg" alt="" loading="lazy"></div>`
       + `<p class="anim-cap" aria-hidden="true">${esc(steps[0].cap)}</p>`
       + `<ol class="anim-transcript">${steps.map((st) => `<li><b>${esc(st.k)}.</b> ${esc(st.cap)}</li>`).join('')}</ol>`;
@@ -1540,6 +1642,7 @@ const DAY_TOKEN = '{{DAY:UPDATED}}'; // has a colon, so the sweep of unfilled {{
 const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '' };
 const contentKey = (html) => String(html)
   .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+  .replace(/<div class="anim-labels"[\s\S]*?<\/div>/g, ' ') // a film's labels set as page text for phones (phoneLabels): the film's own words, so setting or moving them is no change to what a page says
   .replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/<\/?[a-zA-Z][^>]*>/g, (tag) => {
     const keep = [], href = /\shref=\\?"((?:https?|mailto):[^"\\]*)/i.exec(tag), alt = /\salt=\\?"([^"\\]+)/i.exec(tag);
@@ -1739,7 +1842,10 @@ fill('FOOTER', ftLead + footer); fill('FOOTER_KEY', ftLead + footerKey);
 fill('SUPPLIERS_INTRO', suppliersIntro); fill('SUPPLIERS_FACTS', suppliersFacts); fill('SUPPLIERS_POSITION_OPTIONS', suppliersPositionOptions); fill('SUPPLIERS_KEY', suppliersKey); fill('SUPPLIERS_REVENUE_NOTE', suppliersRevenueNote); fill('BUILT', builtStr);
 // the PDF title page's art ships beside the page
 // explainer animations: the rendered videos and stills go to dist/media
-{ const md = path.join(root, 'media'); if (fs.existsSync(md)) { fs.mkdirSync(path.join(root, 'dist', 'media'), { recursive: true }); fs.readdirSync(md).filter((f) => /\.(mp4|jpg)$/.test(f) && [...USED_MEDIA].some((u) => f.startsWith(u + '-'))).forEach((f) => fs.copyFileSync(path.join(md, f), path.join(root, 'dist', 'media', f))); } }
+{ const md = path.join(root, 'media'); if (fs.existsSync(md)) { fs.mkdirSync(path.join(root, 'dist', 'media'), { recursive: true }); fs.readdirSync(md).filter((f) => /\.(mp4|jpg)$/.test(f) && [...USED_MEDIA].some((u) => f.startsWith(u + '-') && (!f.startsWith(u + '-nolabels-') || u in PHONE_TRACKS))).forEach((f) => fs.copyFileSync(path.join(md, f), path.join(root, 'dist', 'media', f)));
+  for (const n of Object.keys(PHONE_TRACKS)) fs.writeFileSync(path.join(root, 'dist', 'media', n + '-phone.json'), PHONE_TRACKS[n]); // and each phone film's label timing
+  // a film whose table is gone or held leaves no phone files behind in dist
+  for (const f of fs.readdirSync(path.join(root, 'dist', 'media'))) { const m = /^(.+?)-(?:phone\.json|nolabels-(?:light|dark)(?:-start|-end)?\.(?:mp4|jpg))$/.exec(f); if (m && !(m[1] in PHONE_TRACKS)) fs.unlinkSync(path.join(root, 'dist', 'media', f)); } } }
 for (const asset of ['print-title.png']) { const from = path.join(root, 'build', 'assets', asset); if (fs.existsSync(from)) fs.copyFileSync(from, path.join(root, 'dist', asset)); }
 // the site icons (drawn by `python3 build/icons.py`) go to the root of dist/, where browsers look for /favicon.ico
 for (const icon of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png']) { const from = path.join(root, 'build', 'assets', 'icons', icon); if (fs.existsSync(from)) fs.copyFileSync(from, path.join(root, 'dist', icon)); else warn(`icon ${icon} is missing; run python3 build/icons.py`); }
@@ -2001,7 +2107,7 @@ function relink(h, page) {
   };
   h = h.replace(/<[a-zA-Z][^>\u0000]*>/g, (tag) => {
     const routed = /\sdata-route="/.test(tag);
-    let t = tag.replace(/(\s(?:href|src|data-src|poster))="([^"]*)"/g, (m, a, v) => `${a}="${fix(v, routed)}"`);
+    let t = tag.replace(/(\s(?:href|src|data-src|data-src-phone|data-track|poster))="([^"]*)"/g, (m, a, v) => `${a}="${fix(v, routed)}"`);
     if (page.kind !== 'book') t = t.replace(/\sdata-route="[^"]*"/, '');
     return t;
   });

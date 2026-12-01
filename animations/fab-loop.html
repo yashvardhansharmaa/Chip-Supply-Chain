@@ -298,10 +298,12 @@ function readouts(ctx, t, T) {
     text(String(clamp(Math.floor(Math.max(T, 0) / LAPU) + 1, 1, LAYERS.length)), x - 2, 88, num, PAL.ink2, { alpha: k1 });
   }
   if (k2 > 0) {
-    ctx.save(); ctx.globalAlpha = k2; ctx.fillStyle = PAL.garnet; ctx.fillRect(x - 14, 24, 2, 88); ctx.restore();
+    ctx.save(); ctx.globalAlpha = k2; ctx.fillStyle = PAL.garnet; ctx.fillRect(x - (A.labels ? 14 : 28), 24, 2, 88); ctx.restore();
     lab('Steps to make one chip', x, 38, PAL.garnet, { alpha: k2 });
-    let px = x - 2; const f = '300 42px Fraunces', u = '500 14px "Instrument Sans"';
-    const put = (s, font) => { text(s, px, 86, font, PAL.garnet, { alpha: k2 }); ctx.font = font; px += ctx.measureText(s).width + 7; };
+    // the phone film (A.labels off) sets this readout and its rule 20 units further left, so the page's larger first line ends inside the frame,
+    // and opens the gap between the two numbers by 9 units: the page's "to" is larger
+    let px = x - (A.labels ? 2 : 22); const f = '300 42px Fraunces', u = '500 14px "Instrument Sans"';
+    const put = (s, font) => { text(s, px, 86, font, PAL.garnet, { alpha: k2 }); ctx.font = font; px += ctx.measureText(s).width + 7 + (!A.labels && s === 'to' ? 9 : 0); };
     put('1,000', f); put('to', u); put('1,500', f);
     lab('SIA estimate, 2025', x, 108, PAL.muted, { alpha: k2 });
   }

@@ -7,7 +7,7 @@
   {
    "k": "Base chip",
    "t0": 0.4,
-   "cap": "A memory stack sits beside the GPU on a shared silicon base. It starts with a base chip, which controls the memory chips above it."
+   "cap": "A memory stack sits beside the GPU, which does the calculating, on a shared silicon base that wires the memory to the GPU. It starts with a base chip, which controls the memory chips above it."
   },
   {
    "k": "Thin",

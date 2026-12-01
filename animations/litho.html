@@ -123,12 +123,13 @@ function topView(ctx, t, p) {
   ctx.strokeStyle = dark ? 'rgba(236,233,226,0.35)' : 'rgba(20,24,31,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(WX, WY, WR, 0, 7); ctx.stroke();
   ctx.restore();
   // before the repeat, one patch is marked: the one the side view is printing
-  const printedN = p4 > 0 ? Math.floor(ease((p4 - 0.15) / 0.8) * PATCHES.length) : (p3 > 0.5 ? 1 : 0);
+  // step 5 starts from the one patch step 4 printed: the count never falls back to 0 and that patch is not printed a second time
+  const printedN = p4 > 0 ? Math.max(1, Math.floor(ease((p4 - 0.15) / 0.8) * PATCHES.length)) : (p3 > 0.5 ? 1 : 0);
   const order = [FIRST].concat(PATCHES.map((_, k) => k).filter((k) => k !== FIRST));
   ctx.save(); ctx.beginPath(); ctx.arc(WX, WY, WR - 1, 0, 7); ctx.clip();
   order.slice(0, Math.max(printedN, 1)).forEach((k, n) => {
     const [x, y, edge] = PATCHES[k];
-    const fresh = p4 > 0 && n === printedN - 1;
+    const fresh = p4 > 0 && n > 0 && n === printedN - 1;
     ctx.save(); ctx.globalAlpha = a * (n < printedN ? 1 : ease((p1 - 0.2) / 0.3));
     ctx.fillStyle = fresh ? `rgba(${V},0.75)` : n < printedN ? (edge ? (dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.45)') : (dark ? 'rgba(122,31,43,0.55)' : 'rgba(122,31,43,0.28)')) : 'transparent';
     ctx.fillRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2);
@@ -144,7 +145,7 @@ function topView(ctx, t, p) {
     label(`${printedN} of ${PATCHES.length} patches printed`, WX, WY + WR + 24, PAL.ink2, { align: 'center', alpha: ease(p4 / 0.2) });
     // key: the edge patches
     const ka = ease((p4 - 0.55) / 0.25);
-    if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; ctx.fillStyle = dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(WX - 150, WY + WR + 34, 10, 12); ctx.strokeStyle = PAL.muted; ctx.setLineDash([2, 2]); ctx.strokeRect(WX - 149.5, WY + WR + 34.5, 9, 11); ctx.restore();
+    if (ka > 0) { if (A.labels) { ctx.save(); ctx.globalAlpha = ka; ctx.fillStyle = dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(WX - 150, WY + WR + 34, 10, 12); ctx.strokeStyle = PAL.muted; ctx.setLineDash([2, 2]); ctx.strokeRect(WX - 149.5, WY + WR + 34.5, 9, 11); ctx.restore(); } // the key's swatch goes with its words: the page sets both on a phone
       label('Printed to keep the wafer even;', WX - 134, WY + WR + 44, PAL.muted, { alpha: ka }); label('no complete chip', WX - 134, WY + WR + 58, PAL.muted, { alpha: ka }); }
     label('Each patch at most 26 by 33 mm', WX, WY - WR - 12, PAL.muted, { align: 'center', alpha: ease(p4 / 0.2) });
   } else label('The whole wafer, 300 mm across', WX, WY - WR - 12, PAL.muted, { align: 'center', alpha: a });

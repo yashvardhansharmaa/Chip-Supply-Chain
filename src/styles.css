@@ -1193,6 +1193,51 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
    the explainers drawn live lose theirs with it (src/modules/chapter.css moves the caption down to even the space) */
 @media screen { :root[data-theme="dark"] .anim-stage { border-color: transparent; } :root[data-theme="dark"] .anim-stage video { filter: url(#night-ground); } }
 .anim-print { display: none; }
+/* a film's labels on a phone (owner, 30 Nov 2026). At 600 px and under the film's own labels display at about 5 px, so a
+   phone loads the label-free film and the page sets the labels over it (build.js phoneLabels writes them, app.js Anim keeps
+   them in time). Two styles, both figure 04.2's: a part label is 11.5 px in the label gray, a measure (.m) is 12 px at
+   weight 600 in the ink. A label keeps the film's wine or violet, and takes the ink where the film names a part in its ink.
+   Each span sits with its first baseline on the film's own: left and top are the film's place, and the margin lifts the
+   line box by the faces' baseline, 11 px down a 14 px line for both sizes, so nothing is measured at boot and nothing
+   shifts. --a is the label's opacity on the film's first frame and --z on its last, which is the poster under reduced
+   motion, so the poster has its labels before any script runs. Wider screens: no layer.
+   The places were set and checked on a 390 px screen, where the film is 353 px wide. On a narrower phone the film is
+   smaller and the same 11.5 px type would run together or off the frame, so there every length scales with the film
+   (--u is 1 px at 353 px and less below it: 10.6 px type on a 360 px screen, 9.3 px on 320). It never grows above 1 px. */
+.anim-labels { display: none; }
+@media screen and (max-width: 600px) {
+  .anim-labels { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; container-type: inline-size; font-family: var(--font-ui); font-weight: 400; letter-spacing: 0; color: var(--muted); --film: #f7f6f2; }
+  .anim-plain .anim-labels { display: none; } /* the timing did not load: the film keeps its own labels (app.js) */
+  .anim-labels > * { --u: 1px; position: absolute; opacity: var(--a, 0); font-size: calc(11.5 * var(--u)); line-height: calc(14 * var(--u)); }
+  @supports (width: 1cqw) { .anim-labels > * { --u: min(1px, 0.2832cqw); } }
+  .anim-labels span { white-space: pre; margin-top: calc(-11 * var(--u)); }
+  .anim-labels .c { transform: translateX(-50%); text-align: center; }
+  .anim-labels .r { transform: translateX(-100%); text-align: right; }
+  .anim-labels .mid { margin-top: calc(-7 * var(--u)); } /* a label the film centers on a line: the middle of its line box sits there */
+  .anim-labels .m { font-size: calc(12 * var(--u)); font-weight: 600; color: var(--ink); }
+  .anim-labels .m.n2 { color: var(--ink-2); } /* a unit whose number the film has dimmed to its gray: the unit takes the same ink and keeps its weight */
+  .anim-labels .ink { color: var(--ink); }
+  .anim-labels .wine { color: var(--accent-ink); }
+  .anim-labels .violet { color: #5a4bb0; }
+  .anim-labels .dim { color: color-mix(in srgb, var(--muted) 75%, var(--bg)); } /* a part the film has set aside */
+  .anim-labels .ground { color: var(--film); } /* words the film sets on a dark part, in its ground */
+  .anim-labels .lit { color: var(--c); } /* a color of the film's own (a material, a signal), light and dark */
+  .anim-labels .pl { background: var(--film); border-radius: 3px; padding: calc(1 * var(--u)) calc(4 * var(--u)); margin-left: calc(-4 * var(--u)); margin-top: calc(-12 * var(--u)); } /* a label on a patch of the ground, where it sits over the drawing */
+  .anim-labels .pl.mid { margin-top: calc(-8 * var(--u)); } .anim-labels .pl.c { margin-left: 0; } .anim-labels .pl.r { margin-left: calc(4 * var(--u)); }
+  .anim-labels .pln { border-radius: 3px; padding: calc(1 * var(--u)) calc(4 * var(--u)); margin-left: calc(-4 * var(--u)); margin-top: calc(-12 * var(--u)); } /* the same patch, drawn at night only (below): by day the wine reads on the wafer as it is */
+  .anim-labels i.ld { height: 1px; background: var(--muted); transform-origin: 0 50%; } /* a short leader from a label to its part */
+  .anim-labels i.sw { width: calc(8 * var(--u)); height: calc(10 * var(--u)); margin: calc(-9 * var(--u)) 0 0 calc(-14 * var(--u)); border: 1px dashed var(--muted); box-sizing: border-box; } /* the key's swatch in figure 04.1: a dashed edge patch */
+  .anim-labels i.sw.rt { margin-left: calc(6 * var(--u)); } /* after the first line, where the key is set flush right against the wafer */
+  :root[data-theme="dark"] .anim-labels { --film: var(--bg); }
+  :root[data-theme="dark"] .anim-labels .violet { color: #a99cff; }
+  :root[data-theme="dark"] .anim-labels .lit { color: var(--cd); }
+  :root[data-theme="dark"] .anim-labels .ondisc { color: #5c121d; } /* figure 04.1: the wafer stays a light gray at night, so the wine on it goes darker to hold */
+  :root[data-theme="dark"] .anim-labels .pln { background: var(--film); } /* figure 06.1: at night the wafer stays light gray and the night's wine fades on it, so the label takes a patch of the ground */
+}
+@media screen and (max-width: 600px) and (prefers-reduced-motion: reduce) { .anim-labels > * { opacity: var(--z, 0); } }
+/* a browser without container-query units (Safari before 16) cannot scale the labels with the film, and at a fixed 11.5 px
+   they run together below 390 px. There it shows no layer and app.js Anim serves today's film, with its own labels. */
+@supports not (width: 1cqw) { @media screen and (max-width: 389.98px) { .anim-labels { display: none; } } }
 .anim-state { flex: none; font-family: var(--font-mono); font-size: var(--fs-cap-s); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line-2); padding: 2px 7px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .figure--anim.is-paused .anim-state { opacity: 1; }
 .anim-cap { margin: 12px 0 6px; min-height: 3em; font-size: var(--t-small); line-height: 1.5; color: var(--ink); }

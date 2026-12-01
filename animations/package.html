@@ -97,10 +97,11 @@ function render(ctx, t) {
     text(role, lx, y + 20, '400 14.5px "Source Serif 4"', PAL.ink2, { alpha: a });
   };
   const cur = p[4] > 0 ? -1 : p[3] > 0 ? 3 : p[2] > 0 ? 2 : p[1] > 0 ? 1 : 0;
-  entry(328, 'Package base', 'Connects the part to the circuit board', [SUB.x + SUB.w, 10, SUB.h / 2], ease((p[0] - 0.4) / 0.3), cur === 0);
-  entry(248, 'Interposer', 'Fine wiring that joins what sits on top', [IP.x + IP.w, 22, TOPZ], ease((p[1] - 0.4) / 0.3), cur === 1);
-  entry(168, 'Two logic chips', 'Do the calculating', [DIES[1].x + 16, DIES[1].y + 8, TOPZ + CH], ease((p[2] - 0.5) / 0.3), cur === 2);
-  entry(88, 'Eight memory stacks', 'Hold model weights and working data', [HBMS[3].x + 8, HBMS[3].y + 4, TOPZ + CH], ease((p[3] - 0.4) / 0.3), cur === 3);
+  // the phone film (A.labels off) ends each leader where the page sets that entry's name, since the entries are spread further apart there
+  entry(A.labels ? 328 : 329, 'Package base', 'Connects the part to the circuit board', [SUB.x + SUB.w, 10, SUB.h / 2], ease((p[0] - 0.4) / 0.3), cur === 0);
+  entry(A.labels ? 248 : 231, 'Interposer', 'Fine wiring that joins what sits on top', [IP.x + IP.w, 22, TOPZ], ease((p[1] - 0.4) / 0.3), cur === 1);
+  entry(A.labels ? 168 : 163, 'Two logic chips', 'Do the calculating', [DIES[1].x + 16, DIES[1].y + 8, TOPZ + CH], ease((p[2] - 0.5) / 0.3), cur === 2);
+  entry(A.labels ? 88 : 65, 'Eight memory stacks', 'Hold model weights and working data', [HBMS[3].x + 8, HBMS[3].y + 4, TOPZ + CH], ease((p[3] - 0.4) / 0.3), cur === 3);
   if (done > 0) label('One AI accelerator', 470, 30, PAL.garnet, { alpha: done });
 }
 A.start({ W, H, duration: 18.6, fade: 0.8, steps: STEPS, render });

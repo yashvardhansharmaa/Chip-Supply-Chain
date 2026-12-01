@@ -161,9 +161,10 @@ function render(ctx, t) {
     text(l1, 552, y + 19, '400 13.5px "Source Serif 4"', PAL.ink2, { alpha: a });
     text(l2, 552, y + 36, '400 13.5px "Source Serif 4"', PAL.ink2, { alpha: a });
   };
-  key(196, (x, y) => { ctx.strokeStyle = C.copper; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22, y); ctx.stroke(); ctx.fillStyle = C.copperHi; ctx.beginPath(); ctx.arc(x + 11, y, 2.4, 0, 7); ctx.fill(); },
+  // the phone film (A.labels off) has no words: its two key swatches sit where the page sets the entries, which wrap onto more lines there
+  key(A.labels ? 196 : 192, (x, y) => { ctx.strokeStyle = C.copper; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22, y); ctx.stroke(); ctx.fillStyle = C.copperHi; ctx.beginPath(); ctx.arc(x + 11, y, 2.4, 0, 7); ctx.fill(); },
     'Copper wire', 'Inside a rack', 'Reaches only a few meters', cur === 1, ease((p[1] - 0.2) / 0.25));
-  key(282, (x, y) => { ctx.strokeStyle = LIGHT(0.55); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22, y); ctx.stroke(); const g = ctx.createRadialGradient(x + 11, y, 0, x + 11, y, 7); g.addColorStop(0, LIGHT(0.95)); g.addColorStop(1, LIGHT(0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + 11, y, 7, 0, 7); ctx.fill(); },
+  key(A.labels ? 282 : 316, (x, y) => { ctx.strokeStyle = LIGHT(0.55); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22, y); ctx.stroke(); const g = ctx.createRadialGradient(x + 11, y, 0, x + 11, y, 7); g.addColorStop(0, LIGHT(0.95)); g.addColorStop(1, LIGHT(0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + 11, y, 7, 0, 7); ctx.fill(); },
     'Light in glass fiber', 'Between racks', 'Reaches much farther', cur >= 2, ease((p[2] - 0.5) / 0.25));
 }
 A.start({ W, H, duration: 19.6, fade: 0.8, steps: STEPS, render });
