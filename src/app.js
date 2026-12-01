@@ -782,7 +782,7 @@
       if (mv && mv.activate) { try { mv.activate(); } catch (err) { console.warn('view module failed', v, err); } }
       if (v === 'landscape') Landscape.activate();
       else if (v === 'suppliers') Suppliers.activate();
-      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
+      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); else Geo.terms(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
       // an entry's address (#/controls/<event-id>) opens and marks that entry; leaving it for the board's own address (the tab, a
       // link) is a new place too, so the mark goes, a By subject choice the entry set aside comes back, and the page starts at the top
       var leftEntry = v === 'controls' && !evId && !!this.evId, focused = false;
@@ -1291,11 +1291,13 @@
       else l1 = r.who ? '<b>' + r.who + '</b>' + (det ? ', ' + (/^[A-Z][a-z]+[\s,-]/.test(det) ? det.charAt(0).toLowerCase() + det.slice(1) : det) : '') : (det ? cap1(det) : '');
       return '<span class="l1">' + (l1 ? l1 + r.mk : '<span class="nil">–</span>') + '</span>' + (r.l2 ? '<span class="l2">' + r.l2 + '</span>' : '');
     };
+    // the way back from a card (owner, 30 Nov 2026): each part's label opens the chapter of the stage that makes it
+    var PART_CHAPTER = { die: 'foundries-and-fabs', hbm: 'memory-and-hbm', pkg: 'advanced-packaging' };
     var partsHTML = function (c) {
       var P = partsData(c), dp = drawnParts(c), num = { die: 1, hbm: 2, pkg: 3 };
       var li = P.rows.map(function (r) {
-        var has = dp[r.key];
-        return '<li><span class="no' + (has ? '' : ' none') + '" aria-hidden="true">' + (has ? num[r.key] : '') + '</span><span class="k">' + esc(r.k) + '</span><span class="v">' + partLine(c, r) + '</span></li>';
+        var has = dp[r.key], ch = PART_CHAPTER[r.key];
+        return '<li><span class="no' + (has ? '' : ' none') + '" aria-hidden="true">' + (has ? num[r.key] : '') + '</span><span class="k">' + (ch ? '<a href="' + safeUrl(addr('#' + ch)) + '">' + esc(r.k) + '</a>' : esc(r.k)) + '</span><span class="v">' + partLine(c, r) + '</span></li>';
       }).join('');
       return { list: '<ol class="parts">' + li + '</ol>', said: npSentence(P.np) };
     };
@@ -1642,7 +1644,7 @@
     };
     var headHTML = function () {
       var mk = S.measure || 'fp16', cap = chartSaid(mk);
-      return '<header class="head"><div class="head-grid"><div class="head-l"><p class="vt" role="heading" aria-level="1">AI Chips</p><p class="dek">' + DEK + '</p><p class="finding">' + chartFinding(mk) + '</p>' + keyHTML(shelfK()) + '</div>' +
+      return '<header class="head"><div class="head-grid"><div class="head-l"><p class="vt" role="heading" aria-level="1">AI Chips</p><p class="dek">' + DEK + '</p><p class="finding">' + Codes.html(chartFinding(mk), Codes.CHIPS) + '</p>' + keyHTML(shelfK()) + '</div>' +
         '<figure class="hfig"><p class="fig-h">' + measureSelect(mk, 'aic-m-head') + ' <span>of each chip, by the month it was announced</span></p><div class="chart-host" id="aic-c-head"></div>' +
         (cap.length ? '<figcaption class="fcap">' + cap.join(' ') + '</figcaption>' : '') + '</figure></div></header>';
     };
@@ -2156,10 +2158,30 @@
       $('.sup-panel-in', panel).innerHTML = this.detail(this.rows[+btn.parentNode.getAttribute('data-r')]);
       btn.setAttribute('aria-expanded', 'true');
       panel.setAttribute('data-open', '1');
+      this.segLink(rung, true);
     },
     closePanel: function (rung) {
       var p = $('.sup-panel', rung); if (p) p.removeAttribute('data-open');
       $$('.sup-name[aria-expanded="true"]', rung).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      this.segLink(rung, false);
+    },
+    /* the way back from a firm's card (owner, 30 Nov 2026): while a card is open, the name of its segment, which stands beside
+       it, links to the chapter of that stage. At rest the name is plain. Two segments serve several stages and have no one
+       chapter, so they stay plain: Equipment subsystems and components, and Optics and photonics. By country the name
+       beside the card is the country, which has no chapter */
+    SEG_CHAPTER: {
+      'Design and EDA': 'design-and-eda', 'IP and architecture': 'design-and-eda', 'AI accelerator vendors': 'design-and-eda',
+      'Silicon and wafers': 'silicon-and-wafers', 'Photoresist and materials': 'chemicals-gases-and-photoresist', 'Chemicals and gases': 'chemicals-gases-and-photoresist',
+      'Lithography': 'lithography', 'Photomasks': 'photomasks-and-pellicles', 'Metrology and inspection': 'metrology-and-inspection',
+      'Deposition and etch': 'deposition-and-etch', 'Foundry': 'foundries-and-fabs', 'Memory': 'memory-and-hbm',
+      'Advanced packaging and OSAT': 'advanced-packaging', 'Substrates and PCBs': 'substrates-and-pcbs', 'Test': 'test-and-assembly',
+      'Interconnect and networking': 'systems-and-networking', 'Systems and servers': 'systems-and-networking', 'Power and cooling': 'data-centers-and-power'
+    },
+    segLink: function (rung, on) {
+      var h = rung && rung.closest('#sup-ladder') ? $('.sup-rung-name', rung) : null; if (!h) return;
+      var name = h.textContent, to = this.SEG_CHAPTER[name], a = $('a', h);
+      if (on && to && !a) h.innerHTML = '<a href="' + safeUrl(addr('#' + to)) + '">' + esc(name) + '</a>';
+      else if (!on && a) h.textContent = name;
     },
     detail: function (r) {
       if (!r) return '';
@@ -2379,7 +2401,8 @@
       } else {
       }
       window.addEventListener('scroll', function () { if (Router.current === 'controls') self.spy(); }, { passive: true });
-      window.addEventListener('resize', function () { clearTimeout(self.rz); self.rz = setTimeout(function () { self.headW = 0; self.sync(); }, 160); }, { passive: true });
+      // (a new width can show or hide the board and the strip's last words, so the codes' first places are found again)
+      window.addEventListener('resize', function () { clearTimeout(self.rz); self.rz = setTimeout(function () { self.headW = 0; self.sync(); if (window.innerWidth !== self.termsW) { self.termsW = window.innerWidth; self.terms(); } }, 160); }, { passive: true });
       this.renderTimeline();
       this.setMode(this.flows ? (this.readMode() || 'date') : 'date');
     },
@@ -2522,7 +2545,37 @@
       if (remember) { this.saveMode(this.mode); this.modeBack = null; } // the reader's own choice stands
       if (this.mode === 'subject') this.setAsOf(this.now, [this.now, this.now]); // back to now, without flashing the whole board
       this.at = -1;
+      this.terms(); // the order decides what shows (the list or the board's full rows), so each code's first place is found again
       this.sync();
+    },
+    /* Term help on the codes (owner, 30 Nov 2026; Codes, below): the chapters' term mark on each code's first place in a view.
+       The views are the dated list as it reads closed (each entry's date line, title and sentence), each opened entry, and
+       the board with its key. The head strip is the fourth, and the build writes its marks (build/ec-strip.js). Only what
+       shows is read, so By date, By subject and a phone each get their own first places, and the marks are written in the
+       step that draws or shows a view, never after it. part: 'list', 'board', an opened entry's panel, or none for all */
+    terms: function (part) {
+      var self = this, view = $('.view[data-view="controls"]'), list = $('#timeline'), side = $('#cf-side');
+      if (!view || view.hidden || !this.built) return;
+      if (part && part.nodeType) { // an opened entry
+        if (Codes.held(part)) { Codes.later(part.id, function () { self.terms(part); }); return; }
+        Codes.clear(part); Codes.mark($$(':scope > p', part), Codes.RULES);
+        return;
+      }
+      if ((!part || part === 'list') && list) {
+        if (Codes.held(list, '.tl-panel')) Codes.later('cf-list', function () { self.terms('list'); });
+        else {
+          var els = [];
+          $$('#timeline > .tl-e').forEach(function (li) { $$(':scope > .d, :scope > .tl-body > h4, :scope > .tl-body > .tl-gist', li).forEach(function (el) { Codes.clear(el); els.push(el); }); });
+          Codes.mark(els, Codes.RULES);
+        }
+        if (!part) $$('#timeline .tl-panel').forEach(function (p) { if (Codes.shown(p)) self.terms(p); });
+      }
+      if ((!part || part === 'board') && side) {
+        if (Codes.held(side)) { Codes.later('cf-board', function () { self.terms('board'); }); return; }
+        var rows = $$('#cf-board .cf-rowh, .cf-legend', side);
+        rows.forEach(function (el) { Codes.clear(el); });
+        Codes.mark(rows, Codes.RULES);
+      }
     },
     /* one sentence per entry: the data's own gist, or the first sentence of the summary */
     gistOf: function (e) {
@@ -2562,6 +2615,7 @@
       });
       list.innerHTML = html || '<li class="tl-empty"><p>No events in this category.</p></li>';
       this.items = $$('.tl-e', list);
+      if (this.mode) this.terms('list'); // (the first drawing is marked by setMode, which build() calls next)
       if (this.full) this.setFull(true);
       this.reveal();
       this.pad();
@@ -2591,6 +2645,7 @@
       btn.textContent = open ? 'Less' : 'More';
       var p = document.getElementById(btn.getAttribute('aria-controls'));
       if (p) p.hidden = !open;
+      if (p && open && p.closest && p.closest('#timeline')) this.terms(p); // an opened entry is a view of its own: its codes are marked in it
       if (btn.closest && btn.closest('#timeline') && !this.padQ) { var self = this; this.padQ = true; setTimeout(function () { self.padQ = false; self.pad(); }, 0); }
     },
     setFull: function (on) {
@@ -2651,6 +2706,7 @@
         list._wired = true;
         var again = function (e) {
           var a = e.target.closest ? e.target.closest('a.cf-latest-row, .ec-m a') : null;
+          if (e.defaultPrevented) return; // a touch on a code's mark inside the link opened its panel (Tip.init)
           if (a && a.getAttribute('href') === location.hash && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) { e.preventDefault(); Router.route(); }
         };
         list.addEventListener('click', again);
@@ -2770,6 +2826,7 @@
         self.keys[f.id] = key;
         if (span && !reduced && self.movedIn(f, span)) { row.classList.remove('is-changed'); void row.offsetWidth; row.classList.add('is-changed'); }
       });
+      if (changed) { Tip.lost(); this.terms('board'); } // a row's state has new words: a panel open on a word that went with the old ones shuts, and the board's first places are found again
       return changed;
     },
     movedIn: function (f, span) {
@@ -3112,6 +3169,89 @@
     }
   };
 
+  /* ---------------- term help on the codes of the data pages ----------------
+     Export Controls and AI Chips print the rules' own codes (D:5, FDPR, TPP, 3A090, FP16, TFLOPS). Each code's first place in
+     a view carries the chapters' term mark, which opens the Glossary's entry in the panel below (Tip), so the code is kept
+     and explained where it stands (owner, 30 Nov 2026; the mock and its reviews are in MAIN/qa/builds-nov/round-28nov/mocks/
+     8-links/). One mark for each entry in a view. The A groups and the D groups share the entry Country Groups and are
+     marked once each. A code inside a legal citation is a reference to follow and is left alone. Codes with no entry stay
+     plain, and so do BIS, MOFCOM and METI, which always stand beside their country.
+     build/ec-strip.js marks the head strip with the same list (its CODES): change both together. */
+  var Codes = {
+    // [the code as printed, the entry it opens (data/glossary.json "term", lower case), its family, a test of the place]
+    RULES: [
+      [/Country Groups? A:\d|A:\d and A:\d|A:\d/, 'country groups', 'A'],
+      [/Country Groups? D:\d(?:, D:\d)*(?: and D:\d)?|D:\d(?:, D:\d)* and D:\d|D:\d/, 'country groups', 'D'],
+      [/Foreign Direct Product Rule|foreign direct product rule|FDPR/, 'foreign direct product rule'],
+      [/Entity List/, 'entity list'],
+      // TPP is the US rules' measure, so in the dated list its mark waits for the first US entry (the first "TPP" there is in
+      // Japan's rule of March 2025, and the entry speaks of US rules; expert review, 28 Nov 2026)
+      [/aggregate TPP|TPP/, 'tpp', '', function (el) { var li = el.closest('.tl-e'), d = li && li.querySelector(':scope > .d'); return !li || !d || /US \(/.test(d.textContent); }],
+      [/Validated End[- ]User(?: status)?|VEU/, 'veu'],
+      [/ECCN 3A090(?:\.[a-c])?|3A090(?:\.[a-c])?/, '3a090'],
+      [/HBM/, 'hbm']
+    ],
+    CHIPS: [[/FP16|FP8|FP4/, 'fp16, fp8 and fp4'], [/TFLOPS/, 'flops']],
+    shown: function (el) { return !!(el && el.getClientRects().length && !el.closest('[hidden]')); },
+    /* each code's first match in one piece of text, as [{ at, len, term }]: whole words only, no two over the same letters, and
+       none for an entry this view has already marked (done) or the Glossary does not hold */
+    find: function (text, codes, done, el) {
+      var hits = [], word = /[A-Za-z0-9]/;
+      codes.forEach(function (c) {
+        var key = c[1] + (c[2] || '');
+        if (done[key] || (c[2] && done[c[1]]) || !Tip.def(c[1])) return;
+        if (c[3] && el && !c[3](el)) return;
+        var m = c[0].exec(text);
+        if (!m || word.test(text.charAt(m.index - 1)) || word.test(text.charAt(m.index + m[0].length))) return;
+        if (hits.some(function (h) { return m.index < h.at + h.len && h.at < m.index + m[0].length; })) return;
+        done[key] = 1;
+        hits.push({ at: m.index, len: m[0].length, term: c[1] });
+      });
+      return hits.sort(function (a, b) { return b.at - a.at; }); // from the end back, so writing one mark moves no other
+    },
+    // the marks in a sentence the app is about to draw (escaped text with no tag in it)
+    html: function (text, codes) {
+      this.find(text, codes, {}).forEach(function (h) {
+        text = text.slice(0, h.at) + '<button type="button" class="gl-term" data-term="' + esc(h.term) + '" data-code="1">' + text.substr(h.at, h.len) + '</button>' + text.slice(h.at + h.len);
+      });
+      return text;
+    },
+    // the marks in one view that is already on the page: els in the page's order, read only where they show
+    mark: function (els, codes) {
+      var self = this, done = {};
+      els.forEach(function (el) {
+        if (!self.shown(el)) return;
+        // an entry the page already marks here (a term in a state's label on the board) counts as its first place
+        $$('.gl-term', el).forEach(function (m) { if (self.shown(m)) done[m.getAttribute('data-term')] = 1; });
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), nodes = [], n;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(function (node) {
+          var par = node.parentElement;
+          if (!par || par.closest('.gl-term, sup, .sr-only, select, svg, .cf-cite, .cf-ev-cite') || !self.shown(par)) return;
+          var text = node.nodeValue;
+          self.find(text, codes, done, par).forEach(function (h) {
+            // inside a link or a row that is one button, the mark is a span: a button may not nest in either
+            var inside = !!par.closest('a, button, .cf-row'), t = document.createElement(inside ? 'span' : 'button');
+            if (inside) t.className = 'gl-term gl-term--inline'; else { t.className = 'gl-term'; t.type = 'button'; }
+            t.setAttribute('data-term', h.term); t.setAttribute('data-code', '1');
+            var rest = node.splitText(h.at); rest.nodeValue = rest.nodeValue.slice(h.len);
+            t.textContent = text.substr(h.at, h.len); node.parentNode.insertBefore(t, rest);
+          });
+        });
+      });
+    },
+    // take a view's marks back out, leaving its text as it was drawn
+    clear: function (scope) {
+      $$('.gl-term[data-code]', scope).forEach(function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+    },
+    /* A panel open on a mark in this view (but for the part named by not): the view's marks wait until the panel shuts, or
+       the panel would lose its word. later() keeps one redo for each view, and Tip.hide runs them */
+    held: function (scope, not) { var b = Tip.btn; return !!(b && Tip.el && !Tip.el.hidden && b.hasAttribute('data-code') && scope.contains(b) && !(not && b.closest(not))); },
+    waits: {},
+    later: function (key, fn) { this.waits[key] = fn; },
+    flush: function () { var w = this.waits; this.waits = {}; Object.keys(w).forEach(function (k) { w[k](); }); }
+  };
+
   var Tip = {
     el: null, btn: null, defs: null, timer: null, at: 0,
     def: function (term) {
@@ -3153,24 +3293,35 @@
     place: function (btn) {
       var t = this.panel();
       if (narrow()) { // a sheet at the foot of the screen, clear of the specimen strip
-        t.classList.add('is-sheet');
+        t.classList.add('is-sheet'); t.style.maxHeight = ''; t.style.overflowY = '';
         var st = $('.stage'), h = st ? st.getBoundingClientRect().height : 0;
         t.style.left = ''; t.style.top = ''; t.style.bottom = Math.round(h + 10) + 'px';
         return;
       }
-      t.classList.remove('is-sheet'); t.style.bottom = '';
+      t.classList.remove('is-sheet'); t.style.bottom = ''; t.style.maxHeight = ''; t.style.overflowY = '';
       var r = btn.getBoundingClientRect(), w = t.offsetWidth, hh = t.offsetHeight;
       var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
-      var top = r.top - hh - 10;
-      if (top < 8) top = r.bottom + 10; // no room above: sit below
-      top = Math.max(8, Math.min(top, window.innerHeight - hh - 8)); // and never off the screen
+      /* Above its word, clear of the masthead. Where that would cross the masthead, below its word (design review, 28 Nov
+         2026: from the Export Controls strip the panel opened up over the page's title and ran under the masthead). A word in
+         a page's head (that strip, the AI Chips sentence) always opens below, clear of the title. A panel with room on
+         neither side takes the larger one and scrolls inside it */
+      var mast = $('.masthead'), top0 = (mast ? Math.max(0, mast.getBoundingClientRect().bottom) : 0) + 8;
+      var above = r.top - hh - 10, roomBelow = window.innerHeight - 8 - (r.bottom + 10), roomAbove = (r.top - 10) - top0, top;
+      var head = !!(btn.closest && btn.closest('.ec-a, .aic .head'));
+      if (!head && above >= top0) top = above;
+      else if (hh <= roomBelow) top = r.bottom + 10;
+      else if (head || roomBelow >= roomAbove) { top = r.bottom + 10; t.style.maxHeight = Math.max(120, roomBelow) + 'px'; t.style.overflowY = 'auto'; }
+      else { top = top0; t.style.maxHeight = Math.max(120, roomAbove) + 'px'; t.style.overflowY = 'auto'; }
       t.style.left = Math.round(left) + 'px'; t.style.top = Math.round(top) + 'px';
     },
     hide: function () {
       clearTimeout(this.timer);
       if (this.btn) { this.btn.removeAttribute('aria-describedby'); this.btn = null; }
       if (this.el) this.el.hidden = true;
+      Codes.flush(); // the marks that waited for the panel to shut (Codes.held)
     },
+    // the word under the panel has left the page (the board redrew its row as the list scrolled): the panel goes with it
+    lost: function () { if (this.btn && !document.body.contains(this.btn)) this.hide(); },
     later: function () { var self = this; clearTimeout(this.timer); this.timer = setTimeout(function () { self.hide(); }, 220); },
     /* the panel sits at the end of the page, so Tab from a term would never reach its link. While it is open, Tab from the term
        goes into the panel; from its link, Tab goes on to whatever follows the term and Shift+Tab goes back to the term
@@ -3199,6 +3350,10 @@
         if (!self.el || self.el.hidden || !self.el.classList.contains('is-sheet') || !self.el.contains(e.target) || e.detail === 0) return;
         if (Date.now() - self.at < 500) { e.preventDefault(); e.stopPropagation(); }
       }, true);
+      /* a code's mark inside a link (the Export Controls strip, whose rows are links): on a touch screen a tap on the mark
+         opens its panel and does not follow the link, and a tap on the rest of the row follows it (design review, 28 Nov 2026) */
+      var touch = window.matchMedia ? window.matchMedia('(hover: none)') : null;
+      document.addEventListener('click', function (e) { var b = term(e); if (b && touch && touch.matches && b.hasAttribute('data-code') && b.closest('a')) e.preventDefault(); }, true);
       document.addEventListener('mouseover', function (e) { var b = term(e); if (b) self.show(b); });
       document.addEventListener('mouseout', function (e) { if (term(e)) self.later(); });
       // quiet: Escape hands focus back to the term with the panel shut, so that focus must not open it again
@@ -3218,6 +3373,7 @@
       // follow the term while the page scrolls; let go once it has left the screen
       window.addEventListener('scroll', function () {
         if (!self.btn || !self.el || self.el.hidden || self.el.classList.contains('is-sheet')) return;
+        if (!document.body.contains(self.btn)) { self.hide(); return; }
         var r = self.btn.getBoundingClientRect(), gone = r.bottom < 0 || r.top > window.innerHeight;
         // a term reached by keyboard is scrolled into view after it opens, so give that scroll a moment
         if (gone && Date.now() - self.at > 600) self.hide(); else self.place(self.btn);

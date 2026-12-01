@@ -113,6 +113,7 @@
 .aic .parts .no { width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 50%; display: inline-grid; place-items: center; font: 500 11.5px/1 var(--font-ui); transform: translateY(-1px); }
 .aic .parts .no.none { border-color: transparent; }
 .aic .parts .k { font: 500 12.5px/18px var(--font-ui); letter-spacing: .085em; text-transform: uppercase; color: var(--muted); }
+.aic .parts .k a { color: inherit; } /* the label opens the chapter of its stage (30 Nov 2026): the site's link line, the label's own face */
 .aic .parts .v { font: 400 17px/1.5 var(--font-body); min-width: 0; }
 .aic .parts .v b, .aic .cmp-t b { font-weight: 600; }
 .aic .l1, .aic .l2 { display: block; }

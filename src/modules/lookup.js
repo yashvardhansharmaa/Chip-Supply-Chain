@@ -708,8 +708,9 @@
      letter (#letter-s) and a list (#list-firms) take the Glossary's own address, in place */
   var OLD = { 'list-firms': 'a-z/firms', 'list-chips': 'a-z/ai-chips', 'list-countries': 'a-z/countries' };
   /* a term folded into another keeps its old addresses: its #gl-, its #lk-term- and the static copy's bare anchor open the term
-     that holds it now, in place (22 Nov 2026: Concentration into Chokepoint, when readers came to see one rating word) */
-  var RENAMED = { concentration: 'chokepoint' };
+     that holds it now, in place (22 Nov 2026: Concentration into Chokepoint, when readers came to see one rating word). A
+     retitled entry keeps its old addresses the same way (30 Nov 2026: "FP8 and FP4" became "FP16, FP8 and FP4") */
+  var RENAMED = { concentration: 'chokepoint', 'fp8-and-fp4': 'fp16-fp8-and-fp4' };
   /* a firm folded into its parent keeps its old #lk-firm- address, which opens the parent's entry in place, as /suppliers/#ansys
      opens Synopsys (data/suppliers.json "folded", 24 Nov 2026: Ansys into Synopsys, ZT Systems into AMD) */
   var lkSlug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }; // build/build.js lkSlug

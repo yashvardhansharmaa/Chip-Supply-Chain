@@ -291,6 +291,13 @@ a.cf-ev-cite:hover, a.cf-ev-cite:focus-visible { color: var(--accent); text-deco
 @media (min-width: 900px) { .cf[data-mode="date"] .cf-legend { grid-template-columns: 1fr; gap: 9px 0; } }
 /* a glossary term inside a state label answers for itself, above the button that opens the row */
 .cf-lab .gl-term { font: inherit; color: inherit; position: relative; z-index: 1; }
+/* and so does a code's mark anywhere else in a row or in the key (src/app.js Codes, 30 Nov 2026) */
+.cf-for .gl-term, .cf-what .gl-term, .cf-route .gl-term, .cf-legend .gl-term { font: inherit; color: inherit; position: relative; z-index: 1; }
+/* a code's mark inside a label of the head strip, whose label is a link (build/ec-strip.js): a span with the term's dotted
+   line. On a touch screen it takes a 44 px target inside its row's link, padding that the negative margin gives back, so
+   no word moves (design review, 28 Nov 2026); a tap on it opens its panel and the rest of the row opens the rule (Tip.init) */
+.ec-m a .gl-term { font: inherit; color: inherit; }
+@media (hover: none) { .ec-m a .gl-term { position: relative; z-index: 1; padding: 12px 11px; margin: -12px -11px; } }
 
 /* ---------- histories: the state's own label, and an honest gutter ---------- */
 .cf-ev-lab { display: block; margin-top: 5px; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; color: var(--ink-2); max-width: 168px; }

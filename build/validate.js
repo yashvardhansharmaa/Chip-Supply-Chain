@@ -16,7 +16,10 @@
    - a {{...}} marker in a chapter's body that is not a {{figure:<id>}} line naming one of the chapter's figures, or a
      {{checked:YYYY-MM-DD}} marker at the end of a paragraph (build/forward-dates.js);
    - a figure with no data: a bars, stack or timeline figure with no rows, an animation with no rendered steps in media/,
-     or a figure of a type the build cannot draw.
+     or a figure of a type the build cannot draw;
+   - a chapter's link to a place on the data pages that does not exist (30 Nov 2026, the links in the sentence): a rule's
+     entry on the Export Controls timeline, [..](#/controls/<entry id>), a firm's China revenue chart, [..](#/exposure/<firm>),
+     or a chip's card, [..](#/landscape?pick=<chip id>), in the body or the front matter (a figure's note).
    The allowed words match BANDS and SUBS in build/build.js; change both together.
    One more check only warns and never stops a build: sentences that look forward to a period that has ended ("due in the
    fourth quarter of 2026" once 2026 is over), build/forward-dates.js. Run from the command line, this file prints that
@@ -115,7 +118,35 @@ function checkData(root, problems) {
 }
 function safeParse(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; } }
 
+// the places on the data pages a chapter's sentence may link to: the timeline's entries, the firms with a China revenue
+// chart (named as build/exposure.js names their charts) and the chips with a card
+function dataPlaces(root) {
+  const J = (f) => safeParse(path.join(root, 'data', f));
+  const tl = J('export-controls-timeline.json'), ex = J('exposure.json'), chips = J('landscape.json');
+  const firm = require('./exposure.js').slug;
+  return {
+    controls: new Set((Array.isArray(tl) ? tl : (tl && tl.events) || []).map((e) => e && e.id).filter(Boolean)),
+    exposure: new Set((Array.isArray(ex) ? ex : []).filter((r) => r && r.firm && r.chinaShare != null && r.fyEnd).map((r) => firm(r.firm))),
+    landscape: new Set((Array.isArray(chips) ? chips : []).map((c) => c && c.id).filter(Boolean)),
+  };
+}
+const VIEW_LINK = /\]\(#\/([a-z-]+)(?:\/([^)\s?]*))?(?:\?([^)\s]*))?\)/g;
+function dataLinks(src, rel, places, problems) {
+  src.split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(VIEW_LINK)) {
+      const at = `${rel} line ${i + 1}`, view = m[1], id = m[2], q = m[3] || '';
+      if (view === 'controls' && id && !places.controls.has(id)) problems.push(`${at}: the link to #/controls/${id} names no entry in data/export-controls-timeline.json`);
+      if (view === 'exposure' && id && !places.exposure.has(id)) problems.push(`${at}: the link to #/exposure/${id} names no firm with a China revenue chart (data/exposure.json)`);
+      if (view === 'landscape') {
+        const pick = /(?:^|&)pick=([^&]*)/.exec(q);
+        (pick ? pick[1].split(',') : []).forEach((c) => { if (!places.landscape.has(c)) problems.push(`${at}: the link to #/landscape?pick=${c} names no chip in data/landscape.json`); });
+      }
+    }
+  });
+}
+
 function checkChapters(root, problems) {
+  const places = dataPlaces(root);
   const dir = path.join(root, 'content');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort() : [];
   if (!files.length) { problems.push('content/: no chapters found (files named like 04-lithography.md)'); return; }
@@ -154,6 +185,7 @@ function checkChapters(root, problems) {
     // the chapter's own words, front matter and body, never use a band as a rating (card.concentration itself is the method)
     bandWords(src, (i) => `${rel} line ${i + 1}`, problems);
     chokeNames(src, (i) => `${rel} line ${i + 1}`, problems);
+    dataLinks(src, rel, places, problems);
     // figures: every marker names a figure, and every figure has something to draw
     const figures = Array.isArray(meta.figures) ? meta.figures : [];
     if (meta.figures !== undefined && !Array.isArray(meta.figures)) problems.push(`${rel}: "figures" should be a list`);

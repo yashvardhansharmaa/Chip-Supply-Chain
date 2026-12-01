@@ -141,6 +141,7 @@
 .sup-rung[data-empty="1"] .sup-rank::after { content: none; }
 .sup-rung-head { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 .sup-rung-name { margin: 0; font-family: var(--font-display); font-variation-settings: var(--opsz-title); font-weight: 500; font-size: var(--t-text); line-height: 1.2; color: var(--ink); }
+.sup-rung-name a { color: inherit; } /* while a firm's card is open the segment's name opens its chapter (30 Nov 2026) */
 .sup-rung-n { margin: 8px 0 0; font-family: var(--font-ui); font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* the Critical firms of a segment or country: one red wine mark each */
 .sup-crit-n { display: inline-flex; align-items: flex-end; gap: 8px; color: var(--accent-ink); }

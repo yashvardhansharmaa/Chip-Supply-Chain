@@ -100,7 +100,7 @@
   {
     "term": "Country Groups",
     "aka": "Country Group, Country Group D:5, D:5, A:5, D:1, D:3, D:4, arms-embargoed countries",
-    "plain": "The groups that US export rules sort the world's countries into, published as supplement no. 1 to 15 CFR part 740. A:5 and A:6 list close partners. D:1, D:4 and D:5 are the national security, missile technology and arms-embargoed groups. E:1 and E:2 are the most restricted. A country can be in several groups at once, and the license requirement usually depends on which.",
+    "plain": "The groups that US export rules sort the world's countries into, published as supplement no. 1 to 15 CFR part 740. A:5 and A:6 list close partners. D:1, D:4 and D:5 are the national security, missile technology and arms-embargoed groups. China is in D:1, D:3, D:4 and D:5. D:3 is the chemical and biological group. Macau is in D:1, D:3 and D:4, so rules that reach D:5 name Macau as well. E:1 and E:2 are the most restricted. A country can be in several groups at once, and the license requirement usually depends on which.",
     "why": "US license rules for AI chips are written in terms of these groups. Advanced AI chips need a license for D:1, D:4 and D:5 destinations not also in A:5 or A:6 (15 CFR 742.6(a)(6)(iii)(A)(2)). The UAE moved from D:3 and D:4 into A:5 in July 2026. But the rule names the UAE, so these chips still need a license there, except for approved Emirati entities (15 CFR 742.6(a)(6)(iii)(A)(2)). Since 19 November 2026 the rule also names Indonesia, Malaysia, Singapore, Brazil and Thailand, whatever group they are in (15 CFR 742.6(a)(6)(iii)(A)(1)).",
     "chapter": "geopolitics"
   },
@@ -254,7 +254,7 @@
   {
     "term": "FLOPS",
     "aka": "floating point operations per second, TFLOPS, PFLOPS, FLOP, teraflops",
-    "plain": "A count of how many arithmetic operations on floating-point numbers, numbers with a fractional part, a chip can perform each second, the way horsepower counts an engine's output.",
+    "plain": "A count of how many arithmetic operations on floating-point numbers, numbers with a fractional part, a chip can perform each second, the way horsepower counts an engine's output. One TFLOPS, or teraflops, is a trillion of these operations a second.",
     "why": "It is the standard unit of AI compute, but two chips' figures can be compared only when the number format behind each, such as 8-bit or 16-bit, is stated. US export rules use their own score, TPP, which weights each operation by its bit length.",
     "chapter": "introduction-and-goals"
   },
@@ -273,9 +273,9 @@
     "chapter": "foundries-and-fabs"
   },
   {
-    "term": "FP8 and FP4",
+    "term": "FP16, FP8 and FP4",
     "aka": "8-bit and 4-bit floating point, FP8, FP4, FP16, BF16, INT8, number formats",
-    "plain": "Ways of writing a number using only 8 or 4 binary digits, or bits, far fewer than standard formats use. Each number is less precise, but the chip can perform and store far more of them. That trade-off suits machine learning, which can work with less exact numbers.",
+    "plain": "Ways of writing a number using only 16, 8 or 4 binary digits, or bits, fewer than standard formats use. Each number is less precise, but the chip can perform and store far more of them. That trade-off suits machine learning, which can work with less exact numbers.",
     "why": "Lower precision raises a chip's headline speed, so a performance figure quoted without its number format cannot be compared. US export rules allow for this by weighting each operation by its bit length.",
     "chapter": "introduction-and-goals"
   },
@@ -625,7 +625,7 @@
   {
     "term": "TPP",
     "aka": "total processing performance, aggregate TPP",
-    "plain": "Total processing performance, the measure US export rules use for a chip's computing power. It starts from the number of multiply-accumulate operations, a multiply followed by an add, that the chip does each second. That number is doubled, multiplied by the number of bits in each operation, and added up across every processing unit on the chip. The definition is in ECCN 3A090, in supplement no. 1 to 15 CFR part 774.",
+    "plain": "Total processing performance, the measure US export rules use for a chip's computing power. It starts from the number of multiply-accumulate operations, a multiply followed by an add, that the chip does each second, counted in trillions. That number is doubled, multiplied by the number of bits in each operation, and added up across every processing unit on the chip. The definition is in ECCN 3A090, in supplement no. 1 to 15 CFR part 774. Aggregate TPP is the sum of the TPP of all the controlled chips in a group, such as one data center.",
     "why": "The export rules for chip sales to China draw their lines in TPP. The top band, 3A090.a, starts at 4,800 TPP, or at 1,600 TPP with a performance density of 5.92. Since 15 January 2026, export applications for chips below 21,000 TPP and 6,500 GB/s of total DRAM bandwidth, such as the H200, are reviewed case by case for end users in China and Macau (91 FR 1684). Since 19 November 2026 a control on data centers counts aggregate TPP, the sum of the TPP of all the controlled chips in a group, and applies above 12,000,000 (91 FR 74970).",
     "chapter": "geopolitics"
   },

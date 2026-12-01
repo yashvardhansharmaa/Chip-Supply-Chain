@@ -79,6 +79,11 @@ function parseChapter(src, file) {
 }
 
 /* ---------------- inline markdown ---------------- */
+const DATE_WORDS = /^\d{1,2} [A-Z][a-z]+ \d{4}$/;
+// a figure's note may hold one link to a page of the site, [words](#/route), and nothing else of markdown (30 Nov 2026:
+// figure 04.7's note opens ASML's chart on Export Controls); noteText is the note without it, for the figure's CSV
+const noteHTML = (t) => esc(t).replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (_, w, id) => `<a href="#${id}">${w}</a>`);
+const noteText = (t) => String(t || '').replace(/\[([^\]]+)\]\(#[^)\s]+\)/g, '$1');
 function inline(text, ctx) {
   let s = esc(text);
   // code spans
@@ -89,8 +94,9 @@ function inline(text, ctx) {
   s = s.replace(/\s*\[(?:source|Source|src)\]\((https?:[^)\s]+)\)/g, (_, url) => cite(url, ctx));
   // links
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t, url) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`);
-  // internal anchors [text](#id)
-  s = s.replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (_, t, id) => `<a href="#${id}">${t}</a>`);
+  // internal anchors [text](#id); a link whose words are a date ("1 September 2023", to its rule on Export Controls) never
+  // breaks across lines (owner, 30 Nov 2026: the links in the sentence; design review, 28 Nov: a lone underlined "1" at 390)
+  s = s.replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (_, t, id) => `<a${DATE_WORDS.test(t) ? ' class="nw"' : ''} href="#${id}">${t}</a>`);
   // bold / italic, with every tag made so far held aside: a URL's underscore must never open an italic
   const held = [];
   s = s.replace(/<[^>]+>/g, (m) => { held.push(m); return '\u0001' + (held.length - 1) + '\u0001'; });
@@ -163,7 +169,7 @@ function figCSV(f, data, meta) {
   if (hasHi) head.push(f.unit ? `High end of range (${f.unit})` : 'High end of range');
   const rows = [head].concat(data.map((d) => (hasHi ? [d[0], d[1], typeof d[2] === 'number' ? d[2] : ''] : [d[0], d[1]])));
   const m = meta || {};
-  const about = [['Figure', m.num ? `Figure ${m.num}` : ''], ['Title', figShort(f)], ['Source', m.source || ''], ['Source date', m.when || ''], ['Source address', m.url || ''], ['Note', f.note || ''], ['Figure address', m.page || '']].filter((r) => r[1]);
+  const about = [['Figure', m.num ? `Figure ${m.num}` : ''], ['Title', figShort(f)], ['Source', m.source || ''], ['Source date', m.when || ''], ['Source address', m.url || ''], ['Note', noteText(f.note)], ['Figure address', m.page || '']].filter((r) => r[1]);
   const all = about.length ? rows.concat([[]], about) : rows;
   return 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + all.map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
 }
@@ -366,7 +372,7 @@ function figure(f, ctx) {
   // the source line: Source (or a note) first, then the actions
   const src = f.source && f.source.url ? `<span class="fs-src"><span class="fs-k">${Array.isArray(f.sources) && f.sources.some((x) => x && x.url) ? 'Sources:' : 'Source:'}</span> <a href="${safeUrl(f.source.url)}" target="_blank" rel="noopener">${esc(f.source.label || host(f.source.url))}</a>&nbsp;${srcMark}${FS.more(f, (u) => cite(u, ctx), safeUrl)}</span>`
     : (f.source && f.source.label ? `<span class="fs-src"><span class="fs-k">Source:</span> ${esc(f.source.label)}</span>` : '');
-  const note = f.note ? `<span class="fs-note fig-source"><span class="fs-k">Note:</span> ${esc(f.note)}</span>` : '';
+  const note = f.note ? `<span class="fs-note fig-source"><span class="fs-k">Note:</span> ${noteHTML(f.note)}</span>` : '';
   const box = `cite-${fid}`;
   // the figure's source by name and date, for the citation's Data line and the CSV (28 Oct 2026): the bibliography's date, or none
   const srcB = f.source && f.source.url ? bibOf(f.source.url) : null;
@@ -1821,7 +1827,8 @@ fill('CONTROLS_LATEST', latestRows.html ? latestRows.html + LATEST_RULE.SCRIPT :
 // /export-controls/, and draws it before the first paint (28 Nov 2026: in the app's bundle it drew the line at boot, half a
 // second after the list had painted, and everything under it jumped). The bundle leaves the file out (EC_STRIP_JS, below)
 const EC_STRIP = require('./ec-strip.js'), EC_STRIP_JS = 'ec-strip.js';
-const ecStripHTML = EC_STRIP.html(data, { esc, warn, href: (e) => (e.id ? esc('#/controls/' + encodeURIComponent(e.id)) : '') });
+// (terms: the codes in its labels carry the Glossary's term marks, which this page's app opens; 30 Nov 2026)
+const ecStripHTML = EC_STRIP.html(data, { esc, warn, href: (e) => (e.id ? esc('#/controls/' + encodeURIComponent(e.id)) : ''), terms: new Set(glossary.map((g) => String(g.term).toLowerCase())) });
 const ecStripJS = read(path.join(root, 'src', 'modules', EC_STRIP_JS)) || '';
 if (ecStripHTML && !ecStripJS) warn('history strip: src/modules/ec-strip.js is missing, so the strip stays a list on the board');
 fill('CONTROLS_STRIP', ecStripHTML + (ecStripHTML && ecStripJS ? `<script>${ecStripJS.replace(/<\/script/gi, '<\\/script')}</script>` : ''));

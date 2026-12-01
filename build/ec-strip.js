@@ -66,18 +66,56 @@ function marks(data, warn) {
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.latest ? 1 : b.latest ? -1 : 0)));
 }
 
-// the strip's markup. o: { esc, href (an entry -> its address on this page) }
+/* Term help on the codes in the labels (owner, 30 Nov 2026): the first place each code shows on the strip carries the
+   chapters' term mark, which opens the Glossary's entry (src/app.js Tip). The list is src/app.js Codes.RULES: change both
+   together. The marks are written here, at build time, so the strip paints with them. A mark sits inside the label's link,
+   so it is a span, as a term in a board row is. The latest rule's last words show only where the strip is a list (a
+   phone), and a code in them is marked there. [the code as printed, its glossary entry, its family, a test of the entry] */
+const CODES = [
+  [/Country Groups? A:\d|A:\d and A:\d|A:\d/, 'country groups', 'A'],
+  [/Country Groups? D:\d(?:, D:\d)*(?: and D:\d)?|D:\d(?:, D:\d)* and D:\d|D:\d/, 'country groups', 'D'],
+  [/Foreign Direct Product Rule|foreign direct product rule|FDPR/, 'foreign direct product rule'],
+  [/Entity List/, 'entity list'],
+  [/aggregate TPP|TPP/, 'tpp', '', (e) => /US \(/.test(String(e.actor || ''))], // the US rules' measure: never marked on another country's rule
+  [/Validated End[- ]User(?: status)?|VEU/, 'veu'],
+  [/ECCN 3A090(?:\.[a-c])?|3A090(?:\.[a-c])?/, '3a090'],
+  [/HBM/, 'hbm'],
+];
+// a label's words with their marks. done: the entries the strip has marked so far; has: whether the Glossary holds an entry
+function withTerms(text, entry, done, has, esc) {
+  const hits = [], word = /[A-Za-z0-9]/;
+  CODES.forEach(([re, term, family, test]) => {
+    const key = term + (family || '');
+    if (done[key] || !has(term) || (test && !test(entry))) return;
+    const m = re.exec(text);
+    if (!m || word.test(text.charAt(m.index - 1)) || word.test(text.charAt(m.index + m[0].length))) return;
+    if (hits.some((h) => m.index < h.at + h.len && h.at < m.index + m[0].length)) return;
+    done[key] = 1;
+    hits.push({ at: m.index, len: m[0].length, term });
+  });
+  let out = '', at = 0;
+  hits.sort((a, b) => a.at - b.at).forEach((h) => {
+    out += esc(text.slice(at, h.at)) + `<span class="gl-term gl-term--inline" data-term="${esc(h.term)}" data-code="1">${esc(text.substr(h.at, h.len))}</span>`;
+    at = h.at + h.len;
+  });
+  return out + esc(text.slice(at));
+}
+
+// the strip's markup. o: { esc, href (an entry -> its address on this page), terms (the Glossary's terms in lower case, a Set:
+// given on the interactive page, whose app opens them; without it the labels are plain, as on /export-controls/) }
 function html(data, o) {
   const esc = o.esc, ms = marks(data, o.warn);
   if (!ms.length) return '';
+  const done = {}, has = (t) => !!(o.terms && o.terms.has(t));
+  const words = (text, e) => (o.terms ? withTerms(text, e, done, has, esc) : esc(text));
   const li = (m) => {
     const e = m.entry, rest = String(e.title).slice(m.short.length), day = m.date || e.date;
     const name = `${dayFull(day)}, ${e.title}`;
     return `<li class="ec-m${m.latest ? ' is-latest' : ''}" data-date="${esc(day)}"><a href="${o.href(e)}" title="${esc(dayFull(day) + ' · ' + e.title)}" aria-label="${esc((m.latest ? 'Latest rule, ' : '') + name)}">`
       + '<i class="ec-dot" aria-hidden="true"></i><i class="ec-lead" aria-hidden="true"></i>'
-      + `<span class="ec-lab"><span class="ec-md">${esc(monthYear(day))}</span><span class="ec-mt">${esc(m.short)}${m.latest && rest ? `<span class="ec-mt-rest">${esc(rest)}</span>` : ''}</span></span></a></li>`;
+      + `<span class="ec-lab"><span class="ec-md">${esc(monthYear(day))}</span><span class="ec-mt">${words(m.short, e)}${m.latest && rest ? `<span class="ec-mt-rest">${words(rest, e)}</span>` : ''}</span></span></a></li>`;
   };
   return `<figure class="ec-a" aria-label="The main export control rules since ${esc(String(ms[0].date || ms[0].entry.date).slice(0, 4))}"><ol class="ec-strip">${ms.map(li).join('')}</ol><div class="ec-axis" aria-hidden="true"></div></figure>`;
 }
 
-module.exports = { marks, html, MAIN, NON_US, LATER, NON_US_2023, NON_US_LATER };
+module.exports = { marks, html, CODES, MAIN, NON_US, LATER, NON_US_2023, NON_US_LATER };
