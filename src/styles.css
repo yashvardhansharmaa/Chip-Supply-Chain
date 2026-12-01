@@ -181,7 +181,7 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
 /* ---------- display type: Source Serif 4, its optical size following the size, never bold ---------- */
 .wk-title, .ch-title, .view-head h1, .view-head h2, .view-head .vt, .aic .vt, .thesis, .contents h2, .chapter .prose h2, .chapter .prose h3, .wk-t, .wk-end-t,
 .brief-head .t, .gl-entry dt, .timeline h4, .sources-list h3, .prevnext .pn .t, .fig-title,
-.ct-tip b, .gl-tip b, .cp-search-results b, .sheet-head b, .wk-pn-t, .ex-rank .name, .ex-panel figcaption b, .ex-tip b {
+.ct-tip b, .gl-tip b, .cp-search-results b, .sheet-head b, .ex-rank .name, .ex-panel figcaption b, .ex-tip b {
   font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); letter-spacing: 0;
 }
 

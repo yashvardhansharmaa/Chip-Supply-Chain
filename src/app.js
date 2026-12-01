@@ -894,15 +894,19 @@
       if (Router.current !== 'stack' && Router.current !== 'walk') return;
       var items = Router.current === 'walk' ? this.walkItems : this.items;
       if (!items || !items.length) return; // before init, or a view with nothing to track
-      // (a page may set its own line, probeAt: the Introduction's is the walk's reading line, level with its plate's top, src/modules/intro.js)
-      var vh = window.innerHeight, own = this.probeAt ? this.probeAt() : null, probe = own != null ? own : narrow() ? vh * 0.55 : vh * 0.42, best = null, bestTop = -Infinity;
+      // (a page may name the item itself, pick: on the Introduction the walk names the stage being read, so the specimen changes
+      // with the rail and the wine numeral, src/modules/intro.js and src/modules/walk.js)
+      var vh = window.innerHeight, probe = narrow() ? vh * 0.55 : vh * 0.42, best = null, bestTop = -Infinity;
+      var named = this.pick ? this.pick() : null;
+      if (named && items.indexOf(named) < 0) named = null;
       var first = null;
       for (var i = 0; i < items.length; i++) {
         var r = items[i].getBoundingClientRect();
         if (!r.width && !r.height) continue; // not laid out (The Chain shows one chapter; ?only= hides the others): its top reads 0 and would win
         if (!first) first = items[i];
-        if (r.top <= probe && r.top > bestTop) { best = items[i]; bestTop = r.top; }
+        if (!named && r.top <= probe && r.top > bestTop) { best = items[i]; bestTop = r.top; }
       }
+      if (named) best = named;
       if (!best) best = first || items[0];
       // a pick in the home hero's list (src/modules/walk.js sets hold) keeps the hero on the stage while any of the hero is on
       // screen, so the row marked in wine is always the specimen shown, even once the walk's first step has crossed the probe
@@ -987,7 +991,13 @@
     update: function () {
       var html = document.documentElement, y = window.pageYOffset;
       var ch = Router.current === 'stack' && Sections.currentId ? document.getElementById(Sections.currentId) : null;
-      if (!ch || !ch.classList || !ch.classList.contains('chapter')) { this.set(null); html.classList.remove('mast-up'); this.lastY = y; return; }
+      if (!ch || !ch.classList || !ch.classList.contains('chapter')) {
+        this.set(null);
+        // the Introduction on a phone (30 Nov 2026, option 2 of mock 9 (b)): its masthead goes up and comes back by the chapter's
+        // own rules, below, and the walk's rail takes the top of the screen while it is up (src/modules/walk.css)
+        if (Router.current === 'walk' && PAGE.kind === INTRO && narrow()) { this.mast(y); return; }
+        html.classList.remove('mast-up'); this.lastY = y; return;
+      }
       if (!ch._rail) ch._rail = $$('.rail-toc a', ch).map(function (a) { return [a, document.getElementById(dec(a.getAttribute('href').slice(1)))]; }).filter(function (x) { return x[1]; });
       var line = Math.max(window.innerHeight * 0.3, headerH() + 40), cur = null;
       ch._rail.forEach(function (x) { if (x[1].getBoundingClientRect().top < line) cur = x; });
@@ -995,8 +1005,11 @@
       if (!narrow()) { this.set(null); html.classList.remove('mast-up'); this.lastY = y; return; }
       var open = $('.ch-open', ch), past = open && open.getBoundingClientRect().bottom < 0;
       this.set(past ? ch : null, cur);
-      // the masthead: up while the reader scrolls down past the top of the page, back as soon as they scroll up
-      var dy = y - this.lastY;
+      this.mast(y);
+    },
+    // the masthead: up while the reader scrolls down past the top of the page, back as soon as they scroll up
+    mast: function (y) {
+      var html = document.documentElement, dy = y - this.lastY;
       // a jump (a link, a search result, the page landing on an anchor) moves hundreds of pixels at once: the masthead stays; so
       // does the page settling after a landing, before the reader has moved it (Router.settle)
       if (Router.settling && Date.now() < Router.settling) { this.lastY = y; return; }
