@@ -51,7 +51,7 @@ function mark(ctx, r, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
 const grow = (p, q, u) => [p, [mix(p[0], q[0], u), mix(p[1], q[1], u)]];
 
 // layout: the developer on the left, the data center in the middle with the cloud company's racks inside, the lab on the right
-const DEV = [40, 236, 120, 80], HALL = [236, 168, 252, 162], LAB = [616, 236, 120, 80], RACKS = [244, 232, 238, 86];
+const DEV = A.labels ? [40, 236, 120, 80] : [19, 236, 141, 80], HALL = [236, 168, 252, 162], LAB = [616, 236, 120, 80], RACKS = [244, 232, 238, 86];
 const TIE = [[160, 276], [236, 276]], RENT = [[236, 276], [160, 276]];
 const COMPUTE = [[488, 262], [616, 262]], PAY = [[616, 296], [488, 296]];
 

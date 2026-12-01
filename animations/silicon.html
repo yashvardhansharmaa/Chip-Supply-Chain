@@ -134,7 +134,7 @@ function render(ctx, t) {
     label('Melted silicon, about 1,420 °C', CX - CW / 2, BOT + 22, PAL.ink2, { alpha: sceneB * ease((p1 - 0.05) / 0.2) });
     // the thin neck, where flaws from the seed stop
     const nk = sceneB * ease((up - 0.06) / 0.06) * (1 - ease((up - 0.62) / 0.1));
-    if (nk > 0) { const ny = seedTop + SEED + NECK / 2; ctx.save(); ctx.globalAlpha = nk; ctx.strokeStyle = PAL.garnet; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(CX + 6, ny); ctx.lineTo(CX + 64, ny); ctx.stroke(); ctx.restore(); label('A thin neck, where flaws', CX + 70, ny - 2, PAL.garnet, { alpha: nk }); label('from the seed stop', CX + 70, ny + 12, PAL.garnet, { alpha: nk }); }
+    if (nk > 0) { const ny = seedTop + SEED + NECK / 2; ctx.save(); ctx.globalAlpha = nk; ctx.strokeStyle = PAL.garnet; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(CX + 6, ny); ctx.lineTo(CX + (A.labels ? 64 : 51), ny); ctx.stroke(); ctx.restore(); label('A thin neck, where flaws', CX + 70, ny - 2, PAL.garnet, { alpha: nk }); label('from the seed stop', CX + 70, ny + 12, PAL.garnet, { alpha: nk }); }
     const lz = ease((p1 - 0.62) / 0.18) * sceneB;
     lattice(ctx, 86, 150, 40, false, lz, [CX - IW / 2 + 6, 170]);
     label('One crystal,', 86, 208, PAL.ink2, { align: 'center', alpha: lz }); label('one pattern', 86, 222, PAL.ink2, { align: 'center', alpha: lz });

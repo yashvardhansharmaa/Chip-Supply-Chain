@@ -4032,14 +4032,78 @@
       }
       var theme = function () { return Theme.current() === 'dark' ? 'dark' : 'light'; };
       var still = function (fig) { return reduced || fig._user; };
+      /* On a phone (600 px and under) a film's own labels display at about 5 px. So a phone loads the label-free film
+         (data-src-phone) and the page sets the labels over it as text: .anim-labels, written by build.js phoneLabels with each
+         label's place and its opacity on the poster, so nothing moves when this starts. The timing (data-track, one small file
+         per film) says how each label fades, counts, moves and changes ink, sampled from the film's own code ten times a second.
+         A film with no layer, a wider screen, or a track that will not load keeps the film with its own labels. */
+      var phoneMQ = window.matchMedia ? matchMedia('(max-width: 600px)') : null;
+      // below 390 px the labels scale with the film, which takes container-query units. A browser without them (Safari before 16)
+      // gets today's film there, as src/styles.css hides the layer for it
+      var smallMQ = window.matchMedia ? matchMedia('(max-width: 389.98px)') : null, cqw = !!(window.CSS && CSS.supports && CSS.supports('width', '1cqw'));
+      var fadeEase = function (p) { p = Math.max(0, Math.min(1, p)); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }; // the film's own ease back to its first frame (animations/lib.js)
+      // a label at time t: [opacity, words, left, top, ink], between the samples. A key is [t, opacity] or [t, opacity, words, left, top, ink]
+      var labelAt = function (k, t, hold) {
+        var f = k[0], l = k[k.length - 1], a, b, u, i;
+        if (t <= f[0]) return [t > f[0] - 0.1 ? f[1] * (1 - (f[0] - t) / 0.1) : 0, f[2], f[3], f[4], f[5]];
+        if (t >= l[0]) return [l[0] >= hold - 0.05 ? l[1] : Math.max(0, l[1] * (1 - (t - l[0]) / 0.1)), l[2], l[3], l[4], l[5]];
+        for (i = k.length - 2; i > 0; i--) if (k[i][0] <= t) break;
+        a = k[i]; b = k[i + 1];
+        if (b[0] - a[0] > 0.11) return [a[1], a[2], a[3], a[4], a[5]]; // a held stretch: only its two ends are kept
+        u = (t - a[0]) / (b[0] - a[0]);
+        return [a[1] + (b[1] - a[1]) * u, a[2], a[2] === b[2] && a.length > 2 ? a[3] + (b[3] - a[3]) * u : a[3], a[2] === b[2] && a.length > 2 ? a[4] + (b[4] - a[4]) * u : a[4], a[5]];
+      };
       figs.forEach(function (fig) {
         var v = $('video', fig), stage = $('.anim-stage', fig), btns = $$('.anim-steps button', fig), cap = $('.anim-cap', fig);
         var caps = $$('.anim-transcript li', fig).map(function (li) { return li.textContent.replace(/^[^.]*\.\s*/, ''); });
         var t0s = btns.map(function (b) { return +b.getAttribute('data-t'); }), cur = 0, raf = 0;
         fig._v = v;
-        var src = function () { return v.getAttribute('data-src') + '-' + theme(); };
+        var layer = $('.anim-labels', fig), L = null, shown = false; // the phone's labels, their timing once fetched, and whether the film (not its poster) is showing
+        var phone = function () { return !!(layer && phoneMQ && phoneMQ.matches && !fig._plain && (cqw || !smallMQ.matches)); };
+        var src = function () { return v.getAttribute(phone() ? 'data-src-phone' : 'data-src') + '-' + theme(); };
+        fig._base = src;
+        // the labels at the film's time; before the film shows a frame, at the poster's (its first frame, or its last under reduced motion)
+        var labels = function (at) {
+          if (!L || !phone()) return;
+          var t = typeof at === 'number' ? at : shown ? v.currentTime : fig._end ? L.hold - 0.001 : 0, p = 0;
+          if (t > L.hold) { p = fadeEase((t - L.hold) / L.fade); t = L.hold; }
+          L.items.forEach(function (it) {
+            var s = labelAt(it.k, t, L.hold), z;
+            if (p > 0) {
+              // the film fades back to its first frame: a label that is the same there fades with it, any other goes out and comes back
+              z = labelAt(it.k, 0, L.hold);
+              if (z[0] < 0.004 || (z[1] === s[1] && z[2] === s[2] && z[3] === s[3] && z[4] === s[4])) s[0] = s[0] * (1 - p) + z[0] * p;
+              else if (p < 0.5) s[0] = s[0] * (1 - 2 * p);
+              else { z[0] = z[0] * (2 * p - 1); s = z; }
+            }
+            var o = s[0] < 0.004 ? '0' : s[0].toFixed(3);
+            if (o !== it.o) { it.el.style.opacity = it.o = o; if (it.lead) it.lead.style.opacity = o; }
+            if (!it.w) return;
+            if (s[1] !== it.wi) { it.wi = s[1]; it.el.textContent = it.w[s[1]]; }
+            if (s[4] !== it.ci) { it.ci = s[4]; it.el.className = it.c[s[4]]; }
+            if (s[2] !== it.x) { it.x = s[2]; it.el.style.left = s[2].toFixed(3) + '%'; }
+            if (s[3] !== it.y) { it.y = s[3]; it.el.style.top = s[3].toFixed(3) + '%'; }
+          });
+        };
+        fig._labels = labels;
+        // the timing is fetched once, with the poster; what waits for it (the film's first load on a phone) runs when it is in
+        var withTrack = function (fn) {
+          if (!phone() || L) { fn(); return; }
+          (fig._wait = fig._wait || []).push(fn);
+          if (fig._wait.length > 1) return;
+          var done = function () { var w = fig._wait; fig._wait = null; labels(); (w || []).forEach(function (f) { f(); }); };
+          var plain = function () { fig._plain = true; fig.classList.add('anim-plain'); if (fig._poster) poster(); }; // no timing: the film keeps its own labels
+          if (!window.fetch) { plain(); done(); return; }
+          fetch(layer.getAttribute('data-track')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+            var els = $$('span', layer);
+            if (!d || !d.items || d.items.length !== els.length) throw new Error('track');
+            d.items.forEach(function (it, i) { it.el = els[i]; if (it.l) it.lead = els[i].previousElementSibling; });
+            L = d;
+          }).catch(plain).then(done);
+        };
+        fig._ready = withTrack;
         // the poster is a still the size of the frame: it is fetched only once its figure nears the screen (see near, below)
-        var poster = function () { fig._poster = true; v.poster = src() + (reduced && !fig._src ? '-end.jpg' : '-start.jpg'); };
+        var poster = function () { fig._poster = true; fig._end = reduced && !fig._src; v.poster = src() + (fig._end ? '-end.jpg' : '-start.jpg'); if (phone() && !L) withTrack(function () { }); };
         fig._setPoster = poster;
         // the whole video (under 1 MB) is fetched once and played from memory, so a click on a step seeks there at once, whether
         // or not the server answers byte ranges; a failed fetch falls back to the file itself
@@ -4059,23 +4123,32 @@
           cap.textContent = caps[i] || '';
         };
         var sync = function () { var t = v.currentTime, i = 0; for (var j = 0; j < t0s.length; j++) if (t >= t0s[j] - 0.05) i = j; show(i); };
-        var tick = function () { sync(); if (!v.paused) raf = requestAnimationFrame(tick); };
+        var tick = function () { sync(); labels(); if (!v.paused) raf = requestAnimationFrame(tick); };
         v.addEventListener('play', function () { cancelAnimationFrame(raf); tick(); fig.classList.remove('is-paused'); stage.setAttribute('aria-label', 'Pause the animation'); });
-        v.addEventListener('pause', function () { cancelAnimationFrame(raf); sync(); stage.setAttribute('aria-label', 'Play the animation'); });
-        v.addEventListener('seeked', sync);
+        v.addEventListener('pause', function () { cancelAnimationFrame(raf); sync(); labels(); stage.setAttribute('aria-label', 'Play the animation'); });
+        v.addEventListener('seeked', function () { sync(); labels(); });
+        if (layer) {
+          // a video shows its poster until it first plays or is sought, and again once a new file is loaded
+          v.addEventListener('playing', function () { shown = true; labels(); });
+          v.addEventListener('seeked', function () { shown = true; labels(); });
+          v.addEventListener('emptied', function () { shown = false; labels(); });
+          v.addEventListener('timeupdate', function () { labels(); });
+        }
         var toggle = function () {
-          load();
-          if (v.paused) { fig._user = false; fig.classList.remove('is-paused'); v.play().catch(function () { }); }
-          else { fig._user = true; fig.classList.add('is-paused'); v.pause(); }
+          if (v.paused) { fig._user = false; fig.classList.remove('is-paused'); } else { fig._user = true; fig.classList.add('is-paused'); }
+          withTrack(function () {
+            load();
+            if (fig._user) v.pause(); else v.play().catch(function () { });
+          });
         };
         stage.addEventListener('click', toggle);
         stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         btns.forEach(function (b, j) {
           b.addEventListener('click', function () {
             // a step is a request to watch from there: it plays at once, even after a pause (the reader asked for it)
-            load(); show(j); fig._user = false; fig.classList.remove('is-paused');
+            show(j); fig._user = false; fig.classList.remove('is-paused');
             var go = function () { try { v.currentTime = t0s[j] + 0.05; } catch (e) { } v.play().catch(function () { }); };
-            if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+            withTrack(function () { load(); if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true }); });
           });
         });
         // under reduced motion the poster is the last frame (the whole picture), so the last step is the one marked and captioned
@@ -4083,17 +4156,20 @@
       });
       var allPosters = function () { figs.forEach(function (fig) { if (!fig._poster && fig._setPoster) fig._setPoster(); }); };
       // theme: swap to the matching video, keeping the place (a poster not yet fetched stays unfetched)
-      new MutationObserver(function () {
-        figs.forEach(function (fig) {
-          var v = fig._v, base = v.getAttribute('data-src') + '-' + theme();
-          if (!fig._src) { if (fig._poster) v.poster = base + (reduced ? '-end.jpg' : '-start.jpg'); return; }
-          var t = v.currentTime, playing = !v.paused;
-          v.poster = base + '-start.jpg';
-          fig._setSrc(base + '.mp4', function () {
-            v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) { } if (playing) v.play().catch(function () { }); }, { once: true });
-          });
+      var swap = function (fig) {
+        var v = fig._v, base = fig._base();
+        if (!fig._src) { if (fig._poster) { fig._end = reduced; v.poster = base + (reduced ? '-end.jpg' : '-start.jpg'); } fig._labels(); return; }
+        var t = v.currentTime, playing = !v.paused;
+        fig._end = false; v.poster = base + '-start.jpg';
+        fig._setSrc(base + '.mp4', function () {
+          v.addEventListener('loadedmetadata', function () { try { v.currentTime = t; } catch (e) { } if (playing) v.play().catch(function () { }); }, { once: true });
         });
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      };
+      new MutationObserver(function () { figs.forEach(swap); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      // a phone turned on its side, or a window drawn across 600 px: the other film (with its labels, or without), keeping the place
+      var turned = function () { figs.forEach(function (fig) { if ($('.anim-labels', fig) && (fig._poster || fig._src)) fig._ready(function () { swap(fig); }); }); };
+      if (phoneMQ) (phoneMQ.addEventListener ? phoneMQ.addEventListener.bind(phoneMQ, 'change') : phoneMQ.addListener.bind(phoneMQ))(turned);
+      if (smallMQ && !cqw) (smallMQ.addEventListener ? smallMQ.addEventListener.bind(smallMQ, 'change') : smallMQ.addListener.bind(smallMQ))(turned);
       // nothing to fetch for print: the animations are left out of paper and the PDF (styles.css), so neither their posters nor
       // their stills are fetched as the page is laid out, and the line stays free for the cover art
       // play only while on screen, and never on its own when the reader asked for reduced motion
@@ -4106,7 +4182,10 @@
         entries.forEach(function (en) {
           var fig = en.target, v = fig._v;
           fig._seen = en.isIntersecting;
-          if (en.isIntersecting && !still(fig)) { if (!fig._poster) fig._setPoster(); if (!fig._src) fig._setSrc(v.getAttribute('data-src') + '-' + theme() + '.mp4', function () { if (fig._seen && !still(fig)) v.play().catch(function () { }); }); else v.play().catch(function () { }); }
+          if (en.isIntersecting && !still(fig)) fig._ready(function () {
+            if (!fig._seen || still(fig)) return; // (the wait for a phone's label timing is over, and the reader has not moved on)
+            if (!fig._poster) fig._setPoster(); if (!fig._src) fig._setSrc(fig._base() + '.mp4', function () { if (fig._seen && !still(fig)) v.play().catch(function () { }); }); else v.play().catch(function () { });
+          });
           else if (!v.paused) v.pause();
         });
       }, { threshold: 0.45 });

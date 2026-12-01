@@ -11,7 +11,7 @@ const { PAL, clamp, ease, easeOut, mix, mixc, label, text } = A, dark = A.theme 
 // to 775 micrometers because a taller stack would hit the cooling plate, and allows up to sixteen chips; an HBM3E stack
 // talks to the processor over 1,024 wires, sixteen times a standard DDR5 module, and HBM4 doubles that to 2,048 (JEDEC JESD270-4).
 const STEPS = [
-  { k: 'Base chip', t0: 0.4, t1: 3.0, cap: 'A memory stack sits beside the GPU on a shared silicon base. It starts with a base chip, which controls the memory chips above it.' },
+  { k: 'Base chip', t0: 0.4, t1: 3.0, cap: 'A memory stack sits beside the GPU, which does the calculating, on a shared silicon base that wires the memory to the GPU. It starts with a base chip, which controls the memory chips above it.' },
   { k: 'Thin', t0: 3.0, t1: 6.2, cap: 'Each memory chip is ground to about 30 micrometers, thinner than a human hair.' },
   { k: 'Stack', t0: 6.2, t1: 10.6, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
   { k: 'Height', t0: 10.6, t1: 14.6, cap: 'The stack has to fit under the cooling plate. Twelve chips reach 0.72 mm, the old limit. HBM4 raised the limit to 775 micrometers and fits up to sixteen chips.' },
@@ -110,7 +110,7 @@ function render(ctx, t) {
     label(name, 512, y + 19, PAL.muted, { alpha: a });
   };
   const readA = 1 - ease(clamp(p4 / 0.25));
-  row(110, '30', 'micrometers', 'One memory chip, ground thin', p1 > 0 && p2 === 0, ease((p1 - 0.7) / 0.2) * readA);
+  row(A.labels ? 110 : 90, '30', 'micrometers', 'One memory chip, ground thin', p1 > 0 && p2 === 0, ease((p1 - 0.7) / 0.2) * readA);
   row(200, toSixteen > 0.5 ? '16' : '12', 'chips', toSixteen > 0.5 ? 'HBM4, up to sixteen' : 'A twelve-high stack', p2 > 0 && p4 === 0, ease((p2 - 0.3) / 0.3) * readA);
   row(290, toSixteen > 0.5 ? '775' : '720', 'micrometers', toSixteen > 0.5 ? 'HBM4 height limit' : 'Stack height, 0.72 mm', p3 > 0 && p4 === 0, ease((p3 - 0.2) / 0.3) * readA);
   // width: 64 wires for a PC memory module, 1,024 for an HBM3E stack and 2,048 for HBM4, drawn to the same scale
