@@ -2097,6 +2097,98 @@ article.ch-page { padding-top: 56px; border-top: 0; }
 :root:not([data-theme="dark"]) .anim-stage video, :root:not([data-theme="dark"]) .anim-stage img { mix-blend-mode: multiply; }
 :root:not([data-theme="dark"]) .ch-page .ch-spec:not([data-night]), :root:not([data-theme="dark"]) .anim-stage { isolation: isolate; background: var(--bg); }
 
+/* ---------- chapter 15's figures of 3 Dec 2026 ----------
+   Bars in groups (15.4's commitments): a heading over each group. A row that is not fixed (.open: a ceiling, or an amount
+   that can be canceled) is hatched inside an outline, and its group's heading carries the hatched swatch, the figure's key.
+   A part of a bar (.part, the net loss) is hatched in wine to --lo, and the rest of the bar is solid. One hatch on every
+   figure, 1 px lines on a 5 px pitch inside a 1 px outline: an amount that is not fixed, or a charge that used no cash.
+   A few words can stand under a bar (.hb-s). */
+.chapter .hb-g { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-family: var(--font-ui); font-size: 12.5px; line-height: 18px; font-weight: 500; letter-spacing: 0.01em; color: var(--ink-2); }
+.chapter .hb-g ~ .hb-g { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.chapter .hb-sw { flex: none; display: inline-block; width: 16px; height: 11px; }
+.chapter .hb-sw.open, .chapter .hb.open .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--rule-ink); }
+.chapter .hb.open .hb-r i, .chapter .hb.part .hb-r i { border-radius: 0; }
+.chapter .hb-sw.part { background: repeating-linear-gradient(135deg, var(--accent-fill) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.chapter .hb.part .hb-r i { background: linear-gradient(90deg, transparent 0 var(--lo), var(--accent-fill) var(--lo)), repeating-linear-gradient(135deg, var(--accent-fill) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.chapter .hb-s { display: block; margin-top: -1px; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); text-wrap: pretty; }
+.chapter .hb-ps { margin-top: 2px; padding-left: 24px; text-indent: -24px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+.chapter .hb-ps .hb-sw { margin-right: 8px; vertical-align: -1px; text-indent: 0; }
+.chapter .hb-ps b { margin-right: 4px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chapter .hbars.has-subs { gap: 12px; }
+.chapter .hbars.has-subs .hb:has(.hb-s) + .hb { margin-top: 2px; }
+@media (min-width: 641px) {
+  .chapter .hb-s { grid-column: 2; }
+  .chapter .hbars.has-subs .hb { align-items: start; }
+  .chapter .hbars.has-subs .hb-l { line-height: 22px; }
+}
+/* the term the source states for each amount (15.4, owner, 3 Dec 2026): a quiet column at the right, headed once on the first
+   group's line. On a phone it stands on the row's name line, at the right, clear of the amounts. */
+.chapter .hb-t, .chapter .hb-th, .chapter .hb-tv { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chapter .hb-th { margin-left: auto; font-size: 12.5px; letter-spacing: 0; }
+.chapter .hb-tv { margin-left: 6px; }
+.chapter .hbars.t-col .hb { grid-template-columns: minmax(0, 1fr) auto; }
+.chapter .hbars.t-col .hb-l { grid-column: 1; grid-row: 1; }
+.chapter .hbars.t-col .hb-t { grid-column: 2; grid-row: 1; text-align: right; align-self: baseline; }
+.chapter .hbars.t-col .hb-r, .chapter .hbars.t-col .hb-s { grid-column: 1 / -1; }
+@media (min-width: 641px) {
+  .chapter .hbars.t-col .hb { grid-template-columns: min(var(--lw, 14em), 45%) minmax(0, 1fr) var(--tw, 6em); }
+  .chapter .hbars.t-col .hb-l { grid-column: 1; }
+  .chapter .hbars.t-col .hb-r { grid-column: 2; grid-row: 1; }
+  .chapter .hbars.t-col .hb-t { grid-column: 3; grid-row: 1; line-height: 22px; align-self: start; }
+  .chapter .hbars.t-col .hb-s { grid-column: 2 / -1; }
+}
+.chapter .figure.is-table table.fig-table--terms thead th { font-weight: 600; text-align: right; padding-left: 12px; }
+.chapter .figure.is-table table.fig-table--terms td.t-term { padding-left: 16px; color: var(--ink-2); white-space: nowrap; }
+/* a note from a firm's accounts, marked up (the statement figure, 15.2): the note is set as a page of accounts, each line with
+   its amount at the right and what it holds under its name. A wine bracket at the left spans the lines that hold the amount
+   its label names, and a 1 px wine underline marks the clause in each of those lines that says so. Nothing is to scale and
+   nothing is split. The rows take their places by number (--r), and the bracket spans the first --in of them. */
+.chapter .sm { display: grid; grid-template-columns: 160px 22px minmax(0, 1fr); color: var(--ink); }
+.chapter .sm-hd { grid-column: 3; grid-row: 1; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-family: var(--font-ui); font-size: 12.5px; line-height: 18px; color: var(--muted); }
+.chapter .sm-r { grid-column: 3; grid-row: calc(var(--r) + 1); display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 16px; padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
+.chapter .sm-r.sm-last { border-bottom: 0; }
+.chapter .sm-n, .chapter .sm-v { font-family: var(--font-body); font-size: 17px; line-height: 23px; }
+.chapter .sm-v { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.chapter .sm-d { grid-column: 1; margin-top: 2px; font-family: var(--font-ui); font-size: 13px; line-height: 19px; color: var(--ink-2); text-wrap: pretty; }
+.chapter .sm-u { text-decoration: underline 1px var(--accent); text-underline-offset: 3px; }
+.chapter .sm-tot { grid-column: 3; grid-row: calc(var(--r) + 1); display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 16px; padding: 9px 0 8px; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+.chapter .sm-tot .sm-n, .chapter .sm-tot .sm-v { font-weight: 600; }
+.chapter .sm-bk { grid-column: 2; grid-row: 2 / span var(--in); position: relative; margin: 12px 10px 12px 4px; border: 2px solid var(--accent); border-right: 0; }
+.chapter .sm-bk::after { content: ""; position: absolute; right: 100%; top: 50%; width: 6px; margin-top: -1px; border-top: 2px solid var(--accent); }
+.chapter .sm-bl { grid-column: 1; grid-row: 2 / span var(--in); align-self: center; padding-right: 10px; text-align: right; font-family: var(--font-ui); }
+.chapter .sm-k { display: block; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+.chapter .sm-bl b { display: block; margin-top: 2px; font-size: 14.5px; line-height: 19px; font-weight: 600; color: var(--ink); }
+.chapter .sm-x { display: block; margin-top: 3px; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chapter .sm-w { display: block; margin-top: 4px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+.chapter .figure.is-table .sm { display: none; }
+@media screen and (max-width: 640px) {
+  /* the label goes above the rows, and the bracket runs down the left edge of the rows it holds */
+  .chapter .sm { grid-template-columns: 14px minmax(0, 1fr); }
+  .chapter .sm-hd { grid-column: 1 / -1; }
+  .chapter .sm-bl { grid-column: 1 / -1; grid-row: 2; padding: 14px 0 4px; text-align: left; }
+  .chapter .sm-bl b, .chapter .sm-x { display: inline; }
+  .chapter .sm-x { margin-left: 6px; }
+  .chapter .sm-r { grid-column: 2; grid-row: calc(var(--r) + 2); column-gap: 12px; }
+  .chapter .sm-r.sm-out { grid-column: 1 / -1; }
+  .chapter .sm-tot { grid-column: 1 / -1; grid-row: calc(var(--r) + 2); }
+  .chapter .sm-n, .chapter .sm-v { font-size: 16px; line-height: 22px; }
+  .chapter .sm-bk { grid-column: 1; grid-row: 3 / span var(--in); margin: 10px 4px 12px 0; }
+  .chapter .sm-bk::after { display: none; }
+}
+/* a table whose second column is When (15's four figures for one gigawatt): on a phone the date goes under the name, in the
+   interface face, and the amount stays on one line (the design review of 3 Dec 2026) */
+@media (max-width: 480px) {
+  .prose .tw-when table, .prose .tw-when thead, .prose .tw-when tbody { display: block; }
+  .prose .tw-when tr { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) max-content; grid-template-rows: auto 1fr; column-gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .prose .tw-when tbody tr:last-child { border-bottom: 0; }
+  .prose .tw-when th, .prose .tw-when td, .prose .tw-when td.n:not(:last-child), .prose .tw-when th.n:not(:last-child) { padding: 0; border: 0; }
+  .prose .tw-when th:nth-child(2) { display: none; }
+  .prose .tw-when td:nth-child(1), .prose .tw-when th:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .prose .tw-when td:nth-child(2) { grid-column: 1; grid-row: 2; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); white-space: nowrap; }
+  .prose .tw-when td:nth-child(3), .prose .tw-when th:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  .prose .tw-when td:nth-child(4), .prose .tw-when th:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; padding-right: 1px; }
+}
+
 
 /* module: chips.css */
 /* AI Chips: the shelves (design round seven, option B, chosen 28 Oct 2026; qa/design7/b/ in the main checkout, built from
@@ -4394,6 +4486,22 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .chapter .figure .fig-title .unit, .chapter .figure .fig-sub .unit { margin-left: 1.6mm; font-family: var(--font-code); font-weight: 400; font-size: 6.8pt; color: var(--muted); }
   .chapter .fig-sub { margin: 0; max-width: var(--pcol, 128mm); font-family: var(--font-body); font-size: calc(8.2pt * var(--text-scale)); line-height: 1.4; color: var(--ink-2); }
   .chapter .fig-body { padding: 3mm 0 2.6mm; }
+  /* a note from the accounts, marked up (the statement figure, 15.2): the screen's layout at paper sizes, the bracket and
+     its label at the left of the lines it holds */
+  .chapter .sm { grid-template-columns: 31mm 5mm minmax(0, 1fr); break-inside: avoid; }
+  .chapter .sm-hd { padding-bottom: 1.2mm; border-bottom-width: 0.5pt; font-size: 6.8pt; line-height: 1.3; }
+  .chapter .sm-r { grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 3mm; padding: 1.7mm 0 1.9mm; border-bottom-width: 0.3pt; }
+  .chapter .sm-n, .chapter .sm-v { font-size: calc(9pt * var(--text-scale)); line-height: 1.3; }
+  .chapter .sm-d { margin-top: 0.4mm; font-size: 7pt; line-height: 1.4; }
+  .chapter .sm-u { text-decoration-thickness: 0.6pt; text-underline-offset: 1.6pt; }
+  .chapter .sm-tot { column-gap: 3mm; padding: 1.6mm 0 1.4mm; border-top-width: 0.5pt; border-bottom: 1.6pt double var(--ink); }
+  .chapter .sm-bk { margin: 2.4mm 2mm 2.4mm 0.8mm; border-width: 1.1pt; border-right: 0; }
+  .chapter .sm-bk::after { width: 1.2mm; margin-top: -0.55pt; border-top-width: 1.1pt; }
+  .chapter .sm-bl { padding-right: 2mm; }
+  .chapter .sm-k { font-size: 6.8pt; line-height: 1.3; }
+  .chapter .sm-bl b { margin-top: 0.4mm; font-size: 7.8pt; line-height: 1.3; }
+  .chapter .sm-x { margin-top: 0.5mm; font-size: 8.2pt; line-height: 1.3; }
+  .chapter .sm-w { margin-top: 0.7mm; font-size: 7pt; line-height: 1.4; }
   /* bars as HTML rows (figure() in build/build.js), the chart rule: the largest wine with its value bold in wine, the rest the tint; on
      paper the label stands beside its bar, right-aligned (the screen sets it above the bar below 641 px, a width Paged.js's
      pages never report) */
@@ -4407,6 +4515,23 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .chapter .hb.top .hb-r i { background: var(--accent-fill); }
   .chapter .hb.top .hb-r b { font-family: var(--font-ui); font-size: 7.8pt; font-weight: 700; color: var(--accent-ink); }
   .chapter .hb.rest .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 0.5pt, transparent 0.5pt 1.4mm); box-shadow: inset 0 0 0 0.5pt var(--rule-ink); }
+  /* the commitments chart's parts (figure 15.4: groups with a hatched key, a few words under a bar, the term at the right), set
+     as on a wide screen. The screen's rules for them sit behind a width query that Paged.js's pages never meet, so without
+     these the paper took the phone's layout, each name above its bar */
+  .chapter .hb-g { gap: 2mm; margin-top: 0.6mm; font-size: 7.6pt; line-height: 1.3; }
+  .chapter .hb-g ~ .hb-g { margin-top: 1.6mm; padding-top: 2.4mm; border-top: 0.5pt solid var(--line); }
+  .chapter .hb-sw { width: 4mm; height: 2.8mm; }
+  .chapter .hb-sw.open, .chapter .hb.open .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 0.5pt, transparent 0.5pt 1.4mm); box-shadow: inset 0 0 0 0.5pt var(--rule-ink); }
+  .chapter .hb-s { grid-column: 2; margin-top: 0; font-size: 6.8pt; line-height: 1.3; }
+  .chapter .hbars.has-subs { gap: 1.7mm; }
+  .chapter .hbars.has-subs .hb { align-items: start; }
+  .chapter .hbars.has-subs .hb-l, .chapter .hbars.t-col .hb-t { line-height: 2.8mm; }
+  .chapter .hb-t, .chapter .hb-th { font-size: 7pt; }
+  .chapter .hbars.t-col .hb { grid-template-columns: min(var(--lw, 14em), 45%) minmax(0, 1fr) var(--tw, 6em); }
+  .chapter .hbars.t-col .hb-l { grid-column: 1; grid-row: 1; }
+  .chapter .hbars.t-col .hb-r { grid-column: 2; grid-row: 1; }
+  .chapter .hbars.t-col .hb-t { grid-column: 3; grid-row: 1; align-self: start; }
+  .chapter .hbars.t-col .hb-s { grid-column: 2 / -1; }
   /* the new forms of 28 Oct 2026 (revisions 4 and 5, figure() in build/build.js), with the chart rule as on screen: wine on the
      value the title names, the largest by default, the largest change on a change chart; the rest the tint.
      A range: solid to its low end (the mark's wine, or the tint where the span alone is named), hatched to its high end inside

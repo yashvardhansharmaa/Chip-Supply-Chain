@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Why the Spending Comes Before the Revenue (G, four plates in a row)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+</head><body>
+<script src="lib.js"></script>
+<script>
+const { PAL, clamp, ease, mix, text } = A, dark = A.theme === 'dark';
+// Design G, 5 Dec 2026: the same facts as money-timing-a.html (chapter 15), drawn as a storyboard of four small plates in a
+// row. 1 a signed contract. 2 the shell of a data center going up. 3 the finished hall switched on. 4 the hall with its
+// customers. Each plate is drawn in the order the thing itself comes to be. Time runs left to right along the strip, and
+// the gap is the base the middle plates stand on: a wine hatched band that grows under the strip while the plates draw.
+// The cloud company's band runs from its first purchases to the lab's first payment; the lab's runs from that payment to
+// the arrival of the full revenue. The two bands are the same length and thickness by construction, nothing is shown
+// being repaid, and from 22.8 s the picture is a still.
+// Second build (reviews/design.md and reviews/accuracy.md, round 5 Dec): no plate boxes, a 40 px band, the cooler lands,
+// plates 3 and 4 are drawn in building order, plate 4's hall is an unlit hairline and its town is lit at half strength so
+// that wine is the strongest color, and plate 4 begins 1.0 to 1.6 s after the racks light with one building and three lit
+// floors (accuracy G1: some revenue starts once the capacity is on).
+const STEPS = [
+  { k: 'Signed', t0: 0.4, t1: 5.8, cap: 'An AI lab signs with a cloud company for computing power, under a commitment of several years. Anthropic says it typically signs 12 to 18 months before the capacity arrives.' },
+  { k: 'Bought', t0: 5.8, t1: 11.6, cap: 'The cloud company buys the chips and the buildings before it earns anything from them.' },
+  { k: 'Switched on', t0: 11.6, t1: 17.4, cap: 'The capacity comes online. From then on the lab pays the cloud company until the contract ends.' },
+  { k: 'Earned', t0: 17.4, t1: 22.8, cap: "The lab's full revenue from that capacity comes later. Its payments are committed in advance, and its revenue depends on what customers use." },
+  { k: 'The gap', t0: 22.8, t1: 28.4, cap: 'The cloud company spends before the lab starts to pay it, and the lab pays before its full revenue arrives. Cash, borrowing and sales of shares cover both waits.' },
+];
+const HEADS = [
+  { t0: 0.4, t1: 5.5, h: 'Signed', s: 'A contract, ahead of the capacity' },
+  { t0: 5.5, t1: 11.3, h: 'Bought', s: 'The cloud company spends ahead' },
+  { t0: 11.3, t1: 17.1, h: 'Switched on', s: 'The lab starts to pay' },
+  { t0: 17.1, t1: 22.5, h: 'Earned', s: 'The full revenue comes later' },
+  { t0: 22.5, h: 'The gap', s: 'Both firms spend ahead', red: 1 },
+];
+function heads(ctx, t) {
+  HEADS.forEach(({ t0, t1, h, s, red }) => {
+    const a = Math.min(ease((t - t0) / 0.35), t1 == null ? 1 : ease((t1 - t) / 0.35));
+    if (a <= 0) return;
+    text(h, 40, 62, '500 20px Fraunces', red ? PAL.garnet : PAL.ink, { alpha: a });
+    text(s, 40, 86, '400 16px "Source Serif 4"', PAL.ink2, { alpha: a });
+  });
+}
+const W = 760, H = 420, DUR = 29.2, STILL = 22.8;
+const C = { rule: dark ? '#b9c0c8' : '#39414c', rule3: dark ? '#6f7883' : '#9aa2ab', amp: dark ? '255,196,92' : '214,150,40' };
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const WINE = rgb(PAL.garnet), col = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const SERIF = '400 17px "Source Serif 4"', NOTE = '400 15px "Source Serif 4"';
+
+// the strip: four plates of one size on one pitch, and the base under the two in the middle
+const PX = [40, 214, 388, 562], PWID = 158, PT = 140, GY = 298, PB = GY + 13, BAND = 40;
+// the two lengths of the base: together they span plates 2 and 3, and they part in the middle of the gutter
+const GAPW = PWID + 6.5, B0 = PX[1], B1 = PX[2] + PWID - GAPW;
+const T_BUY = 6.4, T_ON = 13.0, T_FULL = 22.4;             // the cloud company starts to buy, the lab starts to pay, the full revenue arrives
+
+const seg = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+const plen = (pts) => pts.slice(1).reduce((s, p, i) => s + seg(pts[i], p), 0);
+function sub(pts, a, b) {
+  const out = []; let d = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const L = seg(pts[i], pts[i + 1]), s0 = Math.max(a, d), s1 = Math.min(b, d + L);
+    if (s1 > s0 && L > 0) {
+      const at = (s) => [mix(pts[i][0], pts[i + 1][0], (s - d) / L), mix(pts[i][1], pts[i + 1][1], (s - d) / L)];
+      if (!out.length) out.push(at(s0)); out.push(at(s1));
+    }
+    d += L;
+  }
+  return out;
+}
+function poly(ctx, pts) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); }
+// a line drawn by a pen: the first p of its length
+function tr(ctx, pts, p, w = 1.3, c = C.rule) {
+  if (p <= 0) return; const s = p >= 1 ? pts : sub(pts, 0, plen(pts) * p); if (s.length < 2) return;
+  ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; poly(ctx, s); ctx.stroke(); ctx.restore();
+}
+const R = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+const L = (x0, y0, x1, y1) => [[x0, y0], [x1, y1]];
+// a list of lines drawn one after another between t0 and t1, each taking time by its length
+function run(ctx, t, t0, t1, strokes) {
+  const tot = strokes.reduce((s, k) => s + plen(k[0]), 0); let d = 0; const u = clamp((t - t0) / (t1 - t0)) * tot;
+  strokes.forEach(([pts, w, c]) => { const l = plen(pts); tr(ctx, pts, clamp((u - d) / l), w, c); d += l; });
+}
+function paper(ctx, x, y, w, h, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = PAL.bg; ctx.fillRect(x, y, w, h); ctx.restore(); }
+
+// ---- plate 1: the contract. Two sheets, printed lines, two signatures and the pen that wrote them
+const SH = { x: PX[0] + 27, y: GY - 136, w: 98, h: 136 };
+const sig = (x0, yb, ph, n) => { const p = []; for (let i = 0; i <= 90; i++) { const u = i / 90, th = u * Math.PI * 2 * n + ph, amp = 1 - 0.45 * u; p.push([x0 + 2 + 25 * u + 2.8 * Math.cos(th) * amp, yb - 5.5 - 4.2 * Math.sin(th) * amp - 2 * Math.sin(u * 3)]); } return p; };
+const SIG = [sig(SH.x + 12, SH.y + 116, 0.6, 4.5), sig(SH.x + 54, SH.y + 116, 2.4, 2.5)];
+const REST = [PX[0] + 138, GY - 1, -1.36];
+function pen(ctx, x, y, ang, a) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(ang);
+  ctx.fillStyle = PAL.panel; ctx.strokeStyle = C.rule; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(7, -2.4); ctx.lineTo(42, -2.4); ctx.lineTo(42, 2.4); ctx.lineTo(7, 2.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(7, -2.4); ctx.lineTo(7, 2.4); ctx.moveTo(12, -2.4); ctx.lineTo(12, 2.4); ctx.moveTo(36, -2.4); ctx.lineTo(36, 2.4); ctx.stroke();
+  ctx.restore();
+}
+function contract(ctx, t) {
+  const { x, y, w, h } = SH, at = (a, b) => clamp((t - a) / (b - a));
+  // the sheet behind, then the sheet in front
+  tr(ctx, [[x + 6, y - 6], [x + w + 6, y - 6], [x + w + 6, y + h - 6]], at(0.9, 1.4), 1.1, C.rule3);
+  const p = at(0.6, 1.5);
+  if (p > 0) { ctx.save(); ctx.globalAlpha = ease(p * 2); ctx.fillStyle = PAL.panel; ctx.fillRect(x, y, w, h); ctx.restore(); }
+  tr(ctx, R(x, y, w, h), p, 1.4);
+  // the printed lines: a heading, three clauses
+  const rows = [[16, 34, 1.6, C.rule]];
+  [[30, 74], [37, 74], [44, 74], [51, 44], [63, 74], [70, 74], [77, 56], [89, 74], [96, 34]].forEach(([dy, ww]) => rows.push([dy, ww, 1, C.rule3]));
+  run(ctx, t, 1.5, 3.2, rows.map(([dy, ww, lw, c]) => [L(x + 12, y + dy, x + 12 + ww, y + dy), lw, c]));
+  // where the two parties sign, and their signatures
+  run(ctx, t, 3.1, 3.4, [[L(x + 12, y + 118, x + 44, y + 118), 1, C.rule], [L(x + 54, y + 118, x + 86, y + 118), 1, C.rule]]);
+  const s1 = at(3.5, 4.2), s2 = at(4.5, 5.2);
+  tr(ctx, SIG[0], s1, 1.2, PAL.ink); tr(ctx, SIG[1], s2, 1.2, PAL.ink);
+  // the pen follows the line it writes, then is put down beside the page
+  const tip = (S, q) => { const s = sub(S, 0, Math.max(0.01, plen(S) * q)); return s[s.length - 1] || S[0]; };
+  let px, py, ang = -1.05;
+  if (t < 4.2) [px, py] = tip(SIG[0], s1);
+  else if (t < 4.5) { const q = ease(at(4.2, 4.5)), a = SIG[0][SIG[0].length - 1], b = SIG[1][0]; px = mix(a[0], b[0], q); py = mix(a[1], b[1], q) - 5 * Math.sin(q * Math.PI); }
+  else if (t < 5.2) [px, py] = tip(SIG[1], s2);
+  else { const q = ease(at(5.2, 5.75)), a = SIG[1][SIG[1].length - 1]; px = mix(a[0], REST[0], q); py = mix(a[1], REST[1], q) - 8 * Math.sin(q * Math.PI); ang = mix(-1.05, REST[2], q); }
+  pen(ctx, px, py, ang, ease(at(3.2, 3.5)));
+}
+
+// ---- the hall, the same in plates 2, 3 and 4: 112 wide, 66 high, six racks on a raised floor
+const HX = 38, HW = 112, ROOF = GY - 66, RK = [6, 22, 41, 57, 78, 94], RW = 14, RH = 44, RY = GY - 5 - RH, COOL = [10, 45, 80];
+function rackLines(x) { return [[R(x, RY, RW, RH), 1.2, C.rule]]; }
+function trays(ctx, x, a, lit) {                           // five trays: a thin line when off, amber when on
+  if (a <= 0) return; const g = ctx.globalAlpha;
+  for (let j = 0; j < 5; j++) {
+    const yy = RY + RH - 7 - j * 8, on = ease(lit * 2.2 - j * 0.3);
+    ctx.save();
+    if (on < 1) { ctx.globalAlpha = g * a * (1 - on); ctx.fillStyle = C.rule3; ctx.fillRect(x + 3, yy - 0.5, RW - 6, 1); }
+    if (on > 0) { ctx.globalAlpha = g * a; ctx.fillStyle = `rgba(${C.amp},${on})`; ctx.fillRect(x + 3, yy - 1.2, RW - 6, 2.4); }
+    ctx.restore();
+  }
+}
+function fan(ctx, cx, cy, a, rot) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, 3.3, 0, 7); ctx.stroke();
+  ctx.beginPath(); for (let k = 0; k < 3; k++) { const th = rot + k * 2.0944; ctx.moveTo(cx, cy); ctx.lineTo(cx + 3.3 * Math.cos(th), cy + 3.3 * Math.sin(th)); } ctx.stroke();
+  ctx.restore();
+}
+// the finished hall, drawn in the order it is built, from t0 over dur seconds: the walls rise, the roof is laid, the coolers
+// are set on it, the raised floor and the cable tray go in, then the racks one after another. `lit` and `rot` give each
+// rack's light and the fans' turn
+function hall(ctx, t, px, t0, dur, lit, rot) {
+  const x = px + HX, f = (a, b) => clamp((t - t0 - a * dur) / ((b - a) * dur)), w = ease(f(0, 0.26));
+  tr(ctx, L(x, GY, x, ROOF), w, 1.5); tr(ctx, L(x + HW, GY, x + HW, ROOF), w, 1.5);
+  tr(ctx, L(x + 3, GY, x + 3, ROOF + 3), w, 1, C.rule3); tr(ctx, L(x + HW - 3, GY, x + HW - 3, ROOF + 3), w, 1, C.rule3);
+  tr(ctx, L(x, ROOF, x + HW, ROOF), f(0.26, 0.38), 1.5); tr(ctx, L(x + 3, ROOF + 3, x + HW - 3, ROOF + 3), f(0.26, 0.38), 1, C.rule3);
+  COOL.forEach((o, k) => { const a = f(0.38 + k * 0.04, 0.48 + k * 0.04); tr(ctx, [[x + o, ROOF], [x + o, ROOF - 10], [x + o + 22, ROOF - 10], [x + o + 22, ROOF]], a, 1.2); fan(ctx, x + o + 11, ROOF - 5, ease(a * 2 - 1), rot); });
+  tr(ctx, L(x + 3, GY - 5, x + HW - 3, GY - 5), f(0.5, 0.58), 1, C.rule3); tr(ctx, L(x + 3, ROOF + 10, x + HW - 3, ROOF + 10), f(0.54, 0.62), 1, C.rule3);
+  RK.forEach((o, k) => {
+    const a = f(0.6 + k * 0.06, 0.7 + k * 0.06);
+    tr(ctx, R(x + o, RY, RW, RH), a, 1.2); tr(ctx, L(x + o + RW / 2, ROOF + 10, x + o + RW / 2, RY), a * 2, 1, C.rule3);
+    trays(ctx, x + o, ease(a * 2 - 1), lit(k));
+  });
+}
+const ground = (px) => [L(px + 1, GY, px + PWID - 1, GY), 1.2, C.rule];
+
+// ---- plate 2: chips and buildings. A steel frame going up, a tower crane setting a cooler on the roof, the first racks in
+function build(ctx, t) {
+  const px = PX[1], x = px + HX, at = (a, b) => clamp((t - a) / (b - a)), cols = [0, HW / 3, 2 * HW / 3, HW];
+  run(ctx, t, 6.0, 6.4, [ground(px)]);
+  // base plates (nothing is drawn under the ground line: the band below is not earth), then the columns rise, then the roof truss is laid across them
+  run(ctx, t, 6.3, 6.9, cols.map((o) => [[[x + o - 4, GY], [x + o - 4, GY - 3], [x + o + 4, GY - 3], [x + o + 4, GY]], 1, C.rule]));
+  cols.forEach((o, k) => tr(ctx, L(x + o, GY, x + o, ROOF), ease(at(6.9 + k * 0.22, 7.9 + k * 0.22)), 1.5));
+  const zig = [[x, ROOF + 8]]; for (let k = 0; k < 8; k++) zig.push([x + (k + 1) * HW / 8, k % 2 ? ROOF + 8 : ROOF]);
+  run(ctx, t, 8.3, 9.3, [[L(x, ROOF, x + HW, ROOF), 1.5, C.rule], [L(x, ROOF + 8, x + HW, ROOF + 8), 1, C.rule], [zig, 1, C.rule3]]);
+  run(ctx, t, 9.2, 9.6, [[L(x, GY - 5, x + HW, GY - 5), 1, C.rule3], [L(x + 2 * HW / 3, GY - 5, x + HW, ROOF + 8), 1, C.rule3], [L(x + HW, GY - 5, x + 2 * HW / 3, ROOF + 8), 1, C.rule3]]);
+  // the tower crane: mast, slewing unit, jib and counter-jib, ties
+  const mx = px + 17, top = GY - 134, lat = [[mx - 3, GY]]; for (let k = 1; k <= 16; k++) lat.push([mx + (k % 2 ? 3 : -3), GY - k * (GY - top) / 16]);
+  const m = ease(at(6.5, 7.9));
+  tr(ctx, L(mx - 3, GY, mx - 3, top), m, 1.2); tr(ctx, L(mx + 3, GY, mx + 3, top), m, 1.2); tr(ctx, lat, m, 0.9, C.rule3);
+  run(ctx, t, 6.3, 6.6, [[[[mx - 8, GY], [mx - 8, GY - 4], [mx + 8, GY - 4], [mx + 8, GY]], 1.2, C.rule]]);
+  run(ctx, t, 7.9, 8.8, [[R(mx - 4, top - 6, 8, 6), 1.2, C.rule], [L(mx, top - 6, mx, top - 20), 1.2, C.rule], [L(px + 5, top - 6, px + 140, top - 6), 1.5, C.rule],
+    [L(mx, top - 20, px + 5, top - 6), 0.9, C.rule3], [L(mx, top - 20, px + 112, top - 6), 0.9, C.rule3], [R(px + 5, top - 6, 8, 8), 1.2, C.rule]]);
+  // racks: four of the six are in when the plate is finished
+  [0, 1, 2, 3].forEach((k) => { run(ctx, t, 9.5 + k * 0.42, 10.0 + k * 0.42, rackLines(x + RK[k])); trays(ctx, x + RK[k], ease(at(9.9 + k * 0.42, 10.2 + k * 0.42)), 0); });
+  // the load: a roof cooler on the hook. It comes down, is set on the roof at 11.0 s, and the hook goes back up empty
+  const tx = x + 56, a = ease(at(8.8, 9.2)), cy = mix(top + 8, ROOF - 10, ease(at(9.2, 11.0))), up = ease(at(11.05, 11.55)), hy = mix(cy - 7, top + 12, up);
+  if (a > 0) {
+    ctx.save(); ctx.globalAlpha = a;
+    tr(ctx, R(tx - 4, top - 5, 8, 3), 1, 1.1); tr(ctx, L(tx, top - 2, tx, hy), 1, 0.9);
+    if (up < 1) { ctx.globalAlpha = a * (1 - ease(up * 4)); tr(ctx, [[tx - 11, cy], [tx, cy - 7], [tx + 11, cy]], 1, 0.9); ctx.globalAlpha = a; }
+    tr(ctx, [[tx - 2, hy], [tx - 2, hy + 3], [tx + 2, hy + 3]], up, 1);                       // the empty hook
+    paper(ctx, tx - 11, cy, 22, 10, a); tr(ctx, [[tx - 11, cy + 10], [tx - 11, cy], [tx + 11, cy], [tx + 11, cy + 10]], 1, 1.2);
+    if (at(9.2, 11.0) < 1) tr(ctx, L(tx - 11, cy + 10, tx + 11, cy + 10), 1, 1.2);
+    fan(ctx, tx, cy + 5, 1, 0.5); ctx.restore();
+  }
+}
+
+// ---- plate 3: the capacity online. The finished hall and the pylon that feeds it, then the racks lit one after another
+function online(ctx, t) {
+  const px = PX[2], at = (a, b) => clamp((t - a) / (b - a)), tm = Math.min(t, STILL);
+  run(ctx, t, 11.3, 11.6, [ground(px)]);
+  hall(ctx, t, px, 11.55, 1.42, (k) => at(T_ON + k * 0.3, T_ON + 0.9 + k * 0.3), 0.5 + Math.max(0, tm - T_ON) * 2.2 * ease(at(T_ON, T_ON + 1.2)));
+  // the pylon: tapered legs, lattice, two cross-arms; the lines pass over the hall
+  const bx = px + 17, top = GY - 136, yA = top + 12, yB = top + 28, wAt = (yy) => mix(2, 9, (yy - top) / (GY - top));
+  const lat = [[bx - 9, GY]]; for (let k = 1; k <= 10; k++) { const yy = GY - k * (GY - top) / 10; lat.push([bx + (k % 2 ? 1 : -1) * wAt(yy), yy]); }
+  const m = ease(at(11.8, 12.5));
+  tr(ctx, L(bx - 9, GY, bx - 2, top), m, 1.2); tr(ctx, L(bx + 9, GY, bx + 2, top), m, 1.2); tr(ctx, lat, m, 0.9, C.rule3);
+  run(ctx, t, 12.45, 12.65, [[L(bx - 13, yA, bx + 13, yA), 1.2, C.rule], [L(bx - 15, yB, bx + 15, yB), 1.2, C.rule]]);
+  const wire = (x0, y0, x1, y1, sag) => { const p = []; for (let i = 0; i <= 24; i++) { const u = i / 24; p.push([mix(x0, x1, u), mix(y0, y1, u) + sag * 4 * u * (1 - u)]); } return p; };
+  const wa = at(12.6, 12.95);
+  tr(ctx, wire(px + 1, yA + 3, bx - 13, yA, 2), wa * 5, 0.9); tr(ctx, wire(px + 1, yB + 3, bx - 15, yB, 2), wa * 5, 0.9);
+  tr(ctx, wire(bx + 13, yA, px + PWID - 1, yA - 4, 12), wa, 0.9); tr(ctx, wire(bx + 15, yB, px + PWID - 1, yB - 4, 12), wa, 0.9);
+}
+
+// ---- plate 4: customers. A town, lit floor by floor as it comes into use, and the hall that serves it as a faint outline.
+// The first building and its first three lit floors come 1.0 to 1.6 s after the racks light: some revenue starts once the
+// capacity is on. The rest of the town is drawn in step 4 and its floors light a few at a time until 22.4 s
+const AMBER4 = 0.72;                                         // the town's light, a little under the strength of the racks in plate 3
+const TOWN = [[8, 18, GY - 112], [26, 15, GY - 130], [44, 26, GY - 98], [72, 17, GY - 138], [92, 24, GY - 114], [118, 15, GY - 126], [135, 17, GY - 102]];
+const TB = TOWN.map((b, k) => k ? [17.6 + (k - 1) * 0.3, 18.2 + (k - 1) * 0.3] : [14.05, 14.35]);   // when each building is drawn
+const FLOORS = (() => {
+  const f = []; TOWN.forEach(([o, w, top], b) => { for (let yy = top + 7; yy < (o + w <= HX ? GY - 4 : ROOF - 14); yy += 6) f.push({ o, w, yy, b }); });
+  const r = A.rng(7), first = f.filter((v) => v.b === 0), early = [first[8], first[9], first[10]];   // three floors together, so they read at phone size
+  const rest = f.filter((v) => !early.includes(v)).map((v) => [r(), v]).sort((p, q) => p[0] - q[0]).map((v) => v[1]);
+  early.forEach((v, i) => { v.on = 14.25 + i * 0.05; v.d = 0.25; v.k = 1 / AMBER4; });
+  rest.forEach((v, i) => { v.on = Math.max(17.9 + (T_FULL - 0.5 - 17.9) * i / (rest.length - 1), TB[v.b][1] + 0.2); });
+  rest[rest.length - 1].on = T_FULL - 0.5;
+  return f;
+})();
+function customers(ctx, t) {
+  const px = PX[3], x = px + HX, at = (a, b) => clamp((t - a) / (b - a));
+  run(ctx, t, 14.0, 14.3, [ground(px)]);
+  TOWN.forEach(([o, w, top], k) => {
+    const base = o + w <= HX ? GY : ROOF;
+    tr(ctx, [[px + o, base], [px + o, top], [px + o + w, top], [px + o + w, base]], at(TB[k][0], TB[k][1]), 1, C.rule3);
+  });
+  FLOORS.forEach(({ o, w, yy, b, on, d, k }) => {
+    const a = ease(at(TB[b][1] - 0.2, TB[b][1] + (b ? 0.3 : 0.1))), lit = ease(at(on, on + (d || 0.5)));
+    if (a <= 0) return; ctx.save();
+    ctx.globalAlpha = a * (1 - lit) * 0.7; ctx.fillStyle = C.rule3; ctx.fillRect(px + o + 3.5, yy - 0.5, w - 7, 1);
+    ctx.globalAlpha = a; ctx.fillStyle = `rgba(${C.amp},${lit * AMBER4 * (k || 1)})`; ctx.fillRect(px + o + 3, yy - 1, w - 6, 2); ctx.restore();
+  });
+  // the hall, faint, in the place it has in plates 2 and 3. Its racks are on, in a pale amber a little under the town's
+  // (the capacity is running: second accuracy review). Its coolers stand in front of the town
+  COOL.forEach((o, k) => paper(ctx, x + o, ROOF - 10, 22, 10, at(14.95 + k * 0.1, 15.05 + k * 0.1)));
+  ctx.save(); ctx.globalAlpha = 0.6; hall(ctx, t, px, 14.0, 2.5, () => 1, 0.5); ctx.restore();
+}
+
+// the gap: the base under the strip. Paper, hatched in wine, under a wine line. It grows to the right as time passes
+function band(ctx, x0, x1, dir, strong) {
+  if (x1 - x0 < 0.5) return; const y = PB, w = x1 - x0;
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y, w, BAND); ctx.clip();
+  ctx.strokeStyle = col(WINE, mix(dark ? 0.8 : 0.62, 0.95, strong)); ctx.lineWidth = 1.5; ctx.beginPath();
+  for (let k = -BAND - 10; k < 180 + BAND; k += 10) { const xa = (dir > 0 ? B0 : B1) + k; ctx.moveTo(xa, dir > 0 ? y + BAND : y); ctx.lineTo(xa + BAND, dir > 0 ? y : y + BAND); }
+  ctx.stroke(); ctx.restore();
+  ctx.fillStyle = PAL.garnet; ctx.fillRect(x0, y - 0.75, w, 1.5); ctx.fillRect(x0, y + BAND - 0.75, w, 1.5);
+}
+
+function render(ctx, t) {
+  ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
+  heads(ctx, t);
+  const at = (a, b) => ease((t - a) / (b - a));
+  // four ground lines, faint from the first frame; each is inked when its plate begins
+  ctx.fillStyle = PAL.line; PX.forEach((px) => ctx.fillRect(px + 1, GY - 0.5, PWID - 2, 1));
+  [['Contract', 0.5], ['Chips and buildings', 5.9], ['Capacity online', 11.35], ['Customers', 14.0]].forEach(([s, t0], i) => text(s, PX[i], PT - 12, NOTE, PAL.ink2, { alpha: at(t0, t0 + 0.5) }));
+  tr(ctx, ground(PX[0])[0], clamp((t - 0.45) / 0.35), 1.2);
+  contract(ctx, t); build(ctx, t); online(ctx, t); customers(ctx, t);
+  // the base under the middle plates, one length for each firm. Each is a band for a second before it is named
+  const named = [at(23.4, 23.9), at(24.4, 24.9)];
+  band(ctx, B0, B0 + GAPW * clamp((t - T_BUY) / (T_ON - T_BUY)), 1, named[0]);
+  band(ctx, B1, B1 + GAPW * clamp((t - T_ON) / (T_FULL - T_ON)), -1, named[1]);
+  [['Cloud company', B0 + GAPW / 2, T_BUY + 1.2], ['AI lab', B1 + GAPW / 2, T_ON + 1.2]].forEach(([n, x, t0], i) => {
+    text(n, x, PB + BAND + 31, SERIF, PAL.ink, { align: 'center', alpha: at(t0, t0 + 0.6) });
+    if (named[i] > 0) text(n, x, PB + BAND + 31, SERIF, PAL.garnet, { align: 'center', alpha: named[i] });
+  });
+}
+A.start({ W, H, duration: DUR, fade: 0.8, steps: STEPS, render, fonts: [SERIF, NOTE] });
+</script></body></html>

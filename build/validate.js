@@ -48,7 +48,7 @@ function chokeNames(text, at, problems) {
     if (m) problems.push(`${at(i)}: "${m[0]}" names something every stage has; "chokepoint" names only the chokepoint stages (the stage card, "Market position")`);
   });
 }
-const FIGURE_TYPES = ['bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore']; // columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
+const FIGURE_TYPES = ['bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore', 'statement']; // statement: chapter 15, 5 Dec 2026; columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
 // the datasets the site cannot do without, and the shape each must have; every other data/*.json must still parse
 const DATASETS = {
   'bibliography.json': { kind: 'object', what: 'source titles' },

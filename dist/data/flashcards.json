@@ -444,7 +444,7 @@
    {
     "q": "What is run-rate revenue?",
     "a": "Recent sales scaled up to a year, a figure for a single date. Anthropic multiplies its usage fees for the latest 28 days by 13 and adds its monthly subscription fees multiplied by 12.",
-    "section": "How it works"
+    "section": "The labs"
    },
    {
     "q": "In Epoch AI's model of a one-gigawatt AI data center, what is the largest up-front cost?",
@@ -459,7 +459,7 @@
    {
     "q": "How does Anthropic count sales made through the cloud marketplaces?",
     "a": "At their full price, as revenue, paying the platforms a fee. OpenAI books only the share it receives, Epoch AI notes.",
-    "section": "How it works"
+    "section": "The labs"
    },
    {
     "q": "How much revenue does Nvidia say it can earn from each gigawatt of data center capacity?",

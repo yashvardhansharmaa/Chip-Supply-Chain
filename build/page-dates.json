@@ -1,8 +1,8 @@
 {
   "/": {
     "published": "2026-10-01",
-    "modified": "2026-12-01",
-    "content": "044c2371aeabb4d8"
+    "modified": "2026-12-05",
+    "content": "bdccaec3cb5c4afb"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -21,13 +21,13 @@
   },
   "/component-costs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-01",
-    "content": "1061d05344b13904"
+    "modified": "2026-12-05",
+    "content": "d3aaa3a57fc99629"
   },
   "/data-centers-and-power/": {
     "published": "2026-09-09",
-    "modified": "2026-12-01",
-    "content": "fc0087c80ebf7f24"
+    "modified": "2026-12-05",
+    "content": "5a8de63a218155be"
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
@@ -61,8 +61,8 @@
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-01",
-    "content": "6b501ac83775fb23"
+    "modified": "2026-12-05",
+    "content": "66c41e7d0816e5db"
   },
   "/lithography/": {
     "published": "2026-09-09",
@@ -92,7 +92,7 @@
   "/pdf/component-costs.pdf": {
     "published": "2026-10-20",
     "modified": "2026-12-05",
-    "content": "62be0c624da753c5"
+    "content": "e3037a348cebdde4"
   },
   "/pdf/data-centers-and-power.pdf": {
     "published": "2026-10-20",
@@ -186,8 +186,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-01",
-    "content": "ac387c6cd77f7a6c"
+    "modified": "2026-12-05",
+    "content": "a78450abeb325f5c"
   },
   "/suppliers/": {
     "published": "2026-10-21",
@@ -196,8 +196,8 @@
   },
   "/supply-chain/": {
     "published": "2026-10-28",
-    "modified": "2026-12-01",
-    "content": "391b2f0d4d3e371a"
+    "modified": "2026-12-05",
+    "content": "eecb377196b85e31"
   },
   "/systems-and-networking/": {
     "published": "2026-09-09",

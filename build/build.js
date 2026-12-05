@@ -197,6 +197,8 @@ function figCSV(f, data, meta) {
   const hasHi = !pair && f.type !== 'timeline' && data.some((d) => typeof d[2] === 'number');
   if (hasHi) head.push(f.unit ? `High end of range (${f.unit})` : 'High end of range');
   const rows = [head].concat(data.map((d) => (pair ? [d[0], d[1], d[2]] : hasHi ? [d[0], d[1], typeof d[2] === 'number' ? d[2] : ''] : [d[0], d[1]])));
+  if (f.terms && !pair) rows.forEach((r, i) => r.push(i ? (f.terms[r[0]] || '') : (f.termsHead || 'Term'))); // a row's term, as the source states it
+  if (f.part && f.part.label && !pair) rows.push(hasHi ? [f.part.label, +f.part.value, ''] : [f.part.label, +f.part.value]); // the part of a row that used no cash (3 Dec 2026)
   const m = meta || {};
   const about = [['Figure', m.num ? `Figure ${m.num}` : ''], ['Title', figShort(f)], ['Source', m.source || ''], ['Source date', m.when || ''], ['Source address', m.url || ''], ['Note', noteText(f.note)], ['Figure address', m.page || '']].filter((r) => r[1]);
   const all = about.length ? rows.concat([[]], about) : rows;
@@ -354,7 +356,7 @@ function figure(f, ctx) {
   ctx.figNo = (ctx.figNo || 0) + 1;
   const num = `${String(ctx.number || 0).padStart(2, "0")}.${ctx.figNo}`, fid = `fig-${ctx.id}-${f.id}`;
   const shortUnit = unitOnValue(f.unit);
-  const unitTag = f.unit && !shortUnit ? `<span class="unit">${esc(f.unit)}</span>` : '';
+  const unitTag = f.unit && !shortUnit && f.type !== 'statement' ? `<span class="unit">${esc(f.unit)}</span>` : ''; // a statement names its unit in its own head
   const finding = String(f.finding || '').trim();
   const isAnim = f.type === 'animation';
   (ctx.figList = ctx.figList || []).push({ id: fid, num, label: isAnim ? figTitle(f) : figShort(f) });
@@ -372,15 +374,38 @@ function figure(f, ctx) {
     const vals = marks.map((m) => FS.shown(f, m.label) || markText(m, f.unit));
     const lw = Math.max(...marks.map((m) => m.label.length)), vw = Math.max(...vals.map((v) => v.replace(/&[a-z]+;/g, '&').length));
     FS.problems(f).forEach((p) => warn(`${ctx.id}: figure ${f.id}: ${p}`));
-    body = FS.head(f) + `<div class="hbars" aria-hidden="true" style="--lw:${(lw * 0.56 + 0.4).toFixed(1)}em;--vw:${(vw * 0.62 + 0.9).toFixed(1)}em">`
+    /* Rows in groups, rows that are not fixed, and a part that used no cash (3 Dec 2026: 15.2's commitments in two groups, the
+       net loss with its no-cash part). All four fields are a bars figure's own and optional:
+       - "groups": [{ "at": the label of the group's first row, "name": the group's heading, "open": true where its rows are hatched }];
+       - "open": [row labels] drawn hatched inside an outline: a ceiling, or an amount that can be canceled;
+       - "subs": { "<row label>": a few words set under that row's bar };
+       - "part": { "row", "value", "shown", "words" }: the first "value" of that row's bar is hatched, and "shown" and "words"
+         name it under the bar.
+       Hatching always says the same thing: an amount that is not fixed, or that used no cash. A solid bar is a stated amount. */
+    const openRows = Array.isArray(f.open) ? f.open.map(String) : [], subs = f.subs && typeof f.subs === 'object' ? f.subs : {};
+    const groups = Array.isArray(f.groups) ? f.groups.filter((g) => g && g.at != null && g.name) : [], part = f.part && typeof f.part === 'object' ? f.part : null;
+    [...openRows, ...Object.keys(subs), ...groups.map((g) => String(g.at)), ...(part ? [String(part.row)] : [])].forEach((k) => { if (!marks.some((m) => m.label === k)) warn(`${ctx.id}: figure ${f.id}: "${k}" names no row`); });
+    /* "terms": { "<row label>": the term the source states for that row's amount }, a quiet column at the right headed by
+       "termsHead" ("termsAt": "value" sets it after the amount instead). A row whose term the source does not state has none.
+       The Table, the CSV and the PNG carry it too (owner, 3 Dec 2026: an amount with no term can mislead). */
+    const terms = f.terms && typeof f.terms === 'object' ? f.terms : null, termsAt = f.termsAt === 'value' ? 'value' : 'col';
+    const tw = terms ? Math.max(...Object.values(terms).map((t) => String(t).length), String(f.termsHead || 'Term').length) : 0;
+    body = FS.head(f) + `<div class="hbars${terms ? ' has-terms t-' + termsAt : ''}${groups.length ? ' has-groups' : ''}${Object.keys(subs).length || part ? ' has-subs' : ''}" aria-hidden="true" style="--lw:${(lw * 0.56 + 0.4).toFixed(1)}em;--vw:${((vw + (terms && termsAt === 'value' ? tw + 1 : 0)) * 0.62 + 0.9).toFixed(1)}em${terms ? `;--tw:${(tw * 0.52 + 0.6).toFixed(1)}em` : ''}">`
       + marks.map((m, i) => {
-        const hi = m.hi != null ? m.hi : m.v, cls = (m.rest ? ' rest' : m.top ? ' top' : '') + (m.hi != null ? ' range' : '') + (m.span ? ' span' : '');
-        const lo = m.hi != null ? `;--lo:${(m.v / hi * 100).toFixed(1)}%` : '';
+        const isOpen = openRows.includes(m.label), pt = part && String(part.row) === m.label ? part : null;
+        const hi = m.hi != null ? m.hi : m.v, cls = (m.rest ? ' rest' : m.top ? ' top' : '') + (m.hi != null ? ' range' : '') + (m.span ? ' span' : '') + (isOpen ? ' open' : '') + (pt ? ' part' : '');
+        const lo = m.hi != null ? `;--lo:${(m.v / hi * 100).toFixed(1)}%` : pt ? `;--lo:${(+pt.value / hi * 100).toFixed(1)}%` : '';
         const ref = m.ref != null ? `<span class="hb-ref" style="left:${(m.ref / hi * 100).toFixed(1)}%"><span>${esc(m.refLabel)} ${fmtNum(m.ref)}</span></span>` : '';
-        return `<div class="hb${cls}" data-v="${m.v}"${m.hi != null ? ` data-hi="${m.hi}"` : ''}${m.ref != null ? ` data-ref="${m.ref}"` : ''}><span class="hb-l">${esc(m.label)}</span><span class="hb-r"><i style="width:${Math.max(0.6, hi / max * 100).toFixed(1)}%${lo}">${ref}</i><b>${vals[i]}</b></span></div>`;
+        const g = groups.find((x) => String(x.at) === m.label);
+        const gh = g ? `<div class="hb-g">${g.open ? '<em class="hb-sw open"></em>' : ''}${esc(g.name)}${terms && termsAt === 'col' && i === 0 ? `<span class="hb-th">${esc(f.termsHead || 'Term')}</span>` : ''}</div>` : '';
+        const tm = terms && terms[m.label] ? esc(terms[m.label]) : '';
+        const sub = pt ? `<small class="hb-s hb-ps"><em class="hb-sw part"></em><b>${esc(pt.shown)}</b> ${esc(pt.words || '')}</small>` : subs[m.label] ? `<small class="hb-s">${esc(subs[m.label])}</small>` : '';
+        return `${gh}<div class="hb${cls}" data-v="${m.v}"${m.hi != null ? ` data-hi="${m.hi}"` : ''}${m.ref != null ? ` data-ref="${m.ref}"` : ''}${pt ? ` data-part="${+pt.value}"` : ''}><span class="hb-l">${esc(m.label)}</span><span class="hb-r"><i style="width:${Math.max(0.6, hi / max * 100).toFixed(1)}%${lo}">${ref}</i><b>${vals[i]}${tm && termsAt === 'value' ? ` <span class="hb-tv">${tm}</span>` : ''}</b></span>${terms && termsAt === 'col' ? `<span class="hb-t">${tm}</span>` : ''}${sub}</div>`;
       }).join('')
       + `</div>` + FS.tail(f) + tableFallback(data, f);
     body = FS.rows(f, body, marks, f.unit && !unitOnValue(f.unit) ? ' ' + esc(f.unit) : '');
+    // the Table names the part under its row, in the source's words
+    if (part && part.label) body = body.replace(/(<th scope="row">)/g, '\u0001$1').split('\u0001').map((r) => (r.startsWith(`<th scope="row">${esc(part.row)}</th>`) ? r.replace('</tr>', `</tr><tr><th scope="row">${esc(part.label)}</th><td>${esc(part.shown)}</td></tr>`) : r)).join('');
   } else if (isPairs(f)) {
     // two series side by side, one group of two columns a row (isPairs above)
     const S = f.series.map(String), mk = Array.isArray(f.mark) ? [String(f.mark[0]), S.indexOf(String(f.mark[1])) + 1] : null;
@@ -465,6 +490,27 @@ function figure(f, ctx) {
       + `<div class="pw-bar"><i class="pw-range"></i>${parts.map((p) => `<i class="pw-part${p.top ? ' top' : ''}" data-k="${p.k}" data-v="${p.v}" style="--x0:${pc(p.x0)};--w:${pc(p.v)}"></i>`).join('')}</div>`
       + `<div class="pw-rows">${parts.slice().reverse().map((p, i) => `<div class="pw-row${p.top ? ' top' : ''}" data-k="${p.k}" style="--i:${i};--x:${pc(p.x0 + p.v / 2)}"><i class="pw-lead"></i><span class="pw-nm">${esc(p.label)}</span> <b class="pw-v">${aboutOf(f, p.label)}${withUnit(p.v, f.unit)}</b></div>`).join('')}</div>`
       + `</div>` + tableFallback(data, f);
+  } else if (f.type === 'statement') {
+    /* a note from a firm's accounts, set as a page of accounts and marked up (5 Dec 2026: 15.2, Anthropic's operating expenses
+       sorted by purpose, with the three headings that hold compute bracketed). "head" names the note and "unit" its amounts;
+       each of "rows" is { name, value, holds, also }: "holds" is the clause the mark underlines (a row without one stands
+       outside the bracket, and such rows come last), "also" the rest of what the heading holds; "total" is { name, value };
+       "line" is the amount the bracket names ({ by, name, shown, words }), a line from another sorting of the same accounts.
+       Nothing is to scale and nothing is split. On a phone the bracket runs down the left edge of the rows it holds and its
+       label goes above them. The Table and the CSV are the figure's "data" rows; it takes no PNG. */
+    const rows = Array.isArray(f.rows) ? f.rows.filter((r) => r && r.name && typeof r.value === 'number') : [], L = f.line || {}, T = f.total || {};
+    const inside = rows.filter((r) => r.holds).length;
+    if (!rows.length || !inside || !L.name) { warn(`${ctx.id}: figure ${f.id}: a statement figure needs its rows, at least one that the line falls under ("holds"), and its line`); return ''; }
+    if (rows.slice(0, inside).some((r) => !r.holds)) warn(`${ctx.id}: figure ${f.id}: the rows the line falls under come first, so the bracket can span them`);
+    // every amount drawn is one of the figure's data rows, so the drawing, the Table and the CSV cannot differ
+    rows.map((r) => r.value).concat(typeof T.value === 'number' ? [T.value] : []).forEach((v) => { if (!data.some((d) => d[1] === v)) warn(`${ctx.id}: figure ${f.id}: ${v} is drawn and is not in the figure's data`); });
+    const amt = (v) => v.toLocaleString('en-US');
+    body = `<div class="sm" aria-hidden="true" style="--in:${inside}">`
+      + `<div class="sm-hd"><span>${esc(f.head || '')}</span><span>${esc(f.unit || '')}</span></div>`
+      + rows.map((r, i) => `<div class="sm-r${r.holds ? '' : ' sm-out'}${i === rows.length - 1 ? ' sm-last' : ''}" style="--r:${i + 1}"><span class="sm-n">${esc(r.name)}</span><span class="sm-v">${amt(r.value)}</span><span class="sm-d">${r.holds ? `<span class="sm-u">${esc(r.holds)}</span>` : ''}${esc(r.also || '')}</span></div>`).join('')
+      + (T.name ? `<div class="sm-tot" style="--r:${rows.length + 1}"><span class="sm-n">${esc(T.name)}</span><span class="sm-v">${amt(T.value)}</span></div>` : '')
+      + `<div class="sm-bk"></div><div class="sm-bl"><span class="sm-k">${esc(L.by || '')}</span><b>${esc(L.name)}</b><span class="sm-x">${esc(L.shown || '')}</span><span class="sm-w">${esc(L.words || '')}</span></div>`
+      + `</div><table class="sr-only fig-table"><caption>${esc(figTitle(f))}${f.unit ? ', ' + esc(f.unit) : ''}</caption><tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${amt(d[1])}</td></tr>`).join('')}</tbody></table>`;
   } else if (f.type === 'explore') {
     // an explorable (21 Nov 2026): the reader steps through sourced values, each with its sentence and source; the module
     // src/modules/live-<live>.js draws the stage, and paper prints the step "print" names (build/explore.js)
@@ -536,14 +582,14 @@ function figure(f, ctx) {
   // (a label that already gives a day, or names more than one source, keeps its own words: one date would be wrong for it)
   const srcWhen = srcB && srcB.date && !/\b(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|;/.test(srcName) ? bibDate(srcB.date) : '';
   const figURL = SITE.url + ctx.id + '/#' + fid;
-  const csv = data.length && !isAnim ? `<a class="fs-csv" href="${figCSV(f, data, { num, source: srcName, when: srcWhen, url: allSrc.filter((x) => x.url).map((x) => String(x.url)).join('; '), page: figURL })}" download="chip-supply-chain-figure-${num.replace('.', '-')}-${esc(f.id)}.csv">CSV</a>` : '';
+  const csv = data.length && !isAnim ? `<a class="fs-csv" href="${figCSV(f, data, { num, source: srcName, when: srcWhen, url: allSrc.filter((x) => x.url).flatMap((x) => (Array.isArray(x.marks) && x.marks.length ? x.marks : [x.url]).map(String)).join('; '), page: figURL })}" download="chip-supply-chain-figure-${num.replace('.', '-')}-${esc(f.id)}.csv">CSV</a>` : '';
   // an explainer animation has no Cite (owner, 27 Oct): it explains a process and holds no figures of its own to cite
   // Table and PNG are the script's (FIG_JS). They stand in the page from the first paint, unseen and with their room kept
   // (WAIT), so the source line beside them does not wrap again as the script wires them (1 Dec 2026). The kinds that take
   // each are FIG_JS's own: no Table for a timeline, no PNG for an explorable
-  const takesActs = ['bars', 'stack', 'columns', 'change', 'timeline', 'within', 'explore'].includes(f.type);
+  const takesActs = ['bars', 'stack', 'columns', 'change', 'timeline', 'within', 'explore', 'statement'].includes(f.type);
   const tabBtn = takesActs && f.type !== 'timeline' ? `<button type="button" class="fs-tab" aria-pressed="false"${WAIT}>${PRE('Table')}</button>` : '';
-  const pngBtn = takesActs && f.type !== 'explore' ? `<button type="button" class="fs-png" aria-label="Save the figure as a PNG picture"${WAIT}>${PRE('PNG')}</button>` : '';
+  const pngBtn = takesActs && f.type !== 'explore' && f.type !== 'statement' ? `<button type="button" class="fs-png" aria-label="Save the figure as a PNG picture"${WAIT}>${PRE('PNG')}</button>` : '';
   const acts = isAnim ? '' : `<span class="fs-acts" data-kind="${esc(f.type)}"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite</button>${tabBtn}${csv}${pngBtn}</span>`;
   // the citation names the figure by its title's first sentence (the sentences after it, and the note, are not its title) and
   // ends on the data it shows: "Data: <source>, <date>." (28 Oct 2026)
@@ -566,7 +612,8 @@ const aboutOf = (f, label) => (Array.isArray(f.about) && f.about.map(String).inc
 function tableFallback(data, f) {
   // two series: a column for each, headed by its name (isPairs above)
   if (isPairs(f)) return `<table class="sr-only fig-table fig-table--pairs"><caption>${esc(figTitle(f))}</caption><thead><tr><td></td>${f.series.map((s) => `<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${pairText(f, d, 1)}</td><td>${pairText(f, d, 2)}</td></tr>`).join('')}</tbody></table>`;
-  return `<table class="sr-only fig-table"><caption>${esc(figTitle(f))}</caption><tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${aboutOf(f, d[0])}${typeof d[2] === 'number' ? spanText(d[1], d[2], f.unit, true) + (unitOnValue(f.unit) || !f.unit ? '' : ' ' + esc(f.unit)) : unitOnValue(f.unit) ? withUnit(d[1], f.unit) : fmtNum(d[1]) + (f.unit ? ' ' + esc(f.unit) : '')}</td></tr>`).join('')}</tbody></table>`;
+  const T = f.terms && typeof f.terms === 'object' ? f.terms : null;
+  return `<table class="sr-only fig-table${T ? ' fig-table--terms' : ''}"><caption>${esc(figTitle(f))}</caption>${T ? `<thead><tr><td></td><th scope="col">Amount</th><th scope="col">${esc(f.termsHead || 'Term')}</th></tr></thead>` : ''}<tbody>${data.map((d) => `<tr><th scope="row">${esc(d[0])}</th><td>${aboutOf(f, d[0])}${typeof d[2] === 'number' ? spanText(d[1], d[2], f.unit, true) + (unitOnValue(f.unit) || !f.unit ? '' : ' ' + esc(f.unit)) : unitOnValue(f.unit) ? withUnit(d[1], f.unit) : fmtNum(d[1]) + (f.unit ? ' ' + esc(f.unit) : '')}</td>${T ? `<td class="t-term">${esc(T[d[0]] || '')}</td>` : ''}</tr>`).join('')}</tbody></table>`;
 }
 
 /* ---------------- block markdown ---------------- */
@@ -657,7 +704,7 @@ function markdown(src, ctx) {
         return filled.length > 0 && filled.filter(isFig).length / filled.length >= 0.6;
       });
       const dashRanges = (h) => h.split(/(<[^>]+>)/).map((part, k) => (k % 2 ? part : part.replace(/(\d)-(?=[$€£¥]?\d)/g, '$1\u2013'))).join('');
-      let html = `<div class="table-wrap" tabindex="0"><table><thead><tr>${head.map((h, c) => `<th${numCol[c] ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap${plainCell(head[1] || '') === 'When' ? ' tw-when' : ''}" tabindex="0"><table><thead><tr>${head.map((h, c) => `<th${numCol[c] ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`;
       // a short name with a hyphen ("CoWoS-S") stays whole on a narrow screen: it broke at its hyphen (28 Oct 2026)
       const keepNames = (h) => h.split(/(<[^>]+>)/).map((part, k) => (k % 2 ? part : part.replace(/(^|[\s(])([A-Za-z0-9]+-[A-Za-z0-9]{1,3})(?=$|[\s,.;:)])/g, '$1<span class="nw">$2</span>'))).join('');
       body.forEach((cs) => { html += `<tr>${cs.map((h, c) => (numCol[c] ? `<td class="n">${dashRanges(h)}</td>` : `<td>${keepNames(h)}</td>`)).join('')}</tr>`; });
@@ -1255,7 +1302,7 @@ if(fig.querySelector('.fig-body .pw'))return pngWithin(fig);
 var hb=[].slice.call(fig.querySelectorAll('.hbars .hb')),cl=[].slice.call(fig.querySelectorAll('.cols-plot .col')),cg=[].slice.call(fig.querySelectorAll('.cg-row:not(.cg-axis)'));
 var kind=hb.length?'hb':cl.length?'cols':'cg',labs=fig.querySelectorAll('.cols-lab span');
 var num=function(r,a){var v=r.getAttribute(a);return v==null||v===''?null:+v;};
-var rows=(hb.length?hb:cl.length?cl:cg).map(function(r,i){return{l:kind==='hb'?txt(r.querySelector('.hb-l')):kind==='cols'?txt(labs[i]):txt(r.querySelector('.cg-l b')),s:kind==='cg'?txt(r.querySelector('.cg-l small')):'',v:txt(r.querySelector(kind==='hb'?'.hb-r > b':kind==='cols'?'b':'.cg-v')),n:num(r,'data-v')||0,hi:num(r,'data-hi'),ref:num(r,'data-ref'),rl:txt(r.querySelector('.hb-ref span,.col-ref span')),a:num(r,'data-a'),b:num(r,'data-b'),lo:num(r,'data-lo'),top:r.classList.contains('top'),rest:r.classList.contains('rest'),span:r.classList.contains('span')};});
+var rows=(hb.length?hb:cl.length?cl:cg).map(function(r,i){return{l:kind==='hb'?txt(r.querySelector('.hb-l')):kind==='cols'?txt(labs[i]):txt(r.querySelector('.cg-l b')),s:kind==='cg'?txt(r.querySelector('.cg-l small')):'',v:txt(r.querySelector(kind==='hb'?'.hb-r > b':kind==='cols'?'b':'.cg-v')),n:num(r,'data-v')||0,hi:num(r,'data-hi'),ref:num(r,'data-ref'),rl:txt(r.querySelector('.hb-ref span,.col-ref span')),a:num(r,'data-a'),b:num(r,'data-b'),lo:num(r,'data-lo'),top:r.classList.contains('top'),rest:r.classList.contains('rest'),span:r.classList.contains('span'),open:r.classList.contains('open'),part:num(r,'data-part'),sub:kind==='hb'?txt(r.querySelector('.hb-s')):'',grp:kind==='hb'&&r.previousElementSibling&&r.previousElementSibling.classList.contains('hb-g')?(function(e){var c=e.cloneNode(true),t=c.querySelector('.hb-th');if(t)t.remove();return txt(c);})(r.previousElementSibling):'',term:kind==='hb'?txt(r.querySelector('.hb-t')):'',gopen:kind==='hb'&&r.previousElementSibling&&!!r.previousElementSibling.querySelector('.hb-sw.open')};});
 if(!rows.length)return;
 var k=txt(fig.querySelector('.fig-k')),t1=txt(fig.querySelector('.fig-title')),t2=txt(fig.querySelector('.fig-sub'));
 var src=fig.querySelector('.fs-src'),sc=src?src.cloneNode(true):null;if(sc)[].forEach.call(sc.querySelectorAll('.fs-k'),function(x){x.remove();});
@@ -1270,7 +1317,7 @@ function hatch(x,y,w,h,c){if(w<=0||h<=0)return;g.save();g.beginPath();g.rect(x,y
 function range(r,x,y,w,h,lo,vert){var c=r.top?WINE:RULE;g.fillStyle=r.top&&!r.span?WINE:TINT;if(vert){g.fillRect(x,y+h-lo,w,lo);hatch(x,y,w,h-lo,c);}else{g.fillRect(x,y,lo,h);hatch(x+lo,y,w-lo,h,c);}g.strokeStyle=c;g.lineWidth=1.5;g.strokeRect(x+0.75,y+0.75,w-1.5,h-1.5);}
 g.font='500 24px '+FD;var L1=wrap(g,t1,W-2*P);g.font='400 16px '+FB;var L2=t2?wrap(g,t2,W-2*P):[];
 var lw=0,cw=0,sp=0,LL=[],hasRef=rows.some(function(r){return r.ref!=null;}),chartH;
-if(kind==='hb'){g.font='400 14px '+FU;lw=Math.min(W*0.42,Math.max.apply(null,rows.map(function(r){return g.measureText(r.l).width;}))+8);chartH=rows.length*34+(hasRef?20:0);}
+if(kind==='hb'){g.font='400 14px '+FU;lw=Math.min(W*0.42,Math.max.apply(null,rows.map(function(r){return g.measureText(r.l).width;}))+8);chartH=rows.length*34+(hasRef?20:0);g.font='400 12.5px '+FU;rows.forEach(function(r){chartH+=(r.grp?34:0)+(r.sub?2+16*wrap(g,r.sub,W-2*P-lw-12).length:0);});}
 else if(kind==='cols'){var n=rows.length;cw=Math.min(140,(W-2*P-(n-1)*18)/n);sp=(W-2*P-n*cw)/(n+1);g.font='600 13.5px '+FU;LL=rows.map(function(r){return wrap(g,r.l,cw+sp-6);});chartH=26+190+10+Math.max.apply(null,LL.map(function(l){return l.length;}))*18;}
 else{g.font='600 14.5px '+FU;lw=Math.max.apply(null,rows.map(function(r){g.font='600 14.5px '+FU;var a=g.measureText(r.l).width;g.font='400 12.5px '+FU;return Math.max(a,g.measureText(r.s).width);}))+20;chartH=30+rows.length*50;}
 var sl=srcLines(g,srcT,W-2*P,FU);
@@ -1280,13 +1327,16 @@ var y=P;g.textBaseline='alphabetic';g.fillStyle='#56554f';g.font='400 13px '+FM;
 g.fillStyle=INK;g.font='500 24px '+FD;L1.forEach(function(s){y+=28;g.fillText(s,P,y);y+=3;});
 if(L2.length){y+=6;g.fillStyle=INK2;g.font='400 16px '+FB;L2.forEach(function(s){y+=19;g.fillText(s,P,y);y+=2;});}
 y+=24;
-if(kind==='hb'){var x0=P+lw+12,bw=W-P-x0-Math.max(90,vwid()+14);
-rows.forEach(function(r){var w=Math.max(1,hi(r)/max*bw);
+if(kind==='hb'){var th=txt(fig.querySelector('.hb-th')),tcw=0;if(th||rows.some(function(r){return r.term;})){g.font='400 13px '+FU;tcw=16+Math.max.apply(null,rows.map(function(r){return g.measureText(r.term).width;}).concat([g.measureText(th).width]));}
+var x0=P+lw+12,bw=W-P-x0-Math.max(90,vwid()+14)-tcw;
+rows.forEach(function(r,ri){var w=Math.max(1,hi(r)/max*bw);
+if(r.grp){if(ri){g.fillStyle=LINE;g.fillRect(P,y+2,W-2*P,1);}var gy=y+12;if(r.gopen){g.save();g.beginPath();g.rect(P,gy,16,11);g.clip();g.strokeStyle=RULE;g.lineWidth=1;for(var q=-11;q<27;q+=5){g.beginPath();g.moveTo(P+q,gy+11);g.lineTo(P+q+11,gy);g.stroke();}g.restore();g.strokeStyle=RULE;g.lineWidth=1;g.strokeRect(P+0.5,gy+0.5,15,10);}g.fillStyle=INK2;g.font='500 13px '+FU;g.fillText(r.grp,r.gopen?P+24:P,gy+11);if(ri===0&&th){g.textAlign='right';g.fillStyle='#56554f';g.font='400 12.5px '+FU;g.fillText(th,W-P,gy+11);g.textAlign='left';}y+=34;}
 g.textAlign='right';g.fillStyle=r.top?INK:INK2;g.font=(r.top?'600':'400')+' 14px '+FU;g.fillText(r.l,P+lw,y+16);g.textAlign='left';
-if(r.rest){g.save();g.beginPath();g.rect(x0,y,w,22);g.clip();g.strokeStyle=RULE;g.lineWidth=1;for(var i=-22;i<w+22;i+=5){g.beginPath();g.moveTo(x0+i,y+22);g.lineTo(x0+i+22,y);g.stroke();}g.restore();g.strokeRect(x0+0.5,y+0.5,w-1,21);}
+if(r.part!=null){var pw=r.part/hi(r)*w;g.fillStyle=WINE;g.fillRect(x0+pw,y,w-pw,22);g.save();g.beginPath();g.rect(x0,y,pw,22);g.clip();g.strokeStyle=WINE;g.lineWidth=1;for(var q=-22;q<pw+22;q+=5){g.beginPath();g.moveTo(x0+q,y+22);g.lineTo(x0+q+22,y);g.stroke();}g.restore();g.strokeStyle=WINE;g.lineWidth=1;g.strokeRect(x0+0.5,y+0.5,w-1,21);}
+else if(r.rest||r.open){g.save();g.beginPath();g.rect(x0,y,w,22);g.clip();g.strokeStyle=RULE;g.lineWidth=1;for(var i=-22;i<w+22;i+=5){g.beginPath();g.moveTo(x0+i,y+22);g.lineTo(x0+i+22,y);g.stroke();}g.restore();g.strokeRect(x0+0.5,y+0.5,w-1,21);}
 else if(r.hi!=null){range(r,x0,y,w,22,r.n/r.hi*w,false);if(r.ref!=null){var rx=x0+r.ref/r.hi*w;g.fillStyle=INK;g.fillRect(rx-1,y-5,2,32);g.fillStyle=INK2;g.font='400 12.5px '+FU;g.textAlign='center';g.fillText(r.rl,rx,y+44);g.textAlign='left';}}
 else{g.fillStyle=r.top?WINE:TINT;g.fillRect(x0,y,w,22);}
-g.fillStyle=r.top?WINE:INK2;g.font=r.top?'700 15px '+FU:'400 13.5px '+FU;g.fillText(r.v,x0+w+10,y+16);y+=34+(r.ref!=null?20:0);});}
+g.fillStyle=r.top?WINE:INK2;g.font=r.top?'700 15px '+FU:'400 13.5px '+FU;g.fillText(r.v,x0+w+10,y+16);if(r.term){g.textAlign='right';g.fillStyle='#56554f';g.font='400 13px '+FU;g.fillText(r.term,W-P,y+16);g.textAlign='left';}if(r.sub){g.fillStyle='#56554f';g.font='400 12.5px '+FU;wrap(g,r.sub,W-P-x0).forEach(function(s,j){g.fillText(s,x0,y+38+j*16);});}y+=34+(r.ref!=null?20:0)+(r.sub?2+16*wrap(g,r.sub,W-P-x0).length:0);});}
 else if(kind==='cols'){var yb=y+26+190;
 rows.forEach(function(r,i){var x=P+sp*(i+1)+cw*i,cx=x+cw/2,h=Math.max(1,hi(r)/max*190);
 if(r.rest){g.save();g.beginPath();g.rect(x,yb-h,cw,h);g.clip();g.strokeStyle=RULE;g.lineWidth=1;for(var j=-h;j<cw+h;j+=5){g.beginPath();g.moveTo(x+j,yb);g.lineTo(x+j+h,yb-h);g.stroke();}g.restore();g.strokeRect(x+0.5,yb-h+0.5,cw-1,h-1);}
@@ -1312,13 +1362,13 @@ save(cv,fig,k);
 }
 function add(acts){
 if(acts.getAttribute('data-ready'))return;acts.setAttribute('data-ready','1');
-var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore'].indexOf(kind)<0)return;
+var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore','statement'].indexOf(kind)<0)return;
 var tl=kind==='timeline'; /* a timeline takes a PNG but no Table: it is already its rows, each date beside its event (28 Oct 2026) */
 var tb=tl?null:(acts.querySelector('.fs-tab')||el('button','fs-tab')); /* in the page from the first paint, unseen (figure(), 1 Dec 2026): it takes its word and shows as it is wired */
 if(tb){tb.type='button';tb.textContent='Table';tb.removeAttribute('data-wait');tb.setAttribute('aria-pressed','false');
 tb.addEventListener('click',function(){var on=!fig.classList.contains('is-table'),t=fig.querySelector('table.fig-table');fig.classList.toggle('is-table',on);if(t)t.classList.toggle('sr-only',!on);tb.setAttribute('aria-pressed',on?'true':'false');});}
 var cite=acts.querySelector('.ch-cite-btn');if(tb&&!tb.parentNode)acts.insertBefore(tb,cite?cite.nextSibling:acts.firstChild);
-if(kind==='explore')return; /* an explorable (21 Nov 2026) takes Cite and Table: its drawing is the step the reader chose, and a PNG of one step would leave the others out */
+if(kind==='explore'||kind==='statement')return; /* a statement (5 Dec 2026) takes Cite and Table too; an explorable (21 Nov 2026) takes Cite and Table: its drawing is the step the reader chose, and a PNG of one step would leave the others out */
 var pb=acts.querySelector('.fs-png')||el('button','fs-png');pb.type='button';pb.textContent='PNG';pb.removeAttribute('data-wait');pb.setAttribute('aria-label','Save the figure as a PNG picture');
 pb.addEventListener('click',function(){var go=function(){png(fig);};if(D.fonts&&D.fonts.ready)D.fonts.ready.then(go);else go();});
 if(!pb.parentNode)acts.appendChild(pb);

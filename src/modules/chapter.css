@@ -816,3 +816,95 @@ article.ch-page { padding-top: 56px; border-top: 0; }
 :root:not([data-theme="dark"]) .ch-still image,
 :root:not([data-theme="dark"]) .anim-stage video, :root:not([data-theme="dark"]) .anim-stage img { mix-blend-mode: multiply; }
 :root:not([data-theme="dark"]) .ch-page .ch-spec:not([data-night]), :root:not([data-theme="dark"]) .anim-stage { isolation: isolate; background: var(--bg); }
+
+/* ---------- chapter 15's figures of 3 Dec 2026 ----------
+   Bars in groups (15.4's commitments): a heading over each group. A row that is not fixed (.open: a ceiling, or an amount
+   that can be canceled) is hatched inside an outline, and its group's heading carries the hatched swatch, the figure's key.
+   A part of a bar (.part, the net loss) is hatched in wine to --lo, and the rest of the bar is solid. One hatch on every
+   figure, 1 px lines on a 5 px pitch inside a 1 px outline: an amount that is not fixed, or a charge that used no cash.
+   A few words can stand under a bar (.hb-s). */
+.chapter .hb-g { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-family: var(--font-ui); font-size: 12.5px; line-height: 18px; font-weight: 500; letter-spacing: 0.01em; color: var(--ink-2); }
+.chapter .hb-g ~ .hb-g { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.chapter .hb-sw { flex: none; display: inline-block; width: 16px; height: 11px; }
+.chapter .hb-sw.open, .chapter .hb.open .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--rule-ink); }
+.chapter .hb.open .hb-r i, .chapter .hb.part .hb-r i { border-radius: 0; }
+.chapter .hb-sw.part { background: repeating-linear-gradient(135deg, var(--accent-fill) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.chapter .hb.part .hb-r i { background: linear-gradient(90deg, transparent 0 var(--lo), var(--accent-fill) var(--lo)), repeating-linear-gradient(135deg, var(--accent-fill) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--accent-fill); }
+.chapter .hb-s { display: block; margin-top: -1px; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); text-wrap: pretty; }
+.chapter .hb-ps { margin-top: 2px; padding-left: 24px; text-indent: -24px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+.chapter .hb-ps .hb-sw { margin-right: 8px; vertical-align: -1px; text-indent: 0; }
+.chapter .hb-ps b { margin-right: 4px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chapter .hbars.has-subs { gap: 12px; }
+.chapter .hbars.has-subs .hb:has(.hb-s) + .hb { margin-top: 2px; }
+@media (min-width: 641px) {
+  .chapter .hb-s { grid-column: 2; }
+  .chapter .hbars.has-subs .hb { align-items: start; }
+  .chapter .hbars.has-subs .hb-l { line-height: 22px; }
+}
+/* the term the source states for each amount (15.4, owner, 3 Dec 2026): a quiet column at the right, headed once on the first
+   group's line. On a phone it stands on the row's name line, at the right, clear of the amounts. */
+.chapter .hb-t, .chapter .hb-th, .chapter .hb-tv { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chapter .hb-th { margin-left: auto; font-size: 12.5px; letter-spacing: 0; }
+.chapter .hb-tv { margin-left: 6px; }
+.chapter .hbars.t-col .hb { grid-template-columns: minmax(0, 1fr) auto; }
+.chapter .hbars.t-col .hb-l { grid-column: 1; grid-row: 1; }
+.chapter .hbars.t-col .hb-t { grid-column: 2; grid-row: 1; text-align: right; align-self: baseline; }
+.chapter .hbars.t-col .hb-r, .chapter .hbars.t-col .hb-s { grid-column: 1 / -1; }
+@media (min-width: 641px) {
+  .chapter .hbars.t-col .hb { grid-template-columns: min(var(--lw, 14em), 45%) minmax(0, 1fr) var(--tw, 6em); }
+  .chapter .hbars.t-col .hb-l { grid-column: 1; }
+  .chapter .hbars.t-col .hb-r { grid-column: 2; grid-row: 1; }
+  .chapter .hbars.t-col .hb-t { grid-column: 3; grid-row: 1; line-height: 22px; align-self: start; }
+  .chapter .hbars.t-col .hb-s { grid-column: 2 / -1; }
+}
+.chapter .figure.is-table table.fig-table--terms thead th { font-weight: 600; text-align: right; padding-left: 12px; }
+.chapter .figure.is-table table.fig-table--terms td.t-term { padding-left: 16px; color: var(--ink-2); white-space: nowrap; }
+/* a note from a firm's accounts, marked up (the statement figure, 15.2): the note is set as a page of accounts, each line with
+   its amount at the right and what it holds under its name. A wine bracket at the left spans the lines that hold the amount
+   its label names, and a 1 px wine underline marks the clause in each of those lines that says so. Nothing is to scale and
+   nothing is split. The rows take their places by number (--r), and the bracket spans the first --in of them. */
+.chapter .sm { display: grid; grid-template-columns: 160px 22px minmax(0, 1fr); color: var(--ink); }
+.chapter .sm-hd { grid-column: 3; grid-row: 1; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-family: var(--font-ui); font-size: 12.5px; line-height: 18px; color: var(--muted); }
+.chapter .sm-r { grid-column: 3; grid-row: calc(var(--r) + 1); display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 16px; padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
+.chapter .sm-r.sm-last { border-bottom: 0; }
+.chapter .sm-n, .chapter .sm-v { font-family: var(--font-body); font-size: 17px; line-height: 23px; }
+.chapter .sm-v { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.chapter .sm-d { grid-column: 1; margin-top: 2px; font-family: var(--font-ui); font-size: 13px; line-height: 19px; color: var(--ink-2); text-wrap: pretty; }
+.chapter .sm-u { text-decoration: underline 1px var(--accent); text-underline-offset: 3px; }
+.chapter .sm-tot { grid-column: 3; grid-row: calc(var(--r) + 1); display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 16px; padding: 9px 0 8px; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); }
+.chapter .sm-tot .sm-n, .chapter .sm-tot .sm-v { font-weight: 600; }
+.chapter .sm-bk { grid-column: 2; grid-row: 2 / span var(--in); position: relative; margin: 12px 10px 12px 4px; border: 2px solid var(--accent); border-right: 0; }
+.chapter .sm-bk::after { content: ""; position: absolute; right: 100%; top: 50%; width: 6px; margin-top: -1px; border-top: 2px solid var(--accent); }
+.chapter .sm-bl { grid-column: 1; grid-row: 2 / span var(--in); align-self: center; padding-right: 10px; text-align: right; font-family: var(--font-ui); }
+.chapter .sm-k { display: block; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+.chapter .sm-bl b { display: block; margin-top: 2px; font-size: 14.5px; line-height: 19px; font-weight: 600; color: var(--ink); }
+.chapter .sm-x { display: block; margin-top: 3px; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chapter .sm-w { display: block; margin-top: 4px; font-size: 13.5px; line-height: 19px; color: var(--ink-2); }
+.chapter .figure.is-table .sm { display: none; }
+@media screen and (max-width: 640px) {
+  /* the label goes above the rows, and the bracket runs down the left edge of the rows it holds */
+  .chapter .sm { grid-template-columns: 14px minmax(0, 1fr); }
+  .chapter .sm-hd { grid-column: 1 / -1; }
+  .chapter .sm-bl { grid-column: 1 / -1; grid-row: 2; padding: 14px 0 4px; text-align: left; }
+  .chapter .sm-bl b, .chapter .sm-x { display: inline; }
+  .chapter .sm-x { margin-left: 6px; }
+  .chapter .sm-r { grid-column: 2; grid-row: calc(var(--r) + 2); column-gap: 12px; }
+  .chapter .sm-r.sm-out { grid-column: 1 / -1; }
+  .chapter .sm-tot { grid-column: 1 / -1; grid-row: calc(var(--r) + 2); }
+  .chapter .sm-n, .chapter .sm-v { font-size: 16px; line-height: 22px; }
+  .chapter .sm-bk { grid-column: 1; grid-row: 3 / span var(--in); margin: 10px 4px 12px 0; }
+  .chapter .sm-bk::after { display: none; }
+}
+/* a table whose second column is When (15's four figures for one gigawatt): on a phone the date goes under the name, in the
+   interface face, and the amount stays on one line (the design review of 3 Dec 2026) */
+@media (max-width: 480px) {
+  .prose .tw-when table, .prose .tw-when thead, .prose .tw-when tbody { display: block; }
+  .prose .tw-when tr { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) max-content; grid-template-rows: auto 1fr; column-gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .prose .tw-when tbody tr:last-child { border-bottom: 0; }
+  .prose .tw-when th, .prose .tw-when td, .prose .tw-when td.n:not(:last-child), .prose .tw-when th.n:not(:last-child) { padding: 0; border: 0; }
+  .prose .tw-when th:nth-child(2) { display: none; }
+  .prose .tw-when td:nth-child(1), .prose .tw-when th:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .prose .tw-when td:nth-child(2) { grid-column: 1; grid-row: 2; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); white-space: nowrap; }
+  .prose .tw-when td:nth-child(3), .prose .tw-when th:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  .prose .tw-when td:nth-child(4), .prose .tw-when th:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; padding-right: 1px; }
+}

@@ -1,0 +1,33 @@
+{
+ "duration": 29.2,
+ "fade": 0.8,
+ "width": 760,
+ "height": 420,
+ "steps": [
+  {
+   "k": "Signed",
+   "t0": 0.4,
+   "cap": "An AI lab signs with a cloud company for computing power, under a commitment of several years. Anthropic says it typically signs 12 to 18 months before the capacity arrives."
+  },
+  {
+   "k": "Bought",
+   "t0": 5.8,
+   "cap": "The cloud company buys the chips and the buildings before it earns anything from them."
+  },
+  {
+   "k": "Switched on",
+   "t0": 11.6,
+   "cap": "The capacity comes online. From then on the lab pays the cloud company until the contract ends."
+  },
+  {
+   "k": "Earned",
+   "t0": 17.4,
+   "cap": "The lab's full revenue from that capacity comes later. Its payments are committed in advance, and its revenue depends on what customers use."
+  },
+  {
+   "k": "The gap",
+   "t0": 22.8,
+   "cap": "The cloud company spends before the lab starts to pay it, and the lab pays before its full revenue arrives. Cash, borrowing and sales of shares cover both waits."
+  }
+ ]
+}

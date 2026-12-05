@@ -266,6 +266,22 @@
   .chapter .figure .fig-title .unit, .chapter .figure .fig-sub .unit { margin-left: 1.6mm; font-family: var(--font-code); font-weight: 400; font-size: 6.8pt; color: var(--muted); }
   .chapter .fig-sub { margin: 0; max-width: var(--pcol, 128mm); font-family: var(--font-body); font-size: calc(8.2pt * var(--text-scale)); line-height: 1.4; color: var(--ink-2); }
   .chapter .fig-body { padding: 3mm 0 2.6mm; }
+  /* a note from the accounts, marked up (the statement figure, 15.2): the screen's layout at paper sizes, the bracket and
+     its label at the left of the lines it holds */
+  .chapter .sm { grid-template-columns: 31mm 5mm minmax(0, 1fr); break-inside: avoid; }
+  .chapter .sm-hd { padding-bottom: 1.2mm; border-bottom-width: 0.5pt; font-size: 6.8pt; line-height: 1.3; }
+  .chapter .sm-r { grid-template-columns: minmax(0, 1fr) 4.6em; column-gap: 3mm; padding: 1.7mm 0 1.9mm; border-bottom-width: 0.3pt; }
+  .chapter .sm-n, .chapter .sm-v { font-size: calc(9pt * var(--text-scale)); line-height: 1.3; }
+  .chapter .sm-d { margin-top: 0.4mm; font-size: 7pt; line-height: 1.4; }
+  .chapter .sm-u { text-decoration-thickness: 0.6pt; text-underline-offset: 1.6pt; }
+  .chapter .sm-tot { column-gap: 3mm; padding: 1.6mm 0 1.4mm; border-top-width: 0.5pt; border-bottom: 1.6pt double var(--ink); }
+  .chapter .sm-bk { margin: 2.4mm 2mm 2.4mm 0.8mm; border-width: 1.1pt; border-right: 0; }
+  .chapter .sm-bk::after { width: 1.2mm; margin-top: -0.55pt; border-top-width: 1.1pt; }
+  .chapter .sm-bl { padding-right: 2mm; }
+  .chapter .sm-k { font-size: 6.8pt; line-height: 1.3; }
+  .chapter .sm-bl b { margin-top: 0.4mm; font-size: 7.8pt; line-height: 1.3; }
+  .chapter .sm-x { margin-top: 0.5mm; font-size: 8.2pt; line-height: 1.3; }
+  .chapter .sm-w { margin-top: 0.7mm; font-size: 7pt; line-height: 1.4; }
   /* bars as HTML rows (figure() in build/build.js), the chart rule: the largest wine with its value bold in wine, the rest the tint; on
      paper the label stands beside its bar, right-aligned (the screen sets it above the bar below 641 px, a width Paged.js's
      pages never report) */
@@ -279,6 +295,23 @@
   .chapter .hb.top .hb-r i { background: var(--accent-fill); }
   .chapter .hb.top .hb-r b { font-family: var(--font-ui); font-size: 7.8pt; font-weight: 700; color: var(--accent-ink); }
   .chapter .hb.rest .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 0.5pt, transparent 0.5pt 1.4mm); box-shadow: inset 0 0 0 0.5pt var(--rule-ink); }
+  /* the commitments chart's parts (figure 15.4: groups with a hatched key, a few words under a bar, the term at the right), set
+     as on a wide screen. The screen's rules for them sit behind a width query that Paged.js's pages never meet, so without
+     these the paper took the phone's layout, each name above its bar */
+  .chapter .hb-g { gap: 2mm; margin-top: 0.6mm; font-size: 7.6pt; line-height: 1.3; }
+  .chapter .hb-g ~ .hb-g { margin-top: 1.6mm; padding-top: 2.4mm; border-top: 0.5pt solid var(--line); }
+  .chapter .hb-sw { width: 4mm; height: 2.8mm; }
+  .chapter .hb-sw.open, .chapter .hb.open .hb-r i { background: repeating-linear-gradient(135deg, var(--rule-ink) 0 0.5pt, transparent 0.5pt 1.4mm); box-shadow: inset 0 0 0 0.5pt var(--rule-ink); }
+  .chapter .hb-s { grid-column: 2; margin-top: 0; font-size: 6.8pt; line-height: 1.3; }
+  .chapter .hbars.has-subs { gap: 1.7mm; }
+  .chapter .hbars.has-subs .hb { align-items: start; }
+  .chapter .hbars.has-subs .hb-l, .chapter .hbars.t-col .hb-t { line-height: 2.8mm; }
+  .chapter .hb-t, .chapter .hb-th { font-size: 7pt; }
+  .chapter .hbars.t-col .hb { grid-template-columns: min(var(--lw, 14em), 45%) minmax(0, 1fr) var(--tw, 6em); }
+  .chapter .hbars.t-col .hb-l { grid-column: 1; grid-row: 1; }
+  .chapter .hbars.t-col .hb-r { grid-column: 2; grid-row: 1; }
+  .chapter .hbars.t-col .hb-t { grid-column: 3; grid-row: 1; align-self: start; }
+  .chapter .hbars.t-col .hb-s { grid-column: 2 / -1; }
   /* the new forms of 28 Oct 2026 (revisions 4 and 5, figure() in build/build.js), with the chart rule as on screen: wine on the
      value the title names, the largest by default, the largest change on a change chart; the rest the tint.
      A range: solid to its low end (the mark's wine, or the tint where the span alone is named), hatched to its high end inside
