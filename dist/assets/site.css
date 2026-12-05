@@ -2,7 +2,7 @@
    Ground: white. Ink: a warm near-black, with two secondary inks. Paper (#f4f4f2) is a tint only, for the stage card,
    figure frames, source strips and flashcards.
    Accent: red wine, #7a1f2b on white and #d98a95 on dark. It marks links, the reader's place (the current menu item, the
-   current item in a contents list), the logo tile, and the largest value on every chart, its bar and its value ("garnet on
+   current item in a contents list), and the largest value on every chart, its bar and its value ("garnet on
    the largest only", the owner's chart rule of 21 Oct). Suppliers' Critical rating is wine too. A stage's one rating mark,
    the chokepoint's (.cpk, 22 Nov 2026), is ink; until then Extreme was wine wherever a stage's band showed.
    Type (the hybrid, chosen 28 Oct 2026, MAIN/qa/design9/BUILD-SYSTEM.md): Fraunces for the display, at optical size 48 with
@@ -199,10 +199,10 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
   border-bottom: 1px solid var(--line);
 }
 /* the wordmark: the favicon's tile (build/assets/icons/favicon.svg, inline) beside the name in Source Serif 4 at 540.
-   The tile keeps the favicon's own wine in both themes, so it matches the tab icon; the link's aria-label carries the name */
+   The tile keeps the favicon's own ink, white and one red chip in both themes, so it matches the tab icon; the link's aria-label carries the name */
 .wordmark { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
 .wordmark .wm-tile { display: block; flex: none; width: 27px; height: 27px; }
-.wordmark .wm-tile rect { fill: #7a1f2b; }
+.wordmark .wm-tile rect { fill: #14181f; }
 .wordmark .wm-tile path { fill: #ffffff; }
 .wordmark .wm-name { font-family: var(--font-display); font-size: 20px; font-weight: 540; font-variation-settings: var(--opsz-name); letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
 @media (max-width: 900px) {
@@ -694,7 +694,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .site-footer a:hover { color: var(--accent-ink); }
 .site-footer .credits b { font-weight: 500; }
 .site-footer .ft-mark { display: none; }
-.ft-mark .wm-tile rect { fill: #7a1f2b; } /* the favicon's own wine and white in both themes, as in the masthead */
+.ft-mark .wm-tile rect { fill: #14181f; } /* the favicon's own ink and white in both themes, as in the masthead */
 .ft-mark .wm-tile path { fill: #ffffff; }
 
 
@@ -3207,9 +3207,9 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
 @media (prefers-reduced-motion: reduce) { .ft-cite-btn::after, html.ft-near .stage, html:not(.ft-near) .stage { transition: none; } }
 @media print { .ft-cite-btn, .site-footer.ft-row > .ft-cite, .site-footer.ft-row > .ft-meta { display: none !important; } }
 /* a static page's footer (the reference pages, the 404 page) stands after the page's centred column, in the body: its margins
-   set it, as wide as the masthead; the tile keeps the favicon's own wine and white there too */
+   set it, as wide as the masthead; the tile keeps the favicon's own ink and white there too */
 @media screen { .site-footer.ft-row.ft-static { width: auto; margin-left: var(--margin); margin-right: var(--margin); } }
-.ft-static .ft-mark .wm-tile rect { fill: #7a1f2b; }
+.ft-static .ft-mark .wm-tile rect { fill: #14181f; }
 .ft-static .ft-mark .wm-tile path { fill: #ffffff; }
 
 
@@ -4004,8 +4004,8 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
    Fraunces for headings, Source Serif 4 for text, each as fixed instances at 400, 500 and 600, with an italic of the text
    face at 400 and the wordmark in Fraunces at its own optical size (print.js: a weight between the named ones prints as
    Type 3 shapes, which do not copy or search), Hanken Grotesk for labels, Fragment Mono
-   for kickers, codes and dates; ink on white, with the wine on links (the citation marks, the parts list's links), the logo
-   tile and the one value that matters on each chart (its bar and its bold value; the rest the light tint; the chokepoint mark
+   for kickers, codes and dates; ink on white, with the wine on links (the citation marks, the parts list's links)
+   and the one value that matters on each chart (its bar and its bold value; the rest the light tint; the chokepoint mark
    prints in ink, src/styles.css .cpk),
    as on screen since the visual pass of 27 Oct 2026 and the chart rule as amended on 28 Oct 2026.
    The chapter on screen is a 12-column grid (src/modules/chapter.css). On paper it is one column of text with the chain
@@ -4401,7 +4401,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .print-title .pt-k { margin: 16mm 0 7mm; font-family: var(--font-code); font-size: 8pt; color: var(--muted); }
   .print-title .pt-k.pt-wm { display: flex; align-items: center; gap: 3mm; color: var(--ink); margin: 13mm 0 6mm; }
   .print-title .pt-wm .wm-tile { display: block; width: 7mm; height: 7mm; flex: none; }
-  .print-title .pt-wm .wm-tile rect { fill: #7a1f2b; }
+  .print-title .pt-wm .wm-tile rect { fill: #14181f; }
   .print-title .pt-wm .wm-tile path { fill: #fff; }
   .print-title .pt-wm .wm-name { font-family: "Fraunces Mark", var(--font-display); font-weight: 500; font-size: 14pt; letter-spacing: -0.005em; line-height: 1; }
   .print-title .pt-h { margin: 0 0 6mm; font-family: var(--font-display); font-weight: 400; font-size: 64pt; line-height: 0.92; letter-spacing: -0.025em; color: var(--ink); }
@@ -4451,7 +4451,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .pt-chapter .ptc-ed { color: var(--ink-2); }
   .pt-chapter .ptc-wm { display: inline-flex; align-items: center; gap: 2.4mm; color: var(--ink); }
   .pt-chapter .ptc-wm .wm-tile { display: block; width: 5.4mm; height: 5.4mm; flex: none; }
-  .pt-chapter .ptc-wm .wm-tile rect { fill: #7a1f2b; }
+  .pt-chapter .ptc-wm .wm-tile rect { fill: #14181f; }
   .pt-chapter .ptc-wm .wm-tile path { fill: #fff; }
   .pt-chapter .ptc-wm .wm-name { font-family: "Fraunces Mark", var(--font-display); font-weight: 500; font-size: 11pt; line-height: 1; }
   .pt-chapter .ptc-url { margin-top: 1.6mm; font-family: var(--font-code); font-size: 7.4pt; color: var(--muted); }

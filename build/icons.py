@@ -3,115 +3,69 @@
 
 usage: python3 build/icons.py
 
-The mark is a lowercase c in Fraunces (the face of the wordmark and the chapter titles until design round five, 27 Oct
-2026; the drawn c stays), in the site's paper (#f7f6f2) on a garnet (#7a1f2b) tile. C_PATH below is Fraunces's "c" at weight 800, optical size 36, SOFT 0 and WONK 0, taken once with
-fontTools (font units, 2,000 to the em, y pointing up), so the build needs no font file.
+The mark is "One chip" (chosen by the owner on 5 December 2026; it replaced the lowercase c on a garnet tile): a silicon
+wafer seen from above, covered in chips, with one chip lit. White chips and one red chip (#f2184f) on an ink (#14181f)
+tile. The master has 24 chips in rows of 2, 4, 6, 6, 4, 2 on a 512 grid: chips 48 square with corners of 12, 12 apart,
+the tile's corners 116; the lit chip is in the second row, second from the right.
 
-A curve drawn at 16 px blurs wherever an edge falls between pixels. So at each size the c is moved by fractions of a pixel,
-and scaled by at most 4 percent, to the place where its strokes blur least: a crude form of hinting. The SVG takes the 16 px
-fit, because browsers draw it at 16 px in a tab. The browser icons have rounded corners; the Apple icon fills its square,
-since iOS rounds the corners itself. build/build.js copies the three files to the root of dist/.
+Every size is drawn on whole pixels, so no edge blurs. Below 24 px there is no room for 24 chips, so the icon is a second
+drawing with 12 chips in rows of 2, 4, 4, 2, each two pixels square at 16 px. The SVG takes the 16 px drawing, because
+browsers draw it at 16 px in a tab. The browser icons have rounded corners; the Apple icon fills its square, since iOS
+rounds the corners itself. build/build.js copies the three files to the root of dist/.
+
+The masthead, the footer, the PDFs' title blocks and the share cards draw the same 12-chip mark inline, on a 27-unit grid
+(chips of 4, 1 apart, 4 from the edge), which is whole pixels at the masthead's 27 px: src/template.html,
+build/masthead.js, build/modules/summary-brief.js, build/cards.py and build/assets/home-card/card.html.
 """
-import io, os, re, struct
+import io, os, struct
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'assets', 'icons')
-GARNET, PAPER = (0x7a, 0x1f, 0x2b), (0xf7, 0xf6, 0xf2)
-RADIUS = 3.2  # the tile's corner radius on the 16-unit grid
-
-C_PATH = ('M1011 683 Q1011 612 960 564 Q909 515 823 515 Q739 515 696 561 Q653 607 653 680 L653 720 Q653 786 623 823 '
-          'Q594 861 544 861 Q502 861 468 831 Q433 801 412 741 Q391 682 391 594 Q391 474 431 393 Q470 312 540 270 '
-          'Q609 229 697 229 Q769 229 825 251 Q880 273 924 326 Q946 348 959 356 Q971 363 983 363 Q1000 363 1007 347 '
-          'Q1015 330 1015 307 Q1012 216 954 140 Q896 64 796 19 Q695 -26 563 -26 Q417 -26 301 33 Q185 91 118 198 '
-          'Q51 305 51 450 Q51 602 118 721 Q184 840 305 909 Q425 978 588 978 Q720 978 815 938 Q909 898 960 832 '
-          'Q1011 765 1011 683 Z')
-X0, Y0, X1, Y1 = 51, -26, 1015, 978  # the outline's bounds, in font units
-# the design, as a share of the tile: the c's height, and its center (a touch right of the middle, which reads as centered
-# because the c is open on the right)
-HEIGHT, CX, CY = 0.6, 8.1 / 16, 8.0 / 16
+INK, WHITE, LIT = '#14181f', '#ffffff', '#f2184f'
+R24, LIT24 = [(2, 2), (1, 4), (0, 6), (0, 6), (1, 4), (2, 2)], (4, 1)  # (first column, chips) per row; the lit chip's (column, row)
+R12, LIT12 = [(1, 2), (0, 4), (0, 4), (1, 2)], (2, 1)
+TILE_RADIUS = 116 / 512  # the tile's corner radius, as a share of its side
 
 
-def contours():
-    """The outline as lists of on-curve and quadratic control points: [[('M', (x, y)), ('Q', (cx, cy), (x, y)), ...], ...]."""
-    out, cur, tok = [], [], re.findall(r'[MLQZ]|-?\d+', C_PATH)
-    i = 0
-    while i < len(tok):
-        t = tok[i]
-        if t == 'M': cur = [('M', (int(tok[i + 1]), int(tok[i + 2])))]; i += 3
-        elif t == 'L': cur.append(('L', (int(tok[i + 1]), int(tok[i + 2])))); i += 3
-        elif t == 'Q': cur.append(('Q', (int(tok[i + 1]), int(tok[i + 2])), (int(tok[i + 3]), int(tok[i + 4])))); i += 5
-        else: out.append(cur); i += 1
-    return out
-
-
-def place(size, f=1.0, dx=0.0, dy=0.0):
-    """Font units -> pixels at `size`: the design placement, scaled by f and moved by (dx, dy) pixels."""
-    k = HEIGHT * size * f / (Y1 - Y0)
-    w, h = (X1 - X0) * k, (Y1 - Y0) * k
-    left, top = CX * size - w / 2 + dx, CY * size - h / 2 + dy
-    return lambda p: (left + (p[0] - X0) * k, top + (Y1 - p[1]) * k), (k, left - X0 * k, top + Y1 * k)
-
-
-def polygon(fn, steps=24):
-    pts = []
-    for c in contours():
-        pen = None
-        for seg in c:
-            if seg[0] in 'ML': pen = fn(seg[1]); pts.append(pen)
-            else:
-                (cx, cy), (x, y) = fn(seg[1]), fn(seg[2])
-                for n in range(1, steps + 1):
-                    t = n / steps
-                    pts.append(((1 - t) ** 2 * pen[0] + 2 * (1 - t) * t * cx + t * t * x, (1 - t) ** 2 * pen[1] + 2 * (1 - t) * t * cy + t * t * y))
-                pen = (x, y)
-    return pts
-
-
-def coverage(size, f, dx, dy, ss):
-    """The c's coverage of each pixel at `size`, drawn ss times larger and reduced (0 to 255)."""
-    fn, _ = place(size * ss, f, dx * ss, dy * ss)
-    m = Image.new('L', (size * ss, size * ss), 0)
-    ImageDraw.Draw(m).polygon(polygon(fn), fill=255)
-    return m.resize((size, size), Image.BOX)
-
-
-def fit(size):
-    """The scale and shift with the least blur: the sum over pixels of how far each is from fully in or fully out,
-    per unit of scale (a larger c has more edge, so the raw sum would always prefer a smaller one)."""
-    ss = 16 if size <= 32 else 8
+def spec(size):
+    """The whole-pixel drawing at `size`: (rows, chip, gap, first chip's x and y, chip's corner radius, lit chip)."""
+    if size <= 20: return R12, 2 * size // 16, size // 16, 3 * size // 16, 0.4 * size / 16, LIT12
+    if size == 48: return R24, 5, 1, 7, 1.25, LIT24
     best = None
-    for fi in range(-4, 5):
-        f = 1 + fi / 100
-        for ix in range(-8, 9):
-            for iy in range(-8, 9):
-                dx, dy = ix / 16, iy / 16
-                a = coverage(size, f, dx, dy, ss).getdata()
-                blur = sum(min(v, 255 - v) for v in a) / f
-                key = (round(blur, 1), abs(fi) + abs(ix) + abs(iy))  # ties go to the smallest change
-                if best is None or key < best[0]: best = (key, f, dx, dy)
-    return best[1], best[2], best[3]
+    for d in range(max(2, round(size * 48 / 512) - 1), round(size * 48 / 512) + 2):
+        for g in range(max(1, round(size * 12 / 512) - 1), round(size * 12 / 512) + 2):
+            margin = size - (6 * d + 5 * g)
+            if not size * 0.24 <= margin <= size * 0.40: continue
+            err = abs(d / size - 48 / 512) * 4 + abs(g / size - 12 / 512) * 6 + (0.02 if margin % 2 else 0)
+            if best is None or err < best[0]: best = (err, d, g, (margin + 1) // 2)
+    _, d, g, x0 = best
+    return R24, d, g, x0, d * 0.25, LIT24
 
 
-def raster(size, rounded=True, fitted=True):
-    f, dx, dy = fit(size) if fitted else (1.0, 0.0, 0.0)
-    ss = 4
-    tile = Image.new('L', (size * ss, size * ss), 0)
-    d = ImageDraw.Draw(tile)
-    if rounded: d.rounded_rectangle([0, 0, size * ss - 1, size * ss - 1], radius=RADIUS * size * ss / 16, fill=255)
-    else: d.rectangle([0, 0, size * ss - 1, size * ss - 1], fill=255)
-    tile = tile.resize((size, size), Image.BOX)
-    glyph = coverage(size, f, dx, dy, 16 if size <= 48 else 4)
-    im = Image.composite(Image.new('RGB', (size, size), PAPER), Image.new('RGB', (size, size), GARNET), glyph)
-    im.putalpha(tile)
-    return im, (f, dx, dy)
+def chips(size):
+    rows, d, g, x0, r, lit = spec(size)
+    for j, (first, n) in enumerate(rows):
+        for i in range(first, first + n): yield x0 + i * (d + g), x0 + j * (d + g), d, r, (i, j) == lit
 
 
-def svg(f, dx, dy):
-    _, (k, tx, ty) = place(16, f, dx, dy)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">'
-            f'<rect width="16" height="16" rx="{RADIUS}" fill="#7a1f2b"/>'
-            f'<path fill="#f7f6f2" transform="translate({tx:.4f} {ty:.4f}) scale({k:.6f} {-k:.6f})" d="{C_PATH}"/></svg>\n')
+def rgb(h): return tuple(int(h[k:k + 2], 16) for k in (1, 3, 5)) + (255,)
+
+
+def raster(size, rounded=True, ss=8):
+    im = Image.new('RGBA', (size * ss, size * ss), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    if rounded: dr.rounded_rectangle([0, 0, size * ss - 1, size * ss - 1], radius=TILE_RADIUS * size * ss, fill=rgb(INK))
+    else: dr.rectangle([0, 0, size * ss, size * ss], fill=rgb(INK))
+    for x, y, d, r, lit in chips(size):
+        dr.rounded_rectangle([x * ss, y * ss, (x + d) * ss - 1, (y + d) * ss - 1], radius=r * ss, fill=rgb(LIT if lit else WHITE))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def svg(size=16):
+    body = ''.join(f'<rect x="{x}" y="{y}" width="{d}" height="{d}" rx="{r:g}" fill="{LIT if lit else WHITE}"/>' for x, y, d, r, lit in chips(size))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">'
+            f'<rect width="{size}" height="{size}" rx="{TILE_RADIUS * size:g}" fill="{INK}"/>{body}</svg>\n')
 
 
 def ico(images):
@@ -131,12 +85,11 @@ def ico(images):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    sizes = {}
-    for s in (16, 32, 48):
-        sizes[s] = raster(s)
-        print(f'{s:3d} px: scale {sizes[s][1][0]:.2f}, shift {sizes[s][1][1]:+.3f} {sizes[s][1][2]:+.3f} px')
-    open(os.path.join(OUT, 'favicon.svg'), 'w').write(svg(*sizes[16][1]))
-    open(os.path.join(OUT, 'favicon.ico'), 'wb').write(ico([sizes[s][0] for s in (16, 32, 48)]))
-    raster(180, rounded=False, fitted=False)[0].convert('RGB').save(os.path.join(OUT, 'apple-touch-icon.png'), optimize=True)
+    for s in (16, 32, 48, 180):
+        rows, d, g, x0, r, lit = spec(s)
+        print(f'{s:3d} px: {sum(n for _, n in rows)} chips of {d} px, {g} apart, {x0} from the edge')
+    open(os.path.join(OUT, 'favicon.svg'), 'w').write(svg(16))
+    open(os.path.join(OUT, 'favicon.ico'), 'wb').write(ico([raster(s) for s in (16, 32, 48)]))
+    raster(180, rounded=False).convert('RGB').save(os.path.join(OUT, 'apple-touch-icon.png'), optimize=True)
     for name in ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png'):
-        print(f'{name:24s} {os.path.getsize(os.path.join(OUT, name)):6d} bytes')
+        print(name, os.path.getsize(os.path.join(OUT, name)), 'bytes')

@@ -8,7 +8,7 @@
 .masthead { position: relative; z-index: 40; display: flex; align-items: stretch; justify-content: space-between; gap: 16px; height: 64px; margin: 0; padding: 0 var(--margin); background: var(--bg); border-bottom: 1px solid var(--line); }
 .masthead .wordmark { align-self: center; display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .masthead .wordmark .wm-tile { display: block; flex: none; width: 27px; height: 27px; }
-.masthead .wordmark .wm-tile rect { fill: #7a1f2b; }
+.masthead .wordmark .wm-tile rect { fill: #14181f; }
 .masthead .wordmark .wm-tile path { fill: #ffffff; }
 .masthead .wordmark .wm-name { font-family: var(--font-display); font-size: 20px; font-weight: 540; font-variation-settings: var(--opsz-name); letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
 .masthead .tabs { display: flex; align-self: stretch; align-items: stretch; gap: 6px; min-width: 0; margin: 0; padding: 0; }

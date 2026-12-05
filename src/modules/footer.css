@@ -63,7 +63,7 @@
 @media (prefers-reduced-motion: reduce) { .ft-cite-btn::after, html.ft-near .stage, html:not(.ft-near) .stage { transition: none; } }
 @media print { .ft-cite-btn, .site-footer.ft-row > .ft-cite, .site-footer.ft-row > .ft-meta { display: none !important; } }
 /* a static page's footer (the reference pages, the 404 page) stands after the page's centred column, in the body: its margins
-   set it, as wide as the masthead; the tile keeps the favicon's own wine and white there too */
+   set it, as wide as the masthead; the tile keeps the favicon's own ink and white there too */
 @media screen { .site-footer.ft-row.ft-static { width: auto; margin-left: var(--margin); margin-right: var(--margin); } }
-.ft-static .ft-mark .wm-tile rect { fill: #7a1f2b; }
+.ft-static .ft-mark .wm-tile rect { fill: #14181f; }
 .ft-static .ft-mark .wm-tile path { fill: #ffffff; }

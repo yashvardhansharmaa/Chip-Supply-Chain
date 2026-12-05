@@ -1,11 +1,11 @@
-built 2026-11-29T01:47:07.926Z
+built 2026-12-05T15:37:29.107Z
 source tiers: A 736 · B 37 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 40882
 sources: 773
 landscape: 38 chips · suppliers: 224 · timeline: 78 · matrix: 20 · glossary: 208 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 186 KB · introduction 131 KB · suppliers 444 KB · glossary 547 KB
+size: home 190 KB · introduction 132 KB · suppliers 446 KB · glossary 549 KB
   01 design-and-eda: 2478 words, 32 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2153 words, 31 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3430 words, 74 sources (D 0, ? 0), 3 figures
@@ -22,11 +22,13 @@ size: home 186 KB · introduction 131 KB · suppliers 444 KB · glossary 547 KB
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 2194 words, 35 sources (D 0, ? 0), 3 figures
   16 geopolitics: 3712 words, 83 sources (D 0, ? 0), 4 figures
-forward dates that have passed: 7 sentences look forward to a period that had ended by 2026-11-28 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
+forward dates that have passed: 9 sentences look forward to a period that had ended by 2026-12-05 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
   content/09-memory-and-hbm.md:144: "June 2026" ended 2026-06-30: China's strongest DRAM maker, CXMT, was still struggling to make HBM in steady supply by June 2026.
   data/chokepoint-matrix-notes.md:3: "September 2026" ended 2026-09-30: This matrix extends the format to twenty segments and updates each one to the newest figure available in September 2026.
   data/control-thresholds-notes.md:19: "9 November 2026" ended 2026-11-09: Six weeks later BIS stayed the rule until 9 November 2026 under the truce with Beijing.
   data/control-thresholds-notes.md:25: "9 November 2026" ended 2026-11-09: The stay ends on 9 November 2026, and the rule returns on 10 November unless BIS extends the stay.
   data/control-thresholds.json:1078: "1 July 2026" ended 2026-07-01: The Secretary was directed to report by 1 July 2026 on whether the data-center treatment should change.
+  data/export-controls-timeline.json:722: "November 2026" ended 2026-11-30: The US said it would not enforce the rule and struck deals country by country, but every line of it stayed in the regulations until November 2026.
   data/export-controls-timeline.json:1000: "1 July 2026" ended 2026-07-01: The proclamation ordered a review of data-center chips by 1 July 2026 and signaled a second phase with higher rates and tariff relief for companies that invest in US chip production.
+  data/export-controls-timeline.json:1107: "4 December 2026" ended 2026-12-04: Both measures start on 4 December 2026.
   data/landscape-notes.md:274: "10 September 2026" ended 2026-09-10: They replace Epoch AI's 450 TFLOPS BF16, which the spec table carried until 10 September 2026.

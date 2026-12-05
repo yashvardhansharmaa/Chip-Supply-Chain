@@ -11,7 +11,7 @@ versions.json when its bytes change. The home card is drawn by build/home_card.p
 The style is "The whole chain", the home card the owner chose on 25 October 2026 (qa/design3/cards/chain/ in the main
 checkout): white ground, ink, Fraunces for the titles and the wordmark and Source Serif 4 for the line under them (the hybrid
 of 28 Oct 2026; Source Serif 4 for both from 27 Oct, Fraunces and Literata before; the line is set 8 percent larger than it was
-in Literata, the site's text scale), and the wine logo tile as the
+in Literata, the site's text scale), and the logo tile (One chip since 5 Dec 2026: ink, white and one red chip; a wine tile before) as the
 only color besides the drawings, which are in the plates' own colours (treatment C, since 24 Nov 2026). Every card stands on
 the shelf of the stage drawings, one per stage, in the order a chip is made (14 since the
 merge of chapters 8 and 9 on 27 Oct 2026; the stages are social.js manifest()'s, by build/stages.js).
@@ -79,12 +79,8 @@ TEXT_BOTTOM = 630 - CH_BASE + CH_MAX_H + 24   # the text stops 24 px above the t
 VIEW_TITLE_PX = 104
 VIEW_COL = 560              # a view's title and line stay inside the center 630 x 630 square, as the home card's do
 
-TILE = ('<svg class="tile" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.2" fill="#7a1f2b"/><path fill="#ffffff" '
-        'transform="translate(3.3324 11.8693) scale(0.009179 -0.009179)" d="M1011 683 Q1011 612 960 564 Q909 515 823 515 Q739 515 696 561 Q653 607 653 680 '
-        'L653 720 Q653 786 623 823 Q594 861 544 861 Q502 861 468 831 Q433 801 412 741 Q391 682 391 594 Q391 474 431 393 Q470 312 540 270 Q609 229 697 229 '
-        'Q769 229 825 251 Q880 273 924 326 Q946 348 959 356 Q971 363 983 363 Q1000 363 1007 347 Q1015 330 1015 307 Q1012 216 954 140 Q896 64 796 19 Q695 -26 '
-        '563 -26 Q417 -26 301 33 Q185 91 118 198 Q51 305 51 450 Q51 602 118 721 Q184 840 305 909 Q425 978 588 978 Q720 978 815 938 Q909 898 960 832 Q1011 765 '
-        '1011 683 Z"/></svg>')
+TILE = ('<svg class="tile" viewBox="0 0 27 27" aria-hidden="true">'
+        '<rect width="27" height="27" rx="6.1" fill="#14181f"/><path fill="#ffffff" d="M9.8 4h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 4h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM4.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM19.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM4.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM19.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 19h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 19h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8z"/><path class="wm-lit" style="fill:#f2184f" d="M14.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8z"/></svg>')
 
 TEMPLATE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0,0&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,400&display=block">

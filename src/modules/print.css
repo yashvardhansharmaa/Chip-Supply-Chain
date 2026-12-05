@@ -8,8 +8,8 @@
    Fraunces for headings, Source Serif 4 for text, each as fixed instances at 400, 500 and 600, with an italic of the text
    face at 400 and the wordmark in Fraunces at its own optical size (print.js: a weight between the named ones prints as
    Type 3 shapes, which do not copy or search), Hanken Grotesk for labels, Fragment Mono
-   for kickers, codes and dates; ink on white, with the wine on links (the citation marks, the parts list's links), the logo
-   tile and the one value that matters on each chart (its bar and its bold value; the rest the light tint; the chokepoint mark
+   for kickers, codes and dates; ink on white, with the wine on links (the citation marks, the parts list's links)
+   and the one value that matters on each chart (its bar and its bold value; the rest the light tint; the chokepoint mark
    prints in ink, src/styles.css .cpk),
    as on screen since the visual pass of 27 Oct 2026 and the chart rule as amended on 28 Oct 2026.
    The chapter on screen is a 12-column grid (src/modules/chapter.css). On paper it is one column of text with the chain
@@ -405,7 +405,7 @@
   .print-title .pt-k { margin: 16mm 0 7mm; font-family: var(--font-code); font-size: 8pt; color: var(--muted); }
   .print-title .pt-k.pt-wm { display: flex; align-items: center; gap: 3mm; color: var(--ink); margin: 13mm 0 6mm; }
   .print-title .pt-wm .wm-tile { display: block; width: 7mm; height: 7mm; flex: none; }
-  .print-title .pt-wm .wm-tile rect { fill: #7a1f2b; }
+  .print-title .pt-wm .wm-tile rect { fill: #14181f; }
   .print-title .pt-wm .wm-tile path { fill: #fff; }
   .print-title .pt-wm .wm-name { font-family: "Fraunces Mark", var(--font-display); font-weight: 500; font-size: 14pt; letter-spacing: -0.005em; line-height: 1; }
   .print-title .pt-h { margin: 0 0 6mm; font-family: var(--font-display); font-weight: 400; font-size: 64pt; line-height: 0.92; letter-spacing: -0.025em; color: var(--ink); }
@@ -455,7 +455,7 @@
   .pt-chapter .ptc-ed { color: var(--ink-2); }
   .pt-chapter .ptc-wm { display: inline-flex; align-items: center; gap: 2.4mm; color: var(--ink); }
   .pt-chapter .ptc-wm .wm-tile { display: block; width: 5.4mm; height: 5.4mm; flex: none; }
-  .pt-chapter .ptc-wm .wm-tile rect { fill: #7a1f2b; }
+  .pt-chapter .ptc-wm .wm-tile rect { fill: #14181f; }
   .pt-chapter .ptc-wm .wm-tile path { fill: #fff; }
   .pt-chapter .ptc-wm .wm-name { font-family: "Fraunces Mark", var(--font-display); font-weight: 500; font-size: 11pt; line-height: 1; }
   .pt-chapter .ptc-url { margin-top: 1.6mm; font-family: var(--font-code); font-size: 7.4pt; color: var(--muted); }
