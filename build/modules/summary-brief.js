@@ -40,7 +40,7 @@ module.exports = function (ctx) {
   // "Moderately hard" as the key and the cards say it (28 Oct 2026)
   const subShort = (ch) => subWords(ch).replace(/ to substitute$/, '');
   // the favicon's tile, as the masthead draws it beside the name
-  const TILE = '<svg class="wm-tile" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect width="16" height="16" rx="3.2"/><path transform="translate(3.3324 11.8693) scale(0.009179 -0.009179)" d="M1011 683 Q1011 612 960 564 Q909 515 823 515 Q739 515 696 561 Q653 607 653 680 L653 720 Q653 786 623 823 Q594 861 544 861 Q502 861 468 831 Q433 801 412 741 Q391 682 391 594 Q391 474 431 393 Q470 312 540 270 Q609 229 697 229 Q769 229 825 251 Q880 273 924 326 Q946 348 959 356 Q971 363 983 363 Q1000 363 1007 347 Q1015 330 1015 307 Q1012 216 954 140 Q896 64 796 19 Q695 -26 563 -26 Q417 -26 301 33 Q185 91 118 198 Q51 305 51 450 Q51 602 118 721 Q184 840 305 909 Q425 978 588 978 Q720 978 815 938 Q909 898 960 832 Q1011 765 1011 683 Z"/></svg>';
+  const TILE = '<svg class="wm-tile" viewBox="0 0 27 27" aria-hidden="true" focusable="false"><rect width="27" height="27" rx="6.1"/><path d="M9.8 4h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 4h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM4.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM19.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM4.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM19.8 14h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM9.8 19h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8zM14.8 19h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8z"/><path class="wm-lit" style="fill:#f2184f" d="M14.8 9h2.4a0.8 0.8 0 0 1 0.8 0.8v2.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-2.4a0.8 0.8 0 0 1 0.8 -0.8z"/></svg>';
   const conc = (ch) => card(ch).concentration || '';
   const title = 'The AI chip supply chain in brief';
   // the page's search title and description, from the approved list (build/page-titles.js); the visible h1 stays the title above
@@ -326,7 +326,7 @@ ${ch.inShort ? `<div class="short">${firstPara(ch.inShort)}</div>` : ''}
   const PRINT_CSS = `
 @page { size: A4; margin: 14mm 15mm 14mm; } /* room to hold and write on; 15 or 16 mm at the sides tips the stages onto six pages */
 /* the redesign's print (stage 4): Fraunces heads and Source Serif 4 text (the hybrid, 28 Oct 2026), Hanken Grotesk labels, Fragment Mono for numbers, codes and
-   dates; ink on white, the wine only on the logo and the source links; a band is a mark and a word, as on the site */
+   dates; ink on white, the wine only on the source links, the logo in its own ink and red; a band is a mark and a word, as on the site */
 @media print {
 :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --ink: #171716; --ink-2: #45443f; --muted: #56554f; --line: #e1e0db; --line-2: #c4c3bd; --rule-ink: #8c8a84; --wine: #7a1f2b; --bg: #fff;
   --display: "Fraunces", Georgia, serif; --body: "Source Serif 4", Georgia, serif; --label: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --kicker: "Fragment Mono", ui-monospace, Menlo, monospace; color-scheme: light; }
@@ -337,7 +337,7 @@ a { color: inherit; text-decoration: none; }
 p, li, td { text-wrap: wrap; }
 .kicker.wm { display: flex; align-items: center; gap: 2.6mm; margin: 0 0 5mm; color: var(--ink); }
 .kicker.wm .wm-tile { display: block; width: 6mm; height: 6mm; flex: none; }
-.kicker.wm .wm-tile rect { fill: #7a1f2b; }
+.kicker.wm .wm-tile rect { fill: #14181f; }
 .kicker.wm .wm-tile path { fill: #fff; }
 .kicker.wm .wm-name { font: 500 12pt "Fraunces Mark", var(--display); line-height: 1; }
 .kicker.wm .wm-sub { padding-left: 2.6mm; margin-left: 0.4mm; border-left: 0.5pt solid var(--line-2); font: 400 7.4pt var(--kicker); line-height: 1.2; color: var(--muted); }
