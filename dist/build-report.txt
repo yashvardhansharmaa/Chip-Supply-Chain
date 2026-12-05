@@ -1,7 +1,7 @@
-built 2026-12-05T22:46:09.263Z
+built 2026-12-05T22:58:39.212Z
 source tiers: A 821 · B 35 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 43523
+words: 43542
 sources: 856
 landscape: 38 chips · suppliers: 224 · timeline: 78 · matrix: 20 · glossary: 216 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
@@ -20,7 +20,7 @@ size: home 191 KB · introduction 128 KB · suppliers 447 KB · glossary 561 KB
   12 test-and-assembly: 1909 words, 43 sources (D 0, ? 0), 4 figures
   13 systems-and-networking: 2164 words, 47 sources (D 0, ? 0), 2 figures
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
-  15 component-costs: 4806 words, 113 sources (D 0, ? 0), 8 figures
+  15 component-costs: 4825 words, 113 sources (D 0, ? 0), 8 figures
   16 geopolitics: 3712 words, 83 sources (D 0, ? 0), 4 figures
 forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-05 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
   data/export-controls-timeline.json:1109: "4 December 2026" ended 2026-12-04: Both measures start on 4 December 2026.
