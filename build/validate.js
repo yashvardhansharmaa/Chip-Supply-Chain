@@ -48,7 +48,7 @@ function chokeNames(text, at, problems) {
     if (m) problems.push(`${at(i)}: "${m[0]}" names something every stage has; "chokepoint" names only the chokepoint stages (the stage card, "Market position")`);
   });
 }
-const FIGURE_TYPES = ['bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore', 'statement']; // statement: chapter 15, 5 Dec 2026; columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
+const FIGURE_TYPES = ['bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore', 'statement', 'scale-rows']; // scale-rows: 15.8, 14 Dec 2026; statement: chapter 15, 5 Dec 2026; columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
 // the datasets the site cannot do without, and the shape each must have; every other data/*.json must still parse
 const DATASETS = {
   'bibliography.json': { kind: 'object', what: 'source titles' },
@@ -246,8 +246,26 @@ function checkChapters(root, problems) {
         (Array.isArray(fig.labels) ? fig.labels : []).forEach((l) => { if (!labels.has(String(l))) problems.push(`${rel}: ${name}'s labels name "${l}", which is not a row`); });
         if (fig.axis != null && !(Array.isArray(fig.axis) && fig.axis.every((t) => typeof t === 'number' && t > 0))) problems.push(`${rel}: ${name}'s "axis" must be a list of positive numbers`);
         Object.keys(fig.shown || {}).forEach((k) => { const m = String(k).match(/^(.*)\|([12])$/); if (!m || !labels.has(m[1])) problems.push(`${rel}: ${name}'s "shown" key "${k}" must be "<row label>|1" or "<row label>|2" for a row it has`); });
+        if (fig.phone != null && !(Array.isArray(fig.phone) && fig.phone.every((l) => (fig.labels || []).map(String).includes(String(l))))) problems.push(`${rel}: ${name}'s "phone" must be a list of rows its "labels" names`);
       }
-      if (!pairs && fig.mark != null && fig.type !== 'change' && !labels.has(String(fig.mark)) && !(fig.range && fig.range.label === fig.mark)) problems.push(`${rel}: ${name}'s mark "${fig.mark}" names no row`);
+      // rows to one scale (scale-rows, 14 Dec 2026): each row has a name, its amount as text ("shown") and fractions of the track
+      // for its bar ("at"), any band ([from, to]) and any tint ("to"), all from 0 to 1; the mark names a row; the data rows are
+      // [item, amount as text], for the Table and the CSV
+      const scale = fig.type === 'scale-rows';
+      if (scale) {
+        const R = Array.isArray(fig.rows) ? fig.rows : [], frac = (v) => typeof v === 'number' && v >= 0 && v <= 1;
+        if (!R.length) problems.push(`${rel}: ${name} is a scale-rows figure with no "rows"`);
+        R.forEach((r, i) => {
+          const who = `${name} row ${i + 1}${r && r.name ? ` "${r.name}"` : ''}`;
+          if (!r || !r.name || typeof r.shown !== 'string' || !r.shown.trim()) problems.push(`${rel}: ${who} needs a "name" and its amount as text, "shown"`);
+          if (!r || !frac(r.at)) problems.push(`${rel}: ${who}'s "at" must be a fraction of the track, 0 to 1`);
+          if (r && r.band != null && !(Array.isArray(r.band) && r.band.length === 2 && r.band.every(frac) && r.band[0] < r.band[1])) problems.push(`${rel}: ${who}'s "band" must be [from, to], fractions of the track with from below to`);
+          if (r && r.to != null && !(frac(r.to) && r.to > r.at)) problems.push(`${rel}: ${who}'s "to" must be a fraction of the track past its "at"`);
+        });
+        if (fig.mark != null && !R.some((r) => r && r.name === String(fig.mark))) problems.push(`${rel}: ${name}'s mark "${fig.mark}" names no row`);
+        rows.forEach((d) => { if (typeof d[1] !== 'string') problems.push(`${rel}: ${name} data row "${d[0]}" gives its amount as text, as the source words it`); });
+      }
+      if (!pairs && !scale && fig.mark != null && fig.type !== 'change' && !labels.has(String(fig.mark)) && !(fig.range && fig.range.label === fig.mark)) problems.push(`${rel}: ${name}'s mark "${fig.mark}" names no row`);
       if (fig.type === 'within') { // its first "parts" rows are the parts; "total" names the row that totals them and "whole" a range row
         const np = +fig.parts, whole = rows.find((d) => String(d[0]) === String(fig.whole));
         if (!(np >= 1 && np < rows.length)) problems.push(`${rel}: ${name} is a within figure; "parts" must count its first rows, the parts`);

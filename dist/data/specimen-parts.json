@@ -131,7 +131,7 @@
     "parts": [
       { "n": 1, "name": "$2,900 of memory", "stage": "memory-and-hbm" },
       { "n": 2, "name": "$900 of logic dies", "stage": "foundries-and-fabs" },
-      { "n": 3, "name": "$480 of power delivery, board and test", "stage": "systems-and-networking" },
+      { "n": 3, "name": "$480 of power delivery, board, assembly and test", "stage": "systems-and-networking" },
       { "n": 4, "name": "$1,100 of packaging", "stage": "advanced-packaging" },
       { "n": 5, "name": "$1,000 of packaging yield loss", "maker": "logic dies and memory stacks lost in packages that fail testing", "link": ["#component-costs--one-chips-bill", "see One chip's bill"] }
     ]

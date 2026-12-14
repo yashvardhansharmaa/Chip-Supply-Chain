@@ -150,15 +150,20 @@
         "Revenue",
         "Compute and infrastructure expense"
       ],
-      "title": "Anthropic's revenue and compute and infrastructure expense by quarter, first quarter of 2025 to third quarter of 2026",
-      "finding": "Anthropic's quarterly revenue rose from $376 million to $16,956 million over seven quarters, and its compute and infrastructure expense from $944 million to $9,863 million. It had an operating loss in six of the seven",
+      "title": "Anthropic's revenue and compute and infrastructure expense by quarter, first quarter of 2025 to third quarter of 2026, unaudited",
+      "finding": "Anthropic's quarterly revenue passed its compute and infrastructure expense in the first quarter of 2026",
       "unit": "$M",
       "mark": [
-        "Q3 2026",
+        "Q1 2026",
         "Revenue"
       ],
       "labels": [
-        "Q1 2025",
+        "Q4 2025",
+        "Q1 2026",
+        "Q3 2026"
+      ],
+      "phone": [
+        "Q1 2026",
         "Q3 2026"
       ],
       "axis": [
@@ -206,8 +211,7 @@
       "source": {
         "label": "Anthropic prospectus, 11 November 2026, quarterly statements of operations",
         "url": "https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=185"
-      },
-      "note": "Unaudited quarterly figures. Compute and infrastructure expense covers research, model development, serving customers and Anthropic's own use of Claude. By quarter, it had operating losses of $935 million, $1,200 million, $3,089 million, $2,836 million and $1,667 million, operating income of $974 million, then a loss of $567 million in a quarter that included $5.0 billion of short-term compute."
+      }
     },
     {
       "id": "anthropic-commitments",
@@ -480,54 +484,45 @@
     },
     {
       "id": "b200-price",
-      "type": "within",
-      "short": "One B200, its build cost inside its price",
-      "title": "One B200, drawn to scale. Epoch AI's December 2025 estimate of what it cost to build, inside the selling price reported in March 2024",
-      "finding": "Epoch AI estimated that a B200 cost about $6,400 to build, against a selling price of $30,000 to $40,000 in a March 2024 report it cites",
-      "unit": "$",
-      "mark": "Memory, HBM3E 192 GB",
-      "parts": 5,
-      "total": "Build cost",
-      "whole": "Selling price per chip",
-      "about": [
-        "Build cost"
+      "type": "scale-rows",
+      "title": "Epoch AI's December 2025 estimate of what one Nvidia B200 cost to make, and the price per chip in a March 2024 CNBC report it cites",
+      "finding": "Epoch AI says the B200's reported price implies a chip‑level gross margin of around 82 percent for Nvidia",
+      "scale": "$40,000",
+      "mark": "Reported price per chip",
+      "rows": [
+        {
+          "name": "Cost to make one B200",
+          "shown": "about $6,400",
+          "at": 0.16,
+          "band": [
+            0.1425,
+            0.1825
+          ],
+          "words": "Epoch AI's estimate, December 2025, within a range of $5,700 to $7,300. It counts only variable costs and leaves out fixed costs such as research and development."
+        },
+        {
+          "name": "Reported price per chip",
+          "shown": "$30,000 to $40,000",
+          "at": 0.75,
+          "to": 1,
+          "words": "A March 2024 CNBC report, as cited by Epoch AI."
+        }
       ],
       "data": [
         [
-          "Memory, HBM3E 192 GB",
-          2900
+          "Cost to make one B200, Epoch AI's estimate, December 2025",
+          "about $6,400, within a range of $5,700 to $7,300"
         ],
         [
-          "CoWoS-L packaging",
-          1100
-        ],
-        [
-          "Packaging yield loss",
-          1000
-        ],
-        [
-          "Logic dies, two on 4NP",
-          900
-        ],
-        [
-          "Power delivery, board, test",
-          480
-        ],
-        [
-          "Build cost",
-          6400
-        ],
-        [
-          "Selling price per chip",
-          30000,
-          40000
+          "Reported price per chip, a March 2024 CNBC report, as cited by Epoch AI",
+          "$30,000 to $40,000"
         ]
       ],
       "source": {
-        "label": "Epoch AI B200 cost model, December 2025, and the March 2024 CNBC report of its selling price, as cited by Epoch AI",
+        "label": "Epoch AI B200 cost model, December 2025, and the March 2024 CNBC report of its price, as cited by Epoch AI",
         "url": "https://epoch.ai/data-insights/b200-cost-breakdown"
       },
-      "note": "The build cost is Epoch AI's headline figure, about $6,400. Its table prints a total of $6,250, and its text a range of $5,700 to $7,300. Most B200s are sold inside GB200 rack systems, and Epoch AI says Nvidia's realized margin on Blackwell is likely lower than the chip-level gap suggests."
+      "note": "Both rows are drawn to one scale. Epoch AI says Nvidia's realized margin on Blackwell is likely lower than the chip-level estimate, since most Blackwell revenue comes from servers and rack systems, which may carry lower margins."
     }
   ]
 }
@@ -566,9 +561,9 @@ Anthropic's accounts call computing power compute. They sort the spending on it 
 
 Anthropic measures what it calls compute efficiency, its revenue divided by its compute and infrastructure expense. That ratio rose from 0.40 in the first quarter of 2025 to 1.72 in the third quarter of 2026 ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=164)). So for each dollar of that expense, revenue went from 40 cents to $1.72 ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=164)). The ratio rose because revenue grew faster than the expense, which still rose in every one of those quarters ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=186)).
 
-Operating income is what remains of revenue after all the costs of running the business, computing power among them, and a negative result is an operating loss. Anthropic had an operating loss in six of those seven quarters ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=185)). Its operating loss for the first nine months of 2026 was $1,260 million, down from $5,224 million a year earlier ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=174)).
-
 {{figure:anthropic-revenue-compute}}
+
+Operating income is what remains of revenue after all the costs of running the business, computing power among them, and a negative result is an operating loss. Anthropic had an operating loss in six of those seven quarters ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=185)). Its operating loss for the first nine months of 2026 was $1,260 million, down from $5,224 million a year earlier ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=174)).
 
 When demand or research needs exceed the capacity it contracted in advance, Anthropic buys short-term compute ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=163)). In its November 2026 prospectus Anthropic said short-term compute costs significantly more than multi-year compute ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=163)). Anthropic bought $5.0 billion of short-term compute in the third quarter of 2026 ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=164)). The company expects its use of short-term compute to increase in the near term and to compress its operating margin, which is operating income as a share of revenue ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=163)). {{checked:2026-12-01}}
 

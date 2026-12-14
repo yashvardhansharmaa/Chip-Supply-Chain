@@ -463,6 +463,11 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
   .chapter .cols.many .cols-plot:has(.col.pair:not(:last-child):hover) .col.pair:last-child .pv { visibility: hidden; }
   .chapter .cols.many .col.pair:last-child .pv { margin: 0 0 6px -120px; }
   .chapter .cols.many .col.pair:last-child .pv b { justify-content: flex-end; }
+  /* a group the figure's "phone" names prints its values too (15.3's wine quarter, 14 Dec 2026), set to end at its group's right
+     edge; while another group is pointed at, they step aside as the last group's do */
+  .chapter .cols.many .col.pair.ph:not(:last-child) .pv { visibility: visible; margin: 0 0 6px -60px; }
+  .chapter .cols.many .col.pair.ph:not(:last-child) .pv b { justify-content: flex-end; }
+  .chapter .cols.many .cols-plot:has(.col.pair:not(:last-child):hover) .col.pair.ph:not(:hover) .pv { visibility: hidden; }
   .chapter .cg-row { grid-template-columns: minmax(0, 1fr) var(--vw, 7em); column-gap: 12px; } /* one width for every row's change, so the axes line up */
   .chapter .cg-axis .cg-t span:first-child { transform: none; } /* the axis's end labels stay inside the column */
   .chapter .cg-axis .cg-t span:last-child { transform: translateX(-100%); }
@@ -506,12 +511,36 @@ article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
   .chapter .pw { --rh: 22px; --lx: 14px; --bh: 30px; font-size: 12.5px; }
   .chapter .pw-v { font-size: 13px; }
 }
+/* rows to one scale (15.8, 14 Dec 2026; scale-rows in build/build.js): each row's name, then its track from zero, a short rule
+   at the zero both rows share, with the amount just past its last mark, then its source under it. A 10 px bar in ink (wine on
+   the marked row) to the value, a faint ink band behind it for a range around an estimate, a light tint after it for a range
+   above. The track stops 196 px short of the row's right edge, which leaves room for the longest amount, and the scale's full
+   amount is the track's width. On a phone the amounts move above their bars and the track takes the full width */
+.chapter .scl { --tr: calc(100% - 196px); display: grid; row-gap: 28px; padding: 6px 0 4px; font-family: var(--font-ui); }
+.chapter .scl-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.chapter .scl-k { grid-row: 1; margin-bottom: 6px; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+.chapter .scl-track { display: block; grid-row: 2; grid-column: 1; position: relative; width: var(--tr); height: 18px; }
+.chapter .scl-track::before { content: ""; position: absolute; left: 0; top: -3px; bottom: -3px; border-left: 1px solid var(--ink-2); }
+.chapter .scl-track i { position: absolute; left: 0; top: 4px; height: 10px; }
+.chapter .scl-bar { background: var(--ink); }
+.chapter .scl-row.top .scl-bar { background: var(--accent-fill); }
+.chapter .scl-track i.scl-band { top: 0; height: 18px; background: var(--ink); opacity: 0.14; }
+.chapter .scl-track i.scl-tint { background: var(--accent-soft); }
+.chapter .scl-v { grid-row: 2; grid-column: 1; justify-self: start; margin-left: calc(var(--tr) * var(--f) + 10px); font-family: var(--font-body); font-weight: 600; font-size: 18.5px; line-height: 22px; font-variant-numeric: lining-nums; color: var(--ink); white-space: nowrap; }
+.chapter .scl-row.top .scl-v { color: var(--accent-ink); }
+.chapter .scl-w { grid-row: 3; margin-top: 7px; max-width: 34em; font-size: 13px; line-height: 19px; color: var(--ink-2); text-wrap: pretty; }
+@media screen and (max-width: 640px) {
+  .chapter .scl { --tr: 100%; }
+  .chapter .scl-track { grid-row: 3; }
+  .chapter .scl-v { grid-row: 2; margin: 0 0 6px; }
+  .chapter .scl-w { grid-row: 4; }
+}
 /* the table a reader can switch to (Table, src/app.js Figs): the figure's own rows, ruled */
 .chapter .figure.is-table table.fig-table { position: static; width: 100%; height: auto; margin: 0; clip: auto; clip-path: none; overflow: visible; white-space: normal; border-collapse: collapse; font-family: var(--font-ui); font-size: 14px; line-height: 20px; }
 .chapter .figure.is-table table.fig-table caption { display: none; }
 .chapter .figure.is-table table.fig-table th, .chapter .figure.is-table table.fig-table td { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
 .chapter .figure.is-table table.fig-table td { text-align: right; font-family: var(--font-ui); font-size: 14px; font-variant-numeric: tabular-nums; }
-.chapter .figure.is-table .hbars, .chapter .figure.is-table .cols, .chapter .figure.is-table .cg, .chapter .figure.is-table .pw { display: none; }
+.chapter .figure.is-table .hbars, .chapter .figure.is-table .cols, .chapter .figure.is-table .cg, .chapter .figure.is-table .pw, .chapter .figure.is-table .scl { display: none; }
 /* the source line, as the live site sets it (the visual pass of 27 Oct 2026): no box, one quiet line under the chart, "Source:",
    the linked title and its footnote number; at the line's end the actions as small text links, Cite · Table · CSV · PNG; a
    note is one more quiet line, and an opened citation runs the full width under them. The source never shrinks to make room:

@@ -9435,7 +9435,42 @@ g.fillStyle='#45443f';g.font='400 12.5px '+FU;sl.forEach(function(s,j){g.fillTex
 g.fillStyle='#56554f';g.font='400 12px '+FM;g.fillText(addr,P,y+20);
 save(cv,fig,k);
 }
+/* rows to one scale (15.8, 14 Dec 2026): each row's name, its track from zero (the band, the tint and the bar at the places the
+   page drew them) with its amount after it, and its words under it, as the page draws them */
+function pngScale(fig){
+var sr=fig.querySelector('.fig-body .scl');if(!sr)return;
+var k=txt(fig.querySelector('.fig-k')),t1=txt(fig.querySelector('.fig-title')),t2=txt(fig.querySelector('.fig-sub'));
+var dl=(/Data: (.+)\.$/.exec(txt(fig.querySelector('.fig-cite-box .ch-cite-text')))||[])[1],src=fig.querySelector('.fs-src'),sc=src?src.cloneNode(true):null;if(sc)[].forEach.call(sc.querySelectorAll('.fs-k'),function(x){x.remove();});
+var srcT=dl||(sc?txt(sc).replace(/\s*\d+$/,''):''),addr=txt(fig.querySelector('.fig-cite-box a')).replace(/^https?:\/\//,'');
+var pf=function(e,p){return e?parseFloat(e.style[p])/100:null;};
+var rows=[].map.call(sr.querySelectorAll('.scl-row'),function(r){var b=r.querySelector('.scl-band'),t=r.querySelector('.scl-tint');return{k:txt(r.querySelector('.scl-k')),v:txt(r.querySelector('.scl-v')),w:txt(r.querySelector('.scl-w')),f:+r.querySelector('.scl-v').style.getPropertyValue('--f'),at:pf(r.querySelector('.scl-bar'),'width'),b0:pf(b,'left'),bw:pf(b,'width'),t0:pf(t,'left'),tw:pf(t,'width'),top:r.classList.contains('top')};});
+var W=800,P=40,S=2,cv=el('canvas'),g=cv.getContext('2d');
+var FD='"Fraunces",Georgia,serif',FB='"Source Serif 4",Georgia,serif',FU='"Hanken Grotesk","Helvetica Neue",Arial,sans-serif',FM='"Fragment Mono",Menlo,monospace';
+var WINE='#7a1f2b',SOFT='#f3e3e5',INK='#171716',INK2='#45443f',MUTED='#56554f',LINE='#e1e0db';
+g.font='600 18.5px '+FB;var VW=Math.max.apply(null,rows.map(function(r){return g.measureText(r.v).width;}))+24,TW=W-2*P-VW,X=function(f){return P+f*TW;};
+g.font='500 24px '+FD;var L1=wrap(g,t1,W-2*P);g.font='400 16px '+FB;var L2=t2?wrap(g,t2,W-2*P):[];
+g.font='400 13px '+FU;rows.forEach(function(r){r.L=r.w?wrap(g,r.w,Math.min(W-2*P,480)):[];});
+var chartH=rows.reduce(function(a,r){return a+18+6+22+(r.L.length?7+r.L.length*19:0);},0)+(rows.length-1)*28;
+var sl=srcLines(g,srcT,W-2*P,FU);
+var H=P+18+L1.length*31+(L2.length?6+L2.length*21:0)+24+chartH+20+56+(Math.max(sl.length,1)-1)*17;
+cv.width=W*S;cv.height=H*S;g.scale(S,S);g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+var y=P;g.textBaseline='alphabetic';g.fillStyle=MUTED;g.font='400 13px '+FM;g.fillText(k,P,y+12);y+=22;
+g.fillStyle=INK;g.font='500 24px '+FD;L1.forEach(function(s){y+=28;g.fillText(s,P,y);y+=3;});
+if(L2.length){y+=6;g.fillStyle=INK2;g.font='400 16px '+FB;L2.forEach(function(s){y+=19;g.fillText(s,P,y);y+=2;});}
+y+=24;
+rows.forEach(function(r,i){if(i)y+=28;g.fillStyle=MUTED;g.font='400 12.5px '+FU;g.fillText(r.k,P,y+13);y+=24;
+if(r.bw){g.fillStyle='rgba(23,23,22,0.14)';g.fillRect(X(r.b0),y+2,r.bw*TW,18);}
+if(r.tw){g.fillStyle=SOFT;g.fillRect(X(r.t0),y+6,r.tw*TW,10);}
+g.fillStyle=r.top?WINE:INK;g.fillRect(P,y+6,r.at*TW,10);g.fillStyle=INK2;g.fillRect(P,y-1,1,24);
+g.fillStyle=r.top?WINE:INK;g.font='600 18.5px '+FB;g.fillText(r.v,X(r.f)+10,y+18);y+=22;
+if(r.L.length){y+=7;g.fillStyle=INK2;g.font='400 13px '+FU;r.L.forEach(function(s,j){g.fillText(s,P,y+14+j*19);});y+=r.L.length*19;}});
+y+=14;g.fillStyle=LINE;g.fillRect(P,y,W-2*P,1);y+=22;
+g.fillStyle=INK2;g.font='400 12.5px '+FU;sl.forEach(function(s,j){g.fillText(s,P,y+j*17);});y+=(Math.max(sl.length,1)-1)*17;
+g.fillStyle=MUTED;g.font='400 12px '+FM;g.fillText(addr,P,y+20);
+save(cv,fig,k);
+}
 function png(fig){
+if(fig.querySelector('.fig-body .scl'))return pngScale(fig);
 if(fig.querySelector('.fig-body .cols.pairs'))return pngPairs(fig);
 if(fig.querySelector('.fig-body .tl'))return pngTl(fig);
 if(fig.querySelector('.fig-body .pw'))return pngWithin(fig);
@@ -9502,7 +9537,7 @@ save(cv,fig,k);
 }
 function add(acts){
 if(acts.getAttribute('data-ready'))return;acts.setAttribute('data-ready','1');
-var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore','statement'].indexOf(kind)<0)return;
+var kind=acts.getAttribute('data-kind'),fig=acts.closest('.figure');if(!fig||['bars','stack','columns','change','timeline','within','explore','statement','scale-rows'].indexOf(kind)<0)return;
 var tl=kind==='timeline'; /* a timeline takes a PNG but no Table: it is already its rows, each date beside its event (28 Oct 2026) */
 var tb=tl?null:(acts.querySelector('.fs-tab')||el('button','fs-tab')); /* in the page from the first paint, unseen (figure(), 1 Dec 2026): it takes its word and shows as it is wired */
 if(tb){tb.type='button';tb.textContent='Table';tb.removeAttribute('data-wait');tb.setAttribute('aria-pressed','false');

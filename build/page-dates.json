@@ -1,8 +1,8 @@
 {
   "/": {
     "published": "2026-10-01",
-    "modified": "2026-12-05",
-    "content": "bdccaec3cb5c4afb"
+    "modified": "2026-12-14",
+    "content": "24bd0f1dc3542800"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -21,8 +21,8 @@
   },
   "/component-costs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-05",
-    "content": "75d10fb74ce525f8"
+    "modified": "2026-12-14",
+    "content": "d7f86bfe51863482"
   },
   "/data-centers-and-power/": {
     "published": "2026-09-09",
@@ -61,8 +61,8 @@
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-05",
-    "content": "66c41e7d0816e5db"
+    "modified": "2026-12-14",
+    "content": "6d85f3f1f5685904"
   },
   "/lithography/": {
     "published": "2026-09-09",
@@ -186,8 +186,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-05",
-    "content": "a78450abeb325f5c"
+    "modified": "2026-12-14",
+    "content": "5d73ce7a33288fb8"
   },
   "/suppliers/": {
     "published": "2026-10-21",
