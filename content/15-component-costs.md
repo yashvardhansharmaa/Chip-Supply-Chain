@@ -144,76 +144,6 @@
       "note": "Its description of general and administrative names no compute. Channel partners include Amazon, Google and Microsoft, which offer Claude on their cloud platforms. Anthropic pays each a fee."
     },
     {
-      "id": "anthropic-revenue-compute",
-      "type": "columns",
-      "series": [
-        "Revenue",
-        "Compute and infrastructure expense"
-      ],
-      "title": "Anthropic's revenue and compute and infrastructure expense by quarter, first quarter of 2025 to third quarter of 2026, unaudited",
-      "finding": "Anthropic's quarterly revenue passed its compute and infrastructure expense in the first quarter of 2026",
-      "unit": "$M",
-      "mark": [
-        "Q1 2026",
-        "Revenue"
-      ],
-      "labels": [
-        "Q4 2025",
-        "Q1 2026",
-        "Q3 2026"
-      ],
-      "phone": [
-        "Q1 2026",
-        "Q3 2026"
-      ],
-      "axis": [
-        5000,
-        10000,
-        15000
-      ],
-      "data": [
-        [
-          "Q1 2025",
-          376,
-          944
-        ],
-        [
-          "Q2 2025",
-          787,
-          1390
-        ],
-        [
-          "Q3 2025",
-          1382,
-          2047
-        ],
-        [
-          "Q4 2025",
-          2040,
-          2945
-        ],
-        [
-          "Q1 2026",
-          4731,
-          3387
-        ],
-        [
-          "Q2 2026",
-          11555,
-          5558
-        ],
-        [
-          "Q3 2026",
-          16956,
-          9863
-        ]
-      ],
-      "source": {
-        "label": "Anthropic prospectus, 11 November 2026, quarterly statements of operations",
-        "url": "https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=185"
-      }
-    },
-    {
       "id": "anthropic-commitments",
       "type": "bars",
       "title": "Anthropic's spending commitments under seven of its compute arrangements, as of November 2026",
@@ -560,8 +490,6 @@ Anthropic's accounts call computing power compute. They sort the spending on it 
 {{figure:anthropic-compute-headings}}
 
 Anthropic measures what it calls compute efficiency, its revenue divided by its compute and infrastructure expense. That ratio rose from 0.40 in the first quarter of 2025 to 1.72 in the third quarter of 2026 ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=164)). So for each dollar of that expense, revenue went from 40 cents to $1.72 ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=164)). The ratio rose because revenue grew faster than the expense, which still rose in every one of those quarters ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=186)).
-
-{{figure:anthropic-revenue-compute}}
 
 Operating income is what remains of revenue after all the costs of running the business, computing power among them, and a negative result is an operating loss. Anthropic had an operating loss in six of those seven quarters ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=185)). Its operating loss for the first nine months of 2026 was $1,260 million, down from $5,224 million a year earlier ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=174)).
 
