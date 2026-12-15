@@ -137,7 +137,7 @@
       "source": "https://s2.q4cdn.com/299287126/files/doc_earnings/2026/q3/earnings-result/AMZN-Q3-2026-Earnings-Release.pdf#page=6"
     },
     {
-      "fact": "ERCOT, the grid operator for most of Texas, was tracking about 474 GW of large loads seeking a grid connection in June 2026, about 90 percent of it data centers. In July 2026, ERCOT found that about 205 GW of large load requests had the studies and data needed to enter Batch Zero, the first batch of requests it studies together",
+      "fact": "ERCOT, the grid operator for most of Texas, was tracking about 474 GW of large loads seeking a grid connection in June 2026, about 90 percent of it data centers. In a preliminary review in July 2026, ERCOT found that about 205 GW of large load requests had the studies and data needed to enter Batch Zero, the first batch of requests it studies together",
       "source": "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
     },
     {

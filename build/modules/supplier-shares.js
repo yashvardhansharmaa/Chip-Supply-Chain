@@ -66,7 +66,7 @@ const FIRMS = {
     ["Rambus", "list", "Memory interface IP"],
     ["Alphawave Semi", "list", "chiplet connectivity IP"],
     ["SiFive", "list", "RISC-V processor IP"],
-    ["Imagination Technologies", "list", "GPU and neural accelerator IP"],
+    ["Imagination Technologies", "list", "GPU and edge AI IP"],
     ["Synopsys", "list", "the largest commercial catalog of silicon IP"],
     ["Cadence Design Systems", "list", "verification, IP"],
     ["Tenstorrent", "list", "licenses the designs as IP"],
@@ -87,7 +87,7 @@ const FIRMS = {
     ["Sumitomo Chemical", "list", "Makes ArF and EUV photoresist"],
     ["Qnity Electronics", "card:03", "Qnity Electronics resist"],
     ["Inpria", "list", "Metal-oxide EUV photoresist"],
-    ["Dongjin Semichem", "list", "Korea's main domestic photoresist maker"],
+    ["Dongjin Semichem", "list", "Korea's first domestic photoresist maker"],
     ["Shin-Etsu Chemical", "list", "It also makes ArF and EUV photoresist"],
   ],
   "Specialty gases": [
@@ -106,7 +106,7 @@ const FIRMS = {
   "DUV lithography tools": [
     ["ASML", "list", "immersion deep ultraviolet (DUV) scanners"],
     ["Nikon", "list", "Makes ArF immersion, ArF, KrF and i-line lithography systems"],
-    ["Canon", "list", "Makes i-line and KrF steppers"],
+    ["Canon", "list", "Makes i-line steppers and KrF scanners and steppers"],
     ["SMEE", "ch:16", "among them some deep-ultraviolet types"],
   ],
   "Deposition tools": [
@@ -165,14 +165,14 @@ const FIRMS = {
     ["SK hynix", "list", "HBM, DRAM and NAND"],
     ["Samsung Memory", "list", "DRAM, HBM and NAND"],
     ["Micron Technology", "list", "DRAM, HBM and NAND"],
-    ["CXMT", "list", "China's only significant DRAM maker"],
+    ["CXMT", "list", "China's leading DRAM maker"],
     ["Nanya Technology", "list", "Commodity and specialty DRAM"],
     ["Winbond Electronics", "list", "Specialty DRAM"],
   ],
   "HBM": [
     ["SK hynix", "list", "The largest supplier of high bandwidth memory (HBM)"],
     ["Samsung Memory", "list", "supplying DRAM, NAND and HBM"],
-    ["Micron Technology", "list", "the third HBM supplier"],
+    ["Micron Technology", "list", "DRAM, HBM and NAND"],
   ],
   "Advanced packaging (2.5D/3D)": [
     ["TSMC", "list", "It also owns CoWoS and SoIC advanced packaging"],
@@ -196,7 +196,7 @@ const FIRMS = {
   "IC substrates": [
     ["Ibiden", "list", "FC-BGA package substrates"],
     ["Shinko Electric Industries", "list", "Makes high-end flip-chip BGA substrates"],
-    ["Unimicron", "list", "One of the largest IC substrate makers"],
+    ["Unimicron", "list", "It makes IC substrates of the ABF and BT types"],
     ["Kinsus Interconnect", "list", "Makes flip-chip and wire bond IC substrates"],
     ["Nan Ya PCB", "list", "Produces ABF and BT IC substrates"],
     ["AT&S", "list", "Makes IC substrates"],
@@ -206,8 +206,8 @@ const FIRMS = {
   ],
   "AI accelerator design": AIV, // every AI accelerator vendor on the list, each by its own line on it
   "Server assembly": [
-    ["Hon Hai Precision", "list", "Builds Nvidia servers and rack-scale systems"],
-    ["Quanta Computer", "list", "Builds GPU baseboards, servers and full racks"],
+    ["Hon Hai Precision", "list", "Builds AI servers and rack-scale systems"],
+    ["Quanta Computer", "list", "Builds servers and full racks"],
     ["Wistron", "list", "Builds GPU baseboards and AI servers"],
     ["Wiwynn", "list", "Designs and builds hyperscale servers"],
     ["Inventec", "list", "Builds AI and general purpose servers"],

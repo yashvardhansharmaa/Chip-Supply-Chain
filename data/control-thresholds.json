@@ -298,9 +298,9 @@
     "parameter": "Approximated transistor count (transistor density × die area in mm²)",
     "operator": ">=",
     "value": 30000000000,
-    "unit": "transistors on a logic die made at the 16/14 nm node or below, or with a non-planar transistor architecture",
+    "unit": "transistors, counted as the aggregated approximated transistor count: the sum over every logic die in the final package made at the 16/14 nm node or below or with a non-planar transistor architecture",
     "alternative": "For packages without HBM, rises to 35 billion for shipments in 2027 and 40 billion from 2029; the earlier red-flag figure was 50 billion with HBM",
-    "destinations": "Worldwide license presumption for front-end fabricators and OSATs, rebuttable by shipping to an approved IC designer, an approved OSAT, or on a designer attestation",
+    "destinations": "Worldwide license presumption for front-end fabricators and OSATs, rebuttable by a datasheet or attestation from an approved or authorized IC designer, or by a transistor-count attestation from the front-end fabricator (when it packages the chip outside Macau and D:5) or from an approved OSAT",
     "licensePolicy": "Presumption that the die is a 3A090.a item unless overcome. Until 31 December 2026, designers headquartered in Taiwan or Country Groups A:1 and A:5 that report to the foundry count as authorized IC designers, and after that date a designer meeting the same criteria that has applied for approved status stays authorized until 180 days after applying. Since 19 November 2026 a transistor-count attestation by the foundry or an approved OSAT overcomes the presumption only when the designer is neither located in nor has an ultimate parent headquartered in Country Groups D:1, D:4 or D:5 or in Indonesia, Malaysia, Singapore, Brazil or Thailand",
     "effectiveDate": "2025-01-16",
     "status": "In force",
@@ -333,7 +333,7 @@
     "unit": "nanometers (16/14 nm node or less), or any non-planar transistor architecture (FinFET, gate-all-around) at any node",
     "alternative": "The architecture prong has no number: a planar 20 nm line is outside, a non-planar 22 nm line is inside",
     "destinations": "Facilities located in Macau or a Country Group D:5 destination",
-    "licensePolicy": "Presumption of denial for facilities in China and Macau that produce advanced-node ICs; case-by-case for others",
+    "licensePolicy": "Presumption of denial for facilities in Macau and Country Group D:5 that produce advanced-node ICs, and for entities headquartered there. Presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5 (744.23(d)).",
     "effectiveDate": "2022-10-07",
     "status": "In force",
     "amendedBy": [
@@ -361,7 +361,7 @@
     "unit": "layers of NOT-AND (NAND) memory",
     "alternative": "None; a single-number test",
     "destinations": "Facilities in Macau or Country Group D:5",
-    "licensePolicy": "Presumption of denial for China and Macau facilities producing at or above the line",
+    "licensePolicy": "Presumption of denial for facilities in Macau and Country Group D:5 that produce at or above the line, and for entities headquartered there. Presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5 (744.23(d)).",
     "effectiveDate": "2022-10-07",
     "status": "In force",
     "amendedBy": [],
@@ -370,7 +370,7 @@
     "cfr": "15 CFR 772.1; 744.23",
     "source": "https://www.bis.gov/ear/title-15/subtitle-b/chapter-vii/subchapter-c/part-744/ss-74423-supercomputer-advanced-node",
     "sourceTier": "A",
-    "note": "The only threshold in the regime that is a plain count, and the easiest to verify by teardown. It catches YMTC's Xtacking lines; it has not moved since October 2022 even though the industry has gone from 128 to more than 300 layers, so the line now sits well below the state of the art.",
+    "note": "One of the few thresholds in the regime that are plain counts, and the easiest to verify by teardown. It catches YMTC's Xtacking lines. It has not moved since October 2022 even though the industry has gone from 128 to more than 300 layers, so the line now sits well below the state of the art.",
     "kind": "fabs",
     "paramShort": "NAND layers",
     "unitShort": ""
@@ -386,7 +386,7 @@
     "unit": "µm² memory cell area; or memory density greater than 0.20 gigabits per mm²; or more than 3,000 through-silicon vias per die",
     "alternative": "Originally written as a half-pitch of 18 nanometers or less. On 2 December 2024 BIS replaced it with a cell area below 0.0019 µm² or a density above 0.288 Gb/mm²; on 16 January 2025 it revised those to the current figures and added the through-silicon via count, which BIS said capture what its 18 nm half-pitch standard was meant to capture.",
     "destinations": "Facilities in Macau or Country Group D:5",
-    "licensePolicy": "Presumption of denial for China and Macau facilities producing at or above the line",
+    "licensePolicy": "Presumption of denial for facilities in Macau and Country Group D:5 that produce at or above the line, and for entities headquartered there. Presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5 (744.23(d)).",
     "effectiveDate": "2022-10-07",
     "status": "In force",
     "amendedBy": [
@@ -407,14 +407,14 @@
     "id": "supercomputer-end-use",
     "regime": "US EAR",
     "instrument": "Definition of \"supercomputer\", 15 CFR 772.1, applied through 15 CFR 744.23",
-    "scope": "Whole computing systems, and any item destined to develop, produce, operate or maintain one",
+    "scope": "Whole computing systems, and the listed chips, computers and components destined to develop, produce, operate or maintain one",
     "parameter": "Collective maximum theoretical compute capacity within a bounded physical envelope",
     "operator": ">=",
     "value": 100,
     "unit": "double-precision (64-bit) petaflops, or 200 or more single-precision (32-bit) petaflops, within an envelope of 41,600 cubic feet or smaller",
     "alternative": "Either the double-precision or the single-precision figure triggers the definition",
     "destinations": "Macau and Country Group D:5",
-    "licensePolicy": "License required for any item subject to the EAR with knowledge of a supercomputer end use in Macau or D:5; presumption of denial",
+    "licensePolicy": "License required for chips, computers, electronic assemblies and components in ECCNs 3A001, 3A991, 4A003, 4A004, 4A994, 5A002, 5A004 and 5A992 with knowledge of a supercomputer end use in Macau or D:5. Presumption of denial, except a presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5 (744.23(d)).",
     "effectiveDate": "2022-10-21",
     "status": "In force",
     "amendedBy": [
@@ -441,7 +441,7 @@
     "unit": "nanometers dedicated chuck overlay, together with a minimum resolvable feature size of 45 nm or less (3B001.f.1.b); ECCN 3B993.f.1 covers overlay greater than 1.50 nm and up to 2.40 nm",
     "alternative": "EUV tools, meaning a light source below 193 nm, are controlled separately and more tightly",
     "destinations": "Macau and Country Group D:5, the scope to which the October 2023 rule extended semiconductor manufacturing equipment controls from the earlier China-only formulation",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
@@ -471,7 +471,7 @@
     "unit": "% US-origin controlled content",
     "alternative": "Standard de minimis is 25 percent for destinations outside Country Groups E:1 and E:2 and 10 percent for those groups; here any US content at all makes the foreign tool subject to the EAR, unless the country from which the foreign-made item was first exported has the commodity on its own control list. The eCFR text names two: Japan, which added ArF-wet lithography and other advanced semiconductor manufacturing equipment to its control list on 23 July 2023, and the Netherlands, which did so on 9 September 2024",
     "destinations": "For the development or production of advanced-node integrated circuits, in Macau or Country Group D:5",
-    "licensePolicy": "Presumption of denial",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5.",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
@@ -496,7 +496,7 @@
     "operator": "designed for",
     "value": null,
     "unit": "process capability, with no numeric parameter. Control is by function and by the advanced-node end use it enables",
-    "alternative": "Atomic layer etching tools were added to the CCL by the 6 September 2024 rule and further paragraphs (k through n, p) were brought under national security controls on 2 December 2024",
+    "alternative": "The 6 September 2024 rule added worldwide national security and regional stability license requirements for 3B001.c.1.a and c.1.c, with License Exception IEC for countries that have implemented equivalent controls.",
     "destinations": "Worldwide national security and regional stability controls; license required for Macau and Country Group D:5",
     "licensePolicy": "Presumption of denial for China and Macau",
     "effectiveDate": "2023-11-17",
@@ -527,10 +527,10 @@
     "parameter": "Deposition process capability, by sub-paragraph",
     "operator": "designed for",
     "value": null,
-    "unit": "process capability; 3B090's tool list was folded into 3B001.d.1, d.2 and d.12 on 17 November 2023",
-    "alternative": "Physical vapor deposition controls that had been in 3B090.a.6 were dropped in the same rule; area-selective deposition and atomic layer deposition were added by the 6 September 2024 rule",
+    "unit": "process capability (on 17 November 2023 most of 3B090's tool list moved into 3B001.d)",
+    "alternative": "Physical vapor deposition controls that had been in 3B090.a.6 were dropped in the same rule.",
     "destinations": "Macau and Country Group D:5",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
     "effectiveDate": "2022-10-07",
     "status": "In force",
     "amendedBy": [
@@ -546,7 +546,7 @@
     "alsoSee": [
       "https://www.federalregister.gov/documents/2024/09/06/2024-19633/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies"
     ],
-    "note": "The clearest sign that the control map is drawn around processes: ECCN 3B090 was invented in October 2022 as a China-only entry and then dissolved into the general 3B001 list a year later, which made it a multilateral control. It catches tungsten and cobalt fill and ALD; it does not catch the older deposition tools that make up most of a mature-node fab.",
+    "note": "The clearest sign that the control map is drawn around processes: ECCN 3B090 was invented in October 2022 as a China-only entry, and in November 2023 most of its tools moved into ECCN 3B001, with licenses required only for Macau and Country Group D:5 while BIS awaited adoption by the Wassenaar Arrangement. It catches tungsten and cobalt fill and ALD. It does not catch the older deposition tools that make up most of a mature-node fab.",
     "kind": "tools",
     "paramShort": "Designed for deposition",
     "unitShort": ""
@@ -587,7 +587,7 @@
     "unit": "no numeric parameter",
     "alternative": "3B002 otherwise covers stored-program-controlled test equipment for finished or unfinished semiconductor devices",
     "destinations": "National security and regional stability controls; license for Macau and Country Group D:5. 3B002.c is also within the product scope of the semiconductor manufacturing equipment foreign direct product rule.",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
@@ -616,17 +616,19 @@
     "operator": "meets",
     "value": null,
     "unit": "classification test: foreign-produced items classified in ECCNs 3A090, 4A090 and the associated .z paragraphs",
-    "alternative": "Destination scope is met by knowledge that the item is destined for Macau or Country Group D:5, or is designed by an entity headquartered there, or is for the production of a mask, wafer or die for such an entity",
-    "destinations": "Macau and Country Group D:5, plus entity-headquartered tests that reach worldwide",
-    "licensePolicy": "Presumption of denial",
+    "alternative": "Destination scope is met by knowledge that the item is destined anywhere in the world, or will be built into a non-EAR99 part, component, computer or equipment destined anywhere, or is technology developed by an entity headquartered in Macau or Country Group D:5, or whose ultimate parent is headquartered there, for producing a mask or an integrated circuit wafer or die",
+    "destinations": "Worldwide. Licenses are then required, under 742.6(a)(6)(iii)(A), for Indonesia, Malaysia, Singapore, Brazil and Thailand, the United Arab Emirates, and Country Groups D:1, D:4 and D:5 not also specified in A:5 or A:6, with exceptions for some approved and US-headquartered buyers, and under 744.23(a)(3) in any other destination for entities headquartered in Macau or Country Group D:5 or with an ultimate parent there. Foreign-made HBM needs a license only for Macau and Country Group D:5 and for entities headquartered there.",
+    "licensePolicy": "Presumption of denial for Macau, Country Group D:5 and entities headquartered there or with an ultimate parent there. Case by case for Indonesia, Malaysia, Singapore, Brazil and Thailand. Presumption of approval for other destinations in Country Groups D:1 and D:4 and for the United Arab Emirates. HBM follows the 3A090.c policy.",
     "effectiveDate": "2022-10-21",
     "status": "In force",
     "amendedBy": [
       "2023-11-17",
-      "2024-12-02"
+      "2024-12-02",
+      "2025-01-13",
+      "2025-01-16"
     ],
     "chapter": "geopolitics",
-    "frCitation": "87 FR 62186; 89 FR 96790",
+    "frCitation": "87 FR 62186; 89 FR 96790; 90 FR 4544",
     "cfr": "15 CFR 734.9(h)",
     "source": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734/section-734.9",
     "sourceTier": "A",
@@ -646,7 +648,7 @@
     "unit": "foreign-produced commodities specified in ECCN 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, or 3B002.c",
     "alternative": "Destination scope is Macau or Country Group D:5. A companion de minimis change makes any US-origin integrated circuit inside a foreign tool enough to bring it under the EAR.",
     "destinations": "Macau and Country Group D:5",
-    "licensePolicy": "Presumption of denial",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
     "effectiveDate": "2024-12-02",
     "status": "In force",
     "amendedBy": [
@@ -772,7 +774,10 @@
     "frCitation": "Ministerial order under the Strategic Goods Decree, in force 1 September 2023",
     "source": "https://www.asml.com/en/news/press-releases/2023/statement-regarding-export-control-regulations-dutch-government",
     "sourceTier": "A",
-    "note": "The Dutch line is drawn by model number, which makes it unusually easy to police and unusually easy to see. NXT:2000i is where ASML's overlay performance crosses into the range that supports multipatterned advanced logic.",
+    "alsoSee": [
+      "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.html"
+    ],
+    "note": "The Dutch order draws its line by performance. For tools using light of 193 nm or longer, it covers those that can print features of 45 nm or less with a dedicated chuck overlay of 1.50 nm or less. Dedicated chuck overlay is the accuracy with which the same machine lays a new pattern over one already printed on the wafer. ASML said the controls pertain only to its TWINSCAN NXT:2000i and later immersion systems.",
     "kind": "tools",
     "paramShort": "TWINSCAN model",
     "unitShort": ""
@@ -1000,7 +1005,7 @@
     "unit": "moved into Country Group A:5; removed from Country Groups D:3 and D:4",
     "alternative": "License requirements for ECCN 3A090.a and 4A090.a are retained for the UAE except where the ultimate consignee and end user is a UAE government entity or an approved commercial entity listed in Supplement No. 8 to Part 740, currently two UAE firms (G42 and Core42) and eight US-headquartered AI companies with their subsidiaries. Strategic Trade Authorization becomes available for approved entities.",
     "destinations": "United Arab Emirates",
-    "licensePolicy": "Case-by-case with written assurances; authorization for the two UAE-headquartered firms expires on 6 April 2027 unless they become US-headquartered",
+    "licensePolicy": "Presumption of approval since 19 November 2026 (91 FR 74970), except presumption of denial for entities headquartered in Macau or Country Group D:5. Authorization for the two UAE-headquartered firms expires on 6 April 2027 unless they become US companies",
     "effectiveDate": "2026-07-10",
     "status": "In force",
     "amendedBy": [],
@@ -1009,6 +1014,9 @@
     "cfr": "15 CFR 742.6(a)(6); part 740, supplements no. 1 and no. 8",
     "source": "https://www.federalregister.gov/documents/2026/07/14/2026-14132/enhanced-favorable-treatment-for-the-united-arab-emirates-under-the-export-administration",
     "sourceTier": "A",
+    "alsoSee": [
+      "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+    ],
     "note": "The mechanism that replaced the AI Diffusion tiers: instead of a compute quota per country, a named list of approved companies per country. It catches the diversion risk by identity, and the April 2027 expiry for G42 and Core42 makes American incorporation the price of continued access.",
     "kind": "entities",
     "paramShort": "Moved into Country Group A:5",
@@ -1085,7 +1093,7 @@
     "cfr": "Section 232, Trade Expansion Act of 1962",
     "source": "https://www.whitehouse.gov/presidential-actions/2026/01/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative-products-into-the-united-states/",
     "sourceTier": "A",
-    "note": "The point at which the regime stopped being purely about denial and started being about price. It shares an effective date with the H200 licensing band, and the two work together: China may buy the chip, and the chip is taxed on the way in. The data-center carve-out is what stops the tariff falling on American AI build-out.",
+    "note": "The point at which the regime stopped being purely about denial and started being about price. It shares an effective date with the H200 licensing band. The data-center carve-out is what stops the tariff falling on American AI build-out.",
     "kind": "trade",
     "paramShort": "Duty rate",
     "unitShort": "%"

@@ -115,7 +115,7 @@
     "term": "CSIS",
     "aka": "Center for Strategic and International Studies",
     "plain": "CSIS, the Center for Strategic and International Studies, is a bipartisan, nonprofit policy research organization in Washington, D.C., founded in 1962. Its technology researchers publish assessments of China's chipmaking and of US export controls.",
-    "why": "Its reports judge how far Chinese chipmakers are from replacing foreign tools. In September 2025 CSIS judged that extreme ultraviolet machines remained firmly out of China's reach despite massive state investment, including $43 billion that China announced for developing its own.",
+    "why": "Its reports judge how far Chinese chipmakers are from replacing foreign tools. In September 2025 CSIS judged that extreme ultraviolet machines remained firmly out of China's reach despite massive state investment.",
     "chapter": "lithography"
   },
   {
@@ -661,7 +661,7 @@
     "term": "wafer",
     "aka": "silicon wafer, 300 mm wafer, wafers, silicon wafers, 300 mm wafers",
     "plain": "The polished disc of ultrapure silicon that chips are built on, 300 millimeters across for advanced chips. Dozens to thousands of chips, depending on how large each is, are printed on one wafer and cut apart at the end.",
-    "why": "A flaw wastes more silicon on a large AI chip than on a small one, so AI chips need wafers that are nearly flawless and flat to the edge. The top five wafer makers hold around 75 percent of a market worth $11.4 billion in 2025.",
+    "why": "A flaw wastes more silicon on a large AI chip than on a small one, so AI chips need wafers that are nearly flawless and flat to the edge. Siltronic estimates that the top five wafer makers served around 75 percent of the world market in the first three quarters of 2025, a market worth $11.4 billion that year.",
     "chapter": "silicon-and-wafers"
   },
   {
@@ -1389,7 +1389,7 @@
     "term": "specialty gases",
     "aka": "specialty gas, electronic specialty gases, bulk gases, bulk gas, electronic gases, process gas, process gases",
     "plain": "Specialty gases are the gases a fab uses in small amounts, each for one job. Silane, for example, carries silicon into the chamber to build a film, and nitrogen trifluoride cleans the chamber. They arrive in cylinders. Bulk gases, such as nitrogen and oxygen, come by pipeline or from plants built at the fab.",
-    "why": "Specialty gases are shipped to the fab in cylinders, so a government or a war can cut them off. Ukraine supplied about 70 percent of the world's neon before Russia invaded in 2022.",
+    "why": "Specialty gases are shipped to the fab in cylinders, so a government or a war can cut them off. Ukraine supplied about half of the world's neon before Russia invaded in 2022.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {
@@ -1410,7 +1410,7 @@
     "term": "neon",
     "aka": "neon gas, semiconductor-grade neon",
     "plain": "Neon, mixed with krypton or argon and fluorine, is the gas inside the lasers that give deep ultraviolet scanners their light. A fab uses it by the cylinder, and those scanners cannot print without it.",
-    "why": "Ukraine supplied about 70 percent of the world's neon before Russia invaded in 2022. Many chipmakers had added to their gas stockpiles after Russia annexed Crimea in 2014, and several reported adequate supplies from China.",
+    "why": "Ukraine supplied about half of the world's neon before Russia invaded in 2022. Many chipmakers had added to their gas stockpiles after Russia annexed Crimea in 2014, and several reported adequate supplies from China.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {

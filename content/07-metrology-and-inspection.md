@@ -3,7 +3,7 @@
  "id": "metrology-and-inspection",
  "number": 7,
  "title": "Metrology and Inspection",
- "oneLiner": "KLA, an American firm, held 56.8 percent of the market for tools that measure and inspect wafers in 2025, by CSET's count.",
+ "oneLiner": "KLA, an American firm, held 56.8 percent of the market for tools that measure and inspect wafers in 2025, by CSET's count from TechInsights data.",
  "plain": "Metrology (measurement) and inspection are a chip factory's quality control. Between the steps that build a chip, another machine looks the wafer over. It checks whether the lines are the right width, whether this layer landed squarely on the last one, and whether a speck of dirt has killed a circuit. The main chip in an AI accelerator, the one that does the calculating, is one of the largest cut from a wafer. A bigger chip is a bigger target for a speck. In a textbook example with the same density of specks, 49.2 percent of chips 1 centimeter on a side come out flawless, but only 11.3 percent of chips 2 centimeters on a side ([source](https://web.ece.ucsb.edu/~parhami/docs_folder/f33-book-dep-comp-pt2.pdf#page=8)). In 2025 one American firm, KLA, held 56.8 percent of the market for these tools, by CSET's count from TechInsights data ([source](https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60)). So most of the tools that a chip factory, or fab, uses to find faults come from KLA.",
  "openOnExplainer": true,
  "bridge": "Every one of those films can be laid down wrong, and the fault is invisible until a tool looks for it.",
@@ -13,7 +13,7 @@
  "concentration": "High",
  "chokepointScore": 4,
  "leaders": [
- {"name": "KLA", "country": "US", "share": "56.8 percent of process control tools in 2025 by CSET's count", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
+ {"name": "KLA", "country": "US", "share": "56.8 percent of process control tools in 2025, by CSET's count from TechInsights data", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
  {"name": "Applied Materials", "country": "US", "share": "11.2 percent of process control tools in 2025", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
  {"name": "Lasertec", "country": "JP", "share": "6.4 percent of process control tools in 2025", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
  {"name": "Hitachi High-Tech", "country": "JP", "share": "6.2 percent of process control tools in 2025", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
@@ -37,10 +37,10 @@
  "substitutability": {"band": "Moderate", "test": "Every kind of measuring and inspecting tool had a second maker in 2025.", "testSources": ["https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"], "why": "Eight firms besides KLA each held more than 1 percent of the market in 2025. But KLA alone held 85.9 percent of defect inspection, the largest kind, that year.", "whySources": ["https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60", "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"]}
  },
  "keyFacts": [
- {"fact": "CSET's Supply Chain Explorer puts KLA at 56.8 percent of a $15.7 billion process control tool market in 2025, ahead of Applied Materials at 11.2 percent and Lasertec at 6.4 percent", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
+ {"fact": "CSET's analysis of TechInsights data puts KLA at 56.8 percent of a $15.7 billion process control tool market in 2025, ahead of Applied Materials at 11.2 percent and Lasertec at 6.4 percent", "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"},
  {"fact": "KLA says its process control share grew 360 basis points from 2021 to 2025 and is about 7 times the nearest competitor", "source": "https://d1io3yog0oux5.cloudfront.net/_a357bfc9113388e37f3bfcb2ea2f0b64/klatencor/db/1117/10655/letter_to_shareholders/KLA+Shareholder+Letter+-+Q3+FY26.pdf"},
  {"fact": "Die yield is (1 + D0A/a) to the power minus a, where a is 3 to 4 for modern CMOS, so die yield falls as defect density and die area grow", "source": "https://web.ece.ucsb.edu/~parhami/docs_folder/f33-book-dep-comp-pt2.pdf"},
- {"fact": "KLA became the largest supplier of process control tools for advanced wafer-level packaging in calendar 2025, adding 14 percentage points of share and growing that revenue about 70 percent", "source": "https://d1io3yog0oux5.cloudfront.net/_a357bfc9113388e37f3bfcb2ea2f0b64/klatencor/db/1117/10655/letter_to_shareholders/KLA+Shareholder+Letter+-+Q3+FY26.pdf"},
+ {"fact": "KLA says it became the largest supplier of process control tools for advanced wafer-level packaging in calendar 2025, adding 14 percentage points of share and growing that revenue about 70 percent", "source": "https://d1io3yog0oux5.cloudfront.net/_a357bfc9113388e37f3bfcb2ea2f0b64/klatencor/db/1117/10655/letter_to_shareholders/KLA+Shareholder+Letter+-+Q3+FY26.pdf"},
  {"fact": "KLA's March 2026 investor day, citing Gartner, puts its process control market share at 56.5 percent in 2024, up 2 percent from 2021 and 6.5 times its nearest competitor", "source": "https://d1io3yog0oux5.cloudfront.net/_7791115a123b86b3f10b1a5eb5210224/klatencor/db/1166/10653/file/2026+Investor+Day+Master+Final_IR+copy.pdf"},
  {"fact": "KLA's fiscal 2026 revenue was $13.579 billion, up from $12.156 billion in fiscal 2025", "source": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000319201/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json"},
  {"fact": "ASML's HMI eScan 1100 uses 25 electron beams for up to 15× the throughput of single-beam e-beam inspection and finds patterning defects down to 7 nm", "source": "https://www.asml.com/en/products/metrology-and-inspection-systems/hmi-escan-1100"},

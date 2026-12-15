@@ -16,7 +16,7 @@
  {"name": "Synopsys", "country": "US", "share": "Over 90 percent of the timing-signoff market at advanced nodes as of 2026", "source": "https://newsletter.semianalysis.com/p/eda-market-primer"},
  {"name": "Cadence", "country": "US", "share": "55 to 60 percent of the hardware emulator market at advanced nodes as of 2026", "source": "https://newsletter.semianalysis.com/p/eda-market-primer"},
  {"name": "Siemens EDA", "country": "US", "share": "Over 85 percent of physical verification, the final layout check, at advanced nodes as of 2026", "source": "https://newsletter.semianalysis.com/p/eda-market-primer"},
- {"name": "Arm", "country": "GB", "share": "About 50 percent of processor compute at the top cloud firms as of May 2026", "source": "https://newsroom.arm.com/news/arm-q4-fye26-results"},
+ {"name": "Arm", "country": "GB", "share": "Says it holds about 50 percent of processor compute at the top cloud firms as of May 2026", "source": "https://newsroom.arm.com/news/arm-q4-fye26-results"},
  {"name": "Broadcom", "country": "US", "share": "$16.7 billion of AI semiconductor revenue in the third quarter of fiscal 2026, custom accelerators and networking combined", "source": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm"}
  ],
  "countries": [

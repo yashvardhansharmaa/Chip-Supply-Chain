@@ -15,7 +15,7 @@
  "leaders": [
  {"name": "AGC", "country": "JP", "share": "Ranks itself No.2 worldwide in EUV mask blanks on its own fiscal 2026 estimates", "source": "https://www.agc.com/en/ir/library/outline/pdf/reference.pdf#page=8"},
  {"name": "Hoya", "country": "JP", "share": "Said in its 2026 report that its share of mask blanks is exceptionally high", "source": "https://www.hoya.com/ir/2026/en/review/it.html"},
- {"name": "Lasertec", "country": "JP", "share": "Launched the world's first tool that inspects patterned EUV masks at the scanner's own wavelength in 2019", "source": "https://www.lasertec.co.jp/en/news/2025/20251031_3912.html"},
+ {"name": "Lasertec", "country": "JP", "share": "Launched in 2019 what it calls the world's first tool that inspects patterned EUV masks at the scanner's own wavelength", "source": "https://www.lasertec.co.jp/en/news/2025/20251031_3912.html"},
  {"name": "IMS Nanofabrication", "country": "AT", "share": "CSET puts its 2025 share of the market for all electron-beam mask writers at 46.6 percent, using TechInsights data", "source": "https://chipexplorer.eto.tech/?parentNode=N25&selectedNode=N29"},
  {"name": "Photronics", "country": "US", "share": "$849.3 million of revenue in fiscal 2025", "source": "https://www.globenewswire.com/news-release/2025/12/10/3203040/0/en/Photronics-Reports-Full-Year-and-Fourth-Quarter-Fiscal-2025-Results.html"}
  ],

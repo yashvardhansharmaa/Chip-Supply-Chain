@@ -642,7 +642,7 @@
     "vendorCountry": "US",
     "announced": "2023-11",
     "shipping": null,
-    "status": "Shipping in small volume to China under US licenses granted from February 2026",
+    "status": "Shipped to China under US licenses granted from February 2026. Nvidia sold $2.4 billion of licensed Hopper data center products to China in the quarter to 25 October 2026 and said on 17 November 2026 that it was no longer shipping them",
     "target": "Training and inference",
     "process": {
       "foundry": "TSMC",
@@ -757,7 +757,7 @@
     },
     "cite": {
       "vendor": "1",
-      "status": "6",
+      "status": "6, 8, 9",
       "process": "4",
       "memtype": "1",
       "fp16": "1",
@@ -800,6 +800,14 @@
       {
         "label": "Micron, February 2024: 24 GB 8-high HBM3E to be part of the Nvidia H200",
         "url": "https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx"
+      },
+      {
+        "label": "Nvidia earnings call transcript, third quarter of fiscal 2027 (17 November 2026)",
+        "url": "https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf"
+      },
+      {
+        "label": "Nvidia: financial results for the third quarter of fiscal 2027 (quarter ended 25 October 2026)",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
       }
     ]
   },
@@ -1665,7 +1673,7 @@
     },
     "tdpW": 1400,
     "interconnect": {
-      "chipToChip": "7 Infinity Fabric links at 153.6 GB/s each",
+      "chipToChip": "7 Infinity Fabric links at 144 GB/s each",
       "scaleUp": "8-GPU OAM baseboard, full mesh, with no rack-scale fabric in this generation",
       "scaleOut": "Pensando Pollara 400GbE, RoCEv2 and Ultra Ethernet"
     },
@@ -2604,7 +2612,7 @@
     },
     "tdpW": null,
     "interconnect": {
-      "chipToChip": "Inter-Chip Interconnect, 1,200 GB/s bidirectional per chip (9.6 Tb/s), 3D torus, 200 GB/s per axis",
+      "chipToChip": "Inter-Chip Interconnect, 1,200 GB/s bidirectional per chip (9.6 Tb/s), 3D torus, six links of 200 GB/s each, 400 GB/s per axis",
       "scaleUp": "9,216-chip superpod, 1.77 PB shared HBM, 42.5 exaFLOPS FP8, and a 256-chip slice",
       "scaleOut": "Jupiter optical-circuit-switched data center network"
     },
@@ -2615,7 +2623,7 @@
     "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $9,800 to $14,700 per chip, median $12,000",
     "bomEstimate": "Epoch AI estimates $4,600 to $5,500 to make, for the chip module without networking",
     "exportStatus": "Not sold on the open market as merchant silicon. Google uses it in its own data centers and rents it out as Cloud TPU. So export control applies to physical shipments of racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
-    "notes": "Google's seventh-generation TPU (Tensor Processing Unit). It is built for inference, and its superpod links 9,216 chips in a 3D torus. For a TPU, Google is unusually specific about the package. The Cloud TPU documentation states that Ironwood is composed of two distinct chiplets, each a self-contained unit with one TensorCore, two SparseCores and 96 GB of HBM. The architecture post names eight HBM3E stacks for 192 GiB at a peak 7.4 TB/s, which is the 7,380 GB/s in the documentation. So each chiplet has four stacks, and the package drawing shows them that way. Google still publishes no node, die area, transistor count, package, HBM supplier or power figure. The N3E node shown comes from SemiAnalysis.",
+    "notes": "Google's seventh-generation TPU (Tensor Processing Unit). It is built for inference, and its superpod links 9,216 chips in a 3D torus. For a TPU, Google is unusually specific about the package. The Cloud TPU documentation states that Ironwood is composed of two distinct chiplets, each a self-contained unit with one TensorCore, two SparseCores and 96 GiB of HBM. The architecture post names eight HBM3E stacks for 192 GiB at a peak 7.4 TB/s, which is the 7,380 GB/s in the documentation. So each chiplet has four stacks, and the package drawing shows them that way. Google still publishes no node, die area, transistor count, package, HBM supplier or power figure. The N3E node shown comes from SemiAnalysis.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -2702,7 +2710,7 @@
       "fp8": "1",
       "mem": "1",
       "bw": "1",
-      "c2c": "1, 2",
+      "c2c": "1, 2, 3",
       "scale": "2, 1",
       "price": "6",
       "bom": "6"
@@ -3287,7 +3295,7 @@
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Google’s v5e table gives 197 TFLOPs peak bf16 per chip and 393 TOPs peak Int8, both dense, and no other precision. The eight-bit path is INT8, so eight-bit work on a v5e runs as integer quantization with no eight-bit floating-point path in hardware. The FP8 cell therefore reads not supported. No Google page gives this part a four-bit rate either, and Google dates native FP4 to the eighth generation. Google’s v5e table of May 2024 gave the memory as 16 GB of HBM2 at 819 GBps, and the memory fields above carry those figures. The current table names no HBM generation and lists the bandwidth as 800 GiBps."
+      "precisionNote": "Google’s v5e table gives 197 TFLOPs peak bf16 per chip and 393 TOPs peak Int8, both dense, and no other precision. The eight-bit path is INT8, so eight-bit work on a v5e runs as integer quantization with no eight-bit floating-point path in hardware. The FP8 cell therefore reads not supported. No Google page gives this part a four-bit rate either, and Google dates native FP4 to the eighth generation. Google’s v5e table of May 2024 gave the memory as 16 GB of HBM2 at 819 GBps, and the memory fields above carry those figures. As of December 2026 the table gives 16 GiB at 819 GBps and names no HBM generation."
     },
     "tdpW": null,
     "interconnect": {
@@ -3432,7 +3440,7 @@
     "systemIntegrators": [],
     "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $2,700 to $4,500 per chip, median $3,400",
     "bomEstimate": "Epoch AI estimates the chip module costs $1,100 to $1,500 to make, without networking",
-    "exportStatus": "Not sold as merchant silicon. Total processing performance is 4,400 (16 × 275), 400 points below the 4,800 threshold in ECCN 3A090.a. A second test, added in October 2023, divides that figure by the die area. Google publishes no die area, so no cited source shows whether that test would catch the chip.",
+    "exportStatus": "Not sold as merchant silicon. Total processing performance is 4,400 (16 × 275), 400 points below the 4,800 threshold in ECCN 3A090.a. A second test, added in October 2023, divides that figure by the die area. Google's ISCA 2023 paper puts the die below 600 mm², so the chip's performance density is above that test's line of 5.92, and the test would catch it.",
     "notes": "TPU v4 is the generation that made TPUs credible outside Google. It is also the only TPU with a published power figure. Google's ISCA 2023 paper reports 90 W at idle and a measured minimum, mean and maximum draw of 121, 170 and 192 W, and the power figure in the table is that measured maximum. Each chip has two TensorCores and HBM2 memory. As of October 2026, Google's Cloud TPU documentation names the HBM generation for this part and for no later TPU. The chips connect in a 3D mesh, which Google says can be configured as a 3D torus, a mesh whose edges wrap around, on some slice shapes. Google's TPU pages give only compute, memory and fabric numbers. Its ISCA 2023 paper on TPU v4 adds the rest: 7 nm, 22 billion transistors, one die with four HBM stacks, and six chip-to-chip links at 50 GB/s. The table above uses those figures. Epoch AI records a 7 nm process and a 340 W thermal design power (TDP) for the part. A TDP is a design rating, but the 192 W is Google's own measured maximum, so the table leaves Epoch's figure out.",
     "layout": {
       "unit": "mm",
@@ -3494,7 +3502,7 @@
       "scale": "1, 5",
       "price": "4",
       "bom": "4",
-      "export": "3"
+      "export": "3, 5"
     },
     "sources": [
       {
@@ -3576,7 +3584,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. AWS uses it in-house and rents it out as EC2 Trn3 instances.",
-    "notes": "Like Trainium2, Trainium3 uses CoWoS-R packaging. Its interposer, the layer that wires the compute dies to the memory stacks, is organic (a polymer) and has six copper RDL wiring layers. SemiAnalysis describes that interposer as cheaper than silicon and less rigid. For this generation Alchip took over the back-end physical design, the detailed layout of the chip, from Marvell. AWS's architecture page gives eight NeuronCore-v4, 144 GiB of device memory at 4.9 TB/s and 2.56 TB/s of chip-to-chip bandwidth per device. It gives no power figure, die area, transistor count or HBM stack count. The four-stack arrangement and the CoWoS-R description come from SemiAnalysis. Epoch AI lists 700 W for the part and cites the same AWS page, but that page carries no such number, so the power field is empty.",
+    "notes": "Like Trainium2, Trainium3 uses CoWoS-R packaging. Its interposer, the layer that wires the compute dies to the memory stacks, is organic (a polymer) and has six copper RDL wiring layers. SemiAnalysis describes that interposer as cheaper than silicon and less rigid. For this generation Alchip took over the back-end physical design, the detailed layout of the chip, from Marvell. AWS's architecture page gives eight NeuronCore-v4, 144 GiB of device memory at 4.9 TB/s and 2.56 TB/s of chip-to-chip bandwidth per device. It gives no power figure, die area, transistor count or HBM stack count. The four-stack arrangement and the CoWoS-R description come from SemiAnalysis. Epoch AI lists 700 W for the part and names SemiAnalysis's Trainium3 deep dive as its source for that figure.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -3640,7 +3648,7 @@
       "fp4": "1",
       "mem": "1",
       "bw": "1",
-      "c2c": "1, 2",
+      "c2c": "1, 3",
       "scale": "2",
       "suppliers": {
         "SK hynix": "3",
@@ -4064,7 +4072,7 @@
       "bw": "4",
       "tdp": "5",
       "c2c": "4",
-      "scale": "4",
+      "scale": "1",
       "export": "3"
     },
     "sources": [
@@ -4119,32 +4127,32 @@
     "memory": {
       "type": "HBM (generation not stated)",
       "stacks": null,
-      "capacityGB": null,
-      "bandwidthTBs": null,
+      "capacityGB": 288,
+      "bandwidthTBs": 9.2,
       "suppliers": []
     },
     "compute": {
-      "fp16TFLOPS": null,
-      "fp8TFLOPS": null,
-      "fp4TFLOPS": null,
+      "fp16TFLOPS": 3000,
+      "fp8TFLOPS": 6000,
+      "fp4TFLOPS": 12000,
       "support": {
-        "fp16": "unknown",
+        "fp16": "yes",
         "fp8": "yes",
         "fp4": "yes"
       },
-      "precisionNote": "Meta’s blog gives only ratios to MTIA 300: 400 percent higher FP8 FLOPS and 51 percent higher HBM bandwidth. It publishes no absolute figure for either part, so the ratios cannot be turned into numbers. Meta writes that MTIA 400 “supports enhanced versions of MX8 and MX4, which are important low-precision formats”, so the eight- and four-bit cells both read not published. It names no 16-bit rate or type for this generation. The absolute figures Meta showed at Hot Chips 2026 are in a deck that requires registration."
+      "precisionNote": "From the specification table in Meta’s March 2026 blog: 12 PFLOPS MX4, 6 PFLOPS FP8/MX8 and 3 PFLOPS BF16. Meta does not say whether these are dense or sparse. Meta writes that MTIA 400 “supports enhanced versions of MX8 and MX4, which are important low-precision formats”, so the four-bit cell carries the MX4 figure."
     },
-    "tdpW": null,
+    "tdpW": 1200,
     "interconnect": {
-      "chipToChip": "Not published for MTIA 400. Meta gives 1.2 TB/s of total I/O bandwidth for MTIA 300, from two network chiplets carrying six 800 Gbps RDMA NICs each, and no figure of any kind for MTIA 400",
-      "scaleUp": "72 accelerators in one rack as a single scale-up domain over a switched backplane",
-      "scaleOut": "Not published for MTIA 400. Meta gives 200 GB/s across racks for MTIA 300"
+      "chipToChip": "Not published for MTIA 400 beyond the scale-up figure. Meta gives 1.2 TB/s of total I/O bandwidth for MTIA 300, from two network chiplets carrying six 800 Gbps RDMA NICs each",
+      "scaleUp": "72 accelerators in one rack as a single scale-up domain over a switched backplane, 1.2 TB/s per accelerator (one direction)",
+      "scaleOut": "100 GB/s per accelerator (one direction)"
     },
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold at all. Meta uses it only inside its own data centers.",
-    "notes": "Meta says it can ship a new chip roughly every six months. MTIA 400 is the second of four successive generations Meta described in March 2026. MTIA 450 doubles HBM bandwidth again, and Meta quotes MTIA 500 at 4.5 times the HBM bandwidth and 25 times the compute of MTIA 300. Broadcom supplies the XPU design platform, the advanced packaging and the Ethernet networking. Meta publishes no foundry, node, HBM generation, die area, transistor count, HBM capacity, HBM supplier, TDP or absolute performance for MTIA 400. It gives performance only as ratios to MTIA 300. The only absolute memory figure is in the companion MTIA 300 post, which gives 216 GB of HBM3E for MTIA 300.",
+    "notes": "Meta says it can ship a new chip roughly every six months. MTIA 400 is the second of four successive generations Meta described in March 2026. MTIA 450 doubles HBM bandwidth again, and Meta quotes MTIA 500 at 4.5 times the HBM bandwidth and 25 times the compute of MTIA 300. Broadcom supplies the XPU design platform, the advanced packaging and the Ethernet networking. Meta publishes no foundry, node, HBM generation, die area, transistor count or HBM supplier for MTIA 400. Its March 2026 blog gives 288 GB of HBM at 9.2 TB/s and a module TDP of 1,200 W. Epoch AI lists 9.4 TB/s, which it takes from Meta’s Hot Chips 2026 update.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -4245,6 +4253,12 @@
       "target": "1",
       "package": "1, 3",
       "memtype": "1",
+      "fp16": "1",
+      "fp8": "1",
+      "fp4": "1",
+      "mem": "1",
+      "bw": "1, 4",
+      "tdp": "1",
       "c2c": "2",
       "scale": "1"
     },
@@ -4260,6 +4274,10 @@
       {
         "label": "Meta: partnership with Broadcom",
         "url": "https://about.fb.com/news/meta-partners-with-broadcom/"
+      },
+      {
+        "label": "Epoch AI machine learning hardware database (ml_hardware.csv)",
+        "url": "https://epoch.ai/data/machine-learning-hardware"
       }
     ]
   },
@@ -4305,7 +4323,7 @@
         "fp8": "yes",
         "fp4": "no"
       },
-      "precisionNote": "From the spec table in Meta’s ISCA 2026 paper: 1,120 TFLOPS FP8 and 560 TFLOPS FP16/BF16. The paper does not say whether these are dense or sparse. It says MTIA 300 has no native datapath for four-bit formats such as MX4 and runs them in software instead, so the FP4 cell reads not supported. Epoch AI’s MTIA 300 row (1,200 FP8, 600 BF16, 800 W) does not match Meta’s paper, so the table does not use it."
+      "precisionNote": "From the spec table in Meta’s ISCA 2026 paper: 1,120 TFLOPS FP8 and 560 TFLOPS FP16/BF16, with a TDP of 912 W. Meta’s March 2026 blog gives different figures, 1.2 PFLOPS FP8/MX8, 0.6 PFLOPS BF16 and an 800 W module TDP, which match Epoch AI’s row. Neither source says whether the figures are dense or sparse. The paper says MTIA 300 has no native datapath for four-bit formats such as MX4 and runs them in software instead, so the FP4 cell reads not supported."
     },
     "tdpW": 912,
     "interconnect": {
@@ -4505,7 +4523,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. OpenAI plans to deploy it in its own and partner data centers.",
-    "notes": "Jalapeño is OpenAI's custom inference chip (an ASIC), as large as one lithography exposure allows. It reached tape-out, the hand-off of the finished design for manufacturing, in nine months. It was developed under the 10 gigawatt co-development deal OpenAI signed with Broadcom in October 2025. It is rated at 700 W against the 1,400 W of Nvidia's GB300. OpenAI reports 1.5 to 1.9 times the peak throughput per watt of the Nvidia GB200 and GB300 systems it compared, normalized by each chip's rated power. OpenAI has published no physical details and describes the chip's performance in delivered tokens per second. The node, memory, bandwidth, package and FP4 figures shown come from SemiAnalysis. The package drawing follows Broadcom's 3.5D face-to-face platform and is estimated throughout. SemiAnalysis describes two dies, a compute die of that maximum size and an I/O chiplet.",
+    "notes": "Jalapeño is OpenAI's custom inference chip (an ASIC), as large as one lithography exposure allows. It reached tape-out, the hand-off of the finished design for manufacturing, in nine months. It was developed under the 10 gigawatt co-development deal OpenAI signed with Broadcom in October 2025. It is rated at 700 W against the 1,400 W of Nvidia's GB300. OpenAI reports 1.5 to 1.9 times the peak throughput per watt of the Nvidia GB200 and GB300 systems it compared, normalized by each chip's rated power. OpenAI has published no physical details and describes the chip's performance in delivered tokens per second. The node, memory, bandwidth, package and FP4 figures shown come from SemiAnalysis. The package drawing is estimated throughout. SemiAnalysis describes two dies, a compute die of that maximum size and an I/O chiplet.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -4969,12 +4987,12 @@
         "fp8": "unknown",
         "fp4": "unknown"
       },
-      "precisionNote": "Cerebras quotes 250 PFLOPS of AI compute per WSE-3 Turbo, double the original WSE-3. It names no precision and no dense or sparse basis for the figure, so it fits none of the table's speed rows. Cerebras’s developer documentation says “The CS system offers support for the following data formats” and lists FP32, FP16, cbfloat16 and bfloat16. So FP16 is supported, with no published figure. But that page documents the training software for the CS platform and predates the CS-4. Cerebras publishes no data-type list for the WSE-3 Turbo, so the FP8 and FP4 cells read not published."
+      "precisionNote": "Cerebras quotes 250 PFLOPS of AI compute per WSE-3 Turbo, double the original WSE-3, and its CS-4 datasheet gives the figure as sparse FP16. The datasheet gives no dense figure, and the table's speed rows are dense, so the chip fits none of them. Cerebras’s developer documentation says “The CS system offers support for the following data formats” and lists FP32, FP16, cbfloat16 and bfloat16. But that page documents the training software for the CS platform and predates the CS-4. Cerebras publishes no data-type list for the WSE-3 Turbo, so the FP8 and FP4 cells read not published."
     },
     "tdpW": null,
     "interconnect": {
       "chipToChip": "On-wafer fabric at 53.5 PB/s. Cerebras says the CS-4 Wafer I/O Module doubles I/O bandwidth",
-      "scaleUp": "CS-4 rack: three WSE-3 Turbo wafers, 132 GB SRAM, 750 PFLOPS aggregate AI compute, about 2 microseconds wafer to wafer",
+      "scaleUp": "CS-4 rack: three WSE-3 Turbo wafers, 750 PFLOPS of sparse FP16 AI compute, wafer-to-wafer latency as low as 2 microseconds",
       "scaleOut": "RoCE v2 RDMA over Ethernet, plus Direct Wafer Links within and across racks"
     },
     "systemIntegrators": [],
@@ -4995,13 +5013,13 @@
       "vendor": "1",
       "announced": "2",
       "status": "2",
-      "process": "1",
+      "process": "6",
       "package": "4",
       "memtype": "1",
       "mem": "1",
       "bw": "3",
       "c2c": "4, 2",
-      "scale": "4"
+      "scale": "6"
     },
     "sources": [
       {
@@ -5023,6 +5041,10 @@
       {
         "label": "Cerebras developer documentation: supported precisions and data formats",
         "url": "https://training-api.cerebras.ai/en/rel-2.3.1/wsc/how_to_guides/cs-1-data-formats.html"
+      },
+      {
+        "label": "Cerebras CS-4 datasheet",
+        "url": "https://www.cerebras.ai/cs4-datasheet"
       }
     ]
   },
@@ -5053,34 +5075,34 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "On-die SRAM only, no HBM. 230 MB per chip on the 14 nm GroqChip. Groq's current rack figure of 128 GB across 256 LPUs implies 500 MB per chip",
+      "type": "On-die SRAM only, no HBM. 230 MB per chip on the 14 nm GroqChip",
       "stacks": 0,
       "capacityGB": 0.23,
-      "bandwidthTBs": 156,
+      "bandwidthTBs": 80,
       "suppliers": []
     },
     "compute": {
       "fp16TFLOPS": null,
-      "fp8TFLOPS": 1230,
+      "fp8TFLOPS": null,
       "fp4TFLOPS": null,
       "support": {
         "fp16": "yes",
-        "fp8": "yes",
+        "fp8": "unknown",
         "fp4": "unknown"
       },
-      "precisionNote": "Derived from a rack figure. Groq quotes 315 PFLOPS of FP8 inference compute and 40 PB/s of SRAM bandwidth per 256-LPU rack, which works out to about 1,230 TFLOPS FP8 and 156 TB/s per accelerator. Groq does not say whether the figure is dense or sparse. FP16 is supported, but no current figure exists. Epoch AI records 188 TFLOPS FP16 and 750 TOPS INT8 for the first-generation GroqChip, from a Groq product brief whose link no longer works. Mixing that generation’s figures with a rack-derived FP8 figure would misstate the part, so the FP16 cell stays empty. Groq names no four-bit format anywhere, but publishes no data-type list either, so FP4 reads not published. Groq’s own LPU page puts on-chip SRAM bandwidth at “upwards of 80 terabytes per second”, roughly half the rack-derived figure. The two Groq pages disagree, and both are recorded here."
+      "precisionNote": "Groq publishes no FP8 figure for its 14 nm chip, so FP8 reads not published. FP16 is supported, but Groq's current pages give no figure. Epoch AI records 188 TFLOPS FP16 and 750 TOPS INT8 for this chip, from a Groq product brief whose link no longer works, so the FP16 cell stays empty. Groq names no four-bit format anywhere, but publishes no data-type list either, so FP4 reads not published. Groq's LPU page puts on-chip SRAM bandwidth at “upwards of 80 terabytes/second”, and Epoch AI records 80 TB/s from the same product brief. The 315 PFLOPS of FP8 and 40 PB/s of SRAM bandwidth on Groq's platform page are per rack for the NVIDIA Groq 3 LPX, which holds 256 next-generation LPUs."
     },
     "tdpW": 215,
     "interconnect": {
-      "chipToChip": "Deterministic on-package links. The whole design assumes many chips act as one pipeline",
-      "scaleUp": "GroqRack, 256 LPUs per rack, 128 GB aggregate SRAM",
+      "chipToChip": "Deterministic on-package links",
+      "scaleUp": "Chips link directly, with no routers or controllers between them, so many chips act as one pipeline",
       "scaleOut": "Ethernet. Groq's current roadmap product is the NVIDIA Groq 3 LPX rack, which pairs 256 next-generation LPUs with Nvidia Vera Rubin"
     },
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": "In February 2024 SemiAnalysis estimated a raw wafer cost of under $6,000 for the 14 nm GroqChip (a die of about 725 mm²), against roughly $16,000 for an H100 wafer on TSMC's 4N",
-    "exportStatus": "US-designed and, for the 14 nm generation, fabricated and packaged in the United States. A chip that meets the thresholds of ECCN 3A090.a needs a license for export to China and other restricted destinations. Groq gives compute for its current part only per rack. Groq lists a data center in Riyadh, Saudi Arabia.",
-    "notes": "The LPU is the purest SRAM-only design in production. All of its memory is SRAM on the chip itself, with no HBM at all. It runs a fully deterministic VLIW pipeline, in which the timing of every step is fixed in advance. The design works only when hundreds of chips are wired together as one machine. SemiAnalysis reports that its 14 nm first generation was fabricated at GlobalFoundries and packaged in the United States. The 230 MB of SRAM and the 215 W shown above are for the first-generation GroqChip. Epoch AI recorded them from a Groq product brief whose link no longer works. Groq's current pages give neither a power figure nor a per-chip SRAM capacity. Its rack figure of 128 GB across 256 LPUs implies 500 MB per chip on the current part. Groq publishes no package type and no price. Its ISCA 2020 paper gives the first-generation chip 26.8 billion transistors.",
+    "exportStatus": "US-designed and, for the 14 nm generation, fabricated and packaged in the United States. A chip that meets the thresholds of ECCN 3A090.a needs a license for export to China and other restricted destinations. Groq's current pages give compute only for the next-generation NVIDIA Groq 3 LPX, per rack. Groq lists a data center in Riyadh, Saudi Arabia.",
+    "notes": "The LPU is the purest SRAM-only design in production. All of its memory is SRAM on the chip itself, with no HBM at all. It runs a fully deterministic VLIW pipeline, in which the timing of every step is fixed in advance. The design works only when hundreds of chips are wired together as one machine. SemiAnalysis reports that its 14 nm first generation was fabricated at GlobalFoundries and packaged in the United States. The 230 MB of SRAM and the 215 W shown above are for the first-generation GroqChip. Epoch AI recorded them from a Groq product brief whose link no longer works. Groq's current pages give neither a power figure nor a per-chip SRAM capacity. Groq publishes no package type and no price. Its ISCA 2020 paper gives the first-generation chip 26.8 billion transistors.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -5105,13 +5127,12 @@
       "vendor": "1",
       "target": "1",
       "process": "3",
-      "memtype": "4, 2",
-      "fp8": "2",
+      "memtype": "4, 1",
       "mem": "4",
-      "bw": "2",
+      "bw": "1, 4",
       "tdp": "4",
       "c2c": "1",
-      "scale": "2",
+      "scale": "1",
       "bom": "3",
       "export": "3"
     },
@@ -5121,8 +5142,8 @@
         "url": "https://groq.com/lpu"
       },
       {
-        "label": "Groq inference hardware page (rack-level figures)",
-        "url": "https://groq.com/inference"
+        "label": "Groq platform page (NVIDIA Groq 3 LPX rack figures)",
+        "url": "https://groq.com/platform"
       },
       {
         "label": "SemiAnalysis: Groq inference tokenomics",
@@ -5301,7 +5322,7 @@
     "target": "Training and inference, used more for inference in practice",
     "process": {
       "foundry": "SMIC (intended) and TSMC (in much of the installed base)",
-      "node": "SMIC N+2 7 nm class as intended. SemiAnalysis judges most 910B and 910C dies were actually made on TSMC N7",
+      "node": "SMIC 7 nm is the domestic option. SemiAnalysis judges most 910B and 910C dies were actually made on TSMC N7",
       "country": "CN"
     },
     "die": {
@@ -5520,7 +5541,7 @@
     "interconnect": {
       "chipToChip": "UnifiedBus 2.0, up to 2 TB/s per chip in both directions. On the Atlas 350 card, 424 GB/s between a pair of cards and 318 GB/s in a four-card full mesh",
       "scaleUp": "Atlas 950 SuperPoD: up to 1,024 chips, 256 TB of memory and 1 EFLOPS mxFP8 on Huawei’s spec page, against 8,192 chips in the 2025 roadmap. Built on the 950DT",
-      "scaleOut": "Atlas 950 SuperCluster, more than 520,000 chips, all-optical"
+      "scaleOut": "Atlas 950 SuperCluster, 64 Atlas 950 SuperPoDs with more than 520,000 chips in the 2025 roadmap. Built on the 950DT"
     },
     "systemIntegrators": [
       "Huawei"
@@ -5880,13 +5901,13 @@
         "fp8": "yes",
         "fp4": "no"
       },
-      "precisionNote": "Moore Threads publishes no peak FLOPS for the MTT S5000. Its product page instead claims “full-precision compute support from FP8 to FP64” on the PH100 “Pinghu” chip. So FP16 and FP8 are supported, but no figures are published for them. Four-bit arithmetic falls outside the range Moore Threads claims, so the FP4 cell reads not supported. The page also claims at least 4,000 tokens per second of single-GPU prefill, at least 1,000 tokens per second of decode, and 95 percent linear scaling at 10,000-GPU cluster scale. No independent benchmark exists."
+      "precisionNote": "Moore Threads publishes no peak FLOPS for the MTT S5000. Its product page instead claims “full-precision compute support from FP8 to FP64” on the PH100 “Pinghu” chip. So FP16 and FP8 are supported, but no figures are published for them. Four-bit arithmetic falls outside the range Moore Threads claims, so the FP4 cell reads not supported. The page also claims at least 4,000 tokens per second of single-GPU prefill, at least 1,000 tokens per second of decode, and up to 95 percent linear scaling at 10,000-GPU cluster scale. No independent benchmark exists."
     },
     "tdpW": null,
     "interconnect": {
       "chipToChip": "MTLink, 800 GB/s between chips (the Pinghu architecture maximum)",
       "scaleUp": "MTT MGX modular platform, eight OAM compute modules per node (air-cooled and liquid-cooled variants). The product page gives no per-chip link bandwidth",
-      "scaleOut": "KUAE cluster, up to 10,000 GPUs"
+      "scaleOut": "KUAE cluster of eight-GPU MTT SGX5000 servers. Moore Threads describes training on 10K-GPU clusters"
     },
     "systemIntegrators": [],
     "priceEstimate": null,

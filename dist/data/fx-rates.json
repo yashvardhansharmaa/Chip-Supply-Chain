@@ -1,5 +1,5 @@
 {
-  "source": "Board of Governors of the Federal Reserve System, Data Download Program, Foreign Exchange Rates (G.5 / H.10): G.5 Statistical Release, Monthly rates",
+  "source": "Board of Governors of the Federal Reserve System, Foreign Exchange Rates (G.5 / H.10): G.5 Statistical Release, Monthly rates. Each currency links to the same monthly series on FRED, the data service of the Federal Reserve Bank of St. Louis.",
   "release": "G.5 Foreign Exchange Rates (Monthly), release of October 1, 2026, latest month September 2026",
   "releaseUrl": "https://www.federalreserve.gov/releases/g5/20261001/",
   "note": "Monthly averages of daily noon buying rates for cable transfers in New York City, as the Board publishes them, with no rounding or inversion. The Board quotes AUD, EUR and GBP in U.S. dollars per currency unit and every other currency here in currency units per U.S. dollar. The Board publishes no rate for the Israeli new shekel (ILS).",
@@ -12,7 +12,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.JA",
       "description": "JAPAN -- SPOT EXCHANGE RATE, YEA/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXJPUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 130.4475,
@@ -67,7 +67,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.CH",
       "description": "CHINA -- SPOT EXCHANGE RATE, YUAN/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXCHUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 6.7904,
@@ -122,7 +122,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.TA",
       "description": "TAIWAN -- SPOT EXCHANGE RATE, NT$/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXTAUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 30.3865,
@@ -177,7 +177,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.KO",
       "description": "KOREA -- SPOT EXCHANGE RATE, WON/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXKOUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 1243.0705,
@@ -232,7 +232,7 @@
       "uniqueIdentifier": "H10/H10/RXI$US_N.M.EU",
       "description": "SPOT EXCHANGE RATE - EURO AREA",
       "unit": "U.S. dollars per currency unit",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXUSEU",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 1.0777,
@@ -288,7 +288,7 @@
       "description": "United Kingdom -- Spot Exchange Rate, US$/Pound Sterling Reciprocal of rxi_n.m.uk",
       "unit": "U.S. dollars per currency unit",
       "note": "The download's header gives this series a multiplier of 0.00999999978. The values are already U.S. dollars per pound, as the G.5 release table prints them (1.3406 for September 2026), so no multiplier applies.",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXUSUK",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 1.2237,
@@ -343,7 +343,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.SZ",
       "description": "SWITZERLAND -- SPOT EXCHANGE RATE, FRANCS/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXSZUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 0.9241,
@@ -398,7 +398,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.SI",
       "description": "Singapore - SPOT EXCHANGE RATE, SINGAPORE $/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXSIUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 1.3248,
@@ -453,7 +453,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.HK",
       "description": "HONG KONG -- SPOT EXCHANGE RATE, HK$/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXHKUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 7.8204,
@@ -508,7 +508,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.TH",
       "description": "THAILAND -- SPOT EXCHANGE RATE -- THAILAND",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXTHUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 33.1855,
@@ -563,7 +563,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.CA",
       "description": "CANADA -- SPOT EXCHANGE RATE, CANADIAN $/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXCAUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 1.3422,
@@ -618,7 +618,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.DN",
       "description": "DENMARK -- SPOT EXCHANGE RATE, KRONER/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXDNUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 6.9029,
@@ -673,7 +673,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.IN",
       "description": "INDIA -- SPOT EXCHANGE RATE, RUPEES/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXINUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 81.7410,
@@ -728,7 +728,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.SD",
       "description": "SWEDEN -- SPOT EXCHANGE RATE, KRONOR/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXSDUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 10.3975,
@@ -783,7 +783,7 @@
       "uniqueIdentifier": "H10/H10/RXI_N.M.NO",
       "description": "NORWAY -- SPOT EXCHANGE RATE, KRONER/US$",
       "unit": "Currency units per U.S. dollar",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXNOUS",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 9.9495,
@@ -838,7 +838,7 @@
       "uniqueIdentifier": "H10/H10/RXI$US_N.M.AL",
       "description": "AUSTRALIA -- SPOT EXCHANGE RATE, US$/AUSTRALIAN $ RECIPROCAL OF RXI_N.M.AL",
       "unit": "U.S. dollars per currency unit",
-      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=c5d6e0edf324b2fb28d73bcacafaaa02&lastobs=&from=01/01/2023&to=12/31/2026&filetype=csv&label=include&layout=seriescolumn&type=package",
+      "url": "https://fred.stlouisfed.org/series/EXUSAL",
       "fetched": "2026-10-20",
       "values": {
         "2023-01": 0.6955,
