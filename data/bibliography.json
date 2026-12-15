@@ -4972,12 +4972,6 @@
     "type": "regulation",
     "accessed": "2026-09-09"
   },
-  "https://www.monolithicpower.com/en/applications/enterprise-computing.html": {
-    "title": "Monolithic Power Systems, enterprise computing applications page",
-    "publisher": "Monolithic Power Systems",
-    "type": "page",
-    "accessed": "2026-09-09"
-  },
   "https://www.morita-kagaku.co.jp/en/company/profile/": {
     "title": "Morita Chemical Industries, company outline",
     "publisher": "Morita Chemical Industries",
@@ -6707,12 +6701,6 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
-  "https://www.umc.com/en/Product/technologies/Overview": {
-    "title": "UMC, process technologies overview page",
-    "publisher": "United Microelectronics Corporation (UMC)",
-    "type": "page",
-    "accessed": "2026-09-09"
-  },
   "https://www.unimicron.com/": {
     "title": "Unimicron Technology, company website",
     "publisher": "Unimicron Technology",
@@ -7924,5 +7912,93 @@
     "date": "2026-11-02",
     "type": "page",
     "accessed": "2026-12-14"
+  },
+  "https://www.umc.com/en/About/about_overview": {
+    "title": "Overview",
+    "publisher": "United Microelectronics Corporation (UMC)",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.umc.com/en/Product/technologies/Index/logic": {
+    "title": "Technologies: Logic",
+    "publisher": "United Microelectronics Corporation (UMC)",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.umc.com/en/Product/technologies/Index/specialty": {
+    "title": "Technologies: Specialty",
+    "publisher": "United Microelectronics Corporation (UMC)",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://asia.nikkei.com/business/tech/semiconductors/taiwan-s-no.-2-chipmaker-umc-starts-photonic-chip-production-in-singapore": {
+    "title": "Taiwan's No. 2 chipmaker UMC starts photonic chip production in Singapore",
+    "publisher": "Nikkei Asia",
+    "date": "2026-07-14",
+    "type": "article",
+    "accessed": "2026-12-15"
+  },
+  "https://media.monolithicpower.com/mps_cms_document/4/8/48v_solution_product_brochure-q3-2023.pdf": {
+    "title": "48V Datacenter Solutions: DC/DC Power Conversion for Datacenter, Open Compute & AI Applications",
+    "publisher": "Monolithic Power Systems",
+    "type": "pdf",
+    "accessed": "2026-12-15"
+  },
+  "https://www.monolithicpower.com/learning/resources/powering-datacenters-with-digital-multi-phase-controllers": {
+    "title": "Powering Datacenters with Digital Multi-Phase Controllers",
+    "publisher": "Monolithic Power Systems",
+    "type": "article",
+    "accessed": "2026-12-15"
+  },
+  "https://ayarlabs.com/about/": {
+    "title": "Engineering AI Infrastructure with Co-Packaged Optics",
+    "publisher": "Ayar Labs",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.arista.com/assets/data/pdf/Whitepapers/AI-Network-WP.pdf": {
+    "title": "AI Networking",
+    "publisher": "Arista Networks",
+    "date": "2026-09",
+    "type": "pdf",
+    "accessed": "2026-12-15"
+  },
+  "https://investors.broadcom.com/news-releases/news-release-details/broadcom-delivers-ai-infrastructure-vision-industry-leading": {
+    "title": "Broadcom Delivers On AI Infrastructure Vision with Industry-Leading Solutions at 2024 OCP Global Summit",
+    "publisher": "Broadcom",
+    "date": "2024-10-08",
+    "type": "press release",
+    "accessed": "2026-12-15"
+  },
+  "https://www.appliedmaterials.com/us/en/semiconductor/products.html": {
+    "title": "Products",
+    "publisher": "Applied Materials",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/advanced-logic/interconnect.html": {
+    "title": "Interconnect",
+    "publisher": "Applied Materials",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/advanced-logic/gaa.html": {
+    "title": "Gate-All-Around",
+    "publisher": "Applied Materials",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://www.innolight.com/data-center-networking": {
+    "title": "AI and Data Center Networking",
+    "publisher": "InnoLight Technology",
+    "type": "page",
+    "accessed": "2026-12-15"
+  },
+  "https://asia.nikkei.com/techasia/ai-boom-squeezes-optical-tech-and-huawei-makes-a-chip-comeback": {
+    "title": "AI boom squeezes optical tech and Huawei makes a chip comeback",
+    "publisher": "Nikkei Asia",
+    "date": "2026-05-28",
+    "type": "article",
+    "accessed": "2026-12-15"
   }
 }

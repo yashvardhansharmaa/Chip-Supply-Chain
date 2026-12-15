@@ -3826,7 +3826,7 @@
     "founded": 1967,
     "ticker": "AMAT",
     "ownership": "Public",
-    "role": "Makes tools for physical and chemical vapor deposition, epitaxy, ion implantation, chemical mechanical planarization and electron beam inspection. Its tools cover more process steps than any other vendor's.",
+    "role": "Makes tools for physical and chemical vapor deposition, epitaxy, ion implantation, chemical mechanical planarization and electron beam inspection. Applied says it has the industry's broadest range of chipmaking tools.",
     "chokepoint": "Important",
     "shareNote": null,
     "customers": [
@@ -3836,8 +3836,22 @@
       "Micron",
       "SK hynix"
     ],
-    "aiRelevance": "Gate-all-around transistors and advanced interconnect need dozens of Applied deposition steps per wafer.",
+    "aiRelevance": "Applied says that as AI GPUs grow to hundreds of billions of transistors and thousands of miles of interconnect wiring, new materials and processes become essential. It says gate-all-around transistors need several critical new steps, including epitaxy, selective removal and electron beam metrology.",
     "source": "https://www.appliedmaterials.com/us/en/semiconductor.html",
+    "moreSources": [
+      {
+        "label": "Applied Materials, Products",
+        "url": "https://www.appliedmaterials.com/us/en/semiconductor/products.html"
+      },
+      {
+        "label": "Applied Materials, Interconnect",
+        "url": "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/advanced-logic/interconnect.html"
+      },
+      {
+        "label": "Applied Materials, Gate-All-Around",
+        "url": "https://www.appliedmaterials.com/us/en/semiconductor/markets-and-inflections/advanced-logic/gaa.html"
+      }
+    ],
     "revenue": {
       "amount": 28368,
       "unit": "million",
@@ -4451,7 +4465,7 @@
     "founded": 1980,
     "ticker": "2303.TW",
     "ownership": "Public",
-    "role": "Taiwan's second largest foundry, running processes of 28 nm and above for display drivers, power management, connectivity and automotive parts. It is expanding 12 nm capacity in partnership with Intel.",
+    "role": "Taiwan's second largest foundry, running processes of 14 nm and above for display drivers, power management, connectivity and automotive parts. With Intel it is developing a 12 nm process, to be made at Intel's Ocotillo site in Arizona.",
     "chokepoint": "Diversified",
     "shareNote": null,
     "customers": [
@@ -4461,7 +4475,21 @@
       "Novatek"
     ],
     "aiRelevance": "Its mature-node fabs make the power management and interface chips a rack of accelerators needs.",
-    "source": "https://www.umc.com/en/Product/technologies/Overview",
+    "source": "https://www.umc.com/en/About/about_overview",
+    "moreSources": [
+      {
+        "label": "UMC, Logic technologies",
+        "url": "https://www.umc.com/en/Product/technologies/Index/logic"
+      },
+      {
+        "label": "UMC, Specialty technologies",
+        "url": "https://www.umc.com/en/Product/technologies/Index/specialty"
+      },
+      {
+        "label": "Nikkei Asia, 14 July 2026",
+        "url": "https://asia.nikkei.com/business/tech/semiconductors/taiwan-s-no.-2-chipmaker-umc-starts-photonic-chip-production-in-singapore"
+      }
+    ],
     "revenue": {
       "amount": 237553199,
       "unit": "thousand",
@@ -6401,7 +6429,7 @@
     "founded": 2004,
     "ticker": "ANET",
     "ownership": "Public",
-    "role": "Builds Ethernet switches with high port counts, mostly on Broadcom's Tomahawk switch chips, that hyperscalers use for AI back-end networks as an alternative to InfiniBand.",
+    "role": "Builds Ethernet switches with high port counts for AI back-end networks, as an alternative to InfiniBand. In its AI lineup, the fixed switches use Broadcom's Tomahawk chips and the modular systems use Broadcom's Jericho chips.",
     "chokepoint": "Important",
     "shareNote": null,
     "customers": [
@@ -6410,8 +6438,22 @@
       "Oracle",
       "Anthropic"
     ],
-    "aiRelevance": "Ethernet has become the default scale-out network for large AI clusters, and Arista is its main vendor.",
+    "aiRelevance": "Arista says Ethernet is replacing InfiniBand as an open standard for scale-out networks in AI training clusters.",
     "source": "https://www.arista.com/en/solutions/ai-networking",
+    "moreSources": [
+      {
+        "label": "Arista, AI Networking white paper, p. 9",
+        "url": "https://www.arista.com/assets/data/pdf/Whitepapers/AI-Network-WP.pdf#page=9"
+      },
+      {
+        "label": "Arista, AI Networking white paper, p. 5",
+        "url": "https://www.arista.com/assets/data/pdf/Whitepapers/AI-Network-WP.pdf#page=5"
+      },
+      {
+        "label": "Broadcom, 8 October 2024",
+        "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-delivers-ai-infrastructure-vision-industry-leading"
+      }
+    ],
     "revenue": {
       "amount": 9005.7,
       "unit": "million",
@@ -6572,7 +6614,7 @@
     "founded": 2008,
     "ticker": "300308.SZ",
     "ownership": "Public (Shenzhen ChiNext)",
-    "role": "A world-leading maker of high-speed optical transceiver modules for data centers, shipping 800G and 1.6T modules to hyperscalers. AI clusters need one or more optical modules per accelerator.",
+    "role": "Calls itself a world-leading maker of high-speed optical transceivers. It ships 800G and 1.6T modules for data centers to hyperscalers. AI clusters need one or more optical modules per accelerator.",
     "chokepoint": "Important",
     "shareNote": null,
     "customers": [
@@ -6582,8 +6624,22 @@
       "Amazon",
       "Meta"
     ],
-    "aiRelevance": "The number of optical modules a cluster needs grows in step with its size, and module supply has repeatedly limited shipments.",
+    "aiRelevance": "The number of optical modules a cluster needs grows in step with its size. Nikkei Asia reported in May 2026 that AI demand had led to bottlenecks and price increases across the optical supply chain, including transceivers, lasers and substrates.",
     "source": "https://www.innolight.com/en/",
+    "moreSources": [
+      {
+        "label": "InnoLight, About Us",
+        "url": "https://www.innolight.com/about"
+      },
+      {
+        "label": "InnoLight, AI and Data Center Networking",
+        "url": "https://www.innolight.com/data-center-networking"
+      },
+      {
+        "label": "Nikkei Asia, 28 May 2026",
+        "url": "https://asia.nikkei.com/techasia/ai-boom-squeezes-optical-tech-and-huawei-makes-a-chip-comeback"
+      }
+    ],
     "revenue": {
       "amount": 38239935640.67,
       "unit": "one",
@@ -6738,23 +6794,24 @@
     "category": "Optics and photonics",
     "subcategory": "In-package optical I/O",
     "country": "US",
-    "city": "Santa Clara",
+    "city": "San Jose",
     "founded": 2015,
     "ticker": "Private",
     "ownership": "Private, with investors including Nvidia, Intel Capital and AMD",
     "role": "Builds optical input and output chiplets that put light directly into the processor package, replacing electrical SerDes with fiber at the package edge.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Intel",
-      "HPE",
-      "Lockheed Martin"
-    ],
+    "customers": [],
     "aiRelevance": "Optical I/O is the leading proposal for scaling accelerator bandwidth beyond what copper can carry.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://ayarlabs.com/"
+    "source": "https://ayarlabs.com/",
+    "moreSources": [
+      {
+        "label": "Ayar Labs, About",
+        "url": "https://ayarlabs.com/about/"
+      }
+    ]
   },
   {
     "name": "Lightmatter",
@@ -7562,7 +7619,13 @@
       "Server ODMs"
     ],
     "aiRelevance": "Delivering a thousand amperes into a die at a controlled voltage is one of the hardest board-level problems in AI hardware.",
-    "source": "https://www.monolithicpower.com/en/applications/enterprise-computing.html",
+    "source": "https://media.monolithicpower.com/mps_cms_document/4/8/48v_solution_product_brochure-q3-2023.pdf#page=16",
+    "moreSources": [
+      {
+        "label": "MPS, Powering Datacenters with Digital Multi-Phase Controllers",
+        "url": "https://www.monolithicpower.com/learning/resources/powering-datacenters-with-digital-multi-phase-controllers"
+      }
+    ],
     "revenue": {
       "amount": 2790459,
       "unit": "thousand",

@@ -241,12 +241,12 @@
     "date": "2022-08-26",
     "actor": "US (BIS) and Nvidia",
     "title": "First license requirement on A100 and H100 exports to China",
-    "summary": "Nvidia disclosed in an 8-K filing that the US government had imposed a new license requirement on 26 August 2022. It covered exports of the A100, the A100X and the forthcoming H100 to China, Hong Kong and Russia. It also covered DGX systems built on those chips and any future chip at equivalent performance. Nvidia said about $400 million of third-quarter China sales were at risk. AMD received a parallel restriction on the MI250. Within weeks Nvidia offered the A800, which kept the A100's computing power but cut its interconnect bandwidth, the speed of its links to other chips, from 600 to 400 GB/s.",
+    "summary": "Nvidia disclosed in an 8-K filing that the US government had imposed a new license requirement on 26 August 2022. It covered exports of the A100, the A100X and the forthcoming H100 to China, Hong Kong and Russia. It also covered DGX systems built on those chips and any future chip at equivalent performance. Nvidia said about $400 million of third-quarter China sales were at risk.",
     "category": "US export control",
     "instrument": "licence-policy",
     "frCitation": "NVIDIA Form 8-K, 31 August 2022",
     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm",
-    "gist": "Nvidia needed a license to sell its top chips in China and answered within weeks with the cut-down A800.",
+    "gist": "Nvidia needed a license to sell its top chips in China, Hong Kong and Russia.",
     "id": "2022-08-31-a100-h100-licence",
     "flows": [
       "ai-chips",
@@ -715,14 +715,14 @@
   {
     "date": "2025-04-09",
     "actor": "US (BIS) and Nvidia",
-    "title": "H20 and MI308 put under indefinite license requirement",
-    "summary": "The US government told Nvidia that the H20 would indefinitely require a license for China, Hong Kong, Macau and Country Group D:5, the countries under a US arms embargo. Nvidia had designed the H20, a Hopper-generation chip, to stay within the October 2023 limits for China. The government's concern was that the chip could be diverted to a supercomputer. The restriction also covers any chip matching the H20's memory or interconnect bandwidth. Nvidia warned of up to $5.5 billion of charges for H20 inventory and purchase commitments, and in the end booked $4.5 billion in the quarter. It lost about $8 billion of orders in the next quarter. AMD disclosed a charge of up to $800 million on its MI308.",
+    "title": "H20 put under indefinite license requirement",
+    "summary": "The US government told Nvidia that the H20 would indefinitely require a license for China, Hong Kong, Macau and Country Group D:5, the countries under a US arms embargo. Nvidia had designed the H20, a Hopper-generation chip, to stay within the October 2023 limits for China. The government's concern was that the chip could be diverted to a supercomputer. The restriction also covers any chip matching the H20's memory or interconnect bandwidth. Nvidia warned of up to $5.5 billion of charges for H20 inventory and purchase commitments.",
     "category": "US export control",
     "instrument": "licence-policy",
     "frCitation": "NVIDIA Form 8-K, 15 April 2025",
     "cfr": "15 CFR 744.23",
     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm",
-    "gist": "The US required a license even for the China-compliant H20, costing Nvidia billions in charges and lost orders.",
+    "gist": "The US required a license even for the China-compliant H20, and Nvidia warned of up to $5.5 billion in charges.",
     "id": "2025-04-09-h20-licence",
     "flows": [
       "ai-chips"

@@ -159,7 +159,7 @@ const FIRMS = {
   "Mature logic manufacturing (≥28 nm)": [
     ["Hua Hong Semiconductor", "list", "Mature-node specialty foundry"],
     ["GlobalFoundries", "list", "Specialty and mature-node foundry"],
-    ["UMC", "list", "running processes of 28 nm and above"],
+    ["UMC", "list", "running processes of 14 nm and above"],
   ],
   "DRAM manufacturing": [
     ["SK hynix", "list", "HBM, DRAM and NAND"],

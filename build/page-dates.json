@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-15",
-    "content": "89ee906c6c5d3aba"
+    "content": "fee1e7881020127c"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -42,12 +42,12 @@
   "/export-controls/": {
     "published": "2026-10-21",
     "modified": "2026-12-15",
-    "content": "6976c864368a7141"
+    "content": "60db550bf6c5fe10"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
     "modified": "2026-12-15",
-    "content": "8ec47b881d619dc5"
+    "content": "d666a2263c649bc8"
   },
   "/geopolitics/": {
     "published": "2026-09-09",
@@ -57,7 +57,7 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-15",
-    "content": "ed98130e41889eaf"
+    "content": "caa4d6a4f9800fdd"
   },
   "/introduction/": {
     "published": "2026-11-23",
@@ -112,7 +112,7 @@
   "/pdf/foundries-and-fabs.pdf": {
     "published": "2026-10-20",
     "modified": "2026-12-15",
-    "content": "ecdf9a0557ba6a50"
+    "content": "70f104f0a7c1b072"
   },
   "/pdf/geopolitics.pdf": {
     "published": "2026-10-20",
@@ -122,7 +122,7 @@
   "/pdf/how-ai-chips-are-made.pdf": {
     "published": "2026-10-26",
     "modified": "2026-12-15",
-    "content": "74703119c6e9a067"
+    "content": "d0e0cfd1adae4b55"
   },
   "/pdf/lithography.pdf": {
     "published": "2026-10-20",
@@ -142,7 +142,7 @@
   "/pdf/photomasks-and-pellicles.pdf": {
     "published": "2026-10-20",
     "modified": "2026-12-15",
-    "content": "40d4349e682042b4"
+    "content": "a8bebf368627aa4a"
   },
   "/pdf/silicon-and-wafers.pdf": {
     "published": "2026-10-20",
@@ -157,7 +157,7 @@
   "/pdf/summary.pdf": {
     "published": "2026-10-26",
     "modified": "2026-12-15",
-    "content": "91788a475763d3a4"
+    "content": "92a2d0fababc0743"
   },
   "/pdf/systems-and-networking.pdf": {
     "published": "2026-10-20",
@@ -172,7 +172,7 @@
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
     "modified": "2026-12-15",
-    "content": "0c0131a799e240e6"
+    "content": "df43b4eaaf464acb"
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
@@ -187,12 +187,12 @@
   "/summary/": {
     "published": "2026-10-21",
     "modified": "2026-12-15",
-    "content": "d0862f186ad11df6"
+    "content": "12a1073365b49a81"
   },
   "/suppliers/": {
     "published": "2026-10-21",
     "modified": "2026-12-15",
-    "content": "250d7e4e2125d998"
+    "content": "ce6f487ae1de5d51"
   },
   "/supply-chain/": {
     "published": "2026-10-28",
