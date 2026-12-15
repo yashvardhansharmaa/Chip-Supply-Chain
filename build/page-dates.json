@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-14",
-    "content": "24bd0f1dc3542800"
+    "content": "a43e1f9c1144373f"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -41,8 +41,8 @@
   },
   "/export-controls/": {
     "published": "2026-10-21",
-    "modified": "2026-12-01",
-    "content": "91c8b49fe8f2b4d3"
+    "modified": "2026-12-14",
+    "content": "b9163cca29428181"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
@@ -92,7 +92,7 @@
   "/pdf/component-costs.pdf": {
     "published": "2026-10-20",
     "modified": "2026-12-14",
-    "content": "965c82e703e75bcc"
+    "content": "1e92a4440c169110"
   },
   "/pdf/data-centers-and-power.pdf": {
     "published": "2026-10-20",
@@ -122,7 +122,7 @@
   "/pdf/how-ai-chips-are-made.pdf": {
     "published": "2026-10-26",
     "modified": "2026-12-14",
-    "content": "1aa3831378f48559"
+    "content": "02e59003fbf75035"
   },
   "/pdf/lithography.pdf": {
     "published": "2026-10-20",
@@ -146,8 +146,8 @@
   },
   "/pdf/silicon-and-wafers.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-05",
-    "content": "4a9f438f970e3938"
+    "modified": "2026-12-14",
+    "content": "96fa7f9be9ac3f9c"
   },
   "/pdf/substrates-and-pcbs.pdf": {
     "published": "2026-10-20",
@@ -176,8 +176,8 @@
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
-    "modified": "2026-12-01",
-    "content": "14b0881525c30e03"
+    "modified": "2026-12-14",
+    "content": "e225737c84c4f148"
   },
   "/substrates-and-pcbs/": {
     "published": "2026-09-09",
