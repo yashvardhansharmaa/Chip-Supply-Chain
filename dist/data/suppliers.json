@@ -2644,7 +2644,7 @@
     "role": "Builds the light sources for lithography: excimer lasers for DUV scanners and the laser-produced tin plasma source that generates 13.5 nm EUV light. The EUV source is the hardest subsystem in the machine.",
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "EUV light sources",
+      "product": "the light sources in EUV scanners",
       "only": true,
       "year": "2026",
       "by": "ASML, which develops and builds them at its San Diego site",
@@ -2739,7 +2739,7 @@
     "role": "Builds the multi-kilowatt CO2 laser amplifier chain that vaporizes tin droplets to create EUV light. Trumpf describes the laser system as internationally unique.",
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "the drive lasers that power EUV light sources",
+      "product": "the drive lasers for the light sources in EUV scanners",
       "only": true,
       "by": "TNO, the Dutch research institute",
       "source": "https://esi.tno.nl/news/trumpf-strategic-partner-asml-help-esi/"
