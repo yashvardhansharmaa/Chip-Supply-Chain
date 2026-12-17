@@ -1357,7 +1357,7 @@
     "sources": [
       "https://www.cambricon.com/"
     ],
-    "note": "Estimated throughout. Cambricon publishes no die count, memory type, capacity or bandwidth for the MLU590, and no allowed source supplies any of them; one SMIC 7 nm-class die with four stacks is drawn as a plausible shape and nothing here is sourced."
+    "note": "Estimated throughout. Cambricon publishes no die count, memory type, capacity or bandwidth for the MLU590, and none of the sources cited here gives any of them. The drawing shows one SMIC 7 nm-class die with four stacks as a plausible shape, and none of it is sourced."
   },
   "moore-threads-mtt-s5000": {
     "unit": "mm",
