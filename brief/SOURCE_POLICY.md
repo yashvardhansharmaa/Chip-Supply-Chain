@@ -8,7 +8,7 @@ Only two tiers may be cited. Everything else is disallowed and must be replaced 
 
 ## Tier A — primary and institutional
 
-Company filings and investor materials (SEC EDGAR, annual reports, investor decks and earnings releases on the company's own domain), governments, regulators, courts and legislatures (Federal Register, eCFR, BIS, DOJ, MOFCOM, METI, government.nl, EU institutions, Congress), standards bodies (JEDEC, UCIe, RISC-V), universities and national labs (imec, LBNL, arXiv), and research institutions with named methodologies and public funding or governance: CSET and its ETO data, CSIS, SIA and SIA/BCG reports, SEMI, WSTS, Epoch AI, RAND, Brookings, CFR, IFP, Stimson, USGS.
+Company filings and investor materials (SEC EDGAR, annual reports, investor decks and earnings releases on the company's own domain), governments, regulators, courts and legislatures (Federal Register, eCFR, BIS, DOJ, MOFCOM, METI, government.nl, EU institutions, Congress), standards bodies (JEDEC, UCIe, RISC-V), universities and national labs (imec, LBNL, arXiv), and research institutions with named methodologies and public funding or governance: CSET and its ETO data, CSIS, SIA and SIA/BCG reports, BCG's own semiconductor studies (added 17 December 2026, the owner's decision after the December source audit), SEMI, WSTS, Epoch AI, RAND, Brookings, CFR, IFP, Stimson, USGS.
 
 ## Statutory filing systems (added 10 September 2026)
 

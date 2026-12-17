@@ -1,11 +1,11 @@
-built 2026-12-15T07:13:09.122Z
+built 2026-12-17T08:42:42.426Z
 source tiers: A 827 · B 35 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 43753
 sources: 862
-landscape: 38 chips · suppliers: 224 · timeline: 78 · matrix: 20 · glossary: 216 · controls: 42 · exposure: 127
+landscape: 38 chips · suppliers: 223 · timeline: 78 · matrix: 20 · glossary: 216 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 191 KB · introduction 128 KB · suppliers 468 KB · glossary 562 KB
+size: home 191 KB · introduction 128 KB · suppliers 466 KB · glossary 561 KB
   01 design-and-eda: 2478 words, 32 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2175 words, 31 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3434 words, 76 sources (D 0, ? 0), 3 figures
@@ -22,4 +22,5 @@ size: home 191 KB · introduction 128 KB · suppliers 468 KB · glossary 562 KB
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4969 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 3716 words, 83 sources (D 0, ? 0), 4 figures
-forward dates that have passed: none by 2026-12-15
+WARN page titles: /suppliers/ says 224 firms, the data has 223; the page prints 223
+forward dates that have passed: none by 2026-12-17

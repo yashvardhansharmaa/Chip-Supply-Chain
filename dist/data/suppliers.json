@@ -7446,48 +7446,6 @@
     "source": "https://www.coolitsystems.com/products-services/server-products/"
   },
   {
-    "name": "Asetek",
-    "nativeName": null,
-    "category": "Power and cooling",
-    "subcategory": "Liquid cooling systems",
-    "country": "DK",
-    "city": "Aalborg",
-    "founded": 2000,
-    "ticker": "Private",
-    "ownership": "Subsidiary of Suzhou Chunqiu Electronic Technology since April 2026",
-    "parent": {
-      "name": "Suzhou Chunqiu Electronic Technology",
-      "country": "CN",
-      "kind": "subsidiary"
-    },
-    "role": "Makes all-in-one liquid coolers for PC gaming brands and, since 2021, SimSports racing hardware. It went public in 2013 while expanding into data center cooling.",
-    "chokepoint": "Diversified",
-    "shareNote": null,
-    "customers": [
-      "HPC integrators",
-      "Server OEMs"
-    ],
-    "aiRelevance": "An early maker of liquid cooling, a technology that became mainstream in AI racks.",
-    "source": "https://www.asetek.com/",
-    "moreSources": [
-      {
-        "label": "Takeover by CQXA Holdings completed, April 2026",
-        "url": "https://news.cision.com/asetek/r/cqxa-holdings-pte--ltd--announces-the-completion-in-respect-of-its-takeover-offer-to-the-shareholder,c4337578"
-      }
-    ],
-    "revenue": {
-      "amount": 41497,
-      "unit": "thousand",
-      "currency": "USD",
-      "scope": "company",
-      "basis": "Revenue, consolidated statement of comprehensive income, IFRS (EU)",
-      "fiscalYear": "2025",
-      "fyStart": "2025-01",
-      "fyEnd": "2025-12",
-      "source": "https://mb.cision.com/Public/6758/4332189/a3b61a579acb1aef.xhtml"
-    }
-  },
-  {
     "name": "Hitachi Energy",
     "nativeName": null,
     "category": "Power and cooling",
