@@ -233,7 +233,8 @@
     tip.style.left = Math.round(left) + 'px'; tip.style.top = Math.round(top) + 'px';
   }
   function srcHTML(r) {
-    return '<span class="ss-tip-src">Source: <a href="' + esc(r.src) + '" target="_blank" rel="noopener">' + esc(r.srcTitle) + '</a>' + (r.via ? ', with ' + esc(r.via) + ' data' : '') + '.</span>';
+    var lead = r.basis === 'estimate' ? 'Built on ' : r.basis === 'derived' ? 'Calculated in-house from ' : 'Source: '; // the site's own work never reads as the source's figure
+    return '<span class="ss-tip-src">' + lead + '<a href="' + esc(r.src) + '" target="_blank" rel="noopener">' + esc(r.srcTitle) + '</a>' + (r.via ? ', with ' + esc(r.via) + ' data' : '') + '.</span>';
   }
 
   /* ---- narrower than 600 px: one row per segment, its shares as a full-width strip ---- */

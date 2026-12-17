@@ -636,7 +636,7 @@
   },
   {
     "id": "nvidia-h200-china",
-    "name": "H200 (China-licensed configuration)",
+    "name": "H200",
     "family": "Hopper",
     "vendor": "Nvidia",
     "vendorCountry": "US",
@@ -697,7 +697,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Licensable to China and Macau, case by case, since the BIS final rule effective 15 January 2026. That rule names the H200 and the AMD MI325X. It sets the ceilings at a total processing performance (TPP) below 21,000 and a total DRAM bandwidth below 6,500 GB/s. The H200's 4,800 GB/s and roughly 15,800 TPP fall under both. The rule caps aggregate TPP shipped to China at 50 percent of aggregate TPP shipped to US customers. A presidential proclamation issued at the same time adds a 25 percent tariff. Reexports and in-country transfers remain under presumption of denial. In its filing for the quarter ended 26 July 2026, Nvidia said China's government had restricted these sales and that its H200 shipments under the licenses came to less than 1 percent of that quarter's data center revenue.",
-    "notes": "The standard H200, with no China-specific changes, allowed back into China under a licensing carve-out. The Institute for Progress (IFP) reported in October 2025 that Washington was weighing the B30A, a chip built for the China market, and that Chinese regulators had banned purchases of the H20 and the RTX Pro 6000D. The H200 is the clearest case of export policy setting the product roadmap. Nvidia names no memory supplier for the part. Micron said in February 2024 that its 24 GB 8-high HBM3E would be part of the H200, and no allowed source names another supplier.",
+    "notes": "The standard H200, with no China-specific changes, allowed back into China under a licensing carve-out. The Institute for Progress (IFP) reported in October 2025 that Washington was weighing the B30A, a chip built for the China market, and that Chinese regulators had banned purchases of the H20 and the RTX Pro 6000D. Nvidia names no memory supplier for the part. Micron said in February 2024 that its 24 GB 8-high HBM3E would be part of the H200, and no allowed source names another supplier.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -857,7 +857,7 @@
     },
     "tdpW": 400,
     "interconnect": {
-      "chipToChip": "Not published by Nvidia. Epoch AI describes the H20 as an H200 scaled down in everything except arithmetic, but gives no NVLink figure, and no other allowed source does either",
+      "chipToChip": "Not published by Nvidia. Epoch AI describes the H20 as a slightly scaled-down H200 on every measure except arithmetic, where it reaches only about 15 percent of the H200, but gives no NVLink figure either",
       "scaleUp": "HGX H20 eight-GPU baseboard",
       "scaleOut": "Not published"
     },
@@ -5170,9 +5170,9 @@
     "status": "Shipping, the high-volume Chinese accelerator before the 910C",
     "target": "Training and inference",
     "process": {
-      "foundry": "SMIC (as CSET reports) and TSMC (in much of the installed base, SemiAnalysis judges)",
+      "foundry": "SMIC of China (as CSET reports) and TSMC of Taiwan (in much of the installed base, SemiAnalysis judges)",
       "node": "SMIC N+2 7 nm class, per CSET. SemiAnalysis judges most 910B and 910C dies were actually made on TSMC N7",
-      "country": "CN"
+      "country": null
     },
     "die": {
       "count": null,
@@ -5321,9 +5321,9 @@
     "status": "Shipping",
     "target": "Training and inference, used more for inference in practice",
     "process": {
-      "foundry": "SMIC (intended) and TSMC (in much of the installed base)",
+      "foundry": "SMIC of China (intended) and TSMC of Taiwan (in much of the installed base)",
       "node": "SMIC 7 nm is the domestic option. SemiAnalysis judges most 910B and 910C dies were actually made on TSMC N7",
-      "country": "CN"
+      "country": null
     },
     "die": {
       "count": 2,

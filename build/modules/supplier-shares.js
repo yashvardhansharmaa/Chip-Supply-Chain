@@ -249,6 +249,8 @@ const segName = (r) => SHORTSEG[r.segment] || r.segment;
 const capacity = (r) => /site location/.test(r.metric || '');
 // the measure and year, as a tip and the Table give them; an estimate or a derived row says so
 const whenT = (r) => (capacity(r) ? 'Share of plant capacity, by plant location' : r.metric) + ', ' + r.year + (/estimate|derived/.test(r.basis || '') ? ', ' + r.basisT : '');
+// an estimate or a derived share is the site's own work: its source line must not read as the source's figure (reader panel, 17 Dec 2026)
+const srcLead = (r, csv) => (r.basis === 'estimate' ? (csv ? 'Chip Supply Chain estimate, built on ' : 'Built on ') : r.basis === 'derived' ? (csv ? 'Chip Supply Chain calculation, from ' : 'Calculated in-house from ') : '');
 const srcT = (r) => r.srcShort + (r.via ? ' (' + r.via + ')' : '');
 const TITLE = 'Which countries hold each segment, by share';
 
@@ -327,16 +329,16 @@ module.exports = function (ctx) {
   const tableRows = rows.map((r) => {
     const sh = r.shares ? r.order.map((c) => `<span class="ss-tc" data-c="${c}">${esc(NAME[c])} ${share(r, c)}</span>`).join(', ') : '';
     const firms = r.firms.slice(0, 3).map((f) => esc(f.s)).join(', ');
-    const src = r.shares ? `${esc(whenT(r))}. <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(srcT(r))}</a>` : '';
+    const src = r.shares ? `${esc(whenT(r))}. ${esc(srcLead(r, false))}<a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(srcT(r))}</a>` : '';
     return `<tr><th scope="row"><span class="ss-tseg">${esc(r.name)}</span>${firms ? `<span class="ss-tfirms">${firms}</span>` : ''}</th><td>${sh}</td><td>${src}</td></tr>`;
   }).join('');
   const table = `<table class="ss-table"><caption class="sr-only">${esc(TITLE)}</caption><thead><tr><th scope="col">Segment and firms</th><th scope="col">Country shares</th><th scope="col">Year and source</th></tr></thead><tbody>${tableRows}</tbody></table>`;
   // the CSV: one row per segment, a column per country with its share as the matrix writes it, then the measure, year,
   // basis, source and the first three firms; under it, after a blank row, what the file is
   const q = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const page = SITE.url + '#/suppliers';
+  const page = SITE.url + 'suppliers/'; // the page's canonical address, not the old hash route (reader panel, 17 Dec 2026)
   const csvRows = [['Segment'].concat(COLS.map((c) => `${NAME[c]} (%)`), ['Measure', 'Year', 'Basis', 'Source', 'Source address', 'Firms'])]
-    .concat(rows.map((r) => [r.segment].concat(COLS.map((c) => (r.sharesT && r.sharesT[c] != null ? r.sharesT[c] : '')), [r.shares ? r.metric : '', r.shares ? r.year : '', r.shares ? r.basisT : '', r.shares ? r.srcTitle : '', r.shares ? r.src : '', r.firms.slice(0, 3).map((f) => f.s).join(', ')])))
+    .concat(rows.map((r) => [r.segment].concat(COLS.map((c) => (r.sharesT && r.sharesT[c] != null ? r.sharesT[c] : '')), [r.shares ? r.metric : '', r.shares ? r.year : '', r.shares ? r.basisT : '', r.shares ? srcLead(r, true) + r.srcTitle : '', r.shares ? r.src : '', r.firms.slice(0, 3).map((f) => f.s).join(', ')])))
     .concat([[], ['Title', TITLE], ['Source', 'The country-share matrix (data/chokepoint-matrix.json) and the supplier list (data/suppliers.json), each segment with its own source'], ['Figure address', page]]);
   const csv = 'data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + csvRows.map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
   const cite = `<div class="ch-cite-box fig-cite-box" id="sup-pipe-cite" role="region" aria-label="Citation for the figure" hidden><p class="ch-cite-text">Sharma, Yashvardhan. “${esc(TITLE)}.” <i>Chip Supply Chain: How AI Chips Are Made</i>. Updated ${esc(ctx.builtStr)}. <a href="${esc(page)}">${esc(page)}</a>. Data: the country-share matrix and the supplier list, each segment's share with its own source and year.</p></div>`;
@@ -350,8 +352,8 @@ module.exports = function (ctx) {
           <div class="sup-pipe-plot ss-plot"><div class="ss-draw"></div><div class="ss-tablebox" hidden>${table}</div>
             <div class="sup-tip ss-tip" id="sup-tip" role="tooltip" hidden></div><span class="sr-only" id="sup-ss-hint">Left and right arrow keys step through the countries in this segment.</span></div>
           <div class="sup-note ss-side-note"><p>Each segment is drawn as one whole. Where a ribbon meets a segment, its width is that country’s share.</p>
-            <p>The firms named for each segment come from the supplier list, ordered by their country’s share, then by any share the list gives the firm. A firm counts where the matrix counts its revenue, so Siemens EDA and Linde count under Germany. On the capacity segments, firms count under their headquarters, wherever their plants are.</p></div>
-          <div class="sup-note sup-pipe-note ss-src"><span class="fs-src">Sources: the country-share table and the supplier list. Each segment’s year and source are in its tip.</span>
+            <p>The firms named for each segment come from the supplier list, ordered by their country’s share, then by any share the list gives the firm. A firm counts where the matrix counts its revenue, so Siemens EDA and Linde count under Germany. On the capacity segments, the shares count each plant where it stands, and the firms named are listed under their headquarters.</p></div>
+          <div class="sup-note sup-pipe-note ss-src"><span class="fs-src">Sources: the country-share table and the supplier list. Each segment’s year and source are in the Table.</span>
             <span class="fs-acts ss-acts"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="sup-pipe-cite">Cite</button><button type="button" class="fs-tab ss-tab" aria-pressed="false">Table</button><a class="fs-csv" href="${csv}" download="chip-supply-chain-suppliers-country-shares.csv">CSV</a></span>${cite}</div>
         </div>
         <script type="application/json" id="sup-shares-data">${json}</script>
