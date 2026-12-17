@@ -27,7 +27,7 @@ const CHIPS = {
   'nvidia-a800': [4992, '4,992', '400 GB/s (CSIS)'],
   'nvidia-h800': [15832, '15,832', '300 GB/s (CSIS) or 400 GB/s (Epoch AI)'],
   'nvidia-h20': [2368, '2,368', 'Not published'],
-  'nvidia-h200-china': [15800, 'roughly 15,800', '900 GB/s (NVLink 4)'],
+  'nvidia-h200-china': [15832, '15,832', '900 GB/s (NVLink 4)'],
   'amd-mi325x': [20919, '20,919', 'Not stated as one figure'],
 };
 // the words each chip-to-chip figure must match in the record's interconnect field
@@ -39,7 +39,7 @@ const NAMED = ['nvidia-a800', 'nvidia-h800', 'nvidia-h20']; // in wine: the chip
    drawn, [value, label, kind]; arrows: [from, to, label], Nvidia's cut; checks: [words, where] for every number and claim
    the row's sentences print. Status, chip by chip, from its record:
    - 2022: A100 and H100 cross 4,800 and 600 GB/s; the A800 (400 GB/s) and H800 (300 or 400) fall outside.
-   - 2023: the A800 and H800 are caught; the H200 (about 15,800) and MI325X (20,919) are over 4,800; the H20 sits under 2,400
+   - 2023: the A800 and H800 are caught; the H200 (15,832) and MI325X (20,919) are over 4,800; the H20 sits under 2,400
      and under the 3.2 density line.
    - April 2025: the H20 needs a license, by the US government's notice to Nvidia.
    - January 2026: the A100, H100, H200 and MI325X are under both ceilings and reviewable case by case; the A800 and H800,
