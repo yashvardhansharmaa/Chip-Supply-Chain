@@ -232,17 +232,17 @@ At its December 2023 launch the MI300X put 192 GB on one package. The package ho
 ## TPU v6e (Trillium)
 `google-tpu-v6e`
 
-TPU v6e was the last TPU before Ironwood. Google publishes compute, memory and fabric numbers for its TPUs and nothing else, and it does not name the memory. SemiAnalysis supplies the N5 node and two stacks of HBM3, which is consistent with 32 GB of memory at 1,638 GB/s ([source](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)). The other silicon fields stay empty for lack of an allowed source. Epoch AI estimates the power draw at about 380 W, but Google publishes no figure, so the TDP field is empty.
+TPU v6e was the last TPU before Ironwood. Google publishes compute, memory and fabric numbers for its TPUs and nothing else, and it does not name the memory. SemiAnalysis supplies the N5 node and two stacks of HBM3, which is consistent with 32 GB of memory at 1,638 GB/s ([source](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)). None of the sources cited here gives the other silicon fields. Epoch AI estimates the power draw at about 380 W, but Google publishes no figure, so the TDP field is empty.
 
 ## TPU v5p
 `google-tpu-v5p`
 
-TPU v5p was the training TPU of the pre-Ironwood era. A v5p pod of 8,960 chips in a 3D torus was the largest group of chips Google had linked to work as one at the time. It carries two TensorCores and four SparseCores per chip. Its FP8 rate equals its BF16 rate, the clearest sign that the v5 generation was designed before chipmakers started competing on low-precision speed. Google publishes compute, memory and fabric numbers for its TPUs and nothing else. SemiAnalysis gives the node as N5 ([source](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)). The other silicon fields stay empty for lack of an allowed source.
+TPU v5p was the training TPU of the pre-Ironwood era. A v5p pod of 8,960 chips in a 3D torus was the largest group of chips Google had linked to work as one at the time. It carries two TensorCores and four SparseCores per chip. Its FP8 rate equals its BF16 rate, the clearest sign that the v5 generation was designed before chipmakers started competing on low-precision speed. Google publishes compute, memory and fabric numbers for its TPUs and nothing else. SemiAnalysis gives the node as N5 ([source](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the)). None of the sources cited here gives the other silicon fields.
 
 ## TPU v5e
 `google-tpu-v5e`
 
-Google describes Cloud TPU v5e as a combined training and inference product ([source](https://docs.cloud.google.com/tpu/docs/v5e)). Its specification table lists an expected performance per total cost of ownership of 0.65x ([source](https://docs.cloud.google.com/tpu/docs/v5e)). The v6e table lists 1 for the same measure ([source](https://docs.cloud.google.com/tpu/docs/v6e)). A single v5e sits under the 4,800-point export-control threshold, yet 256 of them in a pod deliver 50.63 PFLOPs ([source](https://docs.cloud.google.com/tpu/docs/v5e)). Google publishes compute, memory and fabric numbers for its TPUs and nothing else: no foundry, no process node, no die area, no transistor count, no package type and no HBM stack count. Those fields stay empty here for lack of an allowed source.
+Google describes Cloud TPU v5e as a combined training and inference product ([source](https://docs.cloud.google.com/tpu/docs/v5e)). Its specification table lists an expected performance per total cost of ownership of 0.65x ([source](https://docs.cloud.google.com/tpu/docs/v5e)). The v6e table lists 1 for the same measure ([source](https://docs.cloud.google.com/tpu/docs/v6e)). A single v5e sits under the 4,800-point export-control threshold, yet 256 of them in a pod deliver 50.63 PFLOPs ([source](https://docs.cloud.google.com/tpu/docs/v5e)). Google publishes compute, memory and fabric numbers for its TPUs and nothing else: no foundry, no process node, no die area, no transistor count, no package type and no HBM stack count. None of the sources cited here gives them.
 
 ## TPU v4
 `google-tpu-v4`
@@ -276,6 +276,6 @@ Intel positioned Gaudi 2 against the A100 and never gave it a datasheet. But the
 ## Ascend 910B
 `huawei-ascend-910b`
 
-The Ascend 910B is Huawei's domestic answer to the A100, and the evidence that export controls have an effect. CSET dates the series to 2022. No allowed source gives a first-shipment date, so that field is empty. CSET finds that Huawei needed at least two years to redesign the part for SMIC. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line.
+The Ascend 910B is Huawei's domestic answer to the A100, and the evidence that export controls have an effect. CSET dates the series to 2022. None of the sources cited here gives a first-shipment date. CSET finds that Huawei needed at least two years to redesign the part for SMIC. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line.
 
 The 910B ships in several grades, from a 910B4 at 32 GB and 800 GB/s to a 910B1 at 64 GB and 1.6 TB/s. The figures above are the top of that range. SemiAnalysis places the chip between the A100 and the H100 in performance. Huawei publishes no die area, transistor count, package detail or per-chip datasheet.
