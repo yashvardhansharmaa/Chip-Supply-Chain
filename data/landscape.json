@@ -63,7 +63,7 @@
       "Lenovo"
     ],
     "priceEstimate": "$30,000 to $40,000 per GPU, the range Nvidia's CEO gave in March 2024. Epoch AI's chip sales model, with data through October 2025, puts Nvidia's compute revenue per GPU in GB200 rack systems at $33,000 to $42,000, leaving out the networking gear. SemiAnalysis's cloud cost model measures the hourly cost of owning or renting one, counting server, power, data center space and financing. As of October 2026 it rates the B200 at about $1.73 per GPU-hour owned at large hyperscaler volume and $3.70 per GPU-hour at the retail tier",
-    "bomEstimate": "Epoch AI estimated in December 2025 about $6,400 to build ($5,700 to $7,300): memory $2,900, packaging $1,100, packaging yield loss $1,000, the two logic dies $900",
+    "bomEstimate": "Epoch AI estimated in December 2025 about $6,400 to build ($5,700 to $7,300): memory $2,900, packaging $1,100, packaging yield loss $1,000, the two logic dies $900, and auxiliary parts (power delivery, board, module assembly and test) $480",
     "exportStatus": "Controlled. Its dense FP8 rate of 5,000 TFLOPS puts its total processing performance (TPP) far above the 21,000 TPP ceiling for case-by-case review in the BIS rule effective 15 January 2026. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). An application may still be filed.",
     "notes": "The first Nvidia data center GPU larger than the reticle limit, the biggest area a lithography tool can print in one exposure. It joins two dies, made on TSMC's 4NP process, with a 10 TB/s NV-HBI link, and software sees the pair as one GPU. Epoch AI's cost model puts the package on TSMC's CoWoS-L process. Nvidia publishes no die area, no package dimensions and no list price for the part, and it names no memory supplier. SemiAnalysis reported in March 2024 that SK hynix and Micron supply the HBM3E, most of it from SK hynix. Micron said in March 2025 that its 8-high HBM3E is available for the HGX B200. The figures shown are per GPU in the GB200 NVL72 rack, the basis of the B300 and Rubin figures too. Epoch AI records the HGX B200 board at 180 GB, 7.7 TB/s and 1,000 W per GPU.",
     "layout": {
@@ -1020,7 +1020,7 @@
     },
     "tdpW": 700,
     "interconnect": {
-      "chipToChip": "NVLink cut for the China market. Allowed sources disagree on how far: CSIS gives 300 GB/s, Epoch AI gives 400 GB/s, both against the H100’s 900 GB/s",
+      "chipToChip": "NVLink cut for the China market. The sources disagree on how far: CSIS gives 300 GB/s, Epoch AI gives 400 GB/s, both against the H100’s 900 GB/s",
       "scaleUp": "HGX H800 eight-GPU baseboard",
       "scaleOut": "InfiniBand, and PCIe Gen5 at 128 GB/s to the host"
     },
@@ -4812,7 +4812,7 @@
       "reticleLimited": null
     },
     "package": {
-      "type": "OCP OAM 1.1 mezzanine card (HL-225H)",
+      "type": null,
       "assembler": null,
       "sizeMm": null
     },
@@ -4906,7 +4906,6 @@
       "vendor": "1",
       "announced": "4",
       "process": "3, 4",
-      "package": "1",
       "memtype": "3, 1",
       "fp16": "3",
       "fp8": "3",
@@ -5640,7 +5639,8 @@
         "label": "Huawei Ascend: Ascend AI Partner Summit 2026, Atlas 350 card on the market (20 March 2026, in Chinese)",
         "url": "https://hiascend.com/zh/activities/dynamic-news/20260320-3"
       }
-    ]
+    ],
+    "basis": "Figures are for the Atlas 350 card."
   },
   {
     "id": "huawei-ascend-950dt",
@@ -5791,51 +5791,7 @@
     "bomEstimate": null,
     "exportStatus": "Cambricon has been on the US Entity List since 16 December 2022, which cuts it off from US-origin technology. Epoch AI reports that SMIC makes the chip.",
     "notes": "In the methodology for its chip-sales estimates, Epoch AI puts the Siyuan 590 on SMIC's N+2 process, broadly equivalent to TSMC's 7 nm, with 80 GB of HBM. Cambricon itself discloses almost nothing. Its site still lists only the MLU270 and MLU370, with no product page for the 590 or the newer 690. A separate Epoch AI entry for the Siyuan 590 gives SMIC, a 7 nm process and 200 W. But that entry cites a Substack newsletter and a LinkedIn post, with nothing primary behind them, so the other silicon, memory and power fields stay empty.",
-    "layout": {
-      "unit": "mm",
-      "interposer": [
-        62,
-        44
-      ],
-      "dies": [
-        {
-          "x": 0,
-          "y": 0,
-          "w": 24,
-          "h": 28
-        }
-      ],
-      "hbm": [
-        {
-          "x": -23,
-          "y": 8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": -23,
-          "y": -8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": 23,
-          "y": 8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": 23,
-          "y": -8,
-          "w": 11,
-          "h": 12
-        }
-      ],
-      "substrate": [
-        84,
-        64
-      ]
-    },
+    "layout": null,
     "cite": {
       "vendor": "1",
       "process": "3",
@@ -5914,51 +5870,7 @@
     "bomEstimate": null,
     "exportStatus": "Chinese design. Its maker is on the US Entity List. BIS added Moore Thread Intelligent Technology (Beijing) Co., Ltd., listed with the aliases Moore Threads and Mo'er Xianchen, together with its Chengdu and Shanghai affiliates, effective 17 October 2023. A license is required for all items subject to the Export Administration Regulations (EAR), with a presumption of denial (Entity List Additions, 88 FR 71991). Moore Threads also depends on Chinese foundry capacity. As an Entity List company it needs a US license, reviewed with a presumption of denial, for HBM as for every other item subject to the EAR.",
     "notes": "The MTT S5000 is a Chinese full-function GPU, sold on its software compatibility. No measurement of its silicon is published. Moore Threads' product page names the PH100 “Pinghu” chip, OAM compute modules and an eight-GPU MTT MGX platform. It claims full-precision support from FP8 to FP64 and over 74 percent of the performance of leading international flagship products. It also claims at least 4,000 tokens per second of single-GPU prefill, the stage of inference that reads the prompt. For decode, the stage that writes the answer, it claims at least 1,000 tokens per second. Moore Threads publishes no foundry, node, memory type, memory bandwidth, TDP, transistor count, die count, package or price. Its STAR Market prospectus gives the Pinghu architecture's maximums: 80 GB of memory and 800 GB/s between chips. Moore Threads does document native support for the AI software frameworks PyTorch, Megatron-LM, vLLM and SGLang through its MUSA software stack. Chinese accelerators use stacks like this in place of Nvidia's CUDA.",
-    "layout": {
-      "unit": "mm",
-      "interposer": [
-        62,
-        44
-      ],
-      "dies": [
-        {
-          "x": 0,
-          "y": 0,
-          "w": 24,
-          "h": 28
-        }
-      ],
-      "hbm": [
-        {
-          "x": -23,
-          "y": 8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": -23,
-          "y": -8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": 23,
-          "y": 8,
-          "w": 11,
-          "h": 12
-        },
-        {
-          "x": 23,
-          "y": -8,
-          "w": 11,
-          "h": 12
-        }
-      ],
-      "substrate": [
-        84,
-        64
-      ]
-    },
+    "layout": null,
     "cite": {
       "vendor": "1",
       "mem": "4",

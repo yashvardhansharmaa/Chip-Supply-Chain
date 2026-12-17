@@ -157,7 +157,7 @@
     },
     "hhi": 10000,
     "top2": 100,
-    "method": "Node N20 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $13bn market, published in July 2026. ASML is the only supplier, so the country column is the firm column.",
+    "method": "Node N20 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $13bn market. TechInsights published the data on 3 July 2026, and ETO added CSET's analysis in its August 2026 update. ASML is the only supplier, so the country column is the firm column.",
     "note": "ASML is the sole supplier, on a 2025 market of about $13bn. ASML's annual report records revenue from 48 EUV systems in 2025 (four EXE and 44 NXE), out of 535 systems sold. The 100 percent figure counts the vendor's headquarters and hides where the parts are made. Carl Zeiss SMT (DE) makes the projection and illumination optics and is the only firm that can. Trumpf (DE) makes the CO2 drive lasers, and Cymer (US, San Diego, an ASML subsidiary) makes the light sources. In 2025 ASML bought €4.4bn from Zeiss alone across its whole business, more than a quarter of the €16.2bn it spent with all its suppliers. China has no EUV tool and no credible near-term path to one. Its published work has not gone beyond research and a laser-discharge-plasma light source. The underlying market shares are TechInsights', relayed by CSET.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
@@ -204,12 +204,12 @@
       "CN": 9.8,
       "KR": 3.3,
       "DE": 1.1,
-      "Other": 0.5,
+      "Other": 0.6,
       "EU-other": 0.1
     },
     "hhi": 4059,
     "top2": 74,
-    "method": "Node N36 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $26.2bn market, published in July 2026. The source's Swiss and British columns are grouped here into Other and its French column into EU-other. Every other column is as published.",
+    "method": "Node N36 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $26.2bn market. TechInsights published the data on 3 July 2026, and ETO added CSET's analysis in its August 2026 update. The source's Swiss and British columns and its 'various countries' column are grouped here into Other, and its French column into EU-other. Every other column is as published, and the columns sum to 100.1 because of rounding in the source.",
     "note": "Covers chemical and physical vapor deposition (CVD, PVD), atomic layer deposition (ALD), epitaxy and electrochemical plating for front-end wafer processing. Firm-to-country mapping: US is Applied Materials (41.2 points on its own), Lam Research (16.9) and Veeco (1.3). JP is Tokyo Electron (9.7) and Kokusai Electric (3.3). NL is ASM International (10.9), which leads ALD. CN is NAURA (6.3) and Piotech (2.6). KR is Wonik IPS and Jusung, and Other is mostly Swiss and UK suppliers. The shares are TechInsights' measurement, relayed by CSET.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
@@ -238,7 +238,7 @@
     },
     "hhi": 3941,
     "top2": 85,
-    "method": "Node N55 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $29.1bn etch-and-clean market, published in July 2026. The source's 'various countries' column is carried here as Other.",
+    "method": "Node N55 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $29.1bn etch-and-clean market. TechInsights published the data on 3 July 2026, and ETO added CSET's analysis in its August 2026 update. The source's 'various countries' column is carried here as Other.",
     "note": "Firm-to-country mapping: US is Lam Research (36.7 points), Applied Materials (12.7) and ACM Research (2.4). ACM Research is US-listed but operates mainly through its Shanghai subsidiary, so it arguably belongs partly in the CN column. JP is Tokyo Electron (22.1), SCREEN Holdings (7.8), mainly cleaning tools, and Hitachi High-Tech (1.7), etch tools. CN is NAURA (5.2) and AMEC (4.4). CSIS reports that Chinese tool vendors already hold about 40 percent of China's own etch and thin-film deposition market, which matters more than their global share. The shares are TechInsights' measurement, relayed by CSET.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
@@ -269,7 +269,7 @@
     },
     "hhi": 5412,
     "top2": 86,
-    "method": "Node N60 in ETO's provision table: CSET's analysis of TechInsights 2025 process-control data on a $15.7bn market, published in July 2026. The source's Hungarian column is carried here as EU-other and its 'various countries' column as Other.",
+    "method": "Node N60 in ETO's provision table: CSET's analysis of TechInsights 2025 process-control data on a $15.7bn market. TechInsights published the data on 3 July 2026, and ETO added CSET's analysis in its August 2026 update. The source's Hungarian column is carried here as EU-other and its 'various countries' column as Other.",
     "note": "Firm-to-country mapping: US is KLA (56.8 points, over half the market on its own), Applied Materials (11.2) and Onto Innovation (2.6). JP is Lasertec (6.4), Hitachi High-Tech (6.2) and Rigaku (1.2). NL is ASML's YieldStar overlay and metrology line (5.9). Overlay is how well each patterned layer lines up with the one below. IL is Nova (4.3) and Camtek (1.6), EU-other is Hungary and DE is Carl Zeiss AIMS mask metrology. Two chokepoints do not show at this level of detail. Lasertec holds effectively all actinic EUV mask-blank inspection, which checks blank masks using EUV light itself. Zeiss holds all AIMS EUV aerial-image mask review, which checks how a finished mask's pattern will print. The shares are TechInsights' measurement, relayed by CSET.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
@@ -318,11 +318,12 @@
     "hhi": 5722,
     "top2": 100,
     "method": "Logic wafer fabrication capacity below 10 nm by fab location in 2022, from SIA and BCG's 2024 report (Exhibit 6). The report draws on Department of Commerce and SEMI data. It counts fabs that start 5,000 or more wafers a month on wafers 8 inches or larger, and leaves out R&D fabs.",
-    "note": "The row counts capacity by fab location, wherever the company is headquartered. Fab location is where the physical risk lies. In 2022 all of it was in Taiwan and South Korea, and the United States, Japan, Europe and China held none. TSMC's Arizona fab runs its 4 nm-class N4 process and Intel makes chips on its 18A process in Arizona, so the United States now has capacity in this segment. None of the sources cited here gives a newer split by node. SemiAnalysis put Taiwan's share of the world's advanced-node capacity at over 90 percent in December 2025, without tying the term to a node size or giving other countries' shares. Epoch AI assumed in March 2026 that TSMC alone does about 90 percent of the world's advanced-node fabrication. That is a share by company, used as a model input, so it counts TSMC's Arizona output with its Taiwan fabs and cannot replace the 2022 split by fab location.",
+    "note": "The row counts capacity by fab location, wherever the company is headquartered. Fab location is where the physical risk lies. In SIA and BCG's 2022 count, all of it was in Taiwan and South Korea, and the United States, Japan, Europe and China held none. TSMC's Arizona fab runs its 4 nm-class N4 process and Intel makes chips on its 18A process in Arizona, so the United States now has capacity in this segment. In China, SMIC makes chips on its N+2 process, a 7 nm-class node, CSET reports. None of the sources cited here gives a newer split by node. SemiAnalysis put Taiwan's share of the world's advanced-node capacity at over 90 percent in December 2025, without tying the term to a node size or giving other countries' shares. Epoch AI assumed in March 2026 that TSMC alone does about 90 percent of the world's advanced-node fabrication. That is a share by company, used as a model input, so it counts TSMC's Arizona output with its Taiwan fabs and cannot replace the 2022 split by fab location.",
     "sources": [
       "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
       "https://epoch.ai/data-insights/ai-chip-supply-chain-constraints",
-      "https://newsletter.semianalysis.com/p/tsmc-overseas-fabs-a-success"
+      "https://newsletter.semianalysis.com/p/tsmc-overseas-fabs-a-success",
+      "https://cset.georgetown.edu/publication/pushing-the-limits-huaweis-ai-chip-tests-u-s-export-controls/"
     ],
     "source": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
     "aiCritical": true,
@@ -440,8 +441,8 @@
     },
     "hhi": 2219,
     "top2": 58,
-    "method": "ATP site capacity by country on a $95bn market in 2022, taken from SIA and carried at stage level (S3) in ETO's provision table. SIA and BCG print the same 2022 split in their 2024 report (Exhibit 2). Columns sum to 99 because of rounding in the source.",
-    "note": "The figure is four years old, in the segment where country shares have moved most. SIA's 2025 State of the U.S. Semiconductor Industry report carries a 2024 split on the same site-capacity basis: China 28 percent, Taiwan 20, South Korea 9, Japan 8, Europe 7 and an unattributed Other 26, with the US too small to label. The report does not explain Taiwan's fall from 28 to 20 in two years, so the row keeps the 2022 measurement. The merchant assembly and test firms (OSATs) file their own plant lists, but those lists leave out the captive half of the stage, so they cannot supply a denominator. The split is by site. Amkor's plants count in Korea, the Philippines, Vietnam and China and none in the United States, so the US column is 3. The split also counts the assembly and test that integrated device makers (IDMs) and foundries do in-house, alongside the merchant OSATs. That in-house work is most of what Taiwan, Korea and Japan do in this stage. The source does not say which countries make up the 20-point 'various countries' column. SIA and BCG put Southeast Asia, with Malaysia the largest, at about a fifth of global assembly capacity by location in 2022, which is consistent with reading that column as Southeast Asia.",
+    "method": "ATP site capacity by country on a $95bn market in 2022, carried at stage level (S3) in ETO's provision table. SIA and BCG print the same 2022 split in their 2024 report (Exhibit 2), from BCG's analysis of IPnest, Wolfe Research, Gartner and SEMI data. Columns sum to 99 because of rounding in the source.",
+    "note": "The figure is four years old, in the segment where country shares have moved most. SIA's 2025 State of the U.S. Semiconductor Industry report carries a 2024 split on the same site-capacity basis: China 28 percent, Taiwan 20, South Korea 9, Japan 8, Europe 7 and an unattributed Other 26, with the US too small to label. The report does not explain Taiwan's fall from 28 to 20 in two years, so the row keeps the 2022 measurement. The merchant assembly and test firms (OSATs) file their own plant lists, but those lists leave out the captive half of the stage, so they cannot supply a denominator. The split is by site. Amkor's plants count in Korea, the Philippines, Vietnam and China and none in the United States, so the US column is 3. The split also counts the assembly and test that integrated device makers (IDMs) and foundries do in-house, alongside the merchant OSATs. That in-house work is most of what Taiwan, Korea and Japan do in this stage. ETO's table does not name the countries in its 20-point 'various countries' column. Exhibit 13 of the SIA and BCG report breaks that 20 percent down for 2022: Malaysia 7, the Philippines 6, Thailand 2, Singapore 2, Mexico 1, Vietnam under 1 and other countries 2.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
       "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",

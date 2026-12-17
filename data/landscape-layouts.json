@@ -442,7 +442,7 @@
       "https://inferencex.semianalysis.com/chips/mi355x",
       "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
     ],
-    "note": "Eight N3P accelerator dies hybrid-bonded onto two N6 I/O dies, with eight 12-high HBM3E stacks four to a side; the OAM package outline is carried over from the published 76.8 × 72 mm MI300X package and the chiplet and interposer rectangles are estimated."
+    "note": "Eight N3P accelerator dies hybrid-bonded onto two N6 I/O dies, with eight 12-high HBM3E stacks four to a side. The OAM package outline is carried over from the MI300X layout in this dataset, itself estimated, and the chiplet and interposer rectangles are estimated."
   },
   "amd-mi455x": {
     "unit": "mm",
@@ -889,33 +889,15 @@
     "dies": [
       {
         "x": -11.5,
-        "y": 3,
+        "y": 0,
         "w": 22,
         "h": 26
       },
       {
         "x": 11.5,
-        "y": 3,
+        "y": 0,
         "w": 22,
         "h": 26
-      },
-      {
-        "x": 0,
-        "y": -18,
-        "w": 15,
-        "h": 10
-      },
-      {
-        "x": -18,
-        "y": -18,
-        "w": 10,
-        "h": 10
-      },
-      {
-        "x": 18,
-        "y": -18,
-        "w": 10,
-        "h": 10
       }
     ],
     "hbm": [
@@ -977,7 +959,7 @@
       "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/",
       "https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/"
     ],
-    "note": "Estimated throughout. Meta says only that MTIA 400 combines two compute chiplets, and describes the sibling MTIA 300 as one compute chiplet, two network chiplets and several HBM stacks. It publishes no chiplet total, no HBM stack count and no dimensions for MTIA 400. The drawing carries that shape over from MTIA 300 with the compute half doubled: two compute chiplets, two network chiplets and a host die around eight stacks."
+    "note": "Estimated throughout. Meta says only that MTIA 400 combines two compute chiplets, and describes the sibling MTIA 300 as one compute chiplet, two network chiplets and several HBM stacks. It publishes no chiplet total, no HBM stack count and no dimensions for MTIA 400. The drawing shows only the two compute chiplets Meta names, around eight HBM stacks, and the stack count is not published."
   },
   "openai-jalapeno": {
     "unit": "mm",
@@ -1309,106 +1291,6 @@
     ],
     "note": "Estimated throughout, including the stack count. Huawei names HiBL 1.0 as the memory and gives the 950PR up to 128 GB at 1.6 TB/s. It publishes no stack count, so the four stacks are an estimate. Huawei reports a single Ascend 950 die shared by the 950PR and the 950DT, where the 910C pairs two dies."
   },
-  "cambricon-siyuan-590": {
-    "unit": "mm",
-    "interposer": [
-      52,
-      34
-    ],
-    "dies": [
-      {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 28
-      }
-    ],
-    "hbm": [
-      {
-        "x": -19,
-        "y": -5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": -19,
-        "y": 5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": 19,
-        "y": -5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": 19,
-        "y": 5.8,
-        "w": 11,
-        "h": 11
-      }
-    ],
-    "substrate": [
-      70,
-      52
-    ],
-    "estimated": true,
-    "sources": [
-      "https://www.cambricon.com/"
-    ],
-    "note": "Estimated throughout. Cambricon publishes no die count, memory type, capacity or bandwidth for the MLU590, and none of the sources cited here gives any of them. The drawing shows one SMIC 7 nm-class die with four stacks as a plausible shape, and none of it is sourced."
-  },
-  "moore-threads-mtt-s5000": {
-    "unit": "mm",
-    "interposer": [
-      50,
-      34
-    ],
-    "dies": [
-      {
-        "x": 0,
-        "y": 0,
-        "w": 23,
-        "h": 26
-      }
-    ],
-    "hbm": [
-      {
-        "x": -18.5,
-        "y": -5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": -18.5,
-        "y": 5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": 18.5,
-        "y": -5.8,
-        "w": 11,
-        "h": 11
-      },
-      {
-        "x": 18.5,
-        "y": 5.8,
-        "w": 11,
-        "h": 11
-      }
-    ],
-    "substrate": [
-      68,
-      52
-    ],
-    "estimated": true,
-    "sources": [
-      "https://en.mthreads.com/product/S5000"
-    ],
-    "note": "Estimated throughout. Moore Threads publishes no memory type, capacity, bandwidth, die count, node or package for the MTT S5000; its product page names only the PH100 chip, OAM compute modules and an eight-GPU MTT MGX platform. One die with four stacks is drawn as a plausible shape for a part in this class and nothing here is sourced."
-  },
   "nvidia-a100": {
     "unit": "mm",
     "interposer": [
@@ -1444,15 +1326,22 @@
       },
       {
         "x": 20.5,
-        "y": -5.9,
+        "y": -11.8,
         "w": 11,
         "h": 11
       },
       {
         "x": 20.5,
-        "y": 5.9,
+        "y": 0,
         "w": 11,
         "h": 11
+      },
+      {
+        "x": 20.5,
+        "y": 11.8,
+        "w": 11,
+        "h": 11,
+        "inactive": true
       }
     ],
     "substrate": [
@@ -1464,7 +1353,7 @@
       "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/",
       "https://www.nvidia.com/en-us/data-center/a100/"
     ],
-    "note": "Nvidia states one 826 mm² GA100 die and five active HBM2e stacks. An odd number of stacks cannot be shared evenly between the two long edges, so they are drawn three to one edge and two to the other. Nvidia publishes no package dimensions, so the die rectangle (26 × 31.8 mm, the published area), the interposer and the substrate are estimated."
+    "note": "Nvidia states one 826 mm² GA100 die. The GA100 has six HBM stack positions, three to each long edge, and the A100 uses five of them as active HBM2e stacks. The sixth position is filled but not active, and is drawn in outline. Nvidia publishes no package dimensions, so the die rectangle (26 × 31.8 mm, the published area), the interposer and the substrate are estimated."
   },
   "nvidia-h100": {
     "unit": "mm",
@@ -1501,15 +1390,22 @@
       },
       {
         "x": 20,
-        "y": -5.9,
+        "y": -11.8,
         "w": 11,
         "h": 11
       },
       {
         "x": 20,
-        "y": 5.9,
+        "y": 0,
         "w": 11,
         "h": 11
+      },
+      {
+        "x": 20,
+        "y": 11.8,
+        "w": 11,
+        "h": 11,
+        "inactive": true
       }
     ],
     "substrate": [
@@ -1521,7 +1417,7 @@
       "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
       "https://www.nvidia.com/en-us/data-center/h100/"
     ],
-    "note": "Nvidia states one 814 mm² GH100 die, six HBM stack sites on the full chip and five HBM3 stacks active on the H100 SXM5. The five are drawn three to one edge and two to the other; the sixth site is left empty. Nvidia publishes no package dimensions, so the interposer and substrate rectangles are estimated."
+    "note": "Nvidia states one 814 mm² GH100 die, six HBM stack sites on the full chip and five HBM3 stacks active on the H100 SXM5. The sixth site is filled but not active, and is drawn in outline. Nvidia publishes no package dimensions, so the interposer and substrate rectangles are estimated."
   },
   "nvidia-a800": {
     "unit": "mm",
@@ -1558,15 +1454,22 @@
       },
       {
         "x": 20.5,
-        "y": -5.9,
+        "y": -11.8,
         "w": 11,
         "h": 11
       },
       {
         "x": 20.5,
-        "y": 5.9,
+        "y": 0,
         "w": 11,
         "h": 11
+      },
+      {
+        "x": 20.5,
+        "y": 11.8,
+        "w": 11,
+        "h": 11,
+        "inactive": true
       }
     ],
     "substrate": [
@@ -1578,7 +1481,7 @@
       "https://www.csis.org/analysis/where-chips-fall-us-export-controls-under-biden-administration-2022-2024",
       "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"
     ],
-    "note": "Physically the A100 package: the same 826 mm² GA100 die and five active HBM2e stacks, since only the NVLink rate was changed for the China market. Drawn identically to the A100, and every dimension is estimated because Nvidia publishes none."
+    "note": "Physically the A100 package: the same 826 mm² GA100 die and five active HBM2e stacks of six positions, since only the NVLink rate was changed for the China market. Drawn identically to the A100, and every dimension is estimated because Nvidia publishes none."
   },
   "nvidia-h800": {
     "unit": "mm",
@@ -1615,15 +1518,22 @@
       },
       {
         "x": 20,
-        "y": -5.9,
+        "y": -11.8,
         "w": 11,
         "h": 11
       },
       {
         "x": 20,
-        "y": 5.9,
+        "y": 0,
         "w": 11,
         "h": 11
+      },
+      {
+        "x": 20,
+        "y": 11.8,
+        "w": 11,
+        "h": 11,
+        "inactive": true
       }
     ],
     "substrate": [
@@ -1635,7 +1545,7 @@
       "https://www.csis.org/analysis/where-chips-fall-us-export-controls-under-biden-administration-2022-2024",
       "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
     ],
-    "note": "Physically the H100 package: the same 814 mm² GH100 die and five active HBM3 stacks, since only the NVLink rate was changed. Drawn identically to the H100, and every dimension is estimated."
+    "note": "Physically the H100 package: the same 814 mm² GH100 die and five active HBM3 stacks of six sites, since only the NVLink rate was changed. Drawn identically to the H100, and every dimension is estimated."
   },
   "nvidia-h20": {
     "unit": "mm",
@@ -2487,6 +2397,7 @@
     "sources": [
       "https://aisystemcodesign.github.io/papers/MTIA300_ISCA2026.pdf"
     ],
-    "note": "Meta publishes the package (77.5 mm square), the interposer (50.3 by 51.9 mm), the compute chiplet (25.6 by 31.4 mm) and two network chiplets (25.6 by 9.3 mm each), and says three HBM3E stacks sit on each side. The network chiplets are drawn above and below the compute chiplet, where the published sizes fit; that arrangement and the stack outlines are estimated."
+    "note": "Meta publishes the package (77.5 mm square), the interposer (50.3 by 51.9 mm), the compute chiplet (25.6 by 31.4 mm) and two network chiplets (25.6 by 9.3 mm each), and says three HBM3E stacks sit on each side. The network chiplets are drawn above and below the compute chiplet, where the published sizes fit. That arrangement and the stack outlines are estimated.",
+    "publishedSize": true
   }
 }

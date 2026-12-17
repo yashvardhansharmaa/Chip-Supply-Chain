@@ -2288,6 +2288,7 @@ article.ch-page { padding-top: 56px; border-top: 0; }
 .aic .plan.big .p-hbm { fill: url(#aic-stack); }
 .aic .plan.mid .p-die { fill: url(#aic-hatch-s); stroke: var(--ink); stroke-width: 1; }
 .aic .plan.mid .p-hbm { fill: var(--aic-hbm); stroke: var(--ink-2); stroke-width: .7; }
+.aic .plan .p-hbm.p-off, .aic .plan.big .p-hbm.p-off, .aic .plan.mid .p-hbm.p-off { fill: none; stroke: var(--ink-2); } /* filled on the part but not active */
 .aic .plan.mid .p-sub { stroke-width: .8; }
 .aic .plan.sel .p-die { fill: url(#aic-hatch-w); stroke: var(--accent); }
 .aic .plan.sel .p-sub { stroke: var(--accent); stroke-width: 1.4; }

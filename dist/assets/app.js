@@ -1195,7 +1195,7 @@
         (Lt.interposers || []).forEach(function (r) { g += rect(r, 'p-int'); });
         (Lt.base || []).forEach(function (r) { g += rect(r, 'p-base'); });
         (Lt.dies || []).forEach(function (r) { g += rect(r, 'p-die'); });
-        (Lt.hbm || []).forEach(function (r) { g += rect(r, 'p-hbm'); });
+        (Lt.hbm || []).forEach(function (r) { g += rect(r, r.inactive ? 'p-hbm p-off' : 'p-hbm'); }); // an inactive stack (the A100's and H100's sixth site) in outline
         if (o.callouts) {
           var dies = (Lt.dies || []).slice().sort(function (a, b2) { return (b2.x + b2.w / 2) - (a.x + a.w / 2) || (b2.y - a.y); });
           if (dies[0]) targets.push({ n: 1, w: (c.die || {}).count > 1 || (Lt.dies || []).length > 1 ? 'Logic dies' : 'Logic die', x: X(dies[0].x + dies[0].w * 0.12), y: Y(dies[0].y + dies[0].h * 0.28) });
@@ -1228,7 +1228,7 @@
     var planSize = function (c) {
       var Lt = c.layout || {}, p = c.package || {};
       if (Lt.waferScale) return (Lt.squareMm ? Lt.squareMm + ' × ' + Lt.squareMm + ' mm, ' : '') + 'cut from a ' + (Lt.diameterMm || 300) + ' mm wafer';
-      if (Lt.substrate) return Lt.substrate[0] + ' × ' + Lt.substrate[1] + ' mm' + (Lt.estimated ? ', estimated' : '');
+      if (Lt.substrate) return Lt.substrate[0] + ' × ' + Lt.substrate[1] + ' mm' + (Lt.estimated && !Lt.publishedSize ? ', estimated' : '');
       if (p.sizeMm) return String(p.sizeMm) + ' mm';
       return '';
     };
