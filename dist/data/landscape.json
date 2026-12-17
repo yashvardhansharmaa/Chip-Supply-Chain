@@ -4667,7 +4667,7 @@
     ],
     "priceEstimate": "$125,000 list price for a kit of eight on a universal baseboard, Intel's own figure (June 2024)",
     "bomEstimate": null,
-    "exportStatus": "Controlled. It is above the BIS advanced-computing thresholds, so an export to China needs a license, reviewed with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
+    "exportStatus": "Controlled. Its BF16 rate of 1,678 TFLOPS gives a total processing performance (TPP) of 26,848 (16 × 1,678), above the 21,000 ceiling for case-by-case review in the BIS rule effective 15 January 2026. So an export to China needs a license, reviewed with a presumption of denial under 15 CFR 742.6(b)(10).",
     "notes": "Gaudi 3 is an AI accelerator that Intel sells on the open market. It uses standard Ethernet both to link the eight cards on a baseboard and to link baseboards together, with 24 RoCE ports of 200 gigabits on the package. Intel's next announced inference part is Crescent Island, a data center GPU with 160 GB of LPDDR5X. Intel expects customer sampling in the second half of 2026. Intel publishes no die area, transistor count, package dimensions, HBM supplier or per-chip list price for Gaudi 3. Its white paper names TSMC 5 nm as the process.",
     "layout": {
       "unit": "mm",
@@ -5053,7 +5053,7 @@
     "family": "Language Processing Unit",
     "vendor": "Groq",
     "vendorCountry": "US",
-    "announced": "2023",
+    "announced": "2020",
     "shipping": "2023",
     "status": "Shipping",
     "target": "Inference only",
@@ -5133,7 +5133,8 @@
       "c2c": "1",
       "scale": "1",
       "bom": "3",
-      "export": "3"
+      "export": "3",
+      "announced": "5"
     },
     "sources": [
       {

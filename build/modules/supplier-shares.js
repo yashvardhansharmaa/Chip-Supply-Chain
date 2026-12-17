@@ -148,7 +148,6 @@ const FIRMS = {
     ["Dai Nippon Printing", "list", "Makes photomasks, including EUV masks"],
     ["Shenzhen Qingyi Photomask", "list", "A Chinese merchant mask maker"],
     ["Shenzhen Newway Photomask", "list", "A Chinese merchant mask maker"],
-    ["SMIC", "ch:05", "SMIC, a Chinese foundry, runs two in-house mask shops in Shanghai that make masks"],
   ],
   "Leading-edge logic manufacturing (<10 nm)": [
     ["TSMC", "list", "Leading-edge logic foundry"],

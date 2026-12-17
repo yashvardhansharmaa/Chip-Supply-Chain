@@ -1123,7 +1123,7 @@
       "https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026",
       "https://cdn.sanity.io/files/e4qjo92p/production/2d7fa58e3b820715664bcf42097e86c05070c161.pdf#page=7"
     ],
-    "note": "Cerebras publishes the two numbers that fix this drawing: 46,225 mm² of silicon, which is a 215 mm square, cut from a single 300 mm wafer; the 12 × 7 grid follows from the 84 reticle fields that fill that square, and there is no interposer, no substrate and no HBM."
+    "note": "Cerebras publishes the two numbers that fix this drawing: 46,225 mm² of silicon, which is a 215 mm square, cut from a single 300 mm wafer. The 12 × 7 grid follows from the 84 reticle fields that fill that square. There is no interposer, no substrate and no HBM."
   },
   "groq-lpu": {
     "unit": "mm",
@@ -1608,7 +1608,7 @@
       "https://epoch.ai/data/machine-learning-hardware",
       "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
     ],
-    "note": "Inferred, not stated. Nvidia publishes no H20 package information at all. Epoch AI gives 96 GB of HBM3, and Nvidia’s Hopper post says the full GH100 carries six HBM stack sites, so this is drawn as one Hopper die with six 16 GB stacks, three per long edge, in the same arrangement as the H200. Every dimension is estimated."
+    "note": "Nvidia publishes no H20 package information at all, so the drawing is inferred. Epoch AI gives 96 GB of HBM3, and Nvidia’s Hopper post says the full GH100 carries six HBM stack sites, so this is drawn as one Hopper die with six 16 GB stacks, three per long edge, in the same arrangement as the H200. Every dimension is estimated."
   },
   "google-tpu-v6e": {
     "unit": "mm",
@@ -1927,7 +1927,7 @@
       "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf",
       "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
     ],
-    "note": "AMD’s CDNA 3 white paper states eight accelerator complex dies stacked vertically on four I/O dies and eight HBM stacks, which fixes the arrangement: two accelerator dies per I/O die in a two-by-two grid, four stacks to a side. The OAM outline is carried over from the MI355X layout in this dataset; AMD publishes no dimensions, so every rectangle is estimated."
+    "note": "AMD’s CDNA 3 white paper states eight accelerator complex dies stacked vertically on four I/O dies and eight HBM stacks, which fixes the arrangement: two accelerator dies per I/O die in a two-by-two grid, four stacks to a side. AMD publishes no dimensions, so the OAM outline and every rectangle are estimated."
   },
   "amd-mi325x": {
     "unit": "mm",
