@@ -246,7 +246,7 @@
       "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
       "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
     ],
-    "note": "Nvidia says Rubin is built from two reticle-limited compute dies on one package with up to 288 GB of HBM4 in 12-high stacks; stack footprint, interposer and substrate are estimated, and the small I/O dies described in press reports are left out because Nvidia has not shown them."
+    "note": "Nvidia says Rubin is built from two reticle-limited compute dies on one package with up to 288 GB of HBM4 in 12-high stacks. The stack footprint, interposer and substrate are estimated. The small I/O dies described in press reports are left out because Nvidia has not shown them."
   },
   "nvidia-h200-china": {
     "unit": "mm",
@@ -309,7 +309,7 @@
       "https://www.nvidia.com/en-us/data-center/h200/",
       "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
     ],
-    "note": "One monolithic Hopper die with six HBM3E stacks, three per long edge, on a CoWoS-S interposer; Nvidia publishes the memory configuration but no dimensions, so the die, interposer and substrate rectangles are estimated (the envelope works out near 2.4 reticle fields, in line with CoWoS-S of that generation)."
+    "note": "One monolithic Hopper die with six HBM3E stacks, three per long edge, on a CoWoS-S interposer. Nvidia publishes the memory configuration but no dimensions, so the die, interposer and substrate rectangles are estimated (the envelope works out near 2.4 reticle fields, in line with CoWoS-S of that generation)."
   },
   "amd-mi355x": {
     "unit": "mm",
@@ -748,7 +748,7 @@
     "sources": [
       "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"
     ],
-    "note": "Google's wording is that each TPU 8i chip has two Tensor Cores on core dies and one Collectives Acceleration Engine on the chiplet die, which is why one core die and one chiplet die are drawn; it gives no die count, no HBM generation and no stack count, so six stacks are inferred from the published 288 GB at 8,601 GB/s. Every dimension is estimated."
+    "note": "Google's wording is that each TPU 8i chip has two Tensor Cores on core dies and one Collectives Acceleration Engine on the chiplet die, which is why one core die and one chiplet die are drawn. Google gives no die count, no HBM generation and no stack count, so six stacks are inferred from the published 288 GB at 8,601 GB/s. Every dimension is estimated."
   },
   "aws-trainium3": {
     "unit": "mm",
@@ -815,7 +815,7 @@
       "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
       "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/general/arch/neuron-hardware/trainium3.html"
     ],
-    "note": "Trainium3 is two CoWoS-R sub-assemblies on one substrate rather than a single interposer: each carries one compute die and two 12-high HBM3E stacks, and the two dies talk through the substrate; the rectangles are estimated."
+    "note": "Trainium3 is two CoWoS-R sub-assemblies on one substrate, with no single interposer under both. Each carries one compute die and two 12-high HBM3E stacks, and the two dies talk through the substrate. The rectangles are estimated."
   },
   "microsoft-maia-200": {
     "unit": "mm",
@@ -878,7 +878,7 @@
       "https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/",
       "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312"
     ],
-    "note": "Microsoft gives 140 billion transistors on TSMC's N3 process, 216 GB of co-packaged HBM3E at 7 TB/s and 272 MB of on-die SRAM, and says nothing about the package or the die; six stacks divide the capacity evenly at 36 GB each, so this is drawn as one large die with three stacks per edge and every dimension, including the die area, is estimated."
+    "note": "Microsoft gives 140 billion transistors on TSMC's N3 process, 216 GB of co-packaged HBM3E at 7 TB/s and 272 MB of on-die SRAM, and says nothing about the package or the die. Six stacks divide the capacity evenly at 36 GB each, so this is drawn as one large die with three stacks per edge. Every dimension, including the die area, is estimated."
   },
   "meta-mtia-400": {
     "unit": "mm",
@@ -1105,7 +1105,7 @@
       "https://docs.habana.ai/en/latest/Gaudi_Overview/Gaudi_Architecture.html",
       "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
     ],
-    "note": "Intel’s white paper describes two identical compute dies joined across a high-speed interposer with eight HBM2E devices making up 128 GB; the die, stack and substrate rectangles are estimated from that description."
+    "note": "Intel’s white paper describes two identical compute dies joined across a high-speed interposer with eight HBM2E devices making up 128 GB. The die, stack and substrate rectangles are estimated from that description."
   },
   "cerebras-wse3-turbo": {
     "unit": "mm",
@@ -1146,7 +1146,7 @@
       "https://groq.com/lpu",
       "https://newsletter.semianalysis.com/p/groq-inference-tokenomics-speed-but"
     ],
-    "note": "The LPU keeps every weight in on-die SRAM, so there is no HBM and no interposer at all: one large 14 nm die flip-chipped straight onto a build-up substrate; the roughly 725 mm² die is drawn square and the substrate is estimated."
+    "note": "The LPU keeps every weight in on-die SRAM, so there is no HBM and no interposer at all: one large 14 nm die flip-chipped straight onto a build-up substrate. The roughly 725 mm² die is drawn square, and the substrate is estimated."
   },
   "huawei-ascend-910c": {
     "unit": "mm",
@@ -1237,7 +1237,7 @@
       "https://arxiv.org/abs/2506.12708",
       "https://newsletter.semianalysis.com/p/huawei-ai-cloudmatrix-384-chinas-answer-to-nvidia-gb200-nvl72"
     ],
-    "note": "The 910C is two complete 910B-class sub-assemblies on one organic substrate: each is a single compute die with four HBM2E stacks on its own silicon interposer, eight stacks in all; the dimensions are estimated from package photographs."
+    "note": "The 910C is two complete 910B-class sub-assemblies on one organic substrate: each is a single compute die with four HBM2E stacks on its own silicon interposer, eight stacks in all. The dimensions are estimated from package photographs."
   },
   "huawei-ascend-950pr": {
     "unit": "mm",

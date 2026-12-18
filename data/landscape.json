@@ -2146,7 +2146,7 @@
       "scaleOut": "PCIe Gen5 x16 to the host"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Epoch AI estimates $10,000 to $20,000. The low end reflects discounts to cloud companies while demand was weak",
+    "priceEstimate": "Epoch AI estimates $10,000 to $20,000 for 2024 and 2025. The low end reflects discounts to cloud companies while demand was weak",
     "bomEstimate": null,
     "exportStatus": "Named in BIS’s final rule of 15 January 2026. That rule moves exports to China and Macau from presumption of denial to case-by-case review for commodities with total processing performance below 21,000 and total DRAM bandwidth below 6,500 GB/s. It names the Nvidia H200 and the AMD MI325X as its examples. The MI325X falls under both ceilings, at 20,919 TPP (8 × 2,614.9 dense FP8) and 6,000 GB/s. Approval is conditional on certified US supply, no diversion of foundry capacity, customer security procedures and third-party testing inside US customs territory. It also depends on a cap that holds aggregate TPP shipped to China at no more than 50 percent of aggregate TPP shipped to US customers.",
     "notes": "The same CDNA 3 silicon as the MI300X, with 256 GB of HBM3E at 6 TB/s and a 1,000 W board. It is the only AMD part Washington has ever named as licensable for China. It sits just under both ceilings in the January 2026 rule, with a total processing performance (TPP) of 20,919 against 21,000 and memory bandwidth of 6,000 GB/s against 6,500 GB/s. AMD publishes no list price, no die areas and no assembler. None of the sources cited here names the HBM supplier for the part.",
