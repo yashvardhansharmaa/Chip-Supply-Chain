@@ -1,4 +1,4 @@
-built 2026-12-17T23:56:28.309Z
+built 2026-12-18T00:38:39.583Z
 source tiers: A 827 · B 35 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 43753

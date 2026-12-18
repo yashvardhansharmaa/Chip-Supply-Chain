@@ -1106,7 +1106,7 @@
   "https://download.intel.com/newsroom/archive/2025/en-us-2024-06-12-intel-gaudi-enables-a-lower-cost-alternative-for-ai-compute-and-genai.pdf": {
     "title": "Intel Gaudi Enables a Lower Cost Alternative for AI Compute and GenAI",
     "publisher": "Intel",
-    "date": "2025-01-31",
+    "date": "2024-06-12",
     "type": "pdf",
     "accessed": "2026-09-09"
   },
@@ -8001,6 +8001,20 @@
     "publisher": "Intel",
     "date": "2023-09-29",
     "type": "press release",
+    "accessed": "2026-12-17"
+  },
+  "https://www.intel.com/content/www/us/en/content-details/784782/habana-gaudi-2-ai-mezzanine-card-datasheet-hl-225b.html": {
+    "title": "Habana Gaudi 2 AI Mezzanine Card Datasheet HL-225B",
+    "publisher": "Intel",
+    "date": "2023-07-28",
+    "type": "page",
+    "accessed": "2026-12-17"
+  },
+  "https://www.bis.gov/media/documents/general-prohibition-10-guidance-may-13-2025.pdf": {
+    "title": "Guidance on Application of General Prohibition 10 (GP10) to People's Republic of China (PRC) Advanced-Computing Integrated Circuits (ICs)",
+    "publisher": "Bureau of Industry and Security",
+    "date": "2025-05-13",
+    "type": "pdf",
     "accessed": "2026-12-17"
   }
 }

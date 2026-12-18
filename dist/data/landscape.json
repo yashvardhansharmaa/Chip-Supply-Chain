@@ -1350,7 +1350,7 @@
       "scaleOut": "Quantum-2 InfiniBand or 400 Gb/s Ethernet, with PCIe Gen5 at 128 GB/s to the host"
     },
     "systemIntegrators": [],
-    "priceEstimate": "About $25,000 on average, from a statement by Nvidia's CEO that the company sold 4 million Hopper GPUs for $100 billion. Epoch AI estimates $27,000 to $35,000 in 2023, falling to $22,000 to $30,000 in 2025",
+    "priceEstimate": "About $25,000 on average across Hopper GPUs, H100s and H200s together. Epoch AI divides the totals in a statement by Nvidia's CEO: 4 million Hopper GPUs, sold outside China through October 2025, for $100 billion. Epoch AI estimates $27,000 to $35,000 in 2023, falling to $22,000 to $30,000 in 2025",
     "bomEstimate": null,
     "exportStatus": "Since the BIS rule effective 15 January 2026 (91 FR 1684), an export to China or Macau can be reviewed case by case, because the H100’s total processing performance (TPP) of 15,832 and its 3.35 TB/s of memory bandwidth are under that rule’s ceilings of 21,000 TPP and 6,500 GB/s. BIS’s summary of the rule limits it to chips on sale in the United States when it was published, and each license needs certifications of US supply, customer screening and third-party testing in the United States. Before that rule, BIS reviewed licenses for the H100 to China with a presumption of denial under 15 CFR 742.6(b)(10). The US government told Nvidia on 26 August 2022, before the chip shipped, that it would need a license. Its TPP (8 × 1,979 dense FP8 TFLOPS) is more than three times the 4,800 threshold in 3A090.a, and its performance density, TPP divided by die area, is about 19.4. NVLink 4 at 900 GB/s also exceeded the 600 GB/s interconnect limit in the original October 2022 rule, so both halves of that rule caught the H100.",
     "notes": "The chip the AI build-out of 2023 and 2024 ran on, and the one every China variant is measured against. Nvidia states that the full GH100 die carries six HBM3 or HBM2e stack sites and that the SXM5 part uses five of them for 80 GB. The H200 that follows it is the same die with 141 GB of HBM3E. Nvidia’s 8-K filing of 31 August 2022 still calls the H100 forthcoming. Nvidia announced on 20 September 2022 that the H100 was in full production and that partners planned to roll out the first products in October. Epoch AI dates the SXM5 part to September 2022. Nvidia's product page names no server makers for it and points to a catalog of qualified systems instead, so no system integrators are listed.",
@@ -2713,7 +2713,8 @@
       "c2c": "1, 2, 3",
       "scale": "2, 1",
       "price": "6",
-      "bom": "6"
+      "bom": "6",
+      "export": "8"
     },
     "sources": [
       {
@@ -2743,6 +2744,10 @@
       {
         "label": "SemiAnalysis: the great AI silicon shortage (process nodes)",
         "url": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -2813,7 +2818,8 @@
       "mem": "1",
       "bw": "1",
       "c2c": "2",
-      "scale": "2"
+      "scale": "2",
+      "export": "4"
     },
     "sources": [
       {
@@ -2827,6 +2833,10 @@
       {
         "label": "SemiAnalysis: the great AI silicon shortage (process nodes)",
         "url": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -2965,7 +2975,8 @@
       "mem": "1",
       "bw": "1",
       "c2c": "1",
-      "scale": "1"
+      "scale": "1",
+      "export": "4"
     },
     "sources": [
       {
@@ -2979,6 +2990,10 @@
       {
         "label": "SemiAnalysis: the great AI silicon shortage (process nodes)",
         "url": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -3583,7 +3598,7 @@
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold as merchant silicon. AWS uses it in-house and rents it out as EC2 Trn3 instances.",
+    "exportStatus": "Not sold as merchant silicon. AWS uses it in-house and rents it out as EC2 Trn3 instances. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
     "notes": "Like Trainium2, Trainium3 uses CoWoS-R packaging. Its interposer, the layer that wires the compute dies to the memory stacks, is organic (a polymer) and has six copper RDL wiring layers. SemiAnalysis describes that interposer as cheaper than silicon and less rigid. For this generation Alchip took over the back-end physical design, the detailed layout of the chip, from Marvell. AWS's architecture page gives eight NeuronCore-v4, 144 GiB of device memory at 4.9 TB/s and 2.56 TB/s of chip-to-chip bandwidth per device. It gives no power figure, die area, transistor count or HBM stack count. The four-stack arrangement and the CoWoS-R description come from SemiAnalysis. Epoch AI lists 700 W for the part and names SemiAnalysis's Trainium3 deep dive as its source for that figure.",
     "layout": {
       "unit": "mm",
@@ -3653,7 +3668,8 @@
       "suppliers": {
         "SK hynix": "3",
         "Micron": "3"
-      }
+      },
+      "export": "5"
     },
     "sources": [
       {
@@ -3671,6 +3687,10 @@
       {
         "label": "Epoch AI machine learning hardware database (ml_hardware.csv)",
         "url": "https://epoch.ai/data/machine-learning-hardware"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -3874,7 +3894,7 @@
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold as merchant silicon. Microsoft deploys it only in its own Azure cloud.",
+    "exportStatus": "Not sold as merchant silicon. Microsoft deploys it only in its own Azure cloud. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
     "notes": "Maia 200 is the exception among 2026 flagships. It uses only Ethernet, its network interface (NIC) is built into the die, it needs no proprietary scale-up cabling, and a two-tier network links up to 6,144 accelerators. Microsoft publishes over 140 billion transistors on TSMC's N3 process, 216 GB of HBM3E at 7 TB/s, 272 MB of on-die SRAM and a 750 W power rating for the chip. It publishes no die area, packaging technology or HBM stack count, and its architecture deep dive names no CoWoS variant. Epoch AI's die figure of roughly 820 mm² belongs to Maia 100, the earlier part. None of the sources cited here gives a Maia 200 die area.",
     "layout": {
       "unit": "mm",
@@ -3947,7 +3967,8 @@
       "bw": "1",
       "tdp": "1",
       "c2c": "2",
-      "scale": "2"
+      "scale": "2",
+      "export": "3"
     },
     "sources": [
       {
@@ -3957,6 +3978,10 @@
       {
         "label": "Microsoft: Deep dive into the Maia 200 architecture",
         "url": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -4151,7 +4176,7 @@
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold at all. Meta uses it only inside its own data centers.",
+    "exportStatus": "Not sold at all. Meta uses it only inside its own data centers. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
     "notes": "Meta says it can ship a new chip roughly every six months. MTIA 400 is the second of four successive generations Meta described in March 2026. MTIA 450 doubles HBM bandwidth again, and Meta quotes MTIA 500 at 4.5 times the HBM bandwidth and 25 times the compute of MTIA 300. Broadcom supplies the XPU design platform, the advanced packaging and the Ethernet networking. Meta publishes no foundry, node, HBM generation, die area, transistor count or HBM supplier for MTIA 400. Its March 2026 blog gives 288 GB of HBM at 9.2 TB/s and a module TDP of 1,200 W. Epoch AI lists 9.4 TB/s, which it takes from Meta’s Hot Chips 2026 update.",
     "layout": {
       "unit": "mm",
@@ -4260,7 +4285,8 @@
       "bw": "1, 4",
       "tdp": "1",
       "c2c": "2",
-      "scale": "1"
+      "scale": "1",
+      "export": "5"
     },
     "sources": [
       {
@@ -4278,6 +4304,10 @@
       {
         "label": "Epoch AI machine learning hardware database (ml_hardware.csv)",
         "url": "https://epoch.ai/data/machine-learning-hardware"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -4522,7 +4552,7 @@
     ],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold as merchant silicon. OpenAI plans to deploy it in its own and partner data centers.",
+    "exportStatus": "Not sold as merchant silicon. OpenAI plans to deploy it in its own and partner data centers. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
     "notes": "Jalapeño is OpenAI's custom inference chip (an ASIC), as large as one lithography exposure allows. It reached tape-out, the hand-off of the finished design for manufacturing, in nine months. It was developed under the 10 gigawatt co-development deal OpenAI signed with Broadcom in October 2025. It is rated at 700 W against the 1,400 W of Nvidia's GB300. OpenAI reports 1.5 to 1.9 times the peak throughput per watt of the Nvidia GB200 and GB300 systems it compared, normalized by each chip's rated power. OpenAI has published no physical details and describes the chip's performance in delivered tokens per second. The node, memory, bandwidth, package and FP4 figures shown come from SemiAnalysis. The package drawing is estimated throughout. SemiAnalysis describes two dies, a compute die of that maximum size and an I/O chiplet.",
     "layout": {
       "unit": "mm",
@@ -4591,7 +4621,8 @@
       "bw": "2",
       "tdp": "3",
       "c2c": "2",
-      "scale": "2"
+      "scale": "2",
+      "export": "4"
     },
     "sources": [
       {
@@ -4605,6 +4636,10 @@
       {
         "label": "OpenAI: Jalapeno first results",
         "url": "https://openai.com/index/jalapeno-first-results/"
+      },
+      {
+        "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
       }
     ]
   },
@@ -4843,7 +4878,7 @@
     "systemIntegrators": [],
     "priceEstimate": "$65,000 for a kit of eight on a universal baseboard, offered to system makers, Intel's own figure (June 2024)",
     "bomEstimate": null,
-    "exportStatus": "Controlled. Total processing performance is 6,920, above the 4,800 threshold in ECCN 3A090.a. The figure comes from FP8 (8 × 865), which beats BF16 (16 × 432 = 6,912). Intel does not say whether these rates are dense, which the TPP formula assumes.",
+    "exportStatus": "Controlled. Total processing performance is 6,920, above the 4,800 threshold in ECCN 3A090.a. The figure comes from FP8 (8 × 865), which beats BF16 (16 × 432 = 6,912). Intel does not say whether these rates are dense, which the TPP formula assumes. Its 24 Ethernet ports of 100 Gb/s carry 300 GB/s each way, 600 GB/s in both directions, which also met the 600 GB/s interconnect line of the October 2022 rule. Intel's datasheet for the HL-225B, a Gaudi 2 card dated July 2023, describes it as customized to address US regulations for China. Its TPP and its 2.45 TB/s of memory bandwidth are under both ceilings of the BIS rule effective 15 January 2026, 21,000 TPP and 6,500 GB/s, which allows case-by-case review of exports to China and Macau. BIS's summary of that rule limits it to chips on sale in the United States when it was published.",
     "notes": "With Gaudi 2, Intel made the Ethernet choice that Gaudi 3 inherited. Gaudi 2 has 24 RDMA network interfaces (NICs) on the package, so a Gaudi cluster needs no proprietary cabling and no InfiniBand. It also carries 48 MB of local SRAM and hardware video decoders that let it run its own pre-processing. Intel positioned Gaudi 2 against the A100 but never gave it a datasheet of its own. So the compute figures come from the comparison table in Intel's Gaudi 3 white paper, which records Gaudi 2 at 432 TFLOPS BF16 and 865 TFLOPS FP8. Epoch AI gives the foundry as TSMC and the die as 826 mm². The table above uses the foundry. It leaves out the die area, because 826 mm² is exactly the A100 figure and Epoch's citation for the row is an archived page, with no primary document behind it. Intel publishes no die count, die area, transistor count or memory supplier. Its Gaudi 3 white paper gives Gaudi 2 six HBM2E stacks.",
     "layout": {
       "unit": "mm",
@@ -4915,7 +4950,7 @@
       "c2c": "1",
       "scale": "1",
       "price": "6",
-      "export": "5"
+      "export": "5, 7, 8, 9"
     },
     "sources": [
       {
@@ -4941,6 +4976,18 @@
       {
         "label": "Intel newsroom: Gaudi kit prices (press release, 12 June 2024)",
         "url": "https://download.intel.com/newsroom/archive/2025/en-us-2024-06-12-intel-gaudi-enables-a-lower-cost-alternative-for-ai-compute-and-genai.pdf"
+      },
+      {
+        "label": "Federal Register, 13 October 2022: the rule that created ECCN 3A090 (govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf"
+      },
+      {
+        "label": "Intel: Habana Gaudi 2 AI mezzanine card datasheet, HL-225B",
+        "url": "https://www.intel.com/content/www/us/en/content-details/784782/habana-gaudi-2-ai-mezzanine-card-datasheet-hl-225b.html"
+      },
+      {
+        "label": "Federal Register, 15 January 2026: case-by-case review for chips under 21,000 TPP (govinfo PDF)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"
       }
     ]
   },
@@ -5790,7 +5837,7 @@
     ],
     "priceEstimate": "Epoch AI derives an average selling price of about 46,560 yuan ($6,380) in 2024 and 58,760 yuan ($8,510) in 2025, from Cambricon's annual reports",
     "bomEstimate": null,
-    "exportStatus": "Cambricon has been on the US Entity List since 16 December 2022, which cuts it off from US-origin technology. Epoch AI reports that SMIC makes the chip.",
+    "exportStatus": "Cambricon has been on the US Entity List since 16 December 2022, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. Its listing carries the Entity List's foreign direct product footnote, so chips made abroad with US-derived technology or equipment need a license too. Epoch AI reports that SMIC makes the chip.",
     "notes": "In the methodology for its chip-sales estimates, Epoch AI puts the Siyuan 590 on SMIC's N+2 process, broadly equivalent to TSMC's 7 nm, with 80 GB of HBM. Cambricon itself discloses almost nothing. Its site still lists only the MLU270 and MLU370, with no product page for the 590 or the newer 690. A separate Epoch AI entry for the Siyuan 590 gives SMIC, a 7 nm process and 200 W. But that entry cites a Substack newsletter and a LinkedIn post, with nothing primary behind them, so the other silicon, memory and power fields stay empty.",
     "layout": null,
     "cite": {
