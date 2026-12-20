@@ -160,6 +160,8 @@ function launch() {
   proc.on('error', (e) => { console.error(`smoke: could not start Chrome (${e.message}); set CHROME=/path/to/chrome`); process.exit(1); });
   const out = proc.stdio[3], inp = proc.stdio[4];
   inp.setEncoding('utf8'); // keeps a character split across two reads whole
+  // a Chrome that dies at start closes its pipes; the start timeout reports it, so a write into a closed pipe must not crash the tour
+  out.on('error', () => {}); inp.on('error', () => {});
   let id = 0, buf = '';
   const waiting = new Map(), listeners = new Set();
   inp.on('data', (chunk) => {
@@ -187,6 +189,18 @@ function launch() {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const withTimeout = (p, ms, what) => Promise.race([p, sleep(ms).then(() => { throw new Error(`${what}: no answer after ${ms / 1000} s`); })]);
+// a cold runner sometimes leaves Chrome silent; start it afresh, up to three times, before calling the tour failed
+async function startChrome() {
+  for (let attempt = 1; ; attempt++) {
+    const c = launch();
+    try { return { chrome: c, version: await withTimeout(c.send('Browser.getVersion'), 30000, 'Chrome did not start') }; }
+    catch (e) {
+      await c.close();
+      if (attempt >= 3) throw e;
+      console.log(`smoke: ${e.message}, starting it again (attempt ${attempt + 1} of 3)`);
+    }
+  }
+}
 
 /* ---------- one page load ---------- */
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -262,12 +276,14 @@ async function load(chrome, url, o) {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error(`smoke: ${path.relative(root, DIST) || DIST}/index.html is missing; run node build/build.js first`); process.exit(1); }
   const t0 = Date.now();
   const server = await serve();
-  const chrome = launch();
+  let chrome = null;
   const fails = [];
   let loads = 0;
   const fail = (where, what) => { fails.push(`${where}: ${what}`); console.log(`  FAIL ${what}`); };
   try {
-    await withTimeout(chrome.send('Browser.getVersion'), 20000, 'Chrome did not start').then((v) => console.log(`smoke: ${v.product}, serving ${path.relative(root, DIST) || DIST} on ${BASE}`));
+    const started = await startChrome();
+    chrome = started.chrome;
+    console.log(`smoke: ${started.version.product}, serving ${path.relative(root, DIST) || DIST} on ${BASE}`);
     for (const r of ROUTES.filter((x) => !ONLY.length || ONLY.includes(x.name))) {
       for (const width of WIDTHS) {
         const where = `${r.name} at ${width}`;
@@ -294,7 +310,7 @@ async function load(chrome, url, o) {
   } catch (e) {
     fails.push('smoke: ' + e.message); console.error('smoke: ' + e.message);
   } finally {
-    await chrome.close();
+    if (chrome) await chrome.close();
     if (server.closeAllConnections) server.closeAllConnections();
     server.close();
   }

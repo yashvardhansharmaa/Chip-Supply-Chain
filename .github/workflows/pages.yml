@@ -22,9 +22,10 @@ jobs:
       # the build dates pages by the local day; this keeps CI on the owner's day (US Eastern), as on the Mac
       TZ: America/New_York
     steps:
-      # actions are pinned to commit IDs; the comment names the release (the same code the v4 and v3 tags ran before)
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      # actions are pinned to commit IDs; the comment names the release. Checkout and setup-node moved to v5 on 20 Dec 2026,
+      # the releases that run on Node 24 (GitHub deprecated Node 20 for actions)
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
       # no file over 5 MB in git outside dist/ and media/
