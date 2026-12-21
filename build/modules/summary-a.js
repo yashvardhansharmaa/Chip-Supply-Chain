@@ -55,21 +55,26 @@ const SECONDARY = ['GB', 'IL', 'IN', 'FR', 'AT', 'CH', 'TH'];
  * drives a country's count, its cards and the stops it lights: Systems and Networking (led by the United States) at Santa
  * Clara, home of Nvidia, in place of Taipei (the cities as data/suppliers.json gives them). Test and Assembly stood at
  * Kaohsiung, home of ASE, in place of Penang, until 23 Nov 2026, when its card named Japan first (owner): it stands at
- * Tokyo, home of Advantest, the main provider of test tools. The build warns when a stop leaves its leading country. */
+ * Tokyo, home of Advantest, the main provider of test tools. The build warns when a stop leaves its leading country.
+ * The last two numbers place the numbered disc, in map units from its town. Since 21 Dec 2026 a disc sits on its town wherever
+ * there is room (Veldhoven, Milpitas, Hsinchu, Icheon, Ashburn). Where towns crowd, the disc stands beside its town, in the
+ * same country or in open water, and a leader line runs back to a dot on the town. No disc may stand on another country: the
+ * discs were pushed apart by the code until then, which put Hsinchu's on the mainland, Icheon's in North Korea and Milpitas's
+ * in Mexico. */
 const STOPS = [
-  ['design-and-eda', 'San Jose', 37.34, -121.89, 'US', -14, -8],
-  ['silicon-and-wafers', 'Tokyo', 35.68, 139.69, 'JP', -16, -14],
-  ['chemicals-gases-and-photoresist', 'Kawasaki', 35.53, 139.70, 'JP', 6, -22],
+  ['design-and-eda', 'San Jose', 37.34, -121.89, 'US', 0, -35],
+  ['silicon-and-wafers', 'Tokyo', 35.68, 139.69, 'JP', 4.1, 17.5],
+  ['chemicals-gases-and-photoresist', 'Kawasaki', 35.53, 139.70, 'JP', 38.9, 39],
   ['lithography', 'Veldhoven', 51.42, 5.40, 'NL', 0, 0],
-  ['photomasks-and-pellicles', 'Yokohama', 35.44, 139.64, 'JP', -4, 14],
-  ['deposition-and-etch', 'Santa Clara', 37.35, -121.95, 'US', 10, -14],
-  ['metrology-and-inspection', 'Milpitas', 37.43, -121.90, 'US', 0, 12],
-  ['foundries-and-fabs', 'Hsinchu', 24.80, 120.97, 'TW', -14, -8],
+  ['photomasks-and-pellicles', 'Yokohama', 35.44, 139.64, 'JP', 39.1, -17.8],
+  ['deposition-and-etch', 'Santa Clara', 37.35, -121.95, 'US', 35, -35],
+  ['metrology-and-inspection', 'Milpitas', 37.43, -121.90, 'US', 0, 0],
+  ['foundries-and-fabs', 'Hsinchu', 24.80, 120.97, 'TW', 0, 0],
   ['memory-and-hbm', 'Icheon', 37.28, 127.44, 'KR', 0, 0],
-  ['advanced-packaging', 'Kaohsiung', 22.63, 120.30, 'TW', 10, 12],
-  ['substrates-and-pcbs', 'Ogaki', 35.36, 136.62, 'JP', -22, 6],
-  ['test-and-assembly', 'Tokyo', 35.68, 139.69, 'JP', 18, -2],
-  ['systems-and-networking', 'Santa Clara', 37.35, -121.95, 'US', -10, 14],
+  ['advanced-packaging', 'Kaohsiung', 22.63, 120.30, 'TW', 37.1, 27.4],
+  ['substrates-and-pcbs', 'Ogaki', 35.36, 136.62, 'JP', -20, 28.3],
+  ['test-and-assembly', 'Tokyo', 35.68, 139.69, 'JP', 4.1, -17.6],
+  ['systems-and-networking', 'Santa Clara', 37.35, -121.95, 'US', 35, 0],
   ['data-centers-and-power', 'Ashburn', 39.04, -77.49, 'US', 0, 0]
 ];
 /* One line on what each country makes, in the words the chapters use. Editorial. */
@@ -134,9 +139,11 @@ const LAB = {
 };
 const LAB_ORDER = Object.keys(LAB);
 /* A side for every stop's label. Only one country's labels show at a time, so each country is solved on its own:
- * every combination of sides is tried (at most four stops a country, so a few thousand) and the one that covers the
+ * every combination of sides is tried (at most five stops a country, and a costly start is dropped early) and the one that covers the
  * least is kept, counting the area a label lays over a stop (its own country's at the ringed size), past the edge
- * of the map (ten times) or over another label (twenty times, since two labels on top of each other cannot be read).
+ * of the map (ten times; the first 16 px run into the gutter and cost nothing) or over another label (twenty times, since two
+ * labels on top of each other cannot be read). A label nearer to another of the country's stops than to its own costs a flat
+ * 400, because it reads as that stop's name (21 Dec 2026).
  * Where nothing overlaps, that is the first clear layout in preference order. Japan's and the Bay Area's stops sit
  * close to their neighbors, so the edge of a label over a dimmed stop is the best there is; the warning fires when
  * two labels touch or a layout covers far more of the stops. */
@@ -148,9 +155,12 @@ function labelSides(stops, VW, VH, warn) {
   stops.forEach((s) => { (byCC[s.cc] = byCC[s.cc] || []).push(s); });
   Object.keys(byCC).forEach((cc) => {
     const own = byCC[cc].slice().sort((a, b) => a.x - b.x || a.y - b.y);
+    const gap = (o, b) => Math.hypot(Math.max(b[0] - o.x, 0, o.x - b[2]), Math.max(b[1] - o.y, 0, o.y - b[3])); // from a stop's center to a label's box
     const cost = (s, b, placed) => {
       let c = 0;
-      c += 10 * (overlap(b, [0, 0, VW, VH]) < (b[2] - b[0]) * (b[3] - b[1]) ? (b[2] - b[0]) * (b[3] - b[1]) - overlap(b, [0, 0, VW, VH]) : 0);
+      const room = [-16 * LAB_S, 0, VW + 16 * LAB_S, VH], area = (b[2] - b[0]) * (b[3] - b[1]);
+      c += 10 * Math.max(0, area - overlap(b, room));
+      if (own.some((o) => o !== s && gap(o, b) < gap(s, b) - 2)) c += 400;
       stops.forEach((o) => { if (o === s) return; const r = (o.cc === cc ? 13 : 7) * VW / LAB_MAP_PX; c += overlap(b, [o.x - r, o.y - r, o.x + r, o.y + r]); }); // a chosen stop and its halo; another country's stop is a small dot then (summary-a.css)
       placed.forEach((p) => { c += 20 * overlap(b, p); });
       return c;
@@ -300,19 +310,19 @@ module.exports = function (ctx) {
   const totalFirms = suppliers.length;
   // the name a row prints, where the matrix's own is wider than what its figure measures: CSET's 2019 photomask split covers
   // merchant mask shops only (SHORTSEG in build/modules/supplier-shares.js says the same on the ribbons)
-  const SEG_NAME = { Photomasks: 'Merchant photomasks' };
+  const SEG_NAME = { Photomasks: 'Merchant photomasks', 'DRAM manufacturing': 'DRAM' }; // IDC's DRAM split is of sales, by firm
   function country(cc) {
     const name = COUNTRY[cc] || cc;
     const named = chapters.filter((c) => (c.countries || []).some((x) => x.code === cc));
     const segs = matrix.filter((r) => r.shares[cc] != null).map((r) => {
-      const rank = Object.keys(r.shares).sort((a, b) => r.shares[b] - r.shares[a]).indexOf(cc) + 1;
+      const rank = Object.keys(r.shares).filter((c) => /^[A-Z]{2}$/.test(c)).sort((a, b) => r.shares[b] - r.shares[a]).indexOf(cc) + 1; // among countries: Other and Other EU are groups
       const basis = r.basis || (/estimate/i.test((r.metric || '') + ' ' + (r.note || '').slice(0, 40)) ? 'estimate' : '');
       // a measured row names who measured it, so every row says where its figure comes from on a phone too, where the
       // method in the hover title cannot be read (28 Oct 2026): the publisher the row cites, or the original its method names
       const taken = /\btaken from ([A-Z][A-Za-z&]+)/.exec(r.method || '');
-      const flag = basis === 'estimate' ? 'Estimate' : basis === 'relayed' ? 'reported by ' + (r.relayedVia || 'a third party') : basis === 'derived' ? 'computed'
+      const flag = basis === 'estimate' ? 'estimate' : basis === 'relayed' ? (r.relayedVia || 'reported by a third party') : basis === 'derived' ? 'computed'
         : taken ? taken[1] + ', via ' + whoOf(r.source) : whoOf(r.source);
-      return { seg: SEG_NAME[r.segment] || r.segment, v: r.shares[cc], year: r.asOf || r.year, rank: rank, ch: SEG_CH[r.segment] || null, estimate: basis === 'estimate', flag: flag, method: r.method || '' };
+      return { seg: SEG_NAME[r.segment] || r.segment, v: r.shares[cc], year: r.asOf || r.year, rank: rank, ch: SEG_CH[r.segment] || null, estimate: basis === 'estimate', capacity: /^capacity/i.test(r.metric || ''), flag: flag, method: r.method || '' };
     }).sort((a, b) => b.v - a.v);
     const firms = suppliers.filter((s) => s.country === cc);
     const cats = {};
@@ -340,15 +350,16 @@ module.exports = function (ctx) {
     const top = d.segs[0];
     const subject = theName(cc, true);
     const lede = top
-      ? `${subject} holds ${num(top.v)} percent of ${segProse(top.seg)}${top.rank === 1 ? ', more than any other country' : ''}. It is named on ${word(d.named.length)} of the ${word(cardCount)} stage cards.`
+      ? `${subject} holds ${num(top.v)} percent of world ${top.capacity ? 'capacity' : 'sales'} in ${segProse(top.seg)}${top.rank === 1 ? ', more than any other country' : ''}. It is named on ${word(d.named.length)} of the ${word(cardCount)} stage cards.`
       : `${subject} is named on ${word(d.named.length)} of the ${word(cardCount)} stage cards${d.firms.length ? `, and ${word(d.firms.length)} of the ${totalFirms} firms in the supplier list ${d.firms.length > 1 ? 'are' : 'is'} based there` : ''}.`;
 
     // up to three segment shares: anything it leads, or holds a tenth of
     const shares = d.segs.filter((s) => s.rank === 1 || s.v >= 10).slice(0, 3).map((s) => {
       const ch = s.ch ? byId(s.ch) : null;
-      // the basis and the year on one line under the segment ("CSET · 2019"), inside the row; the year sat under the share and
+      // what was measured, the basis and the year under the segment ("sales by firms based there · CSET · 2019"), inside the row, so
+      // a share of sales does not read as a share of factories (21 Dec 2026); the year sat under the share and
       // dropped onto the divider where a row had no basis line
-      const basisLine = [s.flag, s.year ? String(s.year) : ''].filter(Boolean).join(' · ');
+      const basisLine = [s.capacity ? 'capacity in the country' : 'sales by firms based there', s.flag, s.year ? String(s.year) : ''].filter(Boolean).join(' · ');
       const inner = `<span class="sa-fact-k"${s.method ? ` title="${esc(s.method)}"` : ''}>${esc(s.seg)}${basisLine ? ` <em class="sa-est${s.estimate ? '' : ' sa-est--basis'}">${esc(basisLine)}</em>` : ''}</span><span class="sa-fact-v">${num(s.v)}%</span>`;
       return `<li class="sa-fact sa-fact--share"><span class="sa-fact-bar" style="--w:${Math.min(100, s.v)}%"></span>${ch ? `<a href="${href(ch)}">${inner}</a>` : `<span class="sa-fact-in">${inner}</span>`}</li>`;
     });
@@ -504,12 +515,14 @@ ${svg}
   const stopOf = {}; STOPS.forEach((st) => { stopOf[st[0]] = st; });
   const routeStops = stages.map((c) => ({ c, st: stopOf[c.id] })).filter((x) => { if (!x.st) warn('summary-a: no stop for ' + x.c.id); return !!x.st; });
   routeStops.forEach((x) => { const first = ((x.c.countries || [])[0] || {}).code; if (first && first !== x.st[4]) warn(`summary-a: stop ${x.c.number} (${x.st[1]}) stands in ${x.st[4]}, but its card names ${first} first, so ${first}'s count and its lit stops disagree`); });
-  // Each stop starts at its town plus the editorial nudge (STOPS), then the stops are pushed apart until no two touch on
-  // the narrowest map that numbers them: 690 px wide (a 768 px window; under 761 px the stops are small dots, suppliers.css).
-  // Their boxes are what must not meet (the layout sweep measures boxes), so two stops are clear once they are a stop's
-  // width apart on either axis. STOP_PX is a 22 px stop and 2 px of air; the stops are 20 px below 1200 px, so this holds there too.
-  const STOP_PX = 24, MIN_MAP = 690, STOP_D = STOP_PX * VW / MIN_MAP, EDGE = 14 * VW / MIN_MAP;
+  // Each stop stands where STOPS puts it. The check below is on the narrowest map that numbers them: 690 px wide (a 768 px
+  // window; under 761 px the stops are small dots, summary-a.css). Their boxes are what must not meet (the layout sweep measures
+  // boxes), so two stops are clear once they are a stop's width apart on either axis. STOP_PX is a 22 px stop and 2 px of air;
+  // the stops are 20 px below 1200 px, so this holds there too. If two stops meet after an edit the loop still parts them, and
+  // the build warns, because a pushed stop can land on another country.
+  const STOP_PX = 24, MIN_MAP = 690, STOP_D = STOP_PX * VW / MIN_MAP, EDGE = 12 * VW / MIN_MAP; // EDGE: a 20 px stop and its 2 px halo stay on the map
   const pos = routeStops.map((x) => [px(x.st[3]) + x.st[5], py(x.st[2]) + x.st[6]]);
+  const want = pos.map((p) => p.slice());
   for (let it = 0; it < 500; it++) {
     let moved = false;
     for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
@@ -523,6 +536,7 @@ ${svg}
     pos.forEach((p) => { p[0] = Math.max(EDGE, Math.min(VW - EDGE, p[0])); p[1] = Math.max(EDGE, Math.min(VH - EDGE, p[1])); });
     if (!moved) break;
   }
+  pos.forEach((p, i) => { if (Math.hypot(p[0] - want[i][0], p[1] - want[i][1]) > 0.2) warn(`summary-a: route stop ${routeStops[i].c.number} (${routeStops[i].st[1]}) was pushed off the place STOPS gives it; set the crowded stops' offsets by hand and look at the map`); });
   for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
     if (Math.abs(pos[j][0] - pos[i][0]) < STOP_D - 0.1 && Math.abs(pos[j][1] - pos[i][1]) < STOP_D - 0.1) warn(`summary-a: route stops ${routeStops[i].c.number} and ${routeStops[j].c.number} still touch on a ${MIN_MAP} px map`);
   }
@@ -530,21 +544,25 @@ ${svg}
   const XY = (x) => posOf[x.c.id];
   const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, k = 0.18;
     return `M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${(mx - dy / L * L * k).toFixed(1)},${(my + dx / L * L * k).toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`; };
-  let route = '', tails = '';
+  let route = '', tails = '', dots = '', routeAt = ''; // routeAt: the same arcs town to town, for the phone's map, whose dots have no numbers and stand on their towns
+  const AT = (x) => [px(x.st[3]), py(x.st[2])];
   routeStops.forEach((x, i) => {
-    const a = XY(x), t = [px(x.st[3]), py(x.st[2])];
-    if (i < routeStops.length - 1) route += `<path class="sa-route" d="${arc(a, XY(routeStops[i + 1]))}"/>`;
-    if (Math.hypot(a[0] - t[0], a[1] - t[1]) > 3) tails += `<line class="sa-tail" x1="${t[0]}" y1="${t[1]}" x2="${a[0].toFixed(1)}" y2="${a[1].toFixed(1)}"/>`; // a stop moved off its town keeps a line back to it
+    const a = XY(x), t = AT(x);
+    if (i < routeStops.length - 1) { route += `<path class="sa-route" d="${arc(a, XY(routeStops[i + 1]))}"/>`; routeAt += `<path class="sa-route" d="${arc(t, AT(routeStops[i + 1]))}"/>`; }
+    if (Math.hypot(a[0] - t[0], a[1] - t[1]) > 3) { // a stop beside its town keeps a line back to a dot on it
+      tails += `<line class="sa-tail" data-cc="${x.st[4]}" x1="${t[0]}" y1="${t[1]}" x2="${a[0].toFixed(1)}" y2="${a[1].toFixed(1)}"/>`;
+      dots += `<circle class="sa-tail-at" data-cc="${x.st[4]}" cx="${t[0]}" cy="${t[1]}" r="2.4"/>`;
+    }
   });
   // the route's map is the summary map without its country markers' leader lines, which point at markers this map does not have
-  const routeSvg = svg.replace(/<line [^>]*class="sa-leader"[^>]*\/>/g, '').replace('</svg>', `<g class="sa-routes">${route}${tails}</g></svg>`);
+  const routeSvg = svg.replace(/<line [^>]*class="sa-leader"[^>]*\/>/g, '').replace('</svg>', `<g class="sa-routes sa-routes--disc">${route}${tails}${dots}</g><g class="sa-routes sa-routes--at">${routeAt}</g></svg>`);
   // the chosen country's stops carry their town names; the label sides are solved so none covers a stop or another label
   const sides = labelSides(routeStops.map((x) => { const a = XY(x); return { key: x.c.id, cc: x.st[4], x: a[0], y: a[1], w: labW(x.st[1]) }; }), VW, VH, warn);
   // a stop is a solid ink disc for a chokepoint, the Frontispiece home's solid balloon, as the key beside the map says, and an
   // ink ring for any other stage, which the key leaves unnamed (owner, 22 Nov 2026)
   const stopBtns = routeStops.map((x) => {
     const a = XY(x), lead = ((x.c.leaders || [])[0] || {}).name || '', side = sides[x.c.id] || 'r';
-    return `<a class="sa-stop${x.st[4] === DEFAULT_CC ? ' is-on' : ''}" data-cc="${x.st[4]}" href="${href(x.c)}" style="left:${(a[0] / VW * 100).toFixed(2)}%;top:${(a[1] / VH * 100).toFixed(2)}%" data-place="${esc(x.st[1])}"${side === 'r' ? '' : ` data-lab="${side}"`} data-title="${esc(x.c.title)}" data-town="${esc(x.st[1])}, ${esc(COUNTRY[x.st[4]] || x.st[4])}" data-lead="${esc(lead)}"${x.c.chokepoint ? ' data-cpk="1"' : ''} aria-label="Stop ${x.c.number}, ${esc(x.c.title)}${x.c.chokepoint ? ', a chokepoint' : ''}: ${esc(x.st[1])}${lead ? ', led by ' + esc(lead) : ''}."><span>${x.c.number}</span></a>`;
+    return `<a class="sa-stop${x.st[4] === DEFAULT_CC ? ' is-on' : ''}" data-cc="${x.st[4]}" href="${href(x.c)}" style="left:${(a[0] / VW * 100).toFixed(2)}%;top:${(a[1] / VH * 100).toFixed(2)}%;--at-x:${pctX(x.st[3])}%;--at-y:${pctY(x.st[2])}%" data-place="${esc(x.st[1])}"${side === 'r' ? '' : ` data-lab="${side}"`} data-title="${esc(x.c.title)}" data-town="${esc(x.st[1])}, ${esc(COUNTRY[x.st[4]] || x.st[4])}" data-lead="${esc(lead)}"${x.c.chokepoint ? ' data-cpk="1"' : ''} aria-label="Stop ${x.c.number}, ${esc(x.c.title)}${x.c.chokepoint ? ', a chokepoint' : ''}: ${esc(x.st[1])}${lead ? ', led by ' + esc(lead) : ''}."><span>${x.c.number}</span></a>`;
   }).join('');
   // each chokepoint in the strip carries the mark's dot beside its number, as the stop above it is solid (the rail's mark)
   const strip = routeStops.map((x) => `<li><a class="sa-stopcard${x.st[4] === DEFAULT_CC ? ' is-on' : ''}" data-cc="${x.st[4]}"${x.c.chokepoint ? ' data-cpk="1"' : ''} href="${href(x.c)}"><span class="sa-stopcard-n">${String(x.c.number).padStart(2, '0')}${x.c.chokepoint ? mark({ word: false, cls: 'sa-bmk' }) + '<span class="sr-only">, a chokepoint,</span>' : ''}</span><span class="sa-stopcard-t">${esc(x.c.title)}</span><span class="sa-stopcard-w">${esc(x.st[1])}&nbsp;·&nbsp;${x.st[4]}</span></a></li>`).join('');

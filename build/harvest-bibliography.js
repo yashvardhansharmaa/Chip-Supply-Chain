@@ -1253,8 +1253,6 @@ const PUBLISHERS = {
   'hscpoly.com': 'Hemlock Semiconductor',
   'wacker.com': 'Wacker Chemie',
   'tokuyama.co.jp': 'Tokuyama Corporation',
-  // ocichem.com belongs to Ocichem S.R.L., not the Korean OCI the site cites.
-  'ocichem.com': 'Ocichem S.R.L.',
   'sumitomo-chem.co.jp': 'Sumitomo Chemical',
   'jsr.co.jp': 'JSR Corporation',
   'tok.co.jp': 'Tokyo Ohka Kogyo',

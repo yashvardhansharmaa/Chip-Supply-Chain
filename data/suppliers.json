@@ -1460,7 +1460,7 @@
     "founded": 1957,
     "ticker": "Private",
     "ownership": "Taken private by the Japan Investment Corporation in 2024",
-    "role": "A Japanese maker of photoresist, the light-sensitive coating that chip patterns are printed into. It owns Inpria, an Oregon maker of metal-oxide resist for extreme ultraviolet (EUV) printing. A company controlled by the Japan Investment Corporation bought 84.36 percent of its shares in a tender offer that closed on 16 April 2024. Its shares were delisted from the Tokyo Stock Exchange on 25 June 2024.",
+    "role": "A Japanese maker of photoresist, the light-sensitive coating that chip patterns are printed into. It owns Inpria, an Oregon maker of metal-oxide resist for extreme ultraviolet (EUV) printing. A company controlled by the Japan Investment Corporation bought 84.36 percent of its shares in a tender offer that closed on 16 April 2024. Its shares were delisted from the Tokyo Stock Exchange on 25 June 2024. On 9 November 2026 JIC Capital, a subsidiary of the corporation, signed an agreement to transfer all of JSR's common shares to Mitsui Chemicals and the Development Bank of Japan.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "EUV resist performance sets the resolution and defect rate of every advanced layer on an AI die.",
@@ -1483,6 +1483,10 @@
       {
         "label": "JSR: delisting of shares, June 2024",
         "url": "https://www.jsr.co.jp/jsr_e/news/assets/pdf/20240624_01_e.pdf"
+      },
+      {
+        "label": "JIC Capital: agreement to transfer JSR's shares, November 2026",
+        "url": "https://www.jiccapital.co.jp/en/news/.assets/E_20261109_JIC_JICC_PressRelease%2B-ebef2bde.pdf"
       }
     ]
   },
@@ -1834,7 +1838,7 @@
     "ownership": "Public. Linde plc, whose predecessor companies Praxair and Linde AG merged in 2018, is incorporated in Ireland, with principal offices in the UK and the US",
     "role": "The world's largest industrial gas company. It supplies fabs with nitrogen, hydrogen, helium and rare gases such as the neon used in excimer lasers, usually from plants built next to the fab. Gas supply contracts run for a decade or more.",
     "chokepoint": "Important",
-    "shareNote": "Counted under Germany in the specialty gases country share, a judgment call based on its operating history",
+    "shareNote": "Counted under Other in the specialty gases country share, in one figure with Germany's Merck. The estimate does not split the two",
     "aiRelevance": "A fab cannot start production without a bulk gas plant. Neon supply for DUV lasers proved fragile after Russia invaded Ukraine.",
     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
     "revenue": {
@@ -2173,19 +2177,29 @@
     "founded": 2002,
     "ticker": "Private",
     "ownership": "State-owned, backed by the Shanghai municipal government and the National IC Fund",
-    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. It ships i-line and KrF class tools for packaging and mature nodes. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
+    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest kind of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "aiRelevance": "Until SMEE can ship a production immersion scanner, China's AI logic depends on tools it can no longer import.",
+    "aiRelevance": "China's AI chips depend on immersion scanners that it still imports, the more advanced of them under Dutch export license. In September 2026 the Center for Technology & Statecraft found that no Chinese scanner had yet been shown fit to make advanced chips.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.smee.com.cn/"
+    "source": "https://www.smee.com.cn/",
+    "moreSources": [
+      {
+        "label": "CSET and ETO: country and firm shares, 2025",
+        "url": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+      },
+      {
+        "label": "Center for Technology & Statecraft: immersion scanners in China, September 2026",
+        "url": "https://techstatecraft.org/duv/"
+      }
+    ]
   },
   {
     "name": "Cymer",
     "nativeName": null,
     "category": "Lithography",
-    "subcategory": "DUV excimer light sources and EUV tin plasma sources",
+    "subcategory": "Excimer lasers that light DUV scanners",
     "country": "US",
     "city": "San Diego",
     "founded": 1986,
@@ -2196,17 +2210,10 @@
       "country": "NL",
       "kind": "subsidiary"
     },
-    "role": "Builds the light sources for lithography: excimer lasers for DUV scanners and the laser-produced tin plasma source that generates 13.5 nm EUV light. The EUV source is the hardest subsystem in the machine.",
-    "chokepoint": "Critical",
-    "dominantIn": {
-      "product": "the light sources in EUV scanners",
-      "only": true,
-      "year": "2026",
-      "by": "ASML, which develops and builds them at its San Diego site",
-      "source": "https://www.asml.com/en/company/about-asml/locations/san-diego"
-    },
-    "shareNote": null,
-    "aiRelevance": "EUV source power sets how many wafers a scanner can expose per hour, and so how much leading-edge AI silicon fabs can print each year.",
+    "role": "Makes the excimer lasers that give deep ultraviolet (DUV) scanners their light. ASML runs it as an independent business. ASML's San Diego site designs the light source for EUV scanners and makes its droplet generator.",
+    "chokepoint": "Important",
+    "shareNote": "One of the two dominant suppliers of light sources for DUV scanners, with Japan's Gigaphoton, by the Center for Technology & Statecraft's account in 2026",
+    "aiRelevance": "Every immersion DUV scanner holds a light source from Cymer or Japan's Gigaphoton, the Center for Technology & Statecraft says. Chinese fabs make Huawei's AI chips on those scanners.",
     "revenueUSDb": null,
     "revenueYear": null,
     "source": "https://www.asml.com/en/company/about-asml/locations/san-diego",
@@ -2214,6 +2221,10 @@
       {
         "label": "Cymer, History",
         "url": "https://www.cymer.com/history/"
+      },
+      {
+        "label": "ASML, Manufacturing: what the San Diego site makes",
+        "url": "https://www.asml.com/en/careers/teams/manufacturing"
       }
     ]
   },
@@ -2283,8 +2294,8 @@
     "role": "Builds the multi-kilowatt CO2 laser amplifier chain that vaporizes tin droplets to create EUV light. Trumpf describes the laser system as internationally unique.",
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "the drive lasers for the light sources in EUV scanners",
-      "only": true,
+      "product": "the drive lasers in ASML's EUV scanners",
+      "share": "which it both designs and builds",
       "by": "TNO, the Dutch research institute",
       "source": "https://esi.tno.nl/news/trumpf-strategic-partner-asml-help-esi/"
     },
@@ -2845,11 +2856,17 @@
     "founded": 1912,
     "ticker": "4183.T",
     "ownership": "Public",
-    "role": "Supplies EUV pellicles, the thin membranes that keep particles off a photomask while it is exposed. It began commercial production of them under an ASML license in 2021. In 2024 it said it would build a plant for carbon nanotube pellicles designed to pass 92 percent or more of EUV light and to withstand exposure power above 1 kW.",
+    "role": "Supplies EUV pellicles, the thin membranes that keep particles off a photomask while it is exposed. It began commercial production of them under an ASML license in 2021. In 2024 it said it would build a plant for carbon nanotube pellicles designed to pass 92 percent or more of EUV light and to withstand exposure power above 1 kW. On 9 November 2026 the state-backed owner of JSR, a Japanese photoresist maker, signed an agreement to transfer all of JSR's common shares to Mitsui Chemicals and the Development Bank of Japan.",
     "chokepoint": "Important",
     "shareNote": null,
-    "aiRelevance": "Without a working pellicle a single particle on a mask repeats as a defect on every AI die printed with it.",
+    "aiRelevance": "Without a working pellicle, a single particle on a mask can print as a defect each time the mask is used.",
     "source": "https://jp.mitsuichemicals.com/en/release/2024/2024_0528_1/index.htm",
+    "moreSources": [
+      {
+        "label": "JIC Capital: agreement to transfer JSR's shares, November 2026",
+        "url": "https://www.jiccapital.co.jp/en/news/.assets/E_20261109_JIC_JICC_PressRelease%2B-ebef2bde.pdf"
+      }
+    ],
     "revenue": {
       "amount": 1668754,
       "unit": "million",

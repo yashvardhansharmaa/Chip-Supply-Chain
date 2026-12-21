@@ -1260,6 +1260,12 @@
     "type": "report",
     "accessed": "2026-09-09"
   },
+  "https://esi.tno.nl/news/trumpf-strategic-partner-asml-help-esi/": {
+    "title": "TRUMPF transforms with ASML: EUV Laser Innovation Journey",
+    "publisher": "TNO",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
   "https://eto.tech/dataset-docs/chipexplorer": {
     "title": "Documentation: Semiconductor Supply Chain Dataset",
     "publisher": "Emerging Technology Observatory (ETO)",
@@ -4645,6 +4651,13 @@
     "type": "press release",
     "accessed": "2026-10-02"
   },
+  "https://www.jiccapital.co.jp/en/news/.assets/E_20261109_JIC_JICC_PressRelease%2B-ebef2bde.pdf": {
+    "title": "Notice Regarding Transfer of Shares in JSR Corporation",
+    "publisher": "Japan Investment Corporation",
+    "date": "2026-11-09",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
   "https://www.jiccapital.co.jp/en/news/.assets/E_20250217_JIC_JICC_PressRelease.pdf": {
     "title": "Announcement Regarding Commencement of the Tender Offer for the Shares of Shinko Electric Industries Co., Ltd. (Securities Code: 6967) by JICC-04, Ltd.",
     "publisher": "Japan Investment Corporation",
@@ -6856,6 +6869,12 @@
     "date": "2026-09",
     "type": "report",
     "accessed": "2026-10-27"
+  },
+  "https://www.asml.com/en/careers/teams/manufacturing": {
+    "title": "Manufacturing",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-12-21"
   },
   "https://www.asml.com/en/careers/teams/sourcing-and-supply-chain": {
     "title": "Sourcing & Supply Chain",

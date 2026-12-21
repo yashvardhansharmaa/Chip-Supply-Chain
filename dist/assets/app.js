@@ -6867,7 +6867,7 @@ try {
      between the shares and the supplier list, as data/chokepoint-matrix-notes.md gives them, are named on the cards they touch */
   var SPLITS = {
     siemens: 'Siemens EDA is run from Oregon but owned by Siemens AG, so the EDA software share counts it under Germany and the supplier list under the US.',
-    linde: 'Linde plc is incorporated in Ireland, with head offices in the UK and the US. The specialty gases share counts it under Germany for its roots in Linde AG, as Georgetown University\'s Emerging Technology Observatory does. The supplier list counts it under the UK.',
+    linde: 'Linde plc is incorporated in Ireland, with head offices in the UK and the US. The supplier list counts it under the UK. The specialty gases estimate gives Linde and Merck of Germany one figure, 17 percent, so both sit under Other there.',
     arm: 'The core IP share counts Arm under the UK, where it has its headquarters, although SoftBank of Japan owns most of it.'
   };
   var SPLIT_BY = { DE: ['siemens', 'linde'], US: ['siemens'], GB: ['arm', 'linde'] };
@@ -6892,9 +6892,9 @@ try {
     var c = it.data || {}, cc = c.code, F = countryFacts(cc), named = F.named, firms = F.firms;
     var num = function (v) { return Math.round(v) === v ? String(v) : String(Math.round(v * 10) / 10); };
     var segs = (DATA.matrix || []).filter(function (r) { return r.shares && r.shares[cc] != null; }).map(function (r) {
-      var rank = Object.keys(r.shares).sort(function (a, b) { return r.shares[b] - r.shares[a]; }).indexOf(cc) + 1;
+      var rank = Object.keys(r.shares).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).sort(function (a, b) { return r.shares[b] - r.shares[a]; }).indexOf(cc) + 1; // among countries: Other and Other EU are groups
       var basis = r.basis === 'relayed' ? 'reported by ' + (r.relayedVia || 'a third party') : r.basis === 'derived' ? 'computed' : (r.basis || '');
-      return { seg: r.segment === 'Photomasks' ? 'Merchant photomasks' : r.segment, v: r.shares[cc], rank: rank, basis: basis, // CSET's photomask split covers merchant mask shops only (SHORTSEG in build/modules/supplier-shares.js)
+      return { seg: r.segment === 'Photomasks' ? 'Merchant photomasks' : r.segment === 'DRAM manufacturing' ? 'DRAM' : r.segment, v: r.shares[cc], rank: rank, basis: basis, // CSET's photomask split covers merchant mask shops only (SHORTSEG in build/modules/supplier-shares.js)
         year: String(r.asOf || r.year || ''), method: r.method || '', capacity: /^capacity/i.test(r.metric || '') };
     }).sort(function (a, b) { return b.v - a.v; });
     var big = segs.filter(function (s) { return s.rank === 1 || s.v >= 1; }), small = segs.filter(function (s) { return s.rank !== 1 && s.v < 1; });
@@ -6906,7 +6906,7 @@ try {
     if (segs.length) {
       var topV = Math.max.apply(null, big.map(function (s) { return s.v; }));
       h += '<section class="gl-part" aria-labelledby="gl-sh"><h3 class="gl-h" id="gl-sh">Share of each segment</h3><ul class="gl-shares">' + big.map(function (s) {
-        var m = [s.rank === 1 ? 'largest share' : 'rank ' + s.rank, s.basis, s.year].filter(Boolean).join(' · ');
+        var m = [(s.rank === 1 ? 'largest share of ' : 'rank ' + s.rank + ' by ') + (s.capacity ? 'capacity' : 'sales'), s.basis, s.year].filter(Boolean).join(' · ');
         return '<li class="gl-share' + (s.v === topV ? ' is-top' : '') + '"' + (s.method ? ' title="' + esc(s.method) + '"' : '') + '><span class="gl-share-k">' + esc(s.seg) + '</span><span class="gl-share-bar" style="--w:' + Math.min(100, s.v) + '%" aria-hidden="true"></span><span class="gl-share-v">' + num(s.v) + '%</span><span class="gl-share-m">' + esc(m) + '</span></li>';
       }).join('') + '</ul>' + (small.length ? '<p class="gl-small">Under 1%: ' + esc(small.map(function (s) { return s.seg; }).join(', ')) + '.</p>' : '') + '</section>';
     }

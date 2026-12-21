@@ -514,7 +514,7 @@
     "term": "photoresist",
     "aka": "resist, resists, EUV resist, EUV resists, resist makers",
     "plain": "The light-sensitive coating that records a chip's pattern during lithography. A machine spins a thin film of it across the wafer. Light shone through a stencil changes the film where it lands, and a wash removes those parts. What remains shows the next machine where to etch.",
-    "why": "Every printed layer of a chip uses it. Each resist is tuned to the layers it prints, and even one that passes the first time takes seven to 17 months to approve in a fab. Japanese companies held 78 percent of world sales in 2023. In 2024 an investment vehicle of a Japanese state-backed fund bought 84.36 percent of the resist maker JSR.",
+    "why": "Every printed layer of a chip uses it. Each resist is tuned to the layers it prints, and even one that passes the first time takes seven to 17 months to approve in a fab. Japanese companies held 78 percent of world sales in 2023. In 2024 an investment vehicle of a Japanese state-backed fund bought 84.36 percent of the resist maker JSR. In November 2026 the fund's subsidiary agreed to transfer JSR to Mitsui Chemicals and the Development Bank of Japan.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {
@@ -1438,7 +1438,7 @@
     "term": "metal-oxide resist",
     "aka": "metal-oxide resists, metal oxide resist, tin-oxide resist, metal-oxide EUV photoresist",
     "plain": "A metal-oxide resist is a photoresist built on clusters with a tin-oxide core. It absorbs more extreme ultraviolet light than a chemically amplified resist. That helps because an EUV dose arrives as relatively few photons.",
-    "why": "Resist makers aim it at High-NA tools and the tightest pitches. The Japanese resist maker JSR agreed in 2021 to buy Inpria, an Oregon maker of these resists. In 2024 a company owned by a Japanese state-backed fund took 84.36 percent of JSR.",
+    "why": "Resist makers aim it at High-NA tools and the tightest pitches. The Japanese resist maker JSR agreed in 2021 to buy Inpria, an Oregon maker of these resists. In 2024 a company owned by a Japanese state-backed fund took 84.36 percent of JSR. In November 2026 the fund's subsidiary agreed to transfer JSR to Mitsui Chemicals and the Development Bank of Japan.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {

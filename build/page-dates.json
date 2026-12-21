@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-21",
-    "content": "39ab7db7679856b5"
+    "content": "d135ddc1932827c6"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -11,8 +11,8 @@
   },
   "/chemicals-gases-and-photoresist/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "036835dd14e3893b"
+    "modified": "2026-12-21",
+    "content": "89f130613c05e34a"
   },
   "/chips/": {
     "published": "2026-10-21",
@@ -57,27 +57,27 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-21",
-    "content": "1249dfbf6f12f9be"
+    "content": "f276ddef19238f94"
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-17",
-    "content": "a069b315af544b4d"
+    "modified": "2026-12-21",
+    "content": "ae127449afda400c"
   },
   "/lithography/": {
     "published": "2026-09-09",
     "modified": "2026-12-21",
-    "content": "a469014c57c19715"
+    "content": "950d48137e19c3b7"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
     "modified": "2026-12-21",
-    "content": "08a94c5038fb266d"
+    "content": "58ce64105913bf6c"
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "135062528c56f35b"
+    "modified": "2026-12-21",
+    "content": "4917beafb0416528"
   },
   "/pdf/advanced-packaging.pdf": {
     "published": "2026-10-20",
@@ -171,8 +171,8 @@
   },
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "df43b4eaaf464acb"
+    "modified": "2026-12-21",
+    "content": "5020a13f8fe68014"
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
@@ -192,7 +192,7 @@
   "/suppliers/": {
     "published": "2026-10-21",
     "modified": "2026-12-21",
-    "content": "0162c91685fe6bee"
+    "content": "717f1bb67923acbe"
   },
   "/supply-chain/": {
     "published": "2026-10-28",

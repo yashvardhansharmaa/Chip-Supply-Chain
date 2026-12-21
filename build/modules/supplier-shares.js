@@ -220,7 +220,6 @@ const FIRMS = {
 // where the matrix counts a firm under a column other than its headquarters (its method and note say so)
 const COL = {
   "EDA software|Siemens EDA": "DE",
-  "Specialty gases|Linde": "DE",
   "Core IP|Alphawave Semi": "US",
   "Core IP|Imagination Technologies": "Other",
 };
@@ -351,7 +350,7 @@ module.exports = function (ctx) {
           <div class="sup-pipe-plot ss-plot"><div class="ss-draw"></div><div class="ss-tablebox" hidden>${table}</div>
             <div class="sup-tip ss-tip" id="sup-tip" role="tooltip" hidden></div><span class="sr-only" id="sup-ss-hint">Left and right arrow keys step through the countries in this segment.</span></div>
           <div class="sup-note ss-side-note"><p>Each segment is drawn as one whole. Where a ribbon meets a segment, its width is that country’s share.</p>
-            <p>The firms named for each segment come from the supplier list, ordered by their country’s share, then by any share the list gives the firm. A firm counts where the matrix counts its revenue, so Siemens EDA and Linde count under Germany. On the capacity segments, the shares count each plant where it stands, and the firms named are listed under their headquarters.</p></div>
+            <p>The firms named for each segment come from the supplier list, ordered by their country’s share, then by any share the list gives the firm. A firm counts where the matrix counts its revenue, so Siemens EDA counts under Germany. The specialty gases estimate gives Linde and Merck one figure, so both count under Other. On the capacity segments, the shares count each plant where it stands, and the firms named are listed under their headquarters.</p></div>
           <div class="sup-note sup-pipe-note ss-src"><span class="fs-src">Sources: the country-share table and the supplier list. Each segment’s year and source are in the Table.</span>
             <span class="fs-acts ss-acts"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="sup-pipe-cite">Cite</button><button type="button" class="fs-tab ss-tab" aria-pressed="false">Table</button><a class="fs-csv" href="${csv}" download="chip-supply-chain-suppliers-country-shares.csv">CSV</a></span>${cite}</div>
         </div>

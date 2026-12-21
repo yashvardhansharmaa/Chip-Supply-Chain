@@ -5181,7 +5181,9 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
 .atlas .sa-sea { fill: var(--bg); stroke: var(--line); stroke-width: 0.6; }
 .atlas .sa-grat { stroke: var(--map-grat); stroke-width: 0.6; opacity: 1; }
 .atlas .sa-route { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.32; vector-effect: non-scaling-stroke; }
-.atlas .sa-tail { stroke: var(--ink-2); stroke-width: 0.8; opacity: 0.8; vector-effect: non-scaling-stroke; }
+.atlas .sa-tail { stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.atlas .sa-tail-at { fill: var(--ink); } /* the town a leader line runs back to */
+.atlas .sa-routes--at { display: none; } /* the arcs town to town: the phone's map only */
 
 /* the stops: a chokepoint solid ink (22 Nov 2026; solid wine for Extreme from 27 Oct), any other stage an ink ring, both on a
    white halo so they read over the routes */
@@ -5198,6 +5200,10 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
 .atlas .sa-map[data-cc] .sa-stop:not(.is-on) span { display: none; }
 .atlas .sa-map[data-cc] .sa-stop:not(.is-on):hover, .atlas .sa-map[data-cc] .sa-stop:not(.is-on):focus-visible { outline-offset: 3px; }
 .atlas .sa-map[data-cc] .sa-route { opacity: 0.18; }
+/* the leader lines follow their stops: the chosen country's stay, the rest fade */
+.atlas .sa-map[data-cc] .sa-tail, .atlas .sa-map[data-cc] .sa-tail-at { opacity: 0.3; }
+.atlas .sa-map[data-cc="US"] :is(.sa-tail, .sa-tail-at)[data-cc="US"], .atlas .sa-map[data-cc="JP"] :is(.sa-tail, .sa-tail-at)[data-cc="JP"],
+.atlas .sa-map[data-cc="TW"] :is(.sa-tail, .sa-tail-at)[data-cc="TW"] { opacity: 1; }
 .atlas .sa-stop.is-on { z-index: 5; }
 .atlas .sa-stop.is-on::after { content: attr(data-place); }
 .sa-stop::after {
@@ -5247,7 +5253,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
 .atlas .sa-fact-v { font-family: var(--font-ui); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .atlas .sa-fact-v small { font-family: var(--font-ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .atlas .sa-fact-note { font-family: var(--font-body); font-size: var(--t-note); color: var(--muted); }
-.atlas .sa-est { display: block; margin: 2px 0 0; font-family: var(--font-ui); font-weight: 400; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.atlas .sa-est { display: block; margin: 2px -58px 0 0; /* it runs under the share, whose line it never shares */ font-family: var(--font-ui); font-weight: 400; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* a chokepoint's mark beside its name, as the chapter's kicker marks it (src/styles.css .cpk); any other stage has none */
 .atlas .sa-sc { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 0; background: none; color: var(--ink); font-family: var(--font-ui); font-size: 12px; font-weight: 500; vertical-align: 1px; }
 .atlas .sa-sc > i { width: 6px; height: 6px; }
@@ -5302,7 +5308,12 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .sa-stop span { display: none; }
   .sa-stop::after, .atlas .sa-stop.is-on::after { display: none; }
   .atlas .sa-map[data-cc] .sa-stop:not(.is-on) { box-shadow: 0 0 0 1px var(--bg); }
-  .atlas .sa-tail { display: none; }
+  /* no numbers here, so nothing needs room: each dot stands on its town and the arcs run town to town (21 Dec 2026) */
+  .atlas .sa-stop { left: var(--at-x) !important; top: var(--at-y) !important; }
+  .atlas .sa-stop[data-cpk] { z-index: 4; } /* towns this close share a spot: a chokepoint's solid dot shows */
+  .atlas .sa-stop.is-on[data-cpk] { z-index: 6; }
+  .atlas .sa-routes--disc { display: none; }
+  .atlas .sa-routes--at { display: inline; }
   .atlas .sa-strip-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   .atlas-key { grid-template-columns: 1fr; }
 }

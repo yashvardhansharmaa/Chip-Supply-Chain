@@ -17,7 +17,7 @@
       {"name": "Micron", "country": "US", "share": "17.4 percent of HBM revenue in 2025, by IDC's count", "source": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm"}
     ],
     "countries": [
-      {"code": "KR", "note": "SK hynix in Cheongju and Icheon, Samsung in Pyeongtaek and Hwaseong"},
+      {"code": "KR", "note": "SK hynix memory plants in Cheongju and Icheon, Samsung memory plants in Pyeongtaek and Hwaseong. Samsung's third-quarter 2026 report does not say which of them make HBM"},
       {"code": "US", "note": "Micron headquarters and R&D, and an SK hynix packaging plant under construction in Indiana"},
       {"code": "TW", "note": "Micron DRAM and HBM production"},
       {"code": "JP", "note": "Micron Hiroshima, 1-gamma DRAM"},
