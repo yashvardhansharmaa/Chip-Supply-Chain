@@ -19,14 +19,6 @@
       "source": "https://newsletter.semianalysis.com/p/eda-market-primer"
     },
     "shareNote": "About $8 billion of calendar 2025 EDA and IP revenue including Ansys, against Cadence at $5.30 billion and Siemens EDA at an estimated $2.2 billion to $2.5 billion",
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Apple",
-      "TSMC",
-      "Samsung",
-      "Intel"
-    ],
     "aiRelevance": "Every leading-edge AI accelerator is designed and checked with a full set of electronic design automation (EDA) tools before it goes to the fab. Synopsys supplies the largest single share of those tools.",
     "source": "https://newsletter.semianalysis.com/p/eda-market-primer",
     "folded": [
@@ -57,14 +49,6 @@
     "role": "The second-largest of the three main makers of chip design (EDA) software, strong in analog and custom design, simulation and hardware emulation. Designers verify large AI chips on its Palladium and Protium emulation systems, which run a design in hardware before it goes to the fab.",
     "chokepoint": "Important",
     "shareNote": "About $5.30 billion of calendar 2025 EDA revenue, second behind Synopsys",
-    "customers": [
-      "Nvidia",
-      "Broadcom",
-      "Marvell",
-      "MediaTek",
-      "Samsung",
-      "Micron"
-    ],
     "aiRelevance": "Emulation capacity is one of the limits on AI chip schedules, and Cadence is one of two credible suppliers.",
     "source": "https://newsletter.semianalysis.com/p/eda-market-primer",
     "revenue": {
@@ -104,13 +88,6 @@
       "source": "https://newsletter.semianalysis.com/p/eda-market-primer"
     },
     "shareNote": "Estimated $2.2 billion to $2.5 billion of calendar 2025 EDA revenue, third behind Synopsys and Cadence. The EDA country share counts it under Germany, its parent's home",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "GlobalFoundries",
-      "Nvidia"
-    ],
     "aiRelevance": "TSMC requires a layout to pass Calibre's checks with no errors before it will make the chip, and Samsung and Intel do the same.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -129,12 +106,6 @@
     "role": "A Chinese EDA vendor. In its 2025 annual report, filed in April 2026, it says it has complete design tool chains for analog, memory, radio-frequency and flat-panel display circuits. The same report says its digital tools cover 80 percent of the main tools for digital design. It is the main company in China's effort to replace the American EDA tools that export controls can cut off.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "BOE"
-    ],
     "aiRelevance": "To design advanced AI chips without US software, China has to finish Empyrean's tool chain.",
     "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225217315.PDF",
     "revenue": {
@@ -162,12 +133,6 @@
     "role": "A Chinese EDA vendor that makes device modeling, parameter extraction and fast SPICE circuit simulation software. Device models describe how the transistors on a foundry's process behave, so chip designers can simulate their circuits on that process.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "Samsung"
-    ],
     "aiRelevance": "A Chinese AI chip designer cut off from foreign tools needs device models first.",
     "source": "https://www.primarius-tech.com/en/",
     "revenue": {
@@ -195,12 +160,6 @@
     "role": "Supplies test-chip design software, on-wafer electrical test systems and yield analysis tools used to measure and debug a new manufacturing process. Its products fall between design software and metrology (measurement) equipment.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "Nexchip"
-    ],
     "aiRelevance": "Whether a Chinese fab can build AI logic economically depends on yield learning, the work of raising the share of good chips on each wafer.",
     "source": "https://www.semitronix.com/",
     "revenue": {
@@ -233,14 +192,6 @@
     "role": "Licenses the CPU architecture and cores used in the host processors that feed data to AI accelerators. These include Nvidia's Grace and Vera CPUs and the Arm cores inside the server chips that large cloud companies design. It also licenses the interconnect and system IP around them. In 2026 it launched the Arm AGI CPU, its first production chip. By May 2026, ASRock, Lenovo, Quanta and Supermicro were taking orders for servers built on it.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Amazon",
-      "Google",
-      "Microsoft",
-      "MediaTek",
-      "Qualcomm"
-    ],
     "aiRelevance": "The CPUs in Nvidia's Grace and Vera platforms and in large cloud companies' server chips use the Arm architecture, so building them requires a license from Arm.",
     "source": "https://newsroom.arm.com/news/arm-q4-fye26-results",
     "revenue": {
@@ -268,13 +219,6 @@
     "role": "Licenses memory controller IP, the digital logic that lets a processor use HBM, GDDR, LPDDR and DDR memory. It also sells DDR5 registering clock drivers, the buffer chips on server memory modules.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Micron",
-      "Samsung",
-      "SK hynix"
-    ],
     "aiRelevance": "HBM and high-capacity server DRAM interfaces are among the hardest blocks to design, and Rambus is one of the few sources of proven IP.",
     "source": "https://www.rambus.com/interface-ip/",
     "moreSources": [
@@ -313,12 +257,6 @@
     "role": "Supplies multi-gigabit connection IP (SerDes, PCIe, UCIe and Ethernet) that moves data between chiplets and between accelerators. Qualcomm bought it to build data-center silicon.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Qualcomm",
-      "Arm",
-      "Marvell",
-      "Intel"
-    ],
     "aiRelevance": "The quality of SerDes IP sets how much bandwidth an AI system can reach between dies and across a rack.",
     "source": "https://find-and-update.company-information.service.gov.uk/company/13073661/filing-history/MzQ3MDc2NzEwOWFkaXF6a2N4/document?format=pdf&download=0#page=13",
     "moreSources": [
@@ -353,12 +291,6 @@
     "role": "Sells RISC-V CPU cores, including vector and matrix cores used as control processors inside AI accelerators. RISC-V is an open-standard instruction set that competes with x86 and Arm, and SiFive says countries such as India, Japan and China strongly support it.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Google",
-      "Meta",
-      "Renesas",
-      "Tenstorrent"
-    ],
     "aiRelevance": "Most AI accelerators need embedded control cores, and RISC-V avoids both Arm royalties and US-UK licensing exposure.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -383,11 +315,6 @@
     "role": "Licenses GPU IP with built-in AI acceleration for edge and automotive chips. In April 2020 the UK Parliament's Foreign Affairs Committee wrote to Imagination and its owner, Canyon Bridge, as part of an inquiry into foreign asset stripping.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "MediaTek",
-      "Renesas",
-      "Texas Instruments"
-    ],
     "aiRelevance": "Supplies inference GPU IP for edge devices.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -423,14 +350,6 @@
       "source": "https://epoch.ai/data-insights/ai-chip-supply-chain-constraints"
     },
     "shareNote": null,
-    "customers": [
-      "Microsoft",
-      "Meta",
-      "Amazon",
-      "Google",
-      "Oracle",
-      "CoreWeave"
-    ],
     "aiRelevance": "Suppliers across the chain plan around Nvidia's demand, from bookings for TSMC's CoWoS packaging to HBM memory allocation to queues for power-grid connections.",
     "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
     "revenue": {
@@ -458,14 +377,6 @@
     "role": "Designs the Instinct MI355X and MI400 accelerators and EPYC server CPUs. Since buying ZT Systems in 2025 it also designs rack-scale AI systems. It kept ZT Systems' design and customer enablement teams and sold ZT's manufacturing business to Sanmina in October 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Meta",
-      "Microsoft",
-      "Oracle",
-      "OpenAI",
-      "Dell",
-      "HPE"
-    ],
     "aiRelevance": "AMD's MI455X datasheet names OpenAI and Meta among Instinct users and says Oracle Cloud Infrastructure plans to deploy 50,000 MI455X GPUs from 2026.",
     "source": "https://www.amd.com/en/products/accelerators/instinct.html",
     "moreSources": [
@@ -510,13 +421,6 @@
     "role": "Designs Xeon server CPUs and the Gaudi accelerator line. Its product business is separate from Intel Foundry, the company's manufacturing arm.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Dell",
-      "HPE",
-      "Supermicro",
-      "Amazon",
-      "IBM"
-    ],
     "aiRelevance": "Intel said in May 2025 that its Xeon 6776P was the host CPU, the processor that manages the accelerators, in Nvidia's DGX B300 AI system.",
     "source": "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
     "moreSources": [
@@ -567,12 +471,6 @@
     "role": "Designs the Tensor Processing Unit (TPU), and announced the eighth generation, the TPU 8t and TPU 8i, in April 2026. It uses TPUs in its own data centers and offers them to cloud customers. Epoch AI reports that Broadcom handles the physical design, which turns a chip design into a layout, and that Broadcom places the manufacturing orders with TSMC.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Google DeepMind",
-      "Google Cloud",
-      "Anthropic",
-      "Apple"
-    ],
     "aiRelevance": "TPUs give Google a large AI training fleet that does not depend on Nvidia, and other large cloud companies have followed with chips of their own.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -602,10 +500,6 @@
     "role": "Amazon's chip design arm. It designs the Trainium training chips, Inferentia inference chips and the Nitro data processing units used across AWS. Trainium 3 is the current generation.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Amazon Web Services",
-      "Anthropic"
-    ],
     "aiRelevance": "Trainium is Amazon's in-house alternative to Nvidia in its own cloud, and Amazon builds its capacity plans around it.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -629,10 +523,6 @@
     "role": "Designs the Maia accelerator family and the Cobalt Arm server CPU for Microsoft's Azure cloud. It also designs the 'sidekick' racks that sit beside the servers and supply the liquid cooling they need. Maia 200 is the current generation.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Microsoft Azure",
-      "OpenAI"
-    ],
     "aiRelevance": "Maia gives Microsoft its own chip for its inference work, so it can depend less on Nvidia's pricing and allocation.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -651,9 +541,6 @@
     "role": "Designs the MTIA family of AI accelerators with Broadcom. The family began with ranking and recommendation inference, now also trains those models, and is being extended to generative AI. Its first two generations were made at TSMC. Meta is also one of the largest buyers of GPUs from outside chip vendors.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Meta Platforms"
-    ],
     "aiRelevance": "MTIA shows how much inference work a single app company can move off outside vendors' GPUs and onto its own chip.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -682,14 +569,6 @@
     "role": "Co-designs and supplies the custom AI accelerators used by Google, Meta and other hyperscalers. It is also a leading seller of Ethernet switch chips, including its Tomahawk and Jericho lines, and it supplies the PCIe and SerDes IP that connect AI clusters.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Google",
-      "Meta",
-      "OpenAI",
-      "ByteDance",
-      "Arista",
-      "Cisco"
-    ],
     "aiRelevance": "Broadcom designs custom accelerators and also supplies the Ethernet networking chips that connect them in an AI cluster.",
     "source": "https://www.broadcom.com/",
     "revenue": {
@@ -717,12 +596,6 @@
     "role": "Designs custom AI accelerators and infrastructure chips for hyperscalers, plus networking chips such as optical DSPs, retimers and Ethernet controllers for AI clusters.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Amazon",
-      "Microsoft",
-      "Google",
-      "Meta"
-    ],
     "aiRelevance": "Gives hyperscalers an alternative to Broadcom for designing custom AI chips.",
     "source": "https://www.marvell.com/company/investor-relations.html",
     "moreSources": [
@@ -756,12 +629,6 @@
     "role": "A design services firm that takes a customer's AI accelerator design through physical layout, tape-out and supply at TSMC, including 2.5D packaging. It is one of the few firms with production experience on reticle-limit AI dies, the largest chips a lithography tool can print in one exposure.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Amazon",
-      "Intel",
-      "Socionext",
-      "AMD"
-    ],
     "aiRelevance": "Design service capacity on advanced nodes is scarce, and Alchip is one of the handful of firms that can deliver an AI chip in TSMC's CoWoS packaging.",
     "source": "https://www.alchip.com/en/",
     "revenue": {
@@ -789,12 +656,6 @@
     "role": "TSMC's design services affiliate. It does the physical design and IP integration for customers' custom AI chips (ASICs) and delivers the finished chips, made on TSMC processes and packaging. Its ties to TSMC give it early access to new processes.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Google",
-      "Microsoft",
-      "Tesla",
-      "NXP"
-    ],
     "aiRelevance": "Global Unichip is the fastest route from an AI chip design to a finished chip on a leading-edge TSMC process with CoWoS packaging.",
     "source": "https://www.guc-asic.com/en/",
     "revenue": {
@@ -822,12 +683,6 @@
     "role": "Best known for its smartphone chips, MediaTek also designs custom AI chips (ASICs) for data centers. It has experience designing high-volume chips on advanced nodes.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Google",
-      "Meta",
-      "Xiaomi",
-      "Samsung"
-    ],
     "aiRelevance": "MediaTek is the third credible custom AI silicon partner alongside Broadcom and Marvell.",
     "source": "https://corp.mediatek.com/investor-relations",
     "moreSources": [
@@ -861,12 +716,6 @@
     "role": "Designs Snapdragon chips with built-in neural engines that run AI on phones and other devices. In 2025 it announced the AI200 and AI250 rack-scale inference accelerators. Its purchase of Alphawave added the high-speed connection (SerDes) IP a data-center chip needs.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Humain",
-      "Samsung",
-      "Xiaomi",
-      "Meta"
-    ],
     "aiRelevance": "Qualcomm is targeting inference, the running of trained models, where memory capacity per dollar matters more than the peak compute that training needs.",
     "source": "https://www.qualcomm.com/",
     "revenue": {
@@ -894,12 +743,6 @@
     "role": "Builds the Wafer Scale Engine, a single processor that covers almost an entire 300 mm wafer. It keeps its memory on the chip as SRAM instead of using separate HBM stacks. It sells systems and inference cloud capacity.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "G42",
-      "Mayo Clinic",
-      "Argonne National Laboratory",
-      "Meta"
-    ],
     "aiRelevance": "Wafer-scale integration needs neither HBM nor advanced packaging capacity, the two tightest constraints in the chain.",
     "source": "https://www.cerebras.ai/product-chip",
     "revenue": {
@@ -928,11 +771,6 @@
     "role": "Invented the Language Processing Unit (LPU), an inference chip that uses large on-chip SRAM and no HBM, and whose compiler schedules every operation in advance. It runs LPUs in its own inference cloud, sold as anything from dedicated servers (bare metal) to hosted models (model-as-a-service), and plans to add NVIDIA Groq 3 LPX and Vera Rubin systems in 2027.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Bell Canada",
-      "Saudi Arabia (Aramco Digital)",
-      "Enterprise and API customers"
-    ],
     "aiRelevance": "An SRAM-only design needs no HBM, the scarcest input in the AI chain.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -956,12 +794,6 @@
     "role": "Huawei's chip design arm. It designs Huawei's Ascend accelerators, among them the 910C, the 950 series and the announced 960. Epoch AI reports that many 910C logic dies came from TSMC, while SMIC makes the 950 and 960 without EUV lithography tools, which limits transistor density and yield.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Huawei",
-      "China Mobile",
-      "China Telecom",
-      "iFlytek"
-    ],
     "aiRelevance": "Ascend is the main measure of how far China has gone in replacing foreign AI accelerators with its own.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -994,12 +826,6 @@
     "role": "Designs the Siyuan training and inference accelerators and sells them to Chinese cloud operators. It is on the US Entity List, which restricts US exports to it, and has its chips made in China.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "ByteDance",
-      "Alibaba",
-      "China Mobile",
-      "Lenovo"
-    ],
     "aiRelevance": "Cambricon is one of China's few domestically listed AI accelerator companies, and its revenue closely tracks how many accelerators it ships.",
     "source": "https://www.cambricon.com/",
     "moreSources": [
@@ -1037,11 +863,6 @@
     "role": "Makes x86-compatible server CPUs, derived from an AMD license, and the Deep Computing Unit (DCU) accelerator line. It supplies Chinese government and state enterprise data centers.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Sugon",
-      "China Telecom",
-      "Chinese government data centers"
-    ],
     "aiRelevance": "Hygon supplies the domestic host CPUs that Chinese AI clusters need alongside domestic accelerators.",
     "source": "https://www.hygon.cn/",
     "revenue": {
@@ -1069,11 +890,6 @@
     "role": "Builds full-function GPUs with a CUDA-like software layer, aimed at replacing Nvidia in Chinese workstations and training clusters. It listed on Shanghai's STAR Market after being placed on the US Entity List.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese cloud operators",
-      "Chinese universities",
-      "Domestic OEMs"
-    ],
     "aiRelevance": "Moore Threads is one of the Chinese firms trying to build a general-purpose GPU, for graphics as well as AI.",
     "source": "https://www.mthreads.com/",
     "revenue": {
@@ -1101,10 +917,6 @@
     "role": "Designs general-purpose GPUs for AI training and inference, sold as its BR106 and BR166 chips and accelerator modules. Its listing prospectus says that after the US added it to the Entity List in October 2023, it moved chip manufacturing, packaging and design tools to Chinese suppliers.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese cloud operators",
-      "Chinese research institutes"
-    ],
     "aiRelevance": "Biren is one of the few Chinese firms attempting a full training-class GPU.",
     "source": "https://www.birentech.com/",
     "moreSources": [
@@ -1138,10 +950,6 @@
     "role": "A Chinese designer of general-purpose GPUs, whose Xiyun and Xisi lines are built for AI training and inference in Chinese data centers. It offers a CUDA-compatible software stack.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese cloud operators",
-      "Domestic server OEMs"
-    ],
     "aiRelevance": "One of the Chinese GPU startups that listed in 2025 and 2026 to fund domestic AI silicon.",
     "source": "https://www.metax-tech.com/en/",
     "revenue": {
@@ -1169,10 +977,6 @@
     "role": "Designs the Tiangai and Zhikai general-purpose AI accelerators for Chinese data centers, built to work with mainstream AI frameworks.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese cloud operators",
-      "Chinese universities"
-    ],
     "aiRelevance": "A domestic vendor competing for the Chinese training market that Nvidia can no longer serve.",
     "source": "https://www.iluvatar.com/",
     "revenue": {
@@ -1200,12 +1004,6 @@
     "role": "Builds AI accelerators around RISC-V cores, with Ethernet links that join many chips into one system. It also licenses the designs as IP so customers can build their own chips.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "LG Electronics",
-      "Hyundai",
-      "Rapidus",
-      "Bodhi Computing"
-    ],
     "aiRelevance": "Licensable AI IP lets countries and companies build accelerators they control without designing one from scratch.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1224,11 +1022,6 @@
     "role": "Builds reconfigurable dataflow units, AI chips that are set up to match how data flows through each model. They use a large three-tier memory system. SambaNova sells them as an inference cloud service and as full systems for companies that want to run models on their own premises.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Argonne National Laboratory",
-      "SoftBank",
-      "Saudi Aramco"
-    ],
     "aiRelevance": "Dataflow chips give up some flexibility to keep more of their hardware busy when running transformers, the model design behind large language models.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1247,10 +1040,6 @@
     "role": "Builds inference accelerators that compute inside SRAM, which cuts the energy spent moving model weights. They are aimed at batch inference, which runs many requests to a large language model at once.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Microsoft (evaluation)",
-      "Enterprise inference customers"
-    ],
     "aiRelevance": "In-memory compute cuts the data movement between memory and processor that makes inference expensive.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1269,9 +1058,6 @@
     "role": "Designs AI inference hardware, from chips to full racks, which it calls frontier inference clusters. Etched says its chips run their math blocks at under half the voltage of most AI chips.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Early access inference customers"
-    ],
     "aiRelevance": "A bet that designing chips, racks and cooling together can serve the largest AI models with more output per watt.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1290,11 +1076,6 @@
     "role": "An AI chip startup building the Rebel inference accelerator with Samsung Foundry and SK hynix HBM. It is the national champion for Korean AI silicon.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SK Telecom",
-      "KT",
-      "Korean public sector"
-    ],
     "aiRelevance": "Rebellions is a test of whether Korea's strength in memory chips can extend to designing AI accelerators.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1313,10 +1094,6 @@
     "role": "Builds the RNGD inference accelerator, which uses HBM3 memory and an architecture designed around tensor contraction, the core math of AI models. It is aimed at companies running inference where power is limited.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "LG AI Research",
-      "Korean enterprises"
-    ],
     "aiRelevance": "One of the few startups outside the US shipping an inference chip with HBM in production.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1341,13 +1118,6 @@
     "role": "The world's largest silicon wafer maker by capacity and shipments. Silicon wafers are the blank discs every logic and memory die is built on. Shin-Etsu held an estimated 22 percent of global 300 mm wafer capacity at the end of 2024, according to the October 2025 listing prospectus of the Chinese wafer maker Eswin, which built the estimate from end-2023 capacity figures by TECHCET, a market research firm. It also makes ArF and EUV photoresist, the light-sensitive coating chip patterns are printed into, and pellicles, the thin films that keep dust off photomasks. So it supplies three separate stages of the chain.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "Leading-edge AI logic requires epitaxial 300 mm wafers with defect densities only a handful of firms can reach. An epitaxial wafer carries an extra layer of pure crystal grown on its surface.",
     "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-10-22/688783_20251022_UYMD.pdf",
     "moreSources": [
@@ -1385,13 +1155,6 @@
     "role": "The second-largest silicon wafer maker by capacity and shipments. It makes only wafers, selling polished and epitaxial 300 mm wafers to logic and memory fabs worldwide. It held an estimated 20 percent of global 300 mm wafer capacity at the end of 2024, according to Eswin's October 2025 listing prospectus, which built the estimate from end-2023 capacity figures by TECHCET, a market research firm. The same prospectus says the five largest wafer makers, SUMCO among them, have long-term agreements with fabs such as TSMC and Samsung that guarantee minimum purchase volumes.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "SK hynix",
-      "Micron",
-      "Kioxia"
-    ],
     "aiRelevance": "Wafer supply is the first physical limit on how many AI dies can be made. Siltronic says the five largest wafer makers, itself included, meet roughly 75 percent of global demand.",
     "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-10-22/688783_20251022_UYMD.pdf",
     "moreSources": [
@@ -1429,12 +1192,6 @@
     "role": "The third-largest wafer maker, with fabs in Taiwan, Japan, the US and Europe. It built a new 300 mm plant in Sherman, Texas, with CHIPS Act support. In its annual report for 2025 it ranked itself third and put its shipments at about 15 to 20 percent of global semiconductor wafer output. It also supplies silicon-on-insulator (SOI) and compound semiconductor substrates.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Texas Instruments",
-      "Infineon",
-      "Micron"
-    ],
     "aiRelevance": "The main non-Japanese source of leading-edge wafers and the one adding capacity inside the United States.",
     "source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/04/GlobalWafers_2025-Annual-Report-EN.pdf",
     "revenue": {
@@ -1462,12 +1219,6 @@
     "role": "Europe's silicon wafer maker, with 300 mm capacity in Germany and a newer fab in Singapore. Its planned sale to GlobalWafers lapsed in 2022 when the German government did not grant investment clearance before the deadline.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Infineon",
-      "STMicroelectronics",
-      "Intel",
-      "Micron"
-    ],
     "aiRelevance": "One of the top five wafer makers, which Siltronic says meet roughly 75 percent of global demand, and the only European one among them.",
     "source": "https://www.siltronic.com/fileadmin/investorrelations/Archiv/2025/Q4/260420_Siltronic_Annual_Report_2025_safe.pdf#page=20",
     "moreSources": [
@@ -1506,11 +1257,6 @@
     "role": "Korea's silicon wafer maker, supplying 300 mm wafers largely to Samsung and SK hynix. It also makes silicon carbide substrates for power devices at a US plant in Michigan.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "SK hynix",
-      "Samsung",
-      "Micron"
-    ],
     "aiRelevance": "Supplies the wafer substrate for a large share of the world's DRAM and HBM output.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1529,12 +1275,6 @@
     "role": "Makes engineered substrates with its Smart Cut process, which moves a thin crystal layer from one wafer onto another. Most are silicon-on-insulator for radio-frequency (RF) and automotive chips, or piezoelectric-on-insulator for radio filters.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "GlobalFoundries",
-      "STMicroelectronics",
-      "Qorvo",
-      "Samsung"
-    ],
     "aiRelevance": "Its substrates go into some of the RF and edge chips around AI systems.",
     "source": "https://www.soitec.com/en/products",
     "revenue": {
@@ -1562,12 +1302,6 @@
     "role": "China's state-backed silicon wafer group, which owns Shanghai Zing Semiconductor (300 mm wafers) and Okmetic in Finland (specialty wafers). It is China's domestic alternative to Japanese wafer supply.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "YMTC"
-    ],
     "aiRelevance": "A Chinese supply chain that does not depend on Japanese exports needs domestic wafer supply first.",
     "source": "https://web.archive.org/web/20250809220519/http://nsig.com/en/about",
     "revenue": {
@@ -1600,12 +1334,6 @@
     "role": "Makes the ultra-pure polysilicon that is melted to grow the crystal ingots wafers are cut from. Only a few plants worldwide make semiconductor-grade material. Siltronic names Hemlock among the five major suppliers of electronic-grade silicon in 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Shin-Etsu Chemical",
-      "SUMCO",
-      "GlobalWafers",
-      "Siltronic"
-    ],
     "aiRelevance": "Every wafer in every AI chip starts as polysilicon from one of a handful of qualified plants.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1630,11 +1358,6 @@
     "role": "One of the few producers of semiconductor-grade polysilicon, which it makes at Burghausen in Germany and in Tennessee. Its silicone and chemicals businesses bring in much more revenue than its electronic-grade polysilicon.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Siltronic",
-      "SUMCO",
-      "GlobalWafers"
-    ],
     "aiRelevance": "Along with Hemlock and Tokuyama it supplies the feedstock for the wafers used in leading-edge logic and memory.",
     "source": "https://www.wacker.com/cms/en-us/products/product-groups/polysilicon/polysilicon.html",
     "revenue": {
@@ -1662,11 +1385,6 @@
     "role": "Japanese chemical maker supplying semiconductor-grade polysilicon from Shunan, plus high-purity isopropyl alcohol and other fab chemicals. In July 2025 it set up a joint venture with Korea's OCI group in Malaysia to make semi-finished semiconductor polysilicon. It is one of the five major suppliers of electronic-grade silicon that Siltronic names for 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Shin-Etsu Chemical",
-      "SUMCO",
-      "TSMC"
-    ],
     "aiRelevance": "Polysilicon purity sets the lowest defect density a wafer can reach, which sets the yield on large AI dies.",
     "source": "https://www.tokuyama.co.jp/ir/pdf/SR162_full.pdf#page=8",
     "moreSources": [
@@ -1700,11 +1418,6 @@
     "role": "A Korean chemical group that makes polysilicon and fab chemicals, including high-purity hydrogen peroxide and phosphoric acid. Most of its polysilicon goes to solar customers.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "Korean fabs"
-    ],
     "aiRelevance": "Supplies the bulk wet chemicals Korean memory fabs consume in HBM production.",
     "source": "https://www.oci.co.kr/",
     "revenue": {
@@ -1732,9 +1445,6 @@
     "role": "Mainland China's largest maker of 300 mm wafers. It says it ranked sixth in the world with about 7.7 percent of global 300 mm shipments in the first half of 2026, up from about 6 percent in 2024.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese chipmakers"
-    ],
     "aiRelevance": "A domestic 300 mm supplier at this scale lets Chinese fabs rely less on the five foreign firms that lead the wafer market.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1753,12 +1463,6 @@
     "role": "A Japanese maker of photoresist, the light-sensitive coating that chip patterns are printed into. It owns Inpria, an Oregon maker of metal-oxide resist for extreme ultraviolet (EUV) printing. A company controlled by the Japan Investment Corporation bought 84.36 percent of its shares in a tender offer that closed on 16 April 2024. Its shares were delisted from the Tokyo Stock Exchange on 25 June 2024.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "SK hynix"
-    ],
     "aiRelevance": "EUV resist performance sets the resolution and defect rate of every advanced layer on an AI die.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1795,13 +1499,6 @@
     "role": "Makes photoresist for KrF, ArF immersion and EUV lithography, plus developers, strippers and thick-film resists used in advanced packaging. It has supplied resist since the industry's early days.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "Kioxia"
-    ],
     "aiRelevance": "Besides resist for making chips, Tokyo Ohka Kogyo supplies the thick-film resists used to build copper pillars and redistribution layers (fine wiring) in advanced packaging.",
     "source": "https://www.tok.co.jp/eng/products/semiconductor-pre",
     "revenue": {
@@ -1829,12 +1526,6 @@
     "role": "Makes photoresist, developers, CMP polishing slurries, polyimides and cleaning chemicals. It built this large electronic materials business from its photographic film chemistry. Electronic materials are a minority of group revenue but a major share of world supply.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron"
-    ],
     "aiRelevance": "Supplies both the lithography chemicals for the die and the polyimide dielectrics used in advanced packaging.",
     "source": "https://www.fujifilm.com/us/en/business/semiconductor-materials",
     "revenue": {
@@ -1862,11 +1553,6 @@
     "role": "Makes ArF and EUV photoresist and high-purity metals and compounds for fabs, though its petrochemical and agrochemical business is much larger.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel"
-    ],
     "aiRelevance": "Photoresist supply is concentrated in Japanese firms, and Sumitomo is one of them.",
     "source": "https://www.sumitomo-chem.co.jp/ir/library/security_report/files/docs/25_4q.pdf#page=64",
     "moreSources": [
@@ -1900,13 +1586,6 @@
     "role": "DuPont's former electronics business, an independent company since 1 November 2025. It supplies chemical mechanical planarization slurries and pads, lithographic materials, and metallization and other materials for chip packaging and circuit boards.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "ASE"
-    ],
     "aiRelevance": "Every metal layer on an AI die is polished flat with a CMP pad and slurry before the next layer goes down.",
     "source": "https://www.sec.gov/Archives/edgar/data/2058873/000205887326000010/q-20251231.htm",
     "revenue": {
@@ -1939,12 +1618,6 @@
     "role": "Develops metal-oxide EUV photoresists built on clusters with a tin-oxide core. Inpria says they absorb more of the EUV light than chemically amplified resists, which reduces photon shot noise, the random variation that comes from too few photons. It says removing acid diffusion, the spread of acid through a chemically amplified resist, also improves resolution.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "TSMC",
-      "Samsung",
-      "imec"
-    ],
     "aiRelevance": "Inpria sells its resists to chipmakers that use EUV lithography, which prints the finest layers of leading-edge AI chips.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1963,10 +1636,6 @@
     "role": "Korea's first domestic photoresist maker, supplying i-line, KrF and ArF resists along with thinners, anti-reflective coatings and CMP slurry. After Japan restricted exports of key materials to Korea in 2019, it planned a plant expansion to more than double its photoresist output, Korea's trade ministry said in January 2020.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix"
-    ],
     "aiRelevance": "Domestic resist supply makes Korean HBM output less exposed to Japanese export policy.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -1991,10 +1660,6 @@
     "role": "Supplies high-purity hydrogen fluoride (HF) etchant, CVD precursors and cleaning chemicals to Korean memory fabs. It localized HF production after the 2019 Japanese export restrictions.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix"
-    ],
     "aiRelevance": "The etchants that cut the deep, narrow (high aspect ratio) features in DRAM come from a short list of suppliers, and Soulbrain is Korea's.",
     "source": "https://www.soulbrain.co.kr/en/m21.php",
     "moreSources": [
@@ -2028,12 +1693,6 @@
     "role": "Makes the organometallic precursor molecules that atomic layer deposition tools use to build films one atomic layer at a time, including metal films and the high-k insulating layers in transistor gates.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "TSMC",
-      "Micron"
-    ],
     "aiRelevance": "Gate-all-around transistors and DRAM capacitors depend on precursor chemistry as much as on the deposition tool.",
     "source": "https://www.adeka.co.jp/",
     "revenue": {
@@ -2061,12 +1720,6 @@
     "role": "Makes the abrasive slurries used to polish silicon wafers and to planarize (polish flat) the metal and insulating layers built up during chip fabrication. Fujimi tunes each slurry for the process step and the customer.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "SUMCO",
-      "Shin-Etsu Chemical"
-    ],
     "aiRelevance": "Planarization quality limits how many metal layers can be stacked, which matters for dense AI logic and HBM.",
     "source": "https://www.fujimiinc.co.jp/",
     "revenue": {
@@ -2101,12 +1754,6 @@
       "source": "https://www.jx-nmm.com/english/company/glance/"
     },
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron"
-    ],
     "aiRelevance": "Copper purity sets the resistance of the dense wiring on an AI die and how long it lasts before electromigration wears it out. Electromigration is the slow drift of metal atoms pushed by electric current.",
     "source": "https://www.jx-nmm.com/english/products/",
     "revenue": {
@@ -2134,13 +1781,6 @@
     "role": "Its electronics division supplies deposition precursors, specialty gases, CMP slurries and dielectrics. Merck built the division around its acquisitions of Versum Materials and AZ Electronic Materials. It sells one of the broadest ranges of materials of any single supplier.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "Advanced logic and DRAM need hundreds of qualified chemistries, and Merck supplies a large fraction of them.",
     "source": "https://www.emdgroup.com/",
     "revenue": {
@@ -2168,13 +1808,6 @@
     "role": "Makes the filters, purifiers, fluid handling components, wafer carriers and specialty coatings that keep contamination out of a fab. It also sells CMP slurries, a business it gained by buying CMC Materials. Fabs use up its products continuously.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "More particles mean more defects, and a large AI die is far more sensitive to defects than a small one.",
     "source": "https://www.entegris.com/en/home/products.html",
     "revenue": {
@@ -2202,13 +1835,6 @@
     "role": "The world's largest industrial gas company. It supplies fabs with nitrogen, hydrogen, helium and rare gases such as the neon used in excimer lasers, usually from plants built next to the fab. Gas supply contracts run for a decade or more.",
     "chokepoint": "Important",
     "shareNote": "Counted under Germany in the specialty gases country share, a judgment call based on its operating history",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "A fab cannot start production without a bulk gas plant. Neon supply for DUV lasers proved fragile after Russia invaded Ukraine.",
     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
     "revenue": {
@@ -2236,12 +1862,6 @@
     "role": "Supplies ultra-pure carrier gases from on-site plants near customers' fabs, plus specialty gases and advanced deposition materials. It also supplies the fluorinated gases used in plasma etch.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "GlobalFoundries"
-    ],
     "aiRelevance": "Etch and deposition chemistries for deep, narrow (high aspect ratio) structures depend on a small set of qualified specialty gases.",
     "source": "https://www.airliquide.com/sites/airliquide.com/files/2026-03/air-liquide-2025-universal-registration-document-interactive.pdf#page=35",
     "moreSources": [
@@ -2275,12 +1895,6 @@
     "role": "Supplies bulk nitrogen, oxygen, hydrogen and helium to fabs through on-site generation, and specialty gases for etch and deposition. It says it has been a leading global supplier of high-purity process gases to the electronics industry for more than 40 years.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "Intel",
-      "Micron",
-      "TSMC"
-    ],
     "aiRelevance": "A leading-edge fab uses hundreds of thousands of cubic meters of nitrogen an hour.",
     "source": "https://www.airproducts.com/industries/electronics",
     "revenue": {
@@ -2308,12 +1922,6 @@
     "role": "The parent of Nippon Sanso Corporation (renamed from Taiyo Nippon Sanso in April 2026). It supplies bulk and electronic specialty gases in Japan, the US and Asia. It is a major source of the high-purity gases Japanese and Taiwanese fabs consume.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Kioxia",
-      "Micron",
-      "Samsung"
-    ],
     "aiRelevance": "The fabs and packaging houses that build most AI memory and packages rely on Japanese gas supply.",
     "source": "https://www.nipponsanso-hd.co.jp/",
     "moreSources": [
@@ -2347,11 +1955,6 @@
     "role": "Produces nitrogen trifluoride, the gas used to clean deposition chambers, plus specialty etch gases and deposition gases such as tungsten hexafluoride. The more wafers a fab runs through deposition, the more chamber cleaning gas it uses.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "TSMC"
-    ],
     "aiRelevance": "Nitrogen trifluoride (NF3) supply limits how fast deposition chambers can be cleaned and returned to use, and so limits DRAM and 3D NAND flash output.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2370,12 +1973,6 @@
     "role": "Makes fluorine-based specialty gases including tungsten hexafluoride and carbon fluorides used for plasma etch and chamber cleaning. It is one of a small number of qualified sources for several of these molecules.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "Micron",
-      "Kioxia"
-    ],
     "aiRelevance": "Etching deep, narrow (high aspect ratio) features in DRAM and 3D NAND depends on a small set of fluorinated chemistries.",
     "source": "https://www.kantodenka.co.jp/",
     "revenue": {
@@ -2403,12 +2000,6 @@
     "role": "Refines hydrofluoric acid to the purity needed to etch and clean silicon without leaving metal contamination. In July 2019 Japan put its hydrogen fluoride exports to South Korea under individual licenses. South Korea then bought more from the United States and Taiwan, and production rose inside South Korea.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "TSMC",
-      "Kioxia"
-    ],
     "aiRelevance": "Ultra-pure HF is used in DRAM manufacture, which makes it a direct input to HBM supply.",
     "source": "https://www.stella-chemifa.co.jp/english/business/chemical/",
     "moreSources": [
@@ -2442,11 +2033,6 @@
     "role": "A Japanese maker of hydrofluoric acid and fluorine compounds. Its electronics grades are used to etch silicon oxide film and to clean semiconductor material.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "Chinese fabs"
-    ],
     "aiRelevance": "Fabs use semiconductor-grade HF to etch and clean wafers, and Morita and Stella Chemifa are two of the Japanese refiners that supply it.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2465,13 +2051,6 @@
     "role": "Supplies high-purity etch gases, CMP slurries, die attach films, and the copper-clad laminates and encapsulants used in advanced packaging. It was formed from Showa Denko and Hitachi Chemical. It leads a consortium on panel-level packaging.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "ASE",
-      "Amkor",
-      "Intel"
-    ],
     "aiRelevance": "Its packaging materials go into the CoWoS and fan-out packages that AI accelerators are built in.",
     "source": "https://www.resonac.com/",
     "revenue": {
@@ -2506,14 +2085,6 @@
       "source": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=16"
     },
     "shareNote": "Only manufacturer of EUV lithography systems. Recognized revenue on 48 EUV systems and 279 DUV systems in 2025",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "SK hynix",
-      "Micron",
-      "Rapidus"
-    ],
     "aiRelevance": "A fab needs EUV to build leading-edge AI logic.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011377/asml-2025xannualxreportx.htm",
     "revenue": {
@@ -2541,12 +2112,6 @@
     "role": "Makes ArF immersion, ArF, KrF and i-line lithography systems. It now has a small share of the leading-edge market. But its tools are still used to make chips on older (mature-node) processes, and Nikon services them. Its current lineup includes no EUV system.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "Kioxia",
-      "Renesas",
-      "Chinese mature-node fabs"
-    ],
     "aiRelevance": "Its tools print some of the chips made on older processes for use around AI systems.",
     "source": "https://www.nikon.com/business/semi/lineup/",
     "revenue": {
@@ -2574,11 +2139,6 @@
     "role": "Makes i-line steppers and KrF scanners and steppers for mature nodes and packaging, and in November 2026 added an ArF dry scanner. It is also commercializing nanoimprint lithography, which stamps a pattern into the resist. Nanoimprint needs no EUV optics.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Kioxia",
-      "Toshiba",
-      "Packaging and mature-node fabs"
-    ],
     "aiRelevance": "Canon says its nanoimprint system patterns a minimum linewidth of 14 nm, equivalent to the 5 nm node, without projection optics.",
     "source": "https://global.canon/en/news/2023/20231013.html",
     "moreSources": [
@@ -2616,11 +2176,6 @@
     "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. It ships i-line and KrF class tools for packaging and mature nodes. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Chinese packaging houses",
-      "Chinese mature-node fabs"
-    ],
     "aiRelevance": "Until SMEE can ship a production immersion scanner, China's AI logic depends on tools it can no longer import.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2651,9 +2206,6 @@
       "source": "https://www.asml.com/en/company/about-asml/locations/san-diego"
     },
     "shareNote": null,
-    "customers": [
-      "ASML"
-    ],
     "aiRelevance": "EUV source power sets how many wafers a scanner can expose per hour, and so how much leading-edge AI silicon fabs can print each year.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2683,11 +2235,6 @@
     "role": "Makes ArF and KrF excimer laser light sources for DUV scanners, including ASML immersion tools. It describes itself as the world's leading excimer laser light source manufacturer. It also offers retrofit sources for installed DUV tools.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nikon",
-      "Canon",
-      "Fabs with installed DUV tools"
-    ],
     "aiRelevance": "Gigaphoton gives fabs a second source of DUV light, the light used for multipatterning (printing one layer in several exposures) at mature and middle nodes.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2718,9 +2265,6 @@
       "source": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=68"
     },
     "shareNote": null,
-    "customers": [
-      "ASML"
-    ],
     "aiRelevance": "The mirror set limits EUV resolution and is the hardest part of the chain to duplicate.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2745,10 +2289,6 @@
       "source": "https://esi.tno.nl/news/trumpf-strategic-partner-asml-help-esi/"
     },
     "shareNote": null,
-    "customers": [
-      "ASML",
-      "Carl Zeiss SMT"
-    ],
     "aiRelevance": "The CO2 laser's power directly sets how much EUV light a scanner gets, and so how many wafers of AI chips it can expose per hour.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2767,10 +2307,6 @@
     "role": "A Dutch precision manufacturing group that builds modules and systems for lithography machines, including frames that hold the Zeiss mirrors in ASML's EUV machines. ASML calls it one of its largest suppliers.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "ASML",
-      "Thermo Fisher Scientific"
-    ],
     "aiRelevance": "ASML can ship scanners only as fast as the supply cluster around it builds modules.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2799,11 +2335,6 @@
     "role": "Supplies precision optics, laser components and optical measurement modules used inside lithography and inspection tools, and makes its own micro-optics.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "ASML",
-      "Carl Zeiss SMT",
-      "Applied Materials"
-    ],
     "aiRelevance": "Part of the German optics cluster that no other region has reproduced at the same precision.",
     "source": "https://www.jenoptik.com/markets/semiconductor-equipment",
     "revenue": {
@@ -2836,13 +2367,6 @@
     "role": "Supplies the dry pumps that hold process chambers at vacuum and the abatement systems that destroy the toxic and greenhouse gases leaving them. A leading-edge fab runs thousands of pumps continuously.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Applied Materials",
-      "Lam Research"
-    ],
     "aiRelevance": "Lead times for pumps and abatement systems have limited how fast fabs can bring up new capacity.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -2861,12 +2385,6 @@
     "role": "Supplies the RF generators, mass flow controllers, pressure gauges, vacuum components and ozone systems inside process tools. Through Atotech it also supplies the electroplating chemistry used for copper interconnect and substrates.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Tokyo Electron",
-      "ASML"
-    ],
     "aiRelevance": "Hardware that controls plasma processes sets how consistently tools etch and deposit at the dimensions used in AI logic.",
     "source": "https://www.mks.com/s/semiconductor-solutions",
     "revenue": {
@@ -2894,12 +2412,6 @@
     "role": "Makes the RF and DC power supplies and matching networks that strike and hold the plasmas used in etch and deposition, plus precision power for data-center equipment.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Tokyo Electron",
-      "KLA"
-    ],
     "aiRelevance": "A stable plasma lets fabs repeat high aspect ratio etch, which cuts deep, narrow holes, with sub-nanometer control.",
     "source": "https://www.advancedenergy.com/",
     "revenue": {
@@ -2927,11 +2439,6 @@
     "role": "Designs and builds the gas panels, weldments and chemical delivery modules that route process gases into etch and deposition chambers. It is an outsourced manufacturing partner to the large tool vendors.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Lam Research",
-      "Applied Materials",
-      "ASML"
-    ],
     "aiRelevance": "Tool vendors cannot ship chambers faster than their subsystem partners can build gas delivery modules.",
     "source": "https://www.ichorsystems.com/",
     "revenue": {
@@ -2959,11 +2466,6 @@
     "role": "Builds gas delivery systems, chemical modules and frame assemblies for process tools, and runs a large business cleaning and coating chamber parts between uses.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Tokyo Electron"
-    ],
     "aiRelevance": "Chamber parts cleaning is a recurring service, and it determines how much of the time tools can run and how many defects reach the wafer.",
     "source": "https://www.uct.com/",
     "revenue": {
@@ -2998,12 +2500,6 @@
       "source": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/full-year-2025-results-presentation.pdf"
     },
     "shareNote": "About 71 percent of the semiconductor and semiconductor-related vacuum valve market (2025)",
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Tokyo Electron",
-      "ASML"
-    ],
     "aiRelevance": "VAT supplies most of the valves that every deposition and etch chamber in the world depends on.",
     "source": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/full-year-2025-results-presentation.pdf",
     "revenue": {
@@ -3036,11 +2532,6 @@
     "role": "Makes turbomolecular pumps, which spin at tens of thousands of revolutions per minute to reach the high vacuum that etch, deposition and EUV chambers require. It also makes leak detection instruments.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "ASML",
-      "Applied Materials",
-      "Lam Research"
-    ],
     "aiRelevance": "Pfeiffer lists ion implantation, lithography, etch and deposition among the semiconductor uses of its turbopumps, which pump chambers down to high vacuum.",
     "source": "https://www.pfeiffer-vacuum.com/",
     "moreSources": [
@@ -3074,12 +2565,6 @@
     "role": "Supplies mass flow controllers, which meter process gases into chambers to within a fraction of a percent. It also supplies residual gas analyzers and liquid concentration monitors used across the fab.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Tokyo Electron",
-      "TSMC"
-    ],
     "aiRelevance": "Gas flow accuracy controls how even a film's thickness is across a 300 mm wafer.",
     "source": "https://www.horiba.com/int/semiconductor/",
     "revenue": {
@@ -3107,11 +2592,6 @@
     "role": "Makes RF power delivery components, vacuum capacitors and impedance matching networks for plasma tools, and X-ray systems used to inspect solder joints and packages.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Lam Research",
-      "Applied Materials",
-      "ASE"
-    ],
     "aiRelevance": "Very few firms make vacuum capacitors for high-power RF matching, and that supply limits how many plasma etch tools can be built.",
     "source": "https://www.comet.tech/",
     "revenue": {
@@ -3139,12 +2619,6 @@
     "role": "Supplies quartz and ceramic chamber consumables, ferrofluidic vacuum feedthroughs and thermoelectric coolers, with much of its manufacturing in China.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Applied Materials",
-      "Lam Research",
-      "Naura",
-      "SMIC"
-    ],
     "aiRelevance": "Fabs replace chamber consumables on a schedule, so the supply of consumables limits how much a fab can run.",
     "source": "https://www.ferrotec.com/products/",
     "revenue": {
@@ -3179,13 +2653,6 @@
       "source": "https://www.hoya.com/ir/2026/en/review/it.html"
     },
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Toppan",
-      "Dai Nippon Printing"
-    ],
     "aiRelevance": "Most EUV layers on an AI accelerator are printed from masks that started as Hoya or AGC blanks.",
     "source": "https://www.hoya.com/ir/2026/en/review/it.html",
     "revenue": {
@@ -3213,12 +2680,6 @@
     "role": "The main supplier of EUV mask blanks besides Hoya, and a major maker of synthetic quartz substrates and photomask glass. AGC says it is the only blank maker that produces EUV blanks in-house from the glass material through the coating. Its glass expertise comes from a much larger architectural and automotive glass business.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Photronics"
-    ],
     "aiRelevance": "AGC and Hoya are the main sources of the blank under an EUV mask. AGC's EUV blank sales reached ¥40 billion in 2024 and fell in 2025. In June 2026 AGC said sales were recovering and that 2026 demand would exceed 2024's.",
     "source": "https://www.agc.com/en/ir/library/bizbriefing/pdf/2026_0602esemiconductor_transcript.pdf",
     "moreSources": [
@@ -3260,12 +2721,6 @@
     "role": "A merchant photomask maker, writing and inspecting masks for logic and display customers from plants in the US, Taiwan, Korea, China and Europe. The foundries make most leading-edge masks in-house.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "UMC",
-      "SMIC",
-      "Samsung",
-      "Texas Instruments"
-    ],
     "aiRelevance": "Merchant mask supply matters most for the mature-node and analog parts around AI systems.",
     "source": "https://www.photronics.com/products/",
     "revenue": {
@@ -3293,12 +2748,6 @@
     "role": "Makes advanced photomasks through its photomask arm and is building flip-chip BGA substrate capacity for AI packages. Its photomask business became a separate company, Tekscend Photomask, which is listed in Tokyo.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron"
-    ],
     "aiRelevance": "Toppan supplies both photomasks and AI package substrates, two of the tighter capacity constraints.",
     "source": "https://www.holdings.toppan.com/en/news/2025/12/newsrelease251210_1.html",
     "revenue": {
@@ -3326,12 +2775,6 @@
     "role": "Makes photomasks, including EUV masks, plus lead frames and other electronic components. Like Toppan, it applied the precision of commercial printing to semiconductor patterning.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Kioxia"
-    ],
     "aiRelevance": "One of the few merchant sources able to write and repair EUV masks outside the foundries.",
     "source": "https://www.global.dnp/en/biz/solution/semiconductors/",
     "revenue": {
@@ -3364,13 +2807,6 @@
     "role": "Builds the multi-beam electron mask writers that pattern EUV masks with hundreds of thousands of parallel beamlets. On CSET's count it led the market for all electron-beam mask writers in 2025. NuFlare is the only other maker of multi-beam writers.",
     "chokepoint": "Important",
     "shareNote": "46.6 percent of the $994 million market for all electron-beam mask writers in 2025, ahead of NuFlare (39.2 percent) and JEOL (14.2 percent), on CSET's analysis of TechInsights data",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Toppan",
-      "Dai Nippon Printing"
-    ],
     "aiRelevance": "Leading-edge EUV masks for AI chips are written on multi-beam tools. In 2023 Intel called IMS the established industry leader in making them.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3394,12 +2830,6 @@
     "role": "Makes variable-shaped-beam and multi-beam electron mask writers and mask inspection systems. Its MBM series competes with IMS Nanofabrication in multi-beam mask writing.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Toppan",
-      "Dai Nippon Printing",
-      "Photronics",
-      "Samsung"
-    ],
     "aiRelevance": "The time it takes to write masks limits how quickly new AI chip designs can reach production.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3418,12 +2848,6 @@
     "role": "Supplies EUV pellicles, the thin membranes that keep particles off a photomask while it is exposed. It began commercial production of them under an ASML license in 2021. In 2024 it said it would build a plant for carbon nanotube pellicles designed to pass 92 percent or more of EUV light and to withstand exposure power above 1 kW.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "ASML"
-    ],
     "aiRelevance": "Without a working pellicle a single particle on a mask repeats as a defect on every AI die printed with it.",
     "source": "https://jp.mitsuichemicals.com/en/release/2024/2024_0528_1/index.htm",
     "revenue": {
@@ -3451,9 +2875,6 @@
     "role": "A Chinese merchant mask maker that Photronics names among its competitors in chip and display masks. Chinese firms held no share of mask inspection and repair tools in 2025, by CSET's count from TechInsights data.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chip and display makers"
-    ],
     "aiRelevance": "Chinese merchant masks cover the mature-node chips around AI systems, but not the EUV layers of an AI die.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3478,9 +2899,6 @@
     "role": "A Chinese merchant mask maker that Photronics names among its competitors in chip and display masks. Chinese firms held no share of mask inspection and repair tools in 2025, by CSET's count from TechInsights data.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chip and display makers"
-    ],
     "aiRelevance": "Chinese merchant masks cover the mature-node chips around AI systems, but not the EUV layers of an AI die.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3512,13 +2930,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"
     },
     "shareNote": "56.8 percent of the process control market in 2025 on CSET's count, against 11.2 percent for Applied Materials, the next largest. Gartner data in KLA's 2026 investor day put it at 56.5 percent in 2024, 6.5 times the nearest competitor.",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "A reticle-sized AI die has so much area that a small change in defect density swings yield and cost sharply.",
     "source": "https://d1io3yog0oux5.cloudfront.net/_7791115a123b86b3f10b1a5eb5210224/klatencor/db/1167/10630/presentation/2026+Investor+Day_Khan_Final_IR+copy.pdf",
     "revenue": {
@@ -3546,11 +2957,6 @@
     "role": "Makes actinic inspection tools, which use EUV light to inspect EUV mask blanks and patterned masks. Lasertec says its ACTIS A150, launched in 2019, was the world's first actinic EUV patterned mask inspection system. In October 2025 it launched the ACTIS A200HiT series, which it says triples the A150's inspection speed. Its ABICS E120 tool finds printable phase defects, flaws inside the reflective multilayer of an EUV mask blank.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel"
-    ],
     "aiRelevance": "EUV masks for AI chips need inspection that can find phase defects. Lasertec says it built the first actinic tool for patterned masks.",
     "source": "https://www.lasertec.co.jp/en/news/2025/20251031_3912.html",
     "moreSources": [
@@ -3596,13 +3002,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N66"
     },
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "Fabs use CD-SEMs to confirm that an EUV layer printed at the intended dimension before sending the wafer on to the next step.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3621,13 +3020,6 @@
     "role": "Supplies optical film metrology, macro defect inspection and packaging inspection, with a strong position in advanced packaging metrology. It was formed from Rudolph Technologies and Nanometrics.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Micron",
-      "ASE",
-      "Amkor"
-    ],
     "aiRelevance": "Advanced packaging inspection has become a bottleneck as AI packages grow past 100 mm on a side.",
     "source": "https://ontoinnovation.com/products",
     "revenue": {
@@ -3655,13 +3047,6 @@
     "role": "Supplies optical critical dimension scatterometry and X-ray metrology used to measure three-dimensional structures such as gate-all-around nanosheets and high aspect ratio memory holes.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "SK hynix",
-      "Micron"
-    ],
     "aiRelevance": "Fabs cannot control the gate-all-around process without measuring the dimensions of buried structures.",
     "source": "https://www.novami.com/",
     "revenue": {
@@ -3689,13 +3074,6 @@
     "role": "Makes inspection and metrology systems for bumping, wafer-level packaging and HBM assembly, including tools that measure bump height and coplanarity across a wafer.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "ASE",
-      "Amkor",
-      "SK hynix",
-      "Micron"
-    ],
     "aiRelevance": "HBM stacking and CoWoS assembly need per-bump inspection because a single bad joint scraps an expensive package.",
     "source": "https://www.camtek.com/products/eaglet-ap-plus/",
     "moreSources": [
@@ -3729,12 +3107,6 @@
     "role": "Makes the automated atomic force microscopes fabs use to measure surface roughness, step height and defect profiles at sub-nanometer resolution. It acquired the ellipsometry maker Accurion in 2022 and the holographic microscopy maker Lyncée Tec in 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "TSMC",
-      "Intel"
-    ],
     "aiRelevance": "Hybrid bonding joins two wafers atom to atom, so their surfaces need sub-nanometer control.",
     "source": "https://www.parksystems.com/en/company/about-us",
     "revenue": {
@@ -3762,12 +3134,6 @@
     "role": "A Shenzhen maker of wafer defect inspection and film metrology tools, aiming to replace KLA systems in Chinese fabs. Its coverage is strongest at mature nodes.",
     "chokepoint": "Contested",
     "shareNote": "2,053,298,171.74 yuan of revenue in 2025, up 48.75 percent on 2024, per its 2025 annual report summary.",
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "YMTC"
-    ],
     "aiRelevance": "CSET counts Chinese makers at 0.7 percent of process control tools in 2025.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -3786,12 +3152,6 @@
     "role": "Makes semiconductor film metrology and defect inspection tools for Chinese fabs through its Shanghai Jingce Semiconductor subsidiary, and electrical test equipment through Wuhan Jinghong. It started in flat panel display test.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "CXMT",
-      "YMTC",
-      "BOE"
-    ],
     "aiRelevance": "Wuhan Jingce is part of China's effort to make its own process control tools.",
     "source": "https://www.wuhanjingce.com/en/",
     "moreSources": [
@@ -3829,13 +3189,6 @@
     "role": "Makes tools for physical and chemical vapor deposition, epitaxy, ion implantation, chemical mechanical planarization and electron beam inspection. Applied says it has the industry's broadest range of chipmaking tools.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "Applied says that as AI GPUs grow to hundreds of billions of transistors and thousands of miles of interconnect wiring, new materials and processes become essential. It says gate-all-around transistors need several critical new steps, including epitaxy, selective removal and electron beam metrology.",
     "source": "https://www.appliedmaterials.com/us/en/semiconductor.html",
     "moreSources": [
@@ -3877,13 +3230,6 @@
     "role": "The largest supplier of plasma etch systems. According to CSET, it had 41.1 percent of the $21.9 billion dry etch tool market in 2025, against 23.4 percent for Tokyo Electron. Its line includes the high aspect ratio etch used to drill 3D NAND channels and DRAM capacitors, plus atomic layer deposition, electroplating and cryogenic etch tools.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "Micron",
-      "TSMC",
-      "Kioxia"
-    ],
     "aiRelevance": "HBM depends on deep silicon vias and dense DRAM capacitors, and Lam makes etch tools for both.",
     "source": "https://chipexplorer.eto.tech/?parentNode=N46&selectedNode=N103",
     "revenue": {
@@ -3918,13 +3264,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N25&selectedNode=N32"
     },
     "shareNote": "92.6 percent of the world coater/developer (track) market in 2025, by CSET's analysis of TechInsights data",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "SK hynix",
-      "Micron"
-    ],
     "aiRelevance": "Tokyo Electron holds more than 90 percent of the coater/developer market. That share makes the track linked to each scanner as hard a dependency as the scanner.",
     "source": "https://www.tel.com/ir/library/report/pjuomj00000000tf-att/fy26q4presentations-e.pdf",
     "revenue": {
@@ -3959,12 +3298,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N35&selectedNode=N41"
     },
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron"
-    ],
     "aiRelevance": "ALD defines the structure of the gate-all-around nanosheet transistors in TSMC N2 and Intel 18A class logic.",
     "source": "https://www.asm.com/",
     "revenue": {
@@ -3992,13 +3325,6 @@
     "role": "Makes batch vertical furnaces and batch ALD systems that process dozens of wafers at once. Memory makers use them widely for DRAM and 3D NAND film steps where throughput matters more than single-wafer control.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix",
-      "Micron",
-      "Kioxia",
-      "TSMC"
-    ],
     "aiRelevance": "How fast batch tools deposit films directly affects how many DRAM wafers, and so how many HBM stacks, fabs can produce.",
     "source": "https://www.kokusai-electric.com/",
     "revenue": {
@@ -4026,12 +3352,6 @@
     "role": "China's largest semiconductor equipment maker, with plasma etch, deposition (PVD, CVD and ALD), furnace and cleaning tools. As Chinese fabs replaced foreign tools with local ones, Naura rose into the world's top ten chipmaking equipment suppliers by sales in 2025. That year three Chinese firms made the global top 20, up from one in 2022.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "YMTC"
-    ],
     "aiRelevance": "Naura is the clearest measure of how far China has come in replacing American and Japanese process tools.",
     "source": "https://asia.nikkei.com/business/tech/semiconductors/china-edges-up-with-3-of-world-s-top-20-chipmaking-gear-suppliers",
     "revenue": {
@@ -4059,12 +3379,6 @@
     "role": "Advanced Micro-Fabrication Equipment makes capacitively and inductively coupled plasma etch systems used at Chinese logic and memory fabs, plus MOCVD reactors for LEDs.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "CXMT",
-      "TSMC"
-    ],
     "aiRelevance": "AMEC says its etchers run on lines making chips at 3 nm and below, including lines outside China.",
     "source": "https://www.amec-inc.com/en/",
     "moreSources": [
@@ -4098,12 +3412,6 @@
     "role": "China's main domestic supplier of plasma-enhanced CVD and ALD systems, and more recently hybrid wafer bonding tools aimed at 3D integration.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "CXMT",
-      "YMTC",
-      "Hua Hong"
-    ],
     "aiRelevance": "Any Chinese attempt to make HBM at home needs deposition and bonding tools.",
     "source": "https://www.piotech.cn/",
     "revenue": {
@@ -4131,13 +3439,6 @@
     "role": "Makes the single-wafer and batch cleaning systems that remove particles and residues between almost every process step. Cleaning is the most frequently repeated operation in a fab.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "Intel",
-      "Micron",
-      "SK hynix"
-    ],
     "aiRelevance": "Defects left by cleaning add up across hundreds of steps and show up as yield loss on large AI dies.",
     "source": "https://www.screen.co.jp/spe/en/products",
     "revenue": {
@@ -4170,10 +3471,6 @@
     "role": "Supplies wafer cleaning, coater/developer track, etch and packaging systems, mainly to Samsung. By its own description it is Korea's largest maker of chip and display equipment, with sales of about KRW 2.46 trillion in 2025. Through SEMES, Samsung keeps some tool technology in house.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Samsung",
-      "SK hynix"
-    ],
     "aiRelevance": "Supplies a meaningful share of the tools inside the fabs that make most of the world's HBM.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4192,13 +3489,6 @@
     "role": "Makes single-wafer cleaning systems using megasonic and bubble technologies, plus electroplating and advanced packaging tools. It is US-listed but manufactures and sells largely in China.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "SMIC",
-      "Hua Hong",
-      "YMTC",
-      "CXMT",
-      "SK hynix"
-    ],
     "aiRelevance": "Cleaning is one of the segments where Chinese fabs have found a workable non-Japanese supplier.",
     "source": "https://www.acmrcsh.com/",
     "revenue": {
@@ -4233,14 +3523,6 @@
       "source": "https://epoch.ai/data/ai-chip-components-documentation/methodology"
     },
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Apple",
-      "AMD",
-      "Broadcom",
-      "Qualcomm",
-      "MediaTek"
-    ],
     "aiRelevance": "TSMC is the single most concentrated point in the AI chain, because it both makes and packages the dies, mostly in Taiwan.",
     "source": "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
     "revenue": {
@@ -4273,13 +3555,6 @@
     "role": "A foundry running its 2 nm class SF2 process in Korea and building a fab in Taylor, Texas. Its gate-all-around transistors, introduced at 3 nm, are in production. Large AI customers keep qualifying it as a second source.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Tesla",
-      "Qualcomm",
-      "Nvidia",
-      "Rebellions",
-      "Ambarella"
-    ],
     "aiRelevance": "A credible second leading-edge foundry is the main hedge against the concentration of leading-edge production in Taiwan.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4303,12 +3578,6 @@
     "role": "Intel's manufacturing arm, running the 18A process with RibbonFET gate-all-around and PowerVia backside power, plus EMIB and Foveros packaging. Most of its output is still Intel's own chips. Outside customers provided only $293 million of its $5.765 billion of segment revenue in the quarter to 27 June 2026.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "Microsoft",
-      "Amazon",
-      "US Department of Defense"
-    ],
     "aiRelevance": "18A gives AI chip designers a leading-edge process from a US-owned foundry on US soil, and 14A will too once Intel completes its development.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4345,11 +3614,6 @@
     "role": "China's largest foundry, producing 7 nm class logic using multipatterning on immersion DUV because it cannot buy EUV. CSET reported in June 2024 that Huawei's Ascend 910B AI chip is believed to be made on its N+2 process. But SemiAnalysis judged in April 2025 that most 910B and 910C chips were made at TSMC. It is on the US Entity List.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Huawei HiSilicon",
-      "Cambricon",
-      "Chinese fabless firms"
-    ],
     "aiRelevance": "SMIC's yield and capacity at 7 nm cap how many Chinese AI accelerators can be made at home.",
     "source": "https://www.smics.com/",
     "moreSources": [
@@ -4403,10 +3667,6 @@
     "role": "A foundry focused on mature-node specialty processes, including power management, embedded memory and analog. It is mainland China's second largest pure-play foundry and the world's fifth largest by 2025 sales. It does not make leading-edge logic.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Chinese fabless firms",
-      "Power semiconductor designers"
-    ],
     "aiRelevance": "Supplies the power management and analog parts that surround AI processors.",
     "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-05-15/688347_20260515_XRZ3.pdf",
     "revenue": {
@@ -4434,13 +3694,6 @@
     "role": "Runs mature and specialty processes for RF, automotive, power and silicon photonics from fabs in New York, Vermont, Germany and Singapore. It stopped developing leading-edge processes in 2018.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Qualcomm",
-      "NXP",
-      "Infineon",
-      "Cisco",
-      "AMD"
-    ],
     "aiRelevance": "Its silicon photonics process is used for optical interconnect components in AI data centers.",
     "source": "https://gf.com/",
     "revenue": {
@@ -4468,12 +3721,6 @@
     "role": "Taiwan's second largest foundry, running processes of 14 nm and above for display drivers, power management, connectivity and automotive parts. With Intel it is developing a 12 nm process, to be made at Intel's Ocotillo site in Arizona.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "MediaTek",
-      "Texas Instruments",
-      "Realtek",
-      "Novatek"
-    ],
     "aiRelevance": "Its mature-node fabs make the power management and interface chips a rack of accelerators needs.",
     "source": "https://www.umc.com/en/About/about_overview",
     "moreSources": [
@@ -4515,11 +3762,6 @@
     "role": "Runs a 2 nm gate-all-around pilot line in Chitose, Hokkaido, using IBM and imec technology and ASML EUV tools. It is Japan's attempt to rebuild leading-edge logic manufacturing.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Tenstorrent",
-      "Japanese design partners",
-      "Preferred Networks"
-    ],
     "aiRelevance": "If it succeeds it becomes the third source of leading-edge AI logic outside Taiwan and Korea.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4538,12 +3780,6 @@
     "role": "A specialty foundry for analog, RF, power and silicon photonics, including the photonic integrated circuits used in optical transceivers and co-packaged optics.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Broadcom",
-      "Marvell",
-      "Coherent",
-      "Nvidia"
-    ],
     "aiRelevance": "Silicon photonics capacity is a growing constraint as AI clusters move to co-packaged optics.",
     "source": "https://towersemi.com/technology/rf-and-hpa/silicon-photonics-rf/",
     "revenue": {
@@ -4578,13 +3814,6 @@
       "source": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm"
     },
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Broadcom",
-      "Microsoft",
-      "Google"
-    ],
     "aiRelevance": "How SK hynix, Samsung and Micron allocate their HBM capacity sets how many accelerators ship.",
     "source": "https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/",
     "revenue": {
@@ -4617,13 +3846,6 @@
     "role": "Samsung Electronics' memory business, supplying DRAM, NAND and HBM. It began mass production of HBM4 in 2026 and says it was the first to ship commercial HBM4, at 11.7 Gbps per pin.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Google",
-      "Microsoft",
-      "Apple"
-    ],
     "aiRelevance": "Samsung says it is the only chip company whose AI offering spans memory, logic, foundry and advanced packaging.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4648,13 +3870,6 @@
     "role": "Micron says it is the only US-based memory manufacturer. It has fabs in the US, Japan, Taiwan and Singapore, and CHIPS Act support for new capacity in Idaho and New York.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Intel",
-      "Dell",
-      "HPE"
-    ],
     "aiRelevance": "Micron makes HBM, the stacked memory placed beside AI accelerators. Samsung and SK hynix are among the competitors it names.",
     "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312525000040/202510karscopy.pdf",
     "moreSources": [
@@ -4688,11 +3903,6 @@
     "role": "China's leading DRAM maker, producing DDR5 and LPDDR5X memory and working toward HBM.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese OEMs",
-      "Chinese module makers",
-      "Domestic AI accelerator vendors"
-    ],
     "aiRelevance": "Epoch AI said in September 2026 that CXMT was only beginning to ramp up HBM production and that China's own supply could not meet demand from its chip designers.",
     "source": "https://www.cxmt.com/en/",
     "moreSources": [
@@ -4731,10 +3941,6 @@
     "role": "China's 3D NAND maker, using its Xtacking architecture that bonds a separately made logic wafer onto the memory array. It has been on the US Entity List since 2022.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese SSD makers",
-      "Chinese OEMs"
-    ],
     "aiRelevance": "NAND goes into the storage of AI systems, well away from the accelerator. But Xtacking gives YMTC a real wafer-bonding capability.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -4759,12 +3965,6 @@
     "role": "The former Toshiba Memory, making 3D NAND at Yokkaichi and Kitakami in a long-running joint venture with SanDisk. Its BiCS8 generation targets enterprise SSDs.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Dell",
-      "HPE",
-      "Chinese OEMs",
-      "Enterprise SSD buyers"
-    ],
     "aiRelevance": "Enterprise SSD demand from AI clusters has become the strongest part of the NAND market.",
     "source": "https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/securities/asset/Annual-Securities-Report-FY2025-EN.pdf",
     "revenue": {
@@ -4792,11 +3992,6 @@
     "role": "Manufactures 3D NAND in a joint venture with Kioxia and sells client and enterprise SSDs. It became a standalone company again when Western Digital split its flash and disk businesses.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Dell",
-      "HPE",
-      "Hyperscale cloud operators"
-    ],
     "aiRelevance": "AI training checkpoints and inference caches are stored on high-capacity enterprise SSDs.",
     "source": "https://materials.proxyvote.com/Approved/80004C/20260921/AR_641868.PDF#page=6",
     "revenue": {
@@ -4824,10 +4019,6 @@
     "role": "Taiwan's DRAM maker, producing commodity and specialty DRAM at mature nodes. It does not make HBM and is a generation or more behind the three leading DRAM makers.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Taiwanese module makers",
-      "Consumer electronics OEMs"
-    ],
     "aiRelevance": "Supplies commodity DRAM whose price is set by the same shortage that constrains HBM supply.",
     "source": "https://www.nanya.com/en/Product",
     "revenue": {
@@ -4855,11 +4046,6 @@
     "role": "Makes NOR flash, specialty low-power DRAM and a customized ultra-bandwidth memory called CUBE aimed at edge AI devices that cannot afford HBM.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Automotive suppliers",
-      "Industrial OEMs",
-      "Edge AI designers"
-    ],
     "aiRelevance": "Targets AI running on devices outside data centers, where a cheaper stacked memory can replace HBM at lower bandwidth.",
     "source": "https://www.winbond.com/",
     "revenue": {
@@ -4887,13 +4073,6 @@
     "role": "Packages and tests chips for fabless firms and foundries, and is adding 2.5D and fan-out capacity for AI parts. It calls itself the leading provider of semiconductor assembly and testing services. It absorbed Siliconware Precision Industries (SPIL) in 2018.",
     "chokepoint": "Important",
     "shareNote": "Revenue is for the whole group. About 59 percent of 2025 revenue came from packaging and test (NT$389.2 billion) and about 40 percent from electronics manufacturing services, per its Q4 2025 6-K filing.",
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Qualcomm",
-      "Broadcom",
-      "MediaTek"
-    ],
     "aiRelevance": "When TSMC's CoWoS capacity is full, ASE takes overflow assembly and test work for AI packages.",
     "source": "https://www.sec.gov/Archives/edgar/data/1122411/000095010326001662/dp241167_6k.htm",
     "revenue": {
@@ -4921,13 +4100,6 @@
     "role": "Packages and tests other companies' chips at plants across Asia. In its annual report for 2025 it described itself as the world's largest US-headquartered OSAT (outsourced semiconductor assembly and test firm). Its new advanced packaging plant in Peoria, Arizona, was planned under an October 2024 memorandum of understanding with TSMC to serve customers of TSMC's Arizona fabs. The two firms announced a long-term partnership in June 2026.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Apple",
-      "Nvidia",
-      "Qualcomm",
-      "Infineon",
-      "TSMC"
-    ],
     "aiRelevance": "Efforts to bring AI chip manufacture back to the United States still lack domestic packaging capacity.",
     "source": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm",
     "revenue": {
@@ -4955,11 +4127,6 @@
     "role": "A leading Chinese assembly and test firm, offering wire bond, flip chip, fan-out and system-in-package assembly. Its revenue reached a record RMB 38.87 billion in 2025. It acquired STATS ChipPAC in 2015 to gain advanced packaging capability.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Chinese fabless firms",
-      "SMIC",
-      "Global IDMs"
-    ],
     "aiRelevance": "With domestic packaging capacity, China can assemble its AI chips without Taiwanese or Korean facilities.",
     "source": "https://www.jcetglobal.com/en/",
     "revenue": {
@@ -4987,12 +4154,6 @@
     "role": "Specializes in memory assembly and test, including DRAM and NAND packaging, and has been adding capacity for HBM-related and logic advanced packaging work.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Micron",
-      "Kioxia",
-      "SK hynix",
-      "Nvidia"
-    ],
     "aiRelevance": "Memory test capacity limits HBM supply, because the DRAM dies must be tested before stacking and the finished stack tested again.",
     "source": "https://www.pti.com.tw/en/",
     "revenue": {
@@ -5020,10 +4181,6 @@
     "role": "A Chinese OSAT that packages a large share of AMD's CPUs and GPUs through joint venture plants acquired from AMD in 2016. It is developing 2.5D chiplet packaging.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "AMD",
-      "Chinese fabless firms"
-    ],
     "aiRelevance": "One of the few Chinese OSATs with real experience packaging large multi-die processors.",
     "source": "https://www.tfme.com/",
     "revenue": {
@@ -5051,10 +4208,6 @@
     "role": "A Chinese OSAT that ranks among the ten largest in the world. It provides wire bond, flip chip and fan-out packaging from plants in Tianshui, Xi'an, Kunshan and Nanjing. It also packages chips through Unisem, a Malaysian firm it acquired in 2019.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Chinese fabless firms",
-      "Automotive and consumer OEMs"
-    ],
     "aiRelevance": "Hua Tian provides domestic packaging capacity that Chinese AI accelerators depend on.",
     "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/a0209878-88e7-443c-b062-6a33047d9c98.PDF",
     "revenue": {
@@ -5082,12 +4235,6 @@
     "role": "Tests logic chips, including AI accelerators, both on the wafer (wafer sort) and after packaging (final test). In 2026 it described itself as the world's largest pure-play chip test house and second worldwide in test revenue.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "MediaTek",
-      "Qualcomm",
-      "Broadcom"
-    ],
     "aiRelevance": "AI accelerators take far longer to test than mobile chips, so test capacity constrains shipments.",
     "source": "https://www.kyec.com.tw/en/about",
     "revenue": {
@@ -5115,11 +4262,6 @@
     "role": "Specializes in gold and copper bumping and chip-on-film packaging, mainly for display driver ICs, and provides bumping services used in wider advanced packaging flows.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Novatek",
-      "Himax",
-      "Chinese panel makers"
-    ],
     "aiRelevance": "Bumping adds the small metal bumps that flip-chip assembly uses to join a chip to its package, and AI packages rely on flip-chip assembly too.",
     "source": "https://www.chipbond.com.tw/en/",
     "revenue": {
@@ -5147,10 +4289,6 @@
     "role": "A Singapore-based OSAT providing assembly and test for analog, mixed-signal, automotive and memory devices from plants across Southeast Asia and China.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Analog and automotive IDMs",
-      "Fabless customers"
-    ],
     "aiRelevance": "Provides assembly capacity in Southeast Asia, away from the concentration in Taiwan and China.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -5169,13 +4307,6 @@
     "role": "Makes die attach, flip chip and thermocompression bonders, and says it has a leadership position in hybrid bonding tools, which join dies copper pad to copper pad without solder. Hybrid bonding is how logic dies are stacked in TSMC's SoIC and future HBM.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Intel",
-      "Samsung",
-      "SK hynix",
-      "Amkor"
-    ],
     "aiRelevance": "3D stacked AI logic and next-generation HBM both depend on how accurately hybrid bonders place each die.",
     "source": "https://www.besi.com/products-technology/",
     "moreSources": [
@@ -5217,13 +4348,6 @@
     "role": "Supplies die bonders, thermocompression bonders, wire bonders and surface mount equipment, and is one of the firms competing to supply hybrid bonders for advanced packaging.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Intel",
-      "ASE",
-      "Amkor",
-      "SK hynix"
-    ],
     "aiRelevance": "Bonder throughput determines how many HBM stacks and 2.5D packages can be assembled per day.",
     "source": "https://www.asmpt.com/",
     "revenue": {
@@ -5252,11 +4376,6 @@
     "role": "Makes the thermocompression bonders used to stack HBM dies, including dual-head models, and supplies SK hynix and Micron.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "SK hynix",
-      "Micron",
-      "Samsung"
-    ],
     "aiRelevance": "HBM stacking capacity cannot grow faster than thermocompression bonder deliveries.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -5282,13 +4401,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N71"
     },
     "shareNote": "87 percent of the $1.9 billion market for dicing saws and wafer grinders in 2025, on CSET's analysis of TechInsights data",
-    "customers": [
-      "TSMC",
-      "Samsung",
-      "SK hynix",
-      "ASE",
-      "Amkor"
-    ],
     "aiRelevance": "Every AI die must be diced and every HBM layer thinned, and Disco makes the saws and grinders that do both.",
     "source": "https://www.disco.co.jp/eg/ir/library/doc/fr/fr20260422.pdf",
     "revenue": {
@@ -5323,12 +4435,6 @@
       "source": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
     },
     "shareNote": null,
-    "customers": [
-      "ASE",
-      "Amkor",
-      "JCET",
-      "Micron"
-    ],
     "aiRelevance": "Wire bonding still dominates memory module and mature-node assembly around AI systems.",
     "source": "https://www.kns.com/",
     "revenue": {
@@ -5356,13 +4462,6 @@
     "role": "Makes wafer bonding systems, including the fusion and hybrid bonding tools used for 3D integration, plus lithography systems for advanced packaging and photonics.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "Intel",
-      "Samsung",
-      "Sony",
-      "imec"
-    ],
     "aiRelevance": "Wafer-to-wafer hybrid bonding is the way to stack logic on logic in future AI accelerators.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -5381,12 +4480,6 @@
     "role": "Supplies photoresist coaters, developers, mask aligners and temporary bonding systems used in advanced packaging and MEMS, including the thick-resist processing that redistribution layers need.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "ASE",
-      "Amkor",
-      "Intel"
-    ],
     "aiRelevance": "Fan-out and 2.5D packaging need lithography on panels and reconstituted wafers as well as on silicon.",
     "source": "https://www.suss.com/en/products-solutions",
     "revenue": {
@@ -5420,13 +4513,6 @@
       "source": "https://www.ajinomoto.co.jp/company/en/ir/event/business_briefing/main/011117/teaserItems1/01/linkList/03/link/20260630_presentation_E.pdf#page=3"
     },
     "shareNote": "Over 95 percent of its market since its launch, Ajinomoto told investors in June 2026",
-    "customers": [
-      "Ibiden",
-      "Shinko Electric",
-      "Unimicron",
-      "AT&S",
-      "Nan Ya PCB"
-    ],
     "aiRelevance": "Nearly every large AI package substrate is built up from layers of ABF, a film made by the Japanese food company Ajinomoto.",
     "source": "https://www.ajinomoto.co.jp/company/en/ir/event/business_briefing/main/011117/teaserItems1/01/linkList/03/link/20260630_presentation_E.pdf",
     "revenue": {
@@ -5454,12 +4540,6 @@
     "role": "Makes high-layer-count flip-chip BGA substrates, the multilayer boards a processor die sits on. It supplies substrates for large AI packages and is expanding capacity, first mainly at its Gama plant, which it said in August 2026 would start operating in stages from the end of fiscal 2027.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Intel",
-      "AMD",
-      "Broadcom"
-    ],
     "aiRelevance": "Substrate size and layer count for AI packages have grown faster than the industry can add capacity.",
     "source": "https://www.ibiden.com/ir/items/en_QA_FY2026Q1.pdf#page=4",
     "moreSources": [
@@ -5493,12 +4573,6 @@
     "role": "Makes high-end flip-chip BGA substrates, plus lead frames and interposers. Other Japanese makers of high-end substrates include Ibiden and Toppan. It was taken private in 2025 by a company owned mainly by funds of JIC Capital, a subsidiary of Japan Investment Corporation. In September 2026 Shinko agreed to buy Japan Display's Mobara plant in Chiba as a new core plant for its flip-chip package substrates. Production there is scheduled for fiscal 2028.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "Nvidia",
-      "AMD",
-      "Broadcom"
-    ],
     "aiRelevance": "High-layer-count substrates are one of the tighter capacity constraints in AI packaging, along with CoWoS.",
     "source": "https://www.shinko.co.jp/english/product/",
     "revenue": {
@@ -5527,13 +4601,6 @@
     "role": "Calls itself a world-leading circuit board company. It makes IC substrates of the ABF and BT types plus high density interconnect boards. ABF substrates were 52 percent of its sales in the second quarter of 2026.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Intel",
-      "Broadcom",
-      "MediaTek"
-    ],
     "aiRelevance": "Products for AI data centers were 61 percent of its sales in the second quarter of 2026.",
     "source": "https://www.unimicron.com/",
     "moreSources": [
@@ -5571,12 +4638,6 @@
     "role": "Makes flip-chip and wire bond IC substrates and flexible printed circuits, supplying processor and networking chip customers from plants in Taiwan and China.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "AMD",
-      "Broadcom",
-      "Marvell"
-    ],
     "aiRelevance": "Another source of ABF substrate capacity in a segment that has been supply-limited since 2021.",
     "source": "https://www.kinsus.com.tw/en/",
     "revenue": {
@@ -5604,12 +4665,6 @@
     "role": "Produces ABF and BT IC substrates and high-layer-count printed circuit boards, and is one of the main IC substrate makers worldwide.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Intel",
-      "AMD",
-      "Broadcom"
-    ],
     "aiRelevance": "Supplies both the package substrate and the server boards that carry AI accelerators.",
     "source": "https://www.nanyapcb.com.tw/",
     "revenue": {
@@ -5637,12 +4692,6 @@
     "role": "Makes IC substrates and advanced PCBs, with ABF substrate plants in Chongqing, China, and Kulim, Malaysia. Its center for IC substrate research and production in Leoben, Austria, began series production in the 2025/26 financial year. It is the only European firm in high-end IC substrates.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "AMD",
-      "Nvidia",
-      "Apple"
-    ],
     "aiRelevance": "The only substrate capacity for AI packages that is European-owned. Its plants are in China and Malaysia, and since 2025/26 also in Leoben, Austria.",
     "source": "https://ats.net/",
     "moreSources": [
@@ -5680,13 +4729,6 @@
     "role": "Makes flip-chip BGA substrates for processors and AI accelerators, plus multilayer ceramic capacitors (MLCCs) used in dense server power delivery. It is expanding FC-BGA capacity in Busan and Vietnam.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Intel",
-      "Samsung",
-      "Apple"
-    ],
     "aiRelevance": "Supplies both the substrate under the package and thousands of MLCCs around each accelerator.",
     "source": "https://www.samsungsem.com/",
     "revenue": {
@@ -5714,11 +4756,6 @@
     "role": "Entered high-end flip-chip BGA substrates in 2022 with a plant in Gumi, adding a third Korean source alongside Samsung Electro-Mechanics. Its larger business is optical modules for smartphones.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Intel",
-      "Nvidia",
-      "Apple"
-    ],
     "aiRelevance": "Substrate supply has repeatedly limited AI package output, so new FC-BGA makers add capacity where it is short.",
     "source": "https://www.lginnotek.com/product/substrate.do",
     "revenue": {
@@ -5746,12 +4783,6 @@
     "role": "Weaves the ultra-fine low thermal expansion glass cloth, known as T-glass, that reinforces high-end package substrates. Its fiber keeps large substrates flat as they heat. In August 2025 it decided to expand glass fiber cloth production at its Fukushima Enterprise Center, with the added output starting in the fourth quarter of its fiscal 2026. It says Chinese and Taiwanese companies are aggressively catching up with it in special glass.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Ibiden",
-      "Shinko Electric",
-      "Unimicron",
-      "Mitsubishi Gas Chemical"
-    ],
     "aiRelevance": "Nittobo's T-glass goes into the package substrates of AI accelerators, so its weaving capacity limits substrate supply.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -5776,9 +4807,6 @@
     "role": "Invented BT resin, the laminate material used in memory and many package substrates, and supplies copper-clad laminates and specialty chemicals for electronics. In October 2024 it estimated that its BT resins held about 40 percent of the substrate materials market. It also promotes a low-warpage copper-clad laminate for flip-chip BGA substrates, which carry CPUs and GPUs.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Package substrate makers"
-    ],
     "aiRelevance": "BT laminate goes into package substrates for data center memory, CPUs and GPUs. Mitsubishi Gas Chemical is expanding the laminate's use in AI products and servers.",
     "source": "https://www.mgc.co.jp/eng/ir/files/2410022e.pdf",
     "revenue": {
@@ -5811,13 +4839,6 @@
     "role": "Makes the Megtron series of low-loss copper-clad laminates used in high-speed server and switch boards. At 112 Gbps, too much signal loss in the board makes a link fail.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Foxconn",
-      "Quanta",
-      "Wistron",
-      "Celestica",
-      "Arista"
-    ],
     "aiRelevance": "In September 2025 Panasonic Industry said it planned to double Megtron production capacity over the next five years to meet growing AI server demand.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -5846,12 +4867,6 @@
     "role": "Makes high-layer-count printed circuit boards and supplies AI accelerator baseboards and switch boards to the server ODMs.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Foxconn",
-      "Quanta",
-      "Celestica"
-    ],
     "aiRelevance": "AI baseboards need 20 or more layers of low-loss material, and few PCB makers can build such boards at high yield.",
     "source": "https://www.shpcb.com/",
     "revenue": {
@@ -5879,12 +4894,6 @@
     "role": "Makes high-speed multilayer printed circuit boards for servers, switches and AI accelerators, and is a main supplier to networking equipment makers.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Cisco",
-      "Arista",
-      "Foxconn"
-    ],
     "aiRelevance": "Switch and accelerator boards are among the most demanding PCBs made, and supply is concentrated.",
     "source": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225027832.PDF#page=10",
     "revenue": {
@@ -5912,12 +4921,6 @@
     "role": "Makes high-layer-count printed circuit boards for servers and networking, and has grown with AI server baseboard and switch board demand.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Foxconn",
-      "Quanta",
-      "Wiwynn",
-      "Celestica"
-    ],
     "aiRelevance": "One of the Taiwanese PCB makers that build the boards inside AI server racks.",
     "source": "https://www.gce.com.tw/en/",
     "moreSources": [
@@ -5951,12 +4954,6 @@
     "role": "Makes printed circuit boards for data center, aerospace and defense customers, including high-layer-count boards for AI and networking systems. By its own description it is one of the largest technology manufacturers in North America. It also offers IC substrates, and in June 2026 it opened an ultra-high-density circuit board plant in Syracuse, New York.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Cisco",
-      "Arista",
-      "Defense primes",
-      "Hyperscale operators"
-    ],
     "aiRelevance": "Provides PCB capacity in the United States for AI systems whose buyers care where the boards are made.",
     "source": "https://www.ttm.com/",
     "moreSources": [
@@ -5995,9 +4992,6 @@
     "role": "A subsidiary of Korea's SKC with a final CHIPS Act award of up to $75 million for a 120,000-square-foot glass core substrate plant in Covington, Georgia. As of October 2026, NIST's project page expected the plant's production capacity to come online in 2027. NIST says the glass substrates allow smaller, more densely packed and shorter connections, for faster and more energy-efficient computing.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Undisclosed customers"
-    ],
     "aiRelevance": "NIST says Absolics's glass substrates will raise the performance of leading-edge chips for AI and data centers by cutting power consumption and system complexity.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -6023,13 +5017,6 @@
       "source": "https://chipexplorer.eto.tech/?parentNode=N78&selectedNode=N120"
     },
     "shareNote": "66 percent of the SoC tester market in CY2025, up from 56 percent in CY2024, on Advantest's own tester market share report",
-    "customers": [
-      "TSMC",
-      "Nvidia",
-      "SK hynix",
-      "King Yuan Electronics",
-      "Samsung"
-    ],
     "aiRelevance": "Advantest expects AI-related investment to keep tester demand high, and it is raising its capacity toward 10,000 SoC test systems a year.",
     "source": "https://www.advantest.com/document/en/investors/ir-library/result/JE_BIZ_260427_slide.pdf",
     "moreSources": [
@@ -6067,13 +5054,6 @@
     "role": "Supplies SoC, memory and system-level test platforms, and forms the automated test equipment duopoly with Advantest. It also sells industrial automation equipment through its robotics arm.",
     "chokepoint": "Important",
     "shareNote": "$2.52 billion of semiconductor test revenue in 2025, service included: $1.89 billion from SoC testers and $0.505 billion from memory testers, per its 2025 10-K",
-    "customers": [
-      "Apple",
-      "Qualcomm",
-      "Nvidia",
-      "Analog Devices",
-      "Amkor"
-    ],
     "aiRelevance": "The second source for the test capacity that limits AI chip output.",
     "source": "https://www.teradyne.com/",
     "revenue": {
@@ -6101,13 +5081,6 @@
     "role": "Supplies the MEMS probe cards that make temporary electrical contact with thousands of pads on a wafer during testing, including HBM and logic probe cards. It is a leading probe card maker, with $637.9 million of revenue in its probe card segment in 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "SK hynix",
-      "Micron",
-      "Intel",
-      "TSMC"
-    ],
     "aiRelevance": "Probe cards are custom per design, so a new AI chip needs new probe cards before it can be tested at all.",
     "source": "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000009/form-20251227.htm",
     "revenue": {
@@ -6135,13 +5108,6 @@
     "role": "Makes probe cards, specializing in vertical MEMS probe heads used for high pin count logic test, and is developing probe cards for memory chips, including HBM. It says it is the world's second-largest probe card maker by volume and revenue.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Apple",
-      "Intel",
-      "TSMC",
-      "SK hynix"
-    ],
     "aiRelevance": "Vertical probes make it possible to test AI accelerators, which have very high pad counts.",
     "source": "https://www.technoprobe.com/",
     "moreSources": [
@@ -6179,12 +5145,6 @@
     "role": "Makes probe cards specialized for memory wafer test, including cards that test many DRAM and HBM dies in parallel, plus display test equipment.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "SK hynix",
-      "Micron",
-      "Samsung",
-      "Kioxia"
-    ],
     "aiRelevance": "HBM requires testing each die before stacking, which multiplies memory probe card demand.",
     "source": "https://www.mjc.co.jp/en/products/",
     "revenue": {
@@ -6212,12 +5172,6 @@
     "role": "Supplies vertical probe cards, engineering probe stations and thermal test systems, serving Taiwanese foundry and OSAT test operations.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "King Yuan Electronics",
-      "ASE",
-      "Chinese fabs"
-    ],
     "aiRelevance": "Local probe card supply matters because cards wear out and must be replaced during high-volume AI test.",
     "source": "https://www.mpi-corporation.com/ast/",
     "revenue": {
@@ -6245,12 +5199,6 @@
     "role": "Makes the handlers that move devices in and out of testers, along with thermal subsystems, contactors and interface boards. For AI chips that run hot, handling and thermal control are as important as the tester itself.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Amkor",
-      "ASE",
-      "Analog Devices",
-      "NXP"
-    ],
     "aiRelevance": "Testing a kilowatt-class part requires thermal control hardware that most handlers were never built for.",
     "source": "https://www.cohu.com/",
     "revenue": {
@@ -6278,11 +5226,6 @@
     "role": "Makes wafer-level burn-in systems, which stress an entire wafer at high temperature and voltage to find early-life failures. They are used for silicon carbide, photonics and AI processors.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Silicon carbide makers",
-      "AI processor vendors",
-      "Photonics suppliers"
-    ],
     "aiRelevance": "Burn-in finds early-life failures in AI chips before they go into a 72-GPU rack, where a failure is expensive to find.",
     "source": "https://www.aehr.com/products/",
     "revenue": {
@@ -6310,12 +5253,6 @@
     "role": "Makes automated test equipment, power test instruments and system-level test (SLT) platforms, including the burn-in and SLT systems used for AI processors and power components.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "TSMC",
-      "ASE",
-      "King Yuan Electronics",
-      "Nvidia suppliers"
-    ],
     "aiRelevance": "System-level test has become standard for AI accelerators because wafer test cannot catch every failure mode.",
     "source": "https://www.chromaate.com/",
     "revenue": {
@@ -6343,10 +5280,6 @@
     "role": "Makes probers, the machines that move each wafer under the probe card and hold it at a set temperature during wafer test, plus dicing machines and grinders. It sells as Accretech and says it has the top global share in probers.",
     "chokepoint": "Important",
     "shareNote": "8.1 percent of the $1.9 billion market for dicing saws and wafer grinders in 2025, second to Disco, on CSET's analysis of TechInsights data",
-    "customers": [
-      "Chipmakers",
-      "Assembly and test firms"
-    ],
     "aiRelevance": "Every AI die and HBM layer is probed on the wafer before it is cut and packaged.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -6365,13 +5298,6 @@
     "role": "Makes the retimers, smart cable modules and fabric switches that keep PCIe, CXL and Ethernet links intact across the distances inside an AI rack. Over those distances the signal degrades, and a retimer cleans it up and sends it on.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Amazon",
-      "Microsoft",
-      "Dell"
-    ],
     "aiRelevance": "Many GPU-to-CPU and GPU-to-network-card links in an AI server pass through a retimer.",
     "source": "https://www.asteralabs.com/products/",
     "revenue": {
@@ -6399,12 +5325,6 @@
     "role": "Supplies high-speed SerDes IP, active electrical cables and retimers used for 400G and 800G links inside and between AI racks. Its active electrical cables are copper and carry signals up to 7 meters between neighboring racks, replacing optics over those distances at lower power.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Amazon",
-      "Microsoft",
-      "Nvidia",
-      "Arista"
-    ],
     "aiRelevance": "Copper links inside a rack are cheaper and use less power than optics, and the savings add up across a cluster.",
     "source": "https://www.credosemi.com/products/",
     "revenue": {
@@ -6432,12 +5352,6 @@
     "role": "Builds Ethernet switches with high port counts for AI back-end networks, as an alternative to InfiniBand. In its AI lineup, the fixed switches use Broadcom's Tomahawk chips and the modular systems use Broadcom's Jericho chips.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Microsoft",
-      "Meta",
-      "Oracle",
-      "Anthropic"
-    ],
     "aiRelevance": "Arista says Ethernet is replacing InfiniBand as an open standard for scale-out networks in AI training clusters.",
     "source": "https://www.arista.com/en/solutions/ai-networking",
     "moreSources": [
@@ -6479,11 +5393,6 @@
     "role": "Sells data center switches and routers and designs its own Silicon One switch chips, giving it a second in-house alternative to switch chips bought from chip vendors for AI networks.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Enterprises",
-      "Cloud operators",
-      "Telecom carriers"
-    ],
     "aiRelevance": "Supplies both the systems and, unusually for a systems vendor, the switch chips inside them.",
     "source": "https://www.cisco.com/site/us/en/products/networking/silicon-one/index.html",
     "revenue": {
@@ -6511,13 +5420,6 @@
     "role": "A leading contract maker of white-box data center switches, building the hardware that hyperscalers run their own network software on. Its products include 800G switches for AI networks.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Meta",
-      "Microsoft",
-      "Amazon",
-      "Google",
-      "Nvidia"
-    ],
     "aiRelevance": "AI clusters are linked by data center switches. SemiAnalysis counts Accton, with Arista and Celestica, among the companies that lead in switch system design and manufacturing.",
     "source": "https://www.accton.com/",
     "moreSources": [
@@ -6551,13 +5453,6 @@
     "role": "Makes the high-speed connectors, cable assemblies and backplane systems that carry 112 Gbps signals between boards in an AI rack. The NVLink spine that links the GPUs in a rack-scale system is built from cables and connectors.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Foxconn",
-      "Quanta",
-      "Cisco",
-      "Arista"
-    ],
     "aiRelevance": "Rack-scale AI systems replaced the copper traces on circuit boards with thousands of precision cable assemblies.",
     "source": "https://www.amphenol.com/markets/it-datacom",
     "revenue": {
@@ -6585,11 +5480,6 @@
     "role": "A large Chinese contract manufacturer of connectors, high-speed cable assemblies and modules, and a growing supplier of AI server interconnect hardware alongside its consumer electronics work.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Apple",
-      "Nvidia suppliers",
-      "Server ODMs"
-    ],
     "aiRelevance": "Provides high-volume cable and connector capacity for AI racks at Chinese manufacturing costs.",
     "source": "https://www.luxshare-ict.com/en/",
     "revenue": {
@@ -6617,13 +5507,6 @@
     "role": "Calls itself a world-leading maker of high-speed optical transceivers. It ships 800G and 1.6T modules for data centers to hyperscalers. AI clusters need one or more optical modules per accelerator.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Google",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
     "aiRelevance": "The number of optical modules a cluster needs grows in step with its size. Nikkei Asia reported in May 2026 that AI demand had led to bottlenecks and price increases across the optical supply chain, including transceivers, lasers and substrates.",
     "source": "https://www.innolight.com/en/",
     "moreSources": [
@@ -6665,10 +5548,6 @@
     "role": "A major supplier of 400G, 800G and 1.6T optical transceivers to cloud and AI data center operators, and one of the fastest growing Chinese optics firms.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Hyperscale cloud operators",
-      "Networking OEMs"
-    ],
     "aiRelevance": "A second high-volume Chinese source for the optics that connect AI clusters.",
     "source": "https://www.eoptolink.com/en/",
     "revenue": {
@@ -6696,13 +5575,6 @@
     "role": "Makes indium phosphide lasers, VCSELs, optical components and transceiver modules. It is one of the few module makers that also makes the laser chips inside them, including at an indium phosphide wafer fab in Sherman, Texas.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Cisco",
-      "Arista",
-      "Google",
-      "Amazon"
-    ],
     "aiRelevance": "Every optical module needs laser chips, and very few firms have indium phosphide fabs.",
     "source": "https://www.coherent.com/networking",
     "revenue": {
@@ -6730,11 +5602,6 @@
     "role": "Supplies indium phosphide lasers, electro-absorption modulated lasers and optical modules for data center and telecom links, and is expanding capacity for AI cluster demand. It makes laser chips at a wafer fab in Sagamihara, Japan.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Cloud operators",
-      "Networking OEMs",
-      "Optical module makers"
-    ],
     "aiRelevance": "One of a few Western makers of the laser chips in the optics that link AI accelerators.",
     "source": "https://www.lumentum.com/",
     "moreSources": [
@@ -6768,12 +5635,6 @@
     "role": "A contract manufacturer of optical modules and photonic assemblies, building transceivers and optical engines for the largest networking and AI vendors from plants in Thailand.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Cisco",
-      "Coherent",
-      "Lumentum"
-    ],
     "aiRelevance": "A large share of the world's AI-cluster optics is assembled in a small number of buildings in Thailand.",
     "source": "https://www.fabrinet.com/",
     "revenue": {
@@ -6801,7 +5662,6 @@
     "role": "Builds optical input and output chiplets that put light directly into the processor package, replacing electrical SerDes with fiber at the package edge.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [],
     "aiRelevance": "Optical I/O is the leading proposal for scaling accelerator bandwidth beyond what copper can carry.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -6826,9 +5686,6 @@
     "role": "Develops photonic interposers and optical interconnect that route light beneath stacked dies, aiming to remove the bandwidth limit between accelerators in a package.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "customers": [
-      "Research and hyperscale partners under development"
-    ],
     "aiRelevance": "Photonic interposers would change the scaling limits of multi-die AI packages if they reach production.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -6847,11 +5704,6 @@
     "role": "Makes the optical fiber and cabling that connect data center halls and campuses, and develops glass substrates for semiconductor packaging. It also holds the majority stake in Hemlock Semiconductor.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Hyperscale cloud operators",
-      "Telecom carriers",
-      "AT&T"
-    ],
     "aiRelevance": "Scaling out an AI cluster requires fiber inside and between campuses.",
     "source": "https://www.corning.com/worldwide/en/products/communication-networks.html",
     "revenue": {
@@ -6879,9 +5731,6 @@
     "role": "Makes the indium phosphide wafers that lasers for optical links are grown on. It is listed in the US but does all its manufacturing in China. China has required export permits for indium phosphide substrates since February 2025. In its filing for the quarter to June 2026, AXT called the permits the most significant challenge it faces.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Laser and optical component makers"
-    ],
     "aiRelevance": "Laser makers need indium phosphide wafers, and AXT makes them only in China, so it depends on Chinese export permits.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -6900,13 +5749,6 @@
     "role": "Builds AI servers and rack-scale systems, and is building a factory in Houston, Texas, to make Nvidia's AI systems. Its chairman calls it the world's largest AI server provider, and cloud and networking products were its largest product category in the fourth quarter of 2025.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Microsoft",
-      "Amazon",
-      "Meta",
-      "Apple"
-    ],
     "aiRelevance": "A handful of Taiwanese firms assemble and burn in rack-scale AI systems, and Hon Hai (Foxconn) says it is the world's largest AI server provider.",
     "source": "https://www.honhai.com/en-us/press-center/press-releases/latest-news/1978",
     "moreSources": [
@@ -6940,13 +5782,6 @@
     "role": "Builds servers and full racks for hyperscalers and for Nvidia reference systems, with plants in Taiwan, the US, Mexico and Thailand. It is one of the largest AI server ODMs, the contract firms that design and build servers for other companies.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Google",
-      "Meta",
-      "Amazon",
-      "Nvidia",
-      "Microsoft"
-    ],
     "aiRelevance": "Quanta and its peers turn accelerators into racks ready to deploy, and their capacity limits how fast AI hardware goes into service.",
     "source": "https://www.qct.io/solution/index/AI-Solutions",
     "moreSources": [
@@ -6984,12 +5819,6 @@
     "role": "Builds GPU baseboards and AI servers, and grew quickly during the 2025 AI build-out. It also supplies liquid cooling loops and rack integration.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Microsoft",
-      "Meta",
-      "Amazon"
-    ],
     "aiRelevance": "GPU baseboard assembly is a specialized step with few qualified suppliers worldwide.",
     "source": "https://www.wistron.com/en/Product&Services/Enterprise&Networking",
     "revenue": {
@@ -7023,11 +5852,6 @@
     "role": "Designs and builds hyperscale servers, storage and rack systems to Open Compute designs for cloud operators, including liquid-cooled AI racks.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Meta",
-      "Microsoft",
-      "Amazon"
-    ],
     "aiRelevance": "Hyperscalers use Open Compute rack designs to deploy AI capacity built to their own specifications.",
     "source": "https://www.wiwynn.com/products",
     "moreSources": [
@@ -7065,11 +5889,6 @@
     "role": "Builds AI and general purpose servers for cloud operators and OEMs, with manufacturing in Taiwan, Mexico, the Czech Republic and Malaysia.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Hyperscale cloud operators",
-      "HPE",
-      "Dell"
-    ],
     "aiRelevance": "One of the Taiwanese ODMs that build AI servers for cloud operators.",
     "source": "https://www.inventec.com/",
     "revenue": {
@@ -7097,12 +5916,6 @@
     "role": "Designs and builds AI servers and complete liquid-cooled racks, with final assembly in California, Taiwan and Malaysia. It was among the first to ship direct-to-chip liquid cooling at volume.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "CoreWeave",
-      "xAI",
-      "Enterprises",
-      "Cloud operators"
-    ],
     "aiRelevance": "One of the few US-based firms that integrate AI racks in-house.",
     "source": "https://www.supermicro.com/en/products/gpu",
     "revenue": {
@@ -7130,12 +5943,6 @@
     "role": "Sells PowerEdge AI servers and integrated rack systems to enterprises and AI cloud operators, adding services, financing and deployment on top of the hardware.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "xAI",
-      "CoreWeave",
-      "Enterprises",
-      "Government"
-    ],
     "aiRelevance": "Enterprises mostly buy their AI hardware from the large server OEMs.",
     "source": "https://www.dell.com/en-us/dt/solutions/artificial-intelligence/index.htm",
     "revenue": {
@@ -7163,11 +5970,6 @@
     "role": "Builds AI servers and Cray supercomputers with direct liquid cooling, and since acquiring Juniper Networks also supplies data center networking.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "US Department of Energy",
-      "Enterprises",
-      "Cloud operators"
-    ],
     "aiRelevance": "HPE's liquid cooling and interconnect experience from Cray applies directly to dense AI clusters.",
     "source": "https://www.hpe.com/us/en/servers.html",
     "revenue": {
@@ -7195,11 +5997,6 @@
     "role": "Builds AI servers and its Neptune warm-water liquid cooling systems, selling into enterprises and research computing worldwide from plants in China, Hungary, Mexico and the US.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Enterprises",
-      "Research institutions",
-      "Cloud operators"
-    ],
     "aiRelevance": "Warm-water cooling avoids chillers entirely, which matters as rack power passes 100 kW.",
     "source": "https://www.lenovo.com/",
     "revenue": {
@@ -7227,10 +6024,6 @@
     "role": "Builds servers, storage and 800G Ethernet switches for hyperscalers on a contract basis, and has grown strongly with AI networking demand.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Hyperscale cloud operators",
-      "Networking OEMs"
-    ],
     "aiRelevance": "Contract manufacturers such as Celestica build a significant share of AI back-end switch hardware.",
     "source": "https://www.celestica.com/hardware-platform-solutions",
     "revenue": {
@@ -7258,11 +6051,6 @@
     "role": "A large contract manufacturer building AI data center hardware including server racks, power distribution and liquid cooling components such as cold plates and manifolds.",
     "chokepoint": "Diversified",
     "shareNote": null,
-    "customers": [
-      "Cloud operators",
-      "Networking OEMs",
-      "Nvidia partners"
-    ],
     "aiRelevance": "Cold plate and manifold manufacturing has become a capacity constraint for liquid-cooled racks.",
     "source": "https://www.jabil.com/",
     "revenue": {
@@ -7290,13 +6078,6 @@
     "role": "Makes uninterruptible power supplies, busway power distribution, coolant distribution units and liquid cooling systems for data centers. It co-develops reference power and cooling designs with Nvidia.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Microsoft",
-      "Oracle",
-      "CoreWeave",
-      "Digital Realty"
-    ],
     "aiRelevance": "Vertiv's reference design for Nvidia's GB200 NVL72, the rack before the GB300, sets eight racks at 132 kW each. Its cooling is 76 percent direct-to-chip liquid, fed by a Vertiv coolant distribution unit, and 24 percent air.",
     "source": "https://www.vertiv.com/",
     "moreSources": [
@@ -7330,12 +6111,6 @@
     "role": "Supplies medium and low voltage electrical distribution, uninterruptible power supplies under the APC brand, busway and liquid cooling for data centers, plus the design software operators plan with.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Microsoft",
-      "Amazon",
-      "Digital Realty",
-      "Equinix"
-    ],
     "aiRelevance": "AI data center schedules now depend on lead times for electrical equipment, especially transformers and switchgear.",
     "source": "https://www.se.com/us/en/work/solutions/for-business/data-centers-and-networks/",
     "revenue": {
@@ -7363,11 +6138,6 @@
     "role": "Makes switchgear, busway, transformers, UPS systems and power distribution units for data centers, a segment that has become supply constrained as AI campuses scale.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Hyperscale operators",
-      "Colocation providers",
-      "Utilities"
-    ],
     "aiRelevance": "A grid connection and on-site electrical gear now take longer to obtain than the GPUs themselves.",
     "source": "https://www.eaton.com/us/en-us/markets/data-centers.html",
     "revenue": {
@@ -7395,13 +6165,6 @@
     "role": "A global leader in switching power supplies and a maker of the power shelves and busbars used in AI racks, plus fans, cold plates and coolant distribution units. It supplies equipment for the 800-volt DC power architecture that Nvidia has moved toward.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Foxconn",
-      "Quanta",
-      "Microsoft",
-      "Amazon"
-    ],
     "aiRelevance": "A small number of Taiwanese suppliers dominate efficient power conversion for racks of 100 kW and above.",
     "source": "https://www.deltaww.com/",
     "revenue": {
@@ -7434,12 +6197,6 @@
     "role": "Makes direct-to-chip liquid cooling cold plates, coolant distribution units and manifolds for servers, and is one of the specialists the server ODMs buy from.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Supermicro",
-      "Dell",
-      "HPE",
-      "Cloud operators"
-    ],
     "aiRelevance": "Cold plate design and supply is its own bottleneck, separate from server supply.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -7463,11 +6220,6 @@
     "role": "Makes the high voltage transformers, switchgear and grid connection equipment that data center campuses need to draw hundreds of megawatts.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Utilities",
-      "Hyperscale operators",
-      "Grid operators"
-    ],
     "aiRelevance": "Large power transformers can take years to arrive. The US Department of Energy reported that in the United States in 2024, lead times of 36 months were commonly quoted and the longest reached 60 months.",
     "revenueUSDb": null,
     "revenueYear": null,
@@ -7492,11 +6244,6 @@
     "role": "Supplies gas turbines, grid transmission equipment and transformers. Its orders are booked years ahead because data center and electrification demand exceeds its manufacturing capacity.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Utilities",
-      "Independent power producers",
-      "Hyperscale operators"
-    ],
     "aiRelevance": "The AI buildout now includes new generating capacity, both on site and on the grid.",
     "source": "https://www.siemens-energy.com/global/en/home/products-services/product-offerings.html",
     "revenue": {
@@ -7524,11 +6271,6 @@
     "role": "Builds gas turbines, grid equipment and wind turbines. It sells gas turbines to hyperscale and colocation data centers. It bought the remaining 50 percent of the transformer maker Prolec GE from Xignux in the first half of 2026.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Utilities",
-      "Hyperscale operators",
-      "Independent power producers"
-    ],
     "aiRelevance": "Its gas power equipment backlog and reserved factory slots grew from 116 GW to 122 GW in the third quarter of 2026.",
     "source": "https://www.gevernova.com/gas-power",
     "moreSources": [
@@ -7570,12 +6312,6 @@
     "role": "Makes the multiphase voltage regulator and power module chips that convert 12 or 48 volts down to the sub-one-volt rails an accelerator core needs, at currents above 1,000 amperes.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "AMD",
-      "Cloud operators",
-      "Server ODMs"
-    ],
     "aiRelevance": "Delivering a thousand amperes into a die at a controlled voltage is one of the hardest board-level problems in AI hardware.",
     "source": "https://media.monolithicpower.com/mps_cms_document/4/8/48v_solution_product_brochure-q3-2023.pdf#page=16",
     "moreSources": [
@@ -7609,12 +6345,6 @@
     "role": "Supplies the MOSFETs, gallium nitride devices and power stages used from the grid connection through the rack power shelf to the point-of-load regulator. It is the largest power semiconductor maker, according to Omdia figures Infineon published in August 2026. Those figures give it 17.3 percent of the $32.5 billion market for power discretes and modules in 2025, against 7.2 percent for onsemi.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Nvidia",
-      "Delta Electronics",
-      "Vertiv",
-      "Server ODMs"
-    ],
     "aiRelevance": "Nvidia's move to 800-volt DC rack power distribution depends on power semiconductors from a handful of suppliers.",
     "source": "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
     "revenue": {
@@ -7642,11 +6372,6 @@
     "role": "Makes precision motors, high static pressure server fans, pumps and liquid cooling modules, and supplies the coolant distribution hardware used in dense AI racks.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Server ODMs",
-      "Nvidia partners",
-      "Cloud operators"
-    ],
     "aiRelevance": "Liquid-cooled racks still need fans and pumps, and motor supply is concentrated in a few Japanese firms.",
     "source": "https://www.nidec.com/en/product/search/category/B101/",
     "revenue": {
@@ -7675,10 +6400,6 @@
     "role": "Makes gas turbines from the 30 MW class to the 563 MW class. It is the power systems brand of Mitsubishi Heavy Industries. In its 2025 annual report, GE Vernova names Mitsubishi Power and Siemens Energy among the key competitors of its power generation business.",
     "chokepoint": "Important",
     "shareNote": null,
-    "customers": [
-      "Utilities",
-      "Independent power producers"
-    ],
     "aiRelevance": "Gas turbines are one of the ways new AI campuses get power, and only a few firms build the largest ones.",
     "revenueUSDb": null,
     "revenueYear": null,

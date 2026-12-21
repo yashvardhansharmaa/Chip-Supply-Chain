@@ -100,6 +100,11 @@ function checkData(root, problems) {
       if (!r || typeof r !== 'object' || r[k] == null || r[k] === '') problems.push(`${rel}: entry ${i + 1}${r && (r.name || r.term || r.id || r.firm) ? ` (${r.name || r.term || r.id || r.firm})` : ''} has no "${k}"`);
     }));
   }
+  // a supplier's customers: every name carries its own source (the owner, 21 Dec 2026: the unsourced lists came off the site)
+  const sup = fs.existsSync(path.join(dir, 'suppliers.json')) ? safeParse(path.join(dir, 'suppliers.json')) : null;
+  if (Array.isArray(sup)) sup.forEach((r) => (r && r.customers || []).forEach((c) => {
+    if (!c || typeof c !== 'object' || !c.name || !/^https:\/\//.test(c.source || '')) problems.push(`data/suppliers.json: ${r.name} lists the customer ${show(c && c.name || c)} with no source`);
+  }));
   // the bibliography maps each cited url to its title; a value that is not an entry means the file was mangled
   const bib = DATASETS['bibliography.json'] && fs.existsSync(path.join(dir, 'bibliography.json')) ? safeParse(path.join(dir, 'bibliography.json')) : null;
   if (bib && typeof bib === 'object' && !Array.isArray(bib)) {
