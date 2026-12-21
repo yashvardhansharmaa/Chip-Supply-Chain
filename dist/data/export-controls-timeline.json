@@ -550,7 +550,7 @@
     "effectiveDate": "2024-12-02",
     "actor": "US (BIS)",
     "title": "December 2024 equipment and HBM package",
-    "summary": "BIS controlled 24 additional types of semiconductor manufacturing equipment and three software tools. For the first time it also controlled high bandwidth memory (HBM), the stacked memory used in AI chips, under ECCN 3A090.c. The rule defines HBM as memory with a bandwidth density above 2 GB/s per square millimeter of package or stack area. BIS said every HBM stack then in production exceeded that line. The HBM control excludes packaged chips that combine HBM with logic and whose main function is processing. The chip controls may cover those instead. New foreign direct product rules extended the equipment and HBM controls to production outside the United States. But the equipment direct product rule largely exempts tools exported by firms located in Japan, the Netherlands and the 31 other countries listed in Supplement No. 4 to Part 742. Under License Exception HBM at §740.25, a US or Country Group A:5 exporter needs no license to ship stacks below 3.3 GB/s per square millimeter. The stacks must go directly to a packaging site for the designer that bought them. On the same day BIS added 140 entities in China, Japan, South Korea and Singapore to the Entity List. The rules were published on 5 December 2024 and took effect on 2 December. Compliance for the new ECCNs, the direct product rules and the DRAM definitions was required from 31 December.",
+    "summary": "BIS controlled 24 additional types of semiconductor manufacturing equipment and three software tools. For the first time it also controlled high bandwidth memory (HBM), the stacked memory used in AI chips, under ECCN 3A090.c. The rule defines HBM as memory with a bandwidth density above 2 GB/s per square millimeter of package or stack area. BIS said every HBM stack then in production exceeded that line. The HBM control excludes packaged chips that combine HBM with logic and whose main function is processing. The chip controls may cover those instead. New foreign direct product rules extended the equipment and HBM controls to production outside the United States. But the equipment direct product rule largely exempts tools exported by firms located in Japan, the Netherlands and the 31 other countries listed in Supplement No. 4 to Part 742. Under License Exception HBM at §740.25, a US or Country Group A:5 exporter needs no license to ship stacks below 3.3 GB/s per square millimeter. The stacks must go directly to a packaging site for the designer that bought them, and the finished chip must stay below the limits for advanced AI chips, with a narrow exception for some packaging sites. On the same day BIS added 140 entities in China, Japan, South Korea and Singapore to the Entity List. The rules were published on 5 December 2024 and took effect on 2 December. Compliance for the new ECCNs, the direct product rules and the DRAM definitions was required from 31 December.",
     "category": "US export control",
     "instrument": "rule",
     "frCitation": "89 FR 96790",
@@ -867,7 +867,7 @@
     "date": "2025-09-18",
     "actor": "Huawei",
     "title": "Huawei announces the Ascend 950 series with its own HBM",
-    "summary": "At the Huawei Connect conference in Shanghai, Eric Xu of Huawei set out a three-year roadmap for the company's Ascend AI chips. It has three new series, the Ascend 950, 960 and 970. The 950 comes in two versions with different memory. The Ascend 950PR is for the prefill stage of inference, when a model reads the prompt, and for recommendation systems. It uses HiBL 1.0, a high bandwidth memory that Huawei calls proprietary and presents as cheaper than HBM3E and HBM4E. Huawei said the 950PR would be available in the first quarter of 2026 as computing cards and in SuperPoD servers. The Ascend 950DT is for decode, when the model writes its answer, and for training. It uses HiZQ 2.0, a second HBM that Huawei calls proprietary, with 144 GB of memory, 4 TB/s of memory bandwidth and 2 TB/s of interconnect bandwidth. Huawei said it built two kinds of memory because the inference stages have different needs.",
+    "summary": "At the Huawei Connect conference in Shanghai, Eric Xu of Huawei set out a three-year roadmap for the company's Ascend AI chips. It has three new series, the Ascend 950, 960 and 970. The 950 comes in two versions with different memory. The Ascend 950PR is for the prefill stage of inference, when a model reads the prompt, and for recommendation systems. It uses HiBL 1.0, which Huawei calls its own high bandwidth memory and presents as cheaper than HBM3E and HBM4E. Huawei said the 950PR would be available in the first quarter of 2026 as computing cards and in SuperPoD servers. The Ascend 950DT is for decode, when the model writes its answer, and for training. It uses HiZQ 2.0, a second HBM that Huawei calls proprietary, with 144 GB of memory, 4 TB/s of memory bandwidth and 2 TB/s of interconnect bandwidth. Huawei said it built two kinds of memory because the inference stages have different needs. In September 2026 Huawei said the Ascend 960DT would be available in the first quarter of 2027, three quarters earlier than planned, and the 960PR in the third quarter. It plans the Ascend 970 for 2028 and the 980 for 2029.",
     "category": "Corporate",
     "instrument": "corporate",
     "source": "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech",
@@ -1100,6 +1100,20 @@
     ]
   },
   {
+    "date": "2026-04-28",
+    "actor": "US (Commerce)",
+    "title": "US halts some chip-tool shipments to two Hua Hong plants by letter",
+    "summary": "Reuters reported on 28 April 2026 that the Commerce Department had the week before ordered several chip equipment companies to stop shipping some tools and materials to two plants of Hua Hong, China's second-largest chipmaker. Its source was two people familiar with the matter. US officials believed the plants might make China's most advanced chips. The order came in letters to the companies, and no rule was published. Commerce declined to comment.",
+    "category": "US export control",
+    "instrument": "licence-policy",
+    "source": "https://www.reuters.com/world/china/us-orders-chip-equipment-companies-halt-some-shipments-hua-hong-chinas-second-2026-04-28/",
+    "gist": "Letters to chip-tool makers stopped some shipments to two plants of China's second-largest chipmaker, two people told Reuters.",
+    "id": "2026-04-28-hua-hong-letters",
+    "flows": [
+      "us-tools"
+    ]
+  },
+  {
     "date": "2026-07-10",
     "actor": "US (BIS)",
     "title": "UAE moved to Country Group A:5",
@@ -1148,8 +1162,8 @@
   {
     "date": "2026-08-26",
     "actor": "China (PRC government) and Nvidia",
-    "title": "PRC restrictions leave the H200 licenses largely unused",
-    "summary": "Nvidia's quarterly filing for the period to 26 July 2026 records that the US government began granting licenses in February 2026 to ship small amounts of H200 to specific China-based customers. But, in the company's words, \"such sales were restricted by the PRC government, and we have been unable to sell all the products for which we have licenses\". Nvidia took a $0.4 billion charge in the first half of its fiscal 2027, the six months to 26 July 2026, for excess H200 inventory and purchase obligations. It shipped only a fraction of what the licenses allowed, and those shipments came to less than 1 percent of data-center revenue in the quarter. Customers headquartered in China, including Hong Kong, accounted for $7.9 billion of the quarter's $96.2 billion of revenue, against $4.0 billion a year earlier. Beijing has not published the measures behind its restrictions.",
+    "title": "PRC restrictions leave the H200 licenses largely unused through July 2026",
+    "summary": "Nvidia's quarterly filing for the period to 26 July 2026 records that the US government began granting licenses in February 2026 to ship small amounts of H200 to specific China-based customers. But, in the company's words, \"such sales were restricted by the PRC government, and we have been unable to sell all the products for which we have licenses\". Nvidia took a $0.4 billion charge in the first half of its fiscal 2027, the six months to 26 July 2026, for excess H200 inventory and purchase obligations. It shipped only a fraction of what the licenses allowed, and those shipments came to less than 1 percent of data-center revenue in the quarter. Customers headquartered in China, including Hong Kong, accounted for $7.9 billion of the quarter's $96.2 billion of revenue, against $4.0 billion a year earlier. Beijing has not published the measures behind its restrictions. In the next quarter, to 25 October 2026, Nvidia sold $2.4 billion of licensed Hopper data center products to China. On 17 November it said it was no longer shipping them. Epoch AI wrote in December 2026 that China had blocked most of the licensed H200s from being imported.",
     "category": "China",
     "instrument": "countermeasure",
     "frCitation": "NVIDIA Form 10-Q, Q2 FY2027",
@@ -1158,7 +1172,8 @@
     "id": "2026-08-26-h200-unused",
     "flows": [
       "china-market"
-    ]
+    ],
+    "forwardChecked": "2026-12-21"
   },
   {
     "date": "2026-09-07",
@@ -1211,7 +1226,7 @@
     "date": "2026-11-19",
     "actor": "US (BIS)",
     "title": "Remote access rule covers data centers serving D:5 or Macau firms and adds five licensed countries",
-    "summary": "BIS published an interim final rule, effective the same day, that makes four changes. First, it requires a license to export, reexport or transfer advanced AI chips, and the computers that contain them, when the shipper knows they are bound for a data center in any country that gives certain companies access to more than 12,000,000 aggregate TPP. Those companies are the ones headquartered in Macau or in Country Group D:5, the US list of arms-embargoed countries that includes China, or with an ultimate parent headquartered there. Aggregate TPP is the sum of the total processing performance (TPP), a measure of computing power, of all the controlled chips in a group. The count covers one data center or several linked by networking so that they work as a unified whole. Applications are reviewed case by case. The control does not apply when the access is provided only for a commercial recommender system, a tool that ranks, filters or suggests products, services or content, and the provider submits the required information to BIS. A data center that was providing a significant volume of computing power to such companies before the rule was published must obtain a license within 90 days of the effective date to continue. Second, the rule requires a license for the same items to or within Indonesia, Malaysia, Singapore, Brazil and Thailand, with applications reviewed case by case. No license is needed there when the ultimate consignee or end user is headquartered in the United States, or its ultimate parent is, and the exporter files monthly reports with BIS. Third, the rule narrows the foundry due-diligence rule of January 2025. A foundry or packaging firm can no longer use a transistor-count attestation to show that a chip is outside ECCN 3A090.a when the chip's designer is located in, or has an ultimate parent headquartered in, Country Groups D:1, D:4 or D:5 or one of those five countries. Fourth, the rule removes the AI Diffusion Rule from the regulations. It removes the worldwide license requirement, License Exceptions AIA and LPP, supplement no. 5 to part 740, the data center validated end-user authorization and the control on model weights under ECCN 4E091. License Exception ACM stays. A license is still required for destinations in Country Groups D:1, D:4 and D:5 that are not also in A:5 or A:6, and for the United Arab Emirates. Shipments that were on a carrier on 19 November 2026 may proceed under the earlier terms if completed by 21 December 2026. Comments on the rule are due by 19 January 2027.",
+    "summary": "BIS published an interim final rule, effective the same day, that makes four changes. First, it requires a license to export, reexport or transfer advanced AI chips, and the computers that contain them, when the shipper knows they are bound for a data center in any country that gives certain companies access to more than 12,000,000 aggregate TPP. Those companies are the ones headquartered in Macau or in Country Group D:5, the US list of arms-embargoed countries that includes China, or with an ultimate parent headquartered there. Aggregate TPP is the sum of the total processing performance (TPP), a measure of computing power, of all the controlled chips in a group. The count covers one data center or several linked by networking so that they work as a unified whole. Applications are reviewed case by case. The control does not apply when the access is provided only for a commercial recommender system, a tool that ranks, filters or suggests products, services or content, and the provider submits the required information to BIS. A data center that was already giving such companies more than that limit on 19 November 2026 has until 17 February 2027 to get BIS's authorization to continue. BIS's guidance of 1 December 2026 says the data center must ask for an advisory opinion, and that BIS will decide each request case by case. Second, the rule requires a license for the same items to or within Indonesia, Malaysia, Singapore, Brazil and Thailand, with applications reviewed case by case. No license is needed there when the ultimate consignee or end user is headquartered in the United States, or its ultimate parent is, and the exporter files monthly reports with BIS. Third, the rule narrows the foundry due-diligence rule of January 2025. A foundry or packaging firm can no longer use a transistor-count attestation to show that a chip is outside ECCN 3A090.a when the chip's designer is located in, or has an ultimate parent headquartered in, Country Groups D:1, D:4 or D:5 or one of those five countries. Fourth, the rule removes the AI Diffusion Rule from the regulations. It removes the worldwide license requirement, License Exceptions AIA and LPP, supplement no. 5 to part 740, the data center validated end-user authorization and the control on model weights under ECCN 4E091. License Exception ACM stays. A license is still required for destinations in Country Groups D:1, D:4 and D:5 that are not also in A:5 or A:6, and for the United Arab Emirates. Shipments that were on a carrier on 19 November 2026 may proceed under the earlier terms if completed by 21 December 2026. Comments on the rule are due by 19 January 2027.",
     "category": "US export control",
     "instrument": "rule",
     "frCitation": "91 FR 74970",
@@ -1227,6 +1242,23 @@
     ]
   },
   {
+    "date": "2026-11-23",
+    "actor": "US (BIS)",
+    "title": "Seven companies in Southeast Asia listed over AI chip diversion",
+    "summary": "BIS added seven entities in Malaysia, Singapore and Thailand to the Entity List, among them Megaspeed International of Singapore and Megaspeed (Thailand). It cited a significant risk that they would become involved in diverting advanced computing products to unauthorized users. Since then a license has been required to send them any item subject to US export rules, and applications face a presumption of denial. The rule was published on 25 November 2026.",
+    "category": "US export control",
+    "instrument": "entity-listing",
+    "frCitation": "91 FR 76148",
+    "cfr": "15 CFR 744.11",
+    "source": "https://www.federalregister.gov/documents/2026/11/25/2026-23999/additions-to-the-entity-list",
+    "gist": "BIS put seven companies in Malaysia, Singapore and Thailand on the Entity List over the risk that they would divert advanced AI chips.",
+    "id": "2026-11-23-entity-additions",
+    "flows": [
+      "entity",
+      "ai-chips"
+    ]
+  },
+  {
     "date": "2026-11-24",
     "actor": "China (MOFCOM)",
     "title": "China extends the suspension of its ban on gallium, germanium and antimony exports to the US to 27 January 2027",
@@ -1239,6 +1271,42 @@
     "id": "2026-11-24-us-ban-suspension-extended",
     "flows": [
       "minerals"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "actor": "US (BIS)",
+    "title": "US adds worldwide controls on backside power delivery and quantum items",
+    "summary": "BIS published an interim final rule, effective the same day, that requires a license to export design software and manufacturing technology for backside power delivery to any country. Backside power delivery routes a chip's power through the back of the wafer. The rule does not change the controls on chips made this way. It also covers three kinds of item used in quantum technology: large helium refrigeration systems, design software for chips that work near absolute zero, and ultra stable resonator cavities. Applications are reviewed case by case, and destinations in Country Group A:5, a group of close US partners, can use a license exception. Comments are due by 16 February 2027.",
+    "category": "US export control",
+    "instrument": "rule",
+    "frCitation": "91 FR 82664",
+    "cfr": "15 CFR 742.6(a)(15), (b)(16)",
+    "source": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies",
+    "gist": "Design software and manufacturing technology for backside power delivery now need a US license to every country, with an exception for close partners.",
+    "id": "2026-12-15-backside-power",
+    "flows": [
+      "us-tools"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "actor": "US (Congress)",
+    "title": "Export control bill passes both houses of Congress",
+    "summary": "The Senate passed S. 6088, the Export Controls Modernization Act of 2026, on 20 December 2026. The House passed it on 21 December by 331 votes to 0. On that day it still awaited the president's signature. The bill would bar licenses to send data center AI chips at or above 21,000 total processing performance (TPP), or 6,500 GB/s of memory bandwidth, to China and other countries under a US arms embargo. Nvidia's H200 falls below both lines. Congress would see any license for weaker data center AI chips at least 15 days before approval. Within 60 days, Commerce would have to require a license for companies from those countries to use such chips remotely above a limit it sets. Immersion deep ultraviolet scanners and other key chipmaking tools bound for China would need a license that is normally refused, except at plants that foreign companies already run there. Allies would have 150 days to match those limits, with one extension of up to 90 days. Within a year, data center AI chips sent abroad would need a safeguard able to show whether they had been diverted. The bill would also allow sanctions on networks that sell false accounts used to copy US AI models.",
+    "category": "US export control",
+    "instrument": "pending",
+    "frCitation": "S. 6088, 119th Congress",
+    "cite": {
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm"
+    },
+    "source": "https://clerk.house.gov/evs/2026/roll382.xml",
+    "gist": "Congress passed a bill, awaiting the president's signature, that would bar the top AI chips from China, tighten limits on chipmaking tools sold there and press allies to match them.",
+    "id": "2026-12-21-export-controls-act-passed",
+    "flows": [
+      "ai-chips",
+      "ai-chips-top",
+      "us-tools"
     ]
   }
 ]

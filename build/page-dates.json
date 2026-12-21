@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-21",
-    "content": "b9702d5c5fce2b74"
+    "content": "deaf112ed4b8a842"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -16,8 +16,8 @@
   },
   "/chips/": {
     "published": "2026-10-21",
-    "modified": "2026-12-17",
-    "content": "6265e76229a3d1a3"
+    "modified": "2026-12-21",
+    "content": "59b2c98e01964c09"
   },
   "/component-costs/": {
     "published": "2026-09-09",
@@ -36,28 +36,28 @@
   },
   "/design-and-eda/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "6c1cddeb6d20c3d0"
+    "modified": "2026-12-21",
+    "content": "fe04eb69ada1b7c8"
   },
   "/export-controls/": {
     "published": "2026-10-21",
-    "modified": "2026-12-17",
-    "content": "07d2bbee752b7e5e"
+    "modified": "2026-12-21",
+    "content": "055a6279047ed5eb"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "d666a2263c649bc8"
+    "modified": "2026-12-21",
+    "content": "e9d96b4c42416bd1"
   },
   "/geopolitics/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "5117169fec1dc30e"
+    "modified": "2026-12-21",
+    "content": "40bf55ea5bb05a75"
   },
   "/glossary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-17",
-    "content": "c79204377ba9a53f"
+    "modified": "2026-12-21",
+    "content": "271aa5ab2ee5257f"
   },
   "/introduction/": {
     "published": "2026-11-23",
@@ -66,13 +66,13 @@
   },
   "/lithography/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "5eae61e11d2ac399"
+    "modified": "2026-12-21",
+    "content": "a469014c57c19715"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "add356dca22b1a55"
+    "modified": "2026-12-21",
+    "content": "e7059587c9a4c0f5"
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
@@ -186,8 +186,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-15",
-    "content": "12a1073365b49a81"
+    "modified": "2026-12-21",
+    "content": "2b5468193f781ebb"
   },
   "/suppliers/": {
     "published": "2026-10-21",

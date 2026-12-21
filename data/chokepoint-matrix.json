@@ -242,10 +242,10 @@
     "hhi": 3941,
     "top2": 85,
     "method": "Node N55 in ETO's provision table: CSET's analysis of TechInsights 2025 data on a $29.1bn etch-and-clean market. TechInsights published the data on 3 July 2026, and ETO added CSET's analysis in its August 2026 update. The source's 'various countries' column is carried here as Other, and the source lists Austria and the UK at 0.0.",
-    "note": "Firm-to-country mapping: US is Lam Research (36.7 points), Applied Materials (12.7) and ACM Research (2.4). ACM Research is US-listed but operates mainly through its Shanghai subsidiary, so it arguably belongs partly in China's column. Japan's column is Tokyo Electron (22.1), SCREEN Holdings (7.8), mainly cleaning tools, and Hitachi High-Tech (1.7), etch tools. China's column is NAURA (5.2) and AMEC (4.4). CSIS reports that Chinese tool vendors already hold about 40 percent of China's own etch and thin-film deposition market, which matters more than their global share. The shares are TechInsights' measurement, relayed by CSET.",
+    "note": "Firm-to-country mapping: US is Lam Research (36.7 points), Applied Materials (12.7) and ACM Research (2.4). ACM Research is US-listed but operates mainly through its Shanghai subsidiary, so it arguably belongs partly in China's column. Japan's column is Tokyo Electron (22.1), SCREEN Holdings (7.8), mainly cleaning tools, and Hitachi High-Tech (1.7), etch tools. China's column is NAURA (5.2) and AMEC (4.4). In China's own market their share is higher. Frost & Sullivan put Chinese makers at 30 to 40 percent of China's market for etching tools in 2024. The shares are TechInsights' measurement, relayed by CSET.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
-      "https://www.csis.org/analysis/chinas-localization-drive-semiconductors-gains-impetus-allied-chip-export-controls",
+      "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/20260323/aef2b2bfaf9248709cd4f004ec82891c.pdf#page=29",
       "https://cset.georgetown.edu/article/inside-beijings-chipmaking-offensive/"
     ],
     "source": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",

@@ -382,7 +382,9 @@ ${S.shareTags(p, versions)}
       const starts = {}; segs.forEach((sg, i) => { if (i) starts[sg.from] = 1; });
       const label = segs.length > 1 ? segs.map((sg, i) => { const w = i ? sg.k.replace(/^counted /, '') : sg.k; return i === segs.length - 1 ? w + ' from ' + sg.from : (i ? w + ' ' + sg.from + ' to ' + sg.to : w + ' to ' + sg.to); }).join(', ') : (m.basis ? basisShort(m.basis) : '');
       const rowTitle = segs.length > 1 ? segs.map((sg) => sg.from + (sg.to !== sg.from ? ' to ' + sg.to : '') + ': ' + sg.text).join(' ') : (m.basis || '');
-      let peak = 0; ys.forEach((y) => { const r = firms[f][y]; if (r && r.chinaShare != null) peak = Math.max(peak, r.chinaShare); });
+      // the highest year among those counted the way the firm counts now, as the panels mark it (exposureViz in build/build.js)
+      const since = segs.length ? segs[segs.length - 1].from : ys[0];
+      let peak = 0; ys.forEach((y) => { const r = firms[f][y]; if (y >= since && r && r.chinaShare != null) peak = Math.max(peak, r.chinaShare); });
       const pnote = ys.map((y) => firms[f][y]).filter((r) => r && r.panelNote).map((r) => r.panelNote).pop() || ''; // what the share measures (final QA B10)
       return `<tr id="${uid('ex-' + EXPOSURE.slug(f), 'China revenue rows')}"><th scope="row" title="${esc(rowTitle)}">${esc(f)}<span class="sub">${esc([m.category, cname(m.country), label].filter(Boolean).join(' · '))}</span>${pnote ? `<span class="sub">${esc(pnote)}</span>` : ''}</th>` + ys.map((y) => {
         const r = firms[f][y];
@@ -390,12 +392,12 @@ ${S.shareTags(p, versions)}
         const brk = starts[y], basis = r.basis ? 'Counted: ' + firstLine(r.basis) : '';
         const tip = [r.chinaRevenue != null ? r.chinaRevenue.toLocaleString('en-US') + ' of ' + (r.totalRevenue || 0).toLocaleString('en-US') + ' ' + (r.currency || '') : '', r.note || '', (brk ? 'New basis from this year. ' : '') + basis].filter(Boolean).join(' · ');
         const v = (r.chinaRevenue != null ? Number(r.chinaShare).toFixed(1) : String(r.chinaShare)) + '%'; // as build/exposure.js shareText prints it
-        return `<td${brk ? ' class="brk"' : ''}>${brk ? '<span class="sr-only">The firm counts China differently from this year. </span>' : ''}${ext(r.source, esc(v), ` class="sh${r.chinaShare === peak ? ' peak' : ''}" title="${esc(tip)}" aria-label="${esc(f)} ${esc(y)}: ${esc(String(r.chinaShare))} percent from China, opens the filing"`)}</td>`;
+        return `<td${brk ? ' class="brk"' : ''}>${brk ? '<span class="sr-only">The firm counts China differently from this year. </span>' : ''}${ext(r.source, esc(v), ` class="sh${y >= since && r.chinaShare === peak ? ' peak' : ''}" title="${esc(tip)}" aria-label="${esc(f)} ${esc(y)}: ${esc(String(r.chinaShare))} percent from China, opens the filing"`)}</td>`;
       }).join('') + '</tr>';
     };
     const exNote = String(ctx.exposureNote || '').replace(/^The charts cover/, 'The table covers');
     const exposure = fOrder.length ? `<section class="ref-sec" aria-labelledby="china-revenue"><h2 class="ref-h2" id="china-revenue">China share of revenue, from company filings <small>${fOrder.length} firms · ${esc(ys[0])} to ${esc(lastY)}</small></h2>`
-      + `<p class="ex-key"><span>Each share links to the firm's filing for that year.</span><span><i class="k-peak" aria-hidden="true"></i>The year it peaked</span><span><i class="k-brk" aria-hidden="true"></i>The firm changed how it counts China</span></p>`
+      + `<p class="ex-key"><span>Each share links to the firm's filing for that year.</span><span><i class="k-peak" aria-hidden="true"></i>The year it peaked, by the firm's current way of counting</span><span><i class="k-brk" aria-hidden="true"></i>The firm changed how it counts China</span></p>`
       + `<p class="tbl-cue" aria-hidden="true">Scroll the table sideways to see every year.</p><div class="tbl ex" role="region" aria-labelledby="china-revenue" tabindex="0"><table><thead><tr><th scope="col">Firm</th>${ys.map((y) => `<th scope="col">${esc(y)}</th>`).join('')}</tr></thead><tbody>${fOrder.map(exRow).join('')}</tbody></table></div>`
       + (exNote ? `<p class="ref-note">${esc(exNote)}</p>` : '') + '</section>' : '';
 

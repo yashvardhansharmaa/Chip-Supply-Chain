@@ -1805,9 +1805,11 @@ function exposureViz(rows) {
   const firms = Object.keys(byFirm).map((f) => {
     const rs = byFirm[f].slice().sort((a, b) => tx(a.fyEnd) - tx(b.fyEnd));
     // a firm can change how it counts China between years (Nvidia: billing location to FY2023, customer headquarters from FY2024);
-    // the dashed line marks where the counting changed; the garnet bar is always the highest year shown
+    // the dashed line marks where the counting changed; the garnet bar is the highest year counted the way the firm counts now, since
+    // years counted two ways cannot be ranked against each other (21 Dec 2026)
     const breaks = rs.map((r, i) => i).filter((i) => i && basisWord(rs[i].basis) !== basisWord(rs[i - 1].basis));
-    const peak = rs.reduce((m, r) => (r.chinaShare > m.chinaShare ? r : m), rs[0]);
+    const same = rs.slice(breaks.length ? breaks[breaks.length - 1] : 0);
+    const peak = same.reduce((m, r) => (r.chinaShare > m.chinaShare ? r : m), same[0]);
     // a line under the chart saying what the share measures, where a firm's other published share counts differently (final QA B10: ASML)
     const pnote = (rs.slice().reverse().find((r) => r.panelNote) || {}).panelNote || '';
     return { firm: f, rows: rs, first: rs[0], last: rs[rs.length - 1], peak, breaks, meta: rs[0], pnote, hasMoney: rs.every((r) => r.chinaRevenue != null) };
@@ -1832,7 +1834,7 @@ function exposureViz(rows) {
   const YMAX = Math.max(60, Math.ceil(Math.max(...ok.map((r) => r.chinaShare)) / 20) * 20);
   const PW = 240, PH = 122, px0 = 10, px1 = 232, py0 = 18, py1 = 98;
   const X = (t) => px0 + ((t - T0) / (T1 - T0)) * (px1 - px0), Y = (v) => py1 - (Math.min(v, YMAX) / YMAX) * (py1 - py0);
-  let d = `<div class="ex-legend"><span><i class="lg-bar"></i>China's share of the firm's revenue, by fiscal year</span><span><i class="lg-top"></i>The year it peaked</span><span><i class="lg-rule"></i>US export rules of Oct 2022, Oct 2023 and Dec 2024</span>${anyBreak ? `<span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" style="vertical-align:middle;margin-right:7px"><line x1="4" y1="0" x2="4" y2="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/></svg>The firm changed how it counts China</span>` : ''}<span>Same scale on every panel, 0 to ${YMAX}%</span></div><div class="ex-grid">`;
+  let d = `<div class="ex-legend"><span><i class="lg-bar"></i>China's share of the firm's revenue, by fiscal year</span><span><i class="lg-top"></i>The year it peaked${anyBreak ? ", by the firm's current way of counting" : ''}</span><span><i class="lg-rule"></i>US export rules of Oct 2022, Oct 2023 and Dec 2024</span>${anyBreak ? `<span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" style="vertical-align:middle;margin-right:7px"><line x1="4" y1="0" x2="4" y2="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/></svg>The firm changed how it counts China</span>` : ''}<span>Same scale on every panel, 0 to ${YMAX}%</span></div><div class="ex-grid">`;
   // each category is a group as wide as its panels (--n), so the grid can set small categories side by side (src/styles.css);
   // every bar prints its value, so the panels carry no gridlines
   const nIn = {}; firms.forEach((f) => { const c = f.meta.category || ''; nIn[c] = (nIn[c] || 0) + 1; });

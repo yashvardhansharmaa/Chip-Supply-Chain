@@ -80,7 +80,7 @@
     "totalRevenue": 18611.0,
     "currency": "EUR million",
     "chinaShare": 14.7,
-    "basis": "Total net sales by geographic region, based on the ship-to location of the customer's fab. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
+    "basis": "Total net sales by geographic region, based on where the customers' facilities are located. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796623000014/R68.htm",
     "note": "Revenue is total net sales. ASML's quarterly China percentages use net system sales, a narrower base."
   },
@@ -95,7 +95,7 @@
     "totalRevenue": 21173.4,
     "currency": "EUR million",
     "chinaShare": 13.8,
-    "basis": "Total net sales by geographic region, based on the ship-to location of the customer's fab. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
+    "basis": "Total net sales by geographic region, based on where the customers' facilities are located. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796623000014/R68.htm"
   },
   {
@@ -109,7 +109,7 @@
     "totalRevenue": 27558.5,
     "currency": "EUR million",
     "chinaShare": 26.3,
-    "basis": "Total net sales by geographic region, based on the ship-to location of the customer's fab. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
+    "basis": "Total net sales by geographic region, based on where the customers' facilities are located. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/R71.htm"
   },
   {
@@ -123,7 +123,7 @@
     "totalRevenue": 28262.9,
     "currency": "EUR million",
     "chinaShare": 36.1,
-    "basis": "Total net sales by geographic region, based on the ship-to location of the customer's fab. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
+    "basis": "Total net sales by geographic region, based on where the customers' facilities are located. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/R71.htm"
   },
   {
@@ -137,7 +137,7 @@
     "totalRevenue": 32667.3,
     "currency": "EUR million",
     "chinaShare": 29.1,
-    "basis": "Total net sales by geographic region, based on the ship-to location of the customer's fab. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
+    "basis": "Total net sales by geographic region, based on where the customers' facilities are located. The filing does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the filing.",
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/R71.htm",
     "panelNote": "Share of total net sales, which include service and field option sales. ASML reports a separate China share of net system sales, which leave them out."
   },
@@ -267,7 +267,7 @@
     "totalRevenue": 34446,
     "currency": "USD million",
     "chinaShare": 27.1,
-    "basis": "Revenue by geography from Applied's fiscal 2026 results release of 12 November 2026 (its Form 10-K for the year was not yet filed). The release does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the release.",
+    "basis": "Net sales by geographic region, based on the customer's ship-to location in Applied's annual filings. The amounts are from its fiscal 2026 results release of 12 November 2026. The release does not say whether Hong Kong is counted in China. Share computed from the revenue amounts in the release.",
     "source": "https://www.globenewswire.com/news-release/2026/11/12/3402149/0/en/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results.html"
   },
   {

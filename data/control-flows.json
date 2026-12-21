@@ -413,7 +413,7 @@
       "id": "hbm",
       "name": "High-bandwidth memory",
       "route": "US → China, including HBM made abroad",
-      "what": "Memory stacks with more than 2 GB per second of bandwidth per square millimeter, wherever they are made, including foreign stacks that the direct product rule brings under US control. A license is required to send them to Macau or Country Group D:5, the US list of arms-embargoed countries that includes China, and to send them anywhere for a firm headquartered there. Approval is presumed for buyers in China or Macau headquartered elsewhere, and denial for firms headquartered in D:5 or Macau, wherever the stacks go. License Exception HBM still lets an exporter in the US or in Country Group A:5, a group of close US partners, ship stacks below 3.3 GB per second per square millimeter without a license. The stacks must go directly to a packaging site for the designer that bought them.",
+      "what": "Memory stacks with more than 2 GB per second of bandwidth per square millimeter, wherever they are made, including foreign stacks that the direct product rule brings under US control. A license is required to send them to Macau or Country Group D:5, the US list of arms-embargoed countries that includes China, and to send them anywhere for a firm headquartered there. Approval is presumed for buyers in China or Macau headquartered elsewhere, and denial for firms headquartered in D:5 or Macau, wherever the stacks go. License Exception HBM still lets an exporter in the US or in Country Group A:5, a group of close US partners, ship stacks below 3.3 GB per second per square millimeter without a license. The stacks must go directly to a packaging site for the designer that bought them, and the finished chip must stay below the limits of ECCN 3A090, with a narrow exception for some packaging sites.",
       "order": 5,
       "chapter": "memory-and-hbm",
       "initial": "open",
@@ -810,12 +810,13 @@
         {
           "date": "2026-08-26",
           "status": "restricted",
-          "label": "Chinese restrictions leave most H200 licenses unused",
+          "label": "Chinese restrictions leave most H200 licenses unused through July 2026",
           "event": "2026-08-26-h200-unused",
           "cite": {
             "fr": "NVIDIA Form 10-Q, Q2 FY2027",
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
-          }
+          },
+          "forwardChecked": "2026-12-21"
         }
       ],
       "short": "China's market"
@@ -1060,6 +1061,18 @@
       "label": "China's suspension of its ban on gallium, germanium, antimony and superhard material exports to the US ends unless extended again",
       "event": "2026-11-24-us-ban-suspension-extended",
       "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html"
+    },
+    {
+      "date": "2027-02-16",
+      "label": "Comments on the US rule on backside power delivery and quantum items are due at BIS",
+      "event": "2026-12-15-backside-power",
+      "source": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
+    },
+    {
+      "date": "2027-02-17",
+      "label": "Data centers that were already giving firms from China and other listed countries remote access above the US limit need BIS's authorization to continue",
+      "event": "2026-11-19-remote-access-rule",
+      "source": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
     },
     {
       "date": "2027-12-23",

@@ -1241,55 +1241,94 @@
   },
   "huawei-ascend-950pr": {
     "unit": "mm",
-    "interposer": [
-      54,
-      36
+    "base": [
+      {
+        "x": -26,
+        "y": 0,
+        "w": 8,
+        "h": 20
+      },
+      {
+        "x": 26,
+        "y": 0,
+        "w": 8,
+        "h": 20
+      }
     ],
     "dies": [
       {
-        "x": 0,
+        "x": -10.5,
         "y": 0,
-        "w": 26,
-        "h": 30
+        "w": 20,
+        "h": 20
+      },
+      {
+        "x": 10.5,
+        "y": 0,
+        "w": 20,
+        "h": 20
       }
     ],
     "hbm": [
       {
-        "x": -20,
-        "y": -6,
+        "x": -19.5,
+        "y": -20,
         "w": 11,
         "h": 11
       },
       {
-        "x": -20,
-        "y": 6,
+        "x": -6.5,
+        "y": -20,
         "w": 11,
         "h": 11
       },
       {
-        "x": 20,
-        "y": -6,
+        "x": 6.5,
+        "y": -20,
         "w": 11,
         "h": 11
       },
       {
-        "x": 20,
-        "y": 6,
+        "x": 19.5,
+        "y": -20,
+        "w": 11,
+        "h": 11
+      },
+      {
+        "x": -19.5,
+        "y": 20,
+        "w": 11,
+        "h": 11
+      },
+      {
+        "x": -6.5,
+        "y": 20,
+        "w": 11,
+        "h": 11
+      },
+      {
+        "x": 6.5,
+        "y": 20,
+        "w": 11,
+        "h": 11
+      },
+      {
+        "x": 19.5,
+        "y": 20,
         "w": 11,
         "h": 11
       }
     ],
     "substrate": [
       72,
-      54
+      64
     ],
     "estimated": true,
     "sources": [
-      "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech",
-      "https://www.huawei.com/en/news/2025/9/hc-superpod-innovation",
-      "https://www.hiascend.com/hardware/processor?tag=950pr"
+      "https://www.hiascend.com/hardware/processor?tag=950pr",
+      "https://epoch.ai/publications/huaweis-roadmap-to-2031"
     ],
-    "note": "Estimated throughout, including the stack count. Huawei names HiBL 1.0 as the memory and gives the 950PR up to 128 GB at 1.6 TB/s. It publishes no stack count, so the four stacks are an estimate. Huawei reports a single Ascend 950 die shared by the 950PR and the 950DT, where the 910C pairs two dies."
+    "note": "Huawei's architecture white paper of November 2026, linked from its processor page, puts two compute dies, two input-output dies and eight memory modules in the 950PR's package. The drawing follows the paper's schematic, with the input-output dies outside the compute dies and the memory above and below them. Every position and size is estimated. The compute dies are drawn at Epoch AI's estimate of about 400 square millimeters each. Huawei does not say whether an interposer joins the parts, so none is drawn."
   },
   "nvidia-a100": {
     "unit": "mm",

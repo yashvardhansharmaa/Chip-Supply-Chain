@@ -23,6 +23,7 @@ const MAIN = [
   ['2024-12-02-hbm-package', 'December 2024 equipment and HBM package'],
   ['2025-01-13-diffusion-rule', 'AI Diffusion Rule announced'],
   ['2026-01-15-h200-case-by-case', 'H200-class chips move to case-by-case licensing for China'],
+  ['2026-11-19-remote-access-rule', 'Remote access rule'], // it ended the line as the latest entry until 21 Dec 2026
 ];
 // The Japanese and Dutch chipmaking-tool controls of 2023 (owner, 24 Nov 2026: "yep, add the major export controls from japan
 // and netherlands on the strip"). This line is the switch: false takes both marks off the strip on both pages.
@@ -111,7 +112,7 @@ function html(data, o) {
   const li = (m) => {
     const e = m.entry, rest = String(e.title).slice(m.short.length), day = m.date || e.date;
     const name = `${dayFull(day)}, ${e.title}`;
-    return `<li class="ec-m${m.latest ? ' is-latest' : ''}" data-date="${esc(day)}"><a href="${o.href(e)}" title="${esc(dayFull(day) + ' · ' + e.title)}" aria-label="${esc((m.latest ? 'Latest rule, ' : '') + name)}">`
+    return `<li class="ec-m${m.latest ? ' is-latest' : ''}" data-date="${esc(day)}"><a href="${o.href(e)}" title="${esc(dayFull(day) + ' · ' + e.title)}" aria-label="${esc((m.latest ? (e.instrument === 'rule' ? 'Latest rule, ' : 'Latest move, ') : '') + name)}">`
       + '<i class="ec-dot" aria-hidden="true"></i><i class="ec-lead" aria-hidden="true"></i>'
       + `<span class="ec-lab"><span class="ec-md">${esc(monthYear(day))}</span><span class="ec-mt">${words(m.short, e)}${m.latest && rest ? `<span class="ec-mt-rest">${words(rest, e)}</span>` : ''}</span></span></a></li>`;
   };

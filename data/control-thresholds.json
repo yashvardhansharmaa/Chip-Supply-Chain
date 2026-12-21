@@ -166,7 +166,7 @@
     "operator": "<",
     "value": 3.3,
     "unit": "GB per second per square millimeter",
-    "alternative": "Exporter must be headquartered in the US or a Country Group A:5 destination and not have a parent in Macau or D:5; direct purchase by the co-packaged commodity designer and direct shipment to the packaging site, with tracking and confirmation",
+    "alternative": "Exporter must be headquartered in the US or a Country Group A:5 destination and not have a parent in Macau or D:5; direct purchase by the co-packaged commodity designer and direct shipment to the packaging site, with tracking and confirmation, and finished chips below the ECCN 3A090 thresholds, with a narrow exception for some packaging sites",
     "destinations": "Governs exports to or within Macau and Country Group D:5, where the license requirement applies; co-packaging at a facility there that produces advanced-node ICs is excluded",
     "licensePolicy": "Self-executing exception, no license application, subject to the conditions above",
     "effectiveDate": "2024-12-02",

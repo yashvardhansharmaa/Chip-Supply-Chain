@@ -380,7 +380,7 @@
   {
     "term": "License Exception HBM",
     "aka": "",
-    "plain": "An export rule that lets high bandwidth memory go to a packaging site with no license, to be packaged beside a chip. It applies if the memory's bandwidth density is below 3.3 GB/s per square millimeter, measured over the area of the package or stack. The exporter must be headquartered in the United States or Country Group A:5. If the memory is bound for Macau or Country Group D:5, the chip's designer must buy it. The stacks must go straight to the packaging site. It does not cover packaging at a facility in Macau or D:5 that also makes advanced-node chips. It sits at 15 CFR 740.25.",
+    "plain": "An export rule that lets high bandwidth memory go to a packaging site with no license, to be packaged beside a chip. It applies if the memory's bandwidth density is below 3.3 GB/s per square millimeter, measured over the area of the package or stack. The exporter must be headquartered in the United States or Country Group A:5. If the memory is bound for Macau or Country Group D:5, the chip's designer must buy it. The stacks must go straight to the packaging site. The finished chip must stay below the thresholds of ECCN 3A090, with a narrow exception for some packaging sites. It does not cover packaging at a facility in Macau or D:5 that also makes advanced-node chips. It sits at 15 CFR 740.25.",
     "why": "It lets Chinese packaging houses stay in the supply chain of American and allied chip designers. But a sale of the same stacks to a Chinese buyer still needs a license. HBM needs a license for Macau and Country Group D:5, and for firms headquartered there wherever the stacks go. The exception was written into the December 2024 rule that first controlled HBM (89 FR 96790).",
     "chapter": "geopolitics"
   },
@@ -1046,7 +1046,7 @@
     "term": "NAND",
     "aka": "3D NAND, NAND flash, flash memory, 128-layer NAND",
     "plain": "NAND is the memory that keeps data when the power is off. It is the storage inside a phone, a laptop drive or a data center disk. 3D NAND stacks its cells in many layers, made by etching holes far deeper than they are wide. It is slow next to DRAM and is not used inside an AI accelerator.",
-    "why": "Under the October 2022 US rules, items subject to US export rules bound for a fab in China that makes NAND with 128 or more layers need a license. The proposed MATCH Act would name YMTC, a Chinese NAND maker, in the law itself.",
+    "why": "Under the October 2022 US rules, items subject to US export rules bound for a fab in China that makes NAND with 128 or more layers need a license.",
     "chapter": "memory-and-hbm"
   },
   {
@@ -1150,7 +1150,7 @@
   {
     "term": "wafers per month",
     "aka": "wafers a month, wafer starts, wafer starts per month, WSPM, wafer starts a month, million wafers per month",
-    "plain": "Wafers per month is how fab capacity is counted: the number of wafers a plant can start through its line each month. A TSMC gigafab runs more than 100,000. In September 2025 SemiAnalysis conservatively put SMIC's capacity at 7 nm and below at 45,000 a month by the end of 2025. Figures are often converted to 8-inch or 12-inch equivalents so plants with different wafer sizes can be compared.",
+    "plain": "Wafers per month is how fab capacity is counted: the number of wafers a plant can start through its line each month. A TSMC gigafab runs more than 100,000. Estimates of SMIC's capacity at 7 nm and below at the end of 2025 run from 26,000 a month (UBS) to 45,000 (SemiAnalysis). Figures are often converted to 8-inch or 12-inch equivalents so plants with different wafer sizes can be compared.",
     "why": "In June 2024 the industry association SEMI forecast China at 10.1 million wafers a month in 2025, the most of any region. In 2026 it projected China would stay largest through 2027, but little of that capacity is advanced.",
     "chapter": "foundries-and-fabs"
   },

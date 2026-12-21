@@ -36,7 +36,7 @@ SK hynix files with DART, the statutory disclosure system run by Korea's Financi
 
 ## The 2023 to 2024 surge and the decline since
 
-Chinese fabs bought ahead of the October 2022 and October 2023 US rules and the Dutch and Japanese measures that followed. Between FY2023 and FY2024 the China share rose from 25.6% to 42.2% at Lam, 27.3% to 42.8% at KLA, 27.3% to 37.2% at Applied, 23.9% to 44.4% at Tokyo Electron and 20.5% to 39.4% at SCREEN, and from 26.3% to 36.1% at ASML. The stockpile then worked itself off while AI orders from Taiwan and Korea grew the denominator, and all six now sit below their peak: Lam 33.8%, KLA 29.8%, Applied 30.1%, ASML 29.1%, Tokyo Electron 34.1%, SCREEN 38.4%. Nvidia fell from 19.2% to 9.1% after the US required a license for its H20 chip in April 2025, and Nvidia says the Chinese government discouraged customers from buying its data center products. Onto Innovation fell furthest, from 25.0% in FY2022 to 7.0% in FY2025.
+Chinese fabs bought ahead of the October 2022 and October 2023 US rules and the Dutch and Japanese measures that followed. Between FY2023 and FY2024 the China share rose from 25.6% to 42.2% at Lam, 27.3% to 42.8% at KLA, 27.3% to 37.2% at Applied, 23.9% to 44.4% at Tokyo Electron and 20.5% to 39.4% at SCREEN, and from 26.3% to 36.1% at ASML. The stockpile then worked itself off while AI orders from Taiwan and Korea grew the denominator, and all six now sit below their peak: Lam 33.8%, KLA 29.8%, Applied 27.1%, ASML 29.1%, Tokyo Electron 34.1%, SCREEN 38.4%. Nvidia fell from 19.2% to 9.1% after the US required a license for its H20 chip in April 2025, and Nvidia says the Chinese government discouraged customers from buying its data center products. Onto Innovation fell furthest, from 25.0% in FY2022 to 7.0% in FY2025.
 
 ## Firms not covered, and why
 
@@ -52,6 +52,6 @@ Chinese fabs bought ahead of the October 2022 and October 2023 US rules and the 
 
 **Nova** discloses China only as a rounded percentage of total sales. Its rows carry `chinaRevenue: null` and a `chinaShare` taken from the filing. It is precise only to the whole percentage point.
 
-**Applied Materials FY2026** had not been filed when this note was last checked (20 October 2026). Applied's year ends in October 2026, and the series adds it when the 10-K is filed. Micron's FY2026 10-K, filed on 9 October 2026, is in the file.
+**Applied Materials FY2026** comes from the results release of 12 November 2026, which gives revenue by region but does not restate how it is counted. Applied's annual reports count by the customer's ship-to location. Applied's investor page lists its FY2026 10-K with the date 11 December 2026, and the row moves to that report once its regional note has been read. Micron's FY2026 10-K, filed on 9 October 2026, is in the file.
 
 Categories match `data/suppliers.json` where the firm appears. Veeco does not appear there, so this file classes it as `Deposition & Etch`.
