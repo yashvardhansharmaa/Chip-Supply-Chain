@@ -8177,5 +8177,89 @@
     "date": "2024-12-05",
     "type": "regulation",
     "accessed": "2026-12-21"
+  },
+  "https://blogs.nvidia.com/blog/computex-2024-jensen-huang/": {
+    "title": "‘Accelerate Everything,’ NVIDIA CEO Says Ahead of COMPUTEX",
+    "publisher": "Nvidia",
+    "date": "2024-06-02",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://press.aboutamazon.com/2023/11/aws-unveils-next-generation-aws-designed-chips": {
+    "title": "AWS Unveils Next Generation AWS-Designed Chips",
+    "publisher": "Amazon",
+    "date": "2023-11-28",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available": {
+    "title": "AWS Trainium2 Instances Now Generally Available",
+    "publisher": "Amazon",
+    "date": "2024-12-03",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://ir.amd.com/news-events/press-releases/detail/1136/amd-expands-leadership-data-center-portfolio-with-new-epyc-cpus-and-shares-details-on-next-generation-amd-instinct-accelerator-and-software-enablement-for-generative-ai": {
+    "title": "AMD Expands Leadership Data Center Portfolio with New EPYC CPUs and Shares Details on Next-Generation AMD Instinct Accelerator and Software Enablement for Generative AI",
+    "publisher": "AMD",
+    "date": "2023-06-13",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://www.amd.com/en/newsroom/press-releases/2024-6-2-amd-accelerates-pace-of-data-center-ai-innovation-.html": {
+    "title": "AMD Accelerates Pace of Data Center AI Innovation and Leadership with Expanded AMD Instinct GPU Roadmap",
+    "publisher": "AMD",
+    "date": "2024-06-02",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://www.intc.com/news-events/press-releases/detail/1663/intel-accelerates-ai-everywhere-with-launch-of-powerful": {
+    "title": "Intel Accelerates AI Everywhere with Launch of Powerful Next-Gen Products",
+    "publisher": "Intel",
+    "date": "2023-12-14",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-doubles-down-announces-a100-80gb-gpu-supercharging-worlds-most-powerful-gpu-for-ai-supercomputing": {
+    "title": "NVIDIA Doubles Down: Announces A100 80GB GPU, Supercharging World's Most Powerful GPU for AI Supercomputing",
+    "publisher": "Nvidia",
+    "date": "2020-11-16",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-ships-worlds-most-advanced-ai-system-nvidia-dgx-a100-to-fight-covid-19-third-generation-dgx-packs-record-5-petaflops-of-ai-performance": {
+    "title": "NVIDIA Ships World's Most Advanced AI System, NVIDIA DGX A100, to Fight COVID-19",
+    "publisher": "Nvidia",
+    "date": "2020-05-14",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html": {
+    "title": "NVIDIA Fabric Manager user guide",
+    "publisher": "Nvidia",
+    "date": "2026-10-07",
+    "type": "page",
+    "accessed": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2505.09343": {
+    "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures",
+    "publisher": "arXiv",
+    "date": "2025-05-14",
+    "type": "report",
+    "accessed": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2506.12708v1": {
+    "title": "Serving Large Language Models on Huawei CloudMatrix384 (version 1)",
+    "publisher": "arXiv",
+    "date": "2025-06-15",
+    "type": "report",
+    "accessed": "2026-12-21"
+  },
+  "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/": {
+    "title": "Inside the NVIDIA Vera Rubin Platform: Six New Chips, One AI Supercomputer",
+    "publisher": "Nvidia",
+    "date": "2026-01-05",
+    "type": "article",
+    "accessed": "2026-12-21"
   }
 }

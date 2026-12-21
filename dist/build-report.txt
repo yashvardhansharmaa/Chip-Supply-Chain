@@ -1,11 +1,11 @@
-built 2026-12-21T22:29:47.859Z
-source tiers: A 841 · B 43 · disallowed 0 · unclassified 0
+built 2026-12-21T22:40:10.978Z
+source tiers: A 842 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 44510
-sources: 884
+words: 44511
+sources: 885
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 216 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 191 KB · introduction 128 KB · suppliers 453 KB · glossary 562 KB
+size: home 191 KB · introduction 128 KB · suppliers 453 KB · glossary 563 KB
   01 design-and-eda: 2497 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2175 words, 31 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3434 words, 76 sources (D 0, ? 0), 3 figures
@@ -14,7 +14,7 @@ size: home 191 KB · introduction 128 KB · suppliers 453 KB · glossary 562 KB
   06 deposition-and-etch: 2577 words, 63 sources (D 0, ? 0), 4 figures
   07 metrology-and-inspection: 2272 words, 38 sources (D 0, ? 0), 4 figures
   08 foundries-and-fabs: 3818 words, 68 sources (D 0, ? 0), 5 figures
-  09 memory-and-hbm: 2261 words, 30 sources (D 0, ? 0), 4 figures
+  09 memory-and-hbm: 2262 words, 31 sources (D 0, ? 0), 4 figures
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
   11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
   12 test-and-assembly: 1920 words, 44 sources (D 0, ? 0), 4 figures

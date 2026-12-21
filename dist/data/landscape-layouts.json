@@ -81,7 +81,7 @@
       "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
       "https://newsletter.semianalysis.com/p/nvidia-b100-b200-gb200-cogs-pricing"
     ],
-    "note": "Nvidia states two reticle-limited 4NP dies joined by a 10 TB/s chip-to-chip link, and up to 192 GB of HBM3E. SemiAnalysis reports up to eight HBM3E stacks. The eight stacks are drawn at the JEDEC HBM package size (about 11 × 11 mm) and the dies at the reticle limit (26 × 33 mm). The interposer and substrate rectangles are the geometric envelope of that arrangement. Nvidia publishes no package dimensions."
+    "note": "Nvidia states two reticle-limited 4NP dies joined by a 10 TB/s chip-to-chip link, and up to 192 GB of HBM3E. SemiAnalysis reports up to eight HBM3E stacks. The eight stacks are drawn at the JEDEC HBM package size (about 11 × 11 mm) and the dies at the reticle limit (26 × 33 mm). The interposer and substrate rectangles are the geometric envelope of that arrangement. Nvidia publishes no package dimensions. The same chip goes into the eight-GPU server and the GB200 rack, so the drawing stands for both."
   },
   "nvidia-b300": {
     "unit": "mm",

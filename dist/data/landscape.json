@@ -28,7 +28,7 @@
     "memory": {
       "type": "HBM3E",
       "stacks": 8,
-      "capacityGB": 186,
+      "capacityGB": 180,
       "bandwidthTBs": 8,
       "suppliers": [
         "SK hynix",
@@ -36,20 +36,20 @@
       ]
     },
     "compute": {
-      "fp16TFLOPS": 2500,
-      "fp8TFLOPS": 5000,
-      "fp4TFLOPS": 10000,
+      "fp16TFLOPS": 2250,
+      "fp8TFLOPS": 4500,
+      "fp4TFLOPS": 9000,
       "support": {
         "fp16": "yes",
         "fp8": "yes",
         "fp4": "yes"
       },
-      "precisionNote": "Dense, per GPU in the GB200 NVL72 rack. Nvidia’s Blackwell Ultra post gives the Blackwell GPU 10 PFLOPS of dense NVFP4 and 5 PFLOPS of dense FP8. FP16 comes from Nvidia’s GB200 NVL72 table. The table gives 360 PFLOPS FP16/BF16 with sparsity across the rack’s 72 GPUs and says that dense is half the sparse figure, which is 2,500 TFLOPS per GPU. Epoch AI records the same. The eight-GPU HGX B200 board is rated lower. Nvidia’s HGX table gives it 36 PFLOPS FP16/BF16 and 72 PFLOPS FP8 with sparsity, and 72 PFLOPS FP4 dense, across eight GPUs. All three formats are supported and published."
+      "precisionNote": "Dense, per GPU in an eight-GPU server. Nvidia’s HGX table gives the HGX B200 board 36 PFLOPS FP16/BF16 and 72 PFLOPS FP8 with sparsity, which it says is twice the dense rate, and 72 PFLOPS of dense FP4, across eight GPUs. That is 2,250, 4,500 and 9,000 TFLOPS per GPU. Its DGX B200 table gives the same FP8 and FP4 totals. In the GB200 NVL72 rack Nvidia rates the same chip higher, at 2,500 TFLOPS FP16, 5,000 FP8 and 10,000 FP4. All three formats are supported and published."
     },
-    "tdpW": 1200,
+    "tdpW": 1000,
     "interconnect": {
       "chipToChip": "NV-HBI at 10 TB/s between the two dies, and NVLink 5 at 1.8 TB/s per GPU",
-      "scaleUp": "GB200 NVL72 (72 GPUs, 130 TB/s NVLink), or the HGX B200 eight-GPU baseboard",
+      "scaleUp": "HGX B200 eight-GPU baseboard. In the GB200 NVL72 rack, 72 GPUs on 130 TB/s of NVLink",
       "scaleOut": "Quantum-2/X800 InfiniBand or Spectrum-X Ethernet"
     },
     "systemIntegrators": [
@@ -64,8 +64,8 @@
     ],
     "priceEstimate": "$30,000 to $40,000 per GPU, the range Nvidia's CEO gave in March 2024. Epoch AI's chip sales model, with data through October 2025, puts Nvidia's compute revenue per GPU in GB200 rack systems at $33,000 to $42,000, leaving out the networking gear. SemiAnalysis's cloud cost model measures the hourly cost of owning or renting one, counting server, power, data center space and financing. As of October 2026 it rates the B200 at about $1.73 per GPU-hour owned at large hyperscaler volume and $3.70 per GPU-hour at the retail tier",
     "bomEstimate": "Epoch AI estimated in December 2025 about $6,400 to build ($5,700 to $7,300): memory $2,900, packaging $1,100, packaging yield loss $1,000, the two logic dies $900, and auxiliary parts (power delivery, board, module assembly and test) $480",
-    "exportStatus": "Controlled. Its dense FP8 rate of 5,000 TFLOPS puts its total processing performance (TPP) far above the 21,000 TPP ceiling for case-by-case review in the BIS rule effective 15 January 2026. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). An application may still be filed.",
-    "notes": "The first Nvidia data center GPU larger than the reticle limit, the biggest area a lithography tool can print in one exposure. It joins two dies, made on TSMC's 4NP process, with a 10 TB/s NV-HBI link, and software sees the pair as one GPU. Epoch AI's cost model puts the package on TSMC's CoWoS-L process. Nvidia publishes no die area, no package dimensions and no list price for the part, and it names no memory supplier. SemiAnalysis reported in March 2024 that SK hynix and Micron supply the HBM3E, most of it from SK hynix. Micron said in March 2025 that its 8-high HBM3E is available for the HGX B200. The figures shown are per GPU in the GB200 NVL72 rack, the basis of the B300 and Rubin figures too. Nvidia's table for that rack gives 372 GB of HBM3E for each pair of GPUs, or 186 GB each. Its Blackwell Ultra post gives the Blackwell GPU up to 192 GB. Epoch AI records the HGX B200 board at 180 GB, 7.7 TB/s and 1,000 W per GPU.",
+    "exportStatus": "Controlled. Its total processing performance (TPP) is 36,000, from either its dense FP8 rate (8 × 4,500) or its dense FP4 rate (4 × 9,000). At the rates of the GB200 rack it is 40,000. Both are far above the 21,000 TPP ceiling for case-by-case review in the BIS rule effective 15 January 2026, and its 8 TB/s of memory bandwidth is above that rule's 6,500 GB/s. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). An application may still be filed.",
+    "notes": "The first Nvidia data center GPU larger than the reticle limit, the biggest area a lithography tool can print in one exposure. It joins two dies, made on TSMC's 4NP process, with a 10 TB/s NV-HBI link, and software sees the pair as one GPU. Epoch AI's cost model puts the package on TSMC's CoWoS-L process. Nvidia publishes no die area, no package dimensions and no list price for the part, and it names no memory supplier. SemiAnalysis reported in March 2024 that SK hynix and Micron supply the HBM3E, most of it from SK hynix. Micron said in March 2025 that its 8-high HBM3E is available for the HGX B200. The figures shown are for the version sold in eight-GPU servers. Nvidia's DGX B200 table gives 1,440 GB and 64 TB/s across eight GPUs, or 180 GB and 8 TB/s each. Epoch AI records 7.7 TB/s, and the 1,000 W shown is its figure. In the GB200 NVL72 rack, the setting of the B300 and Rubin figures, the same chip is rated at 2,500, 5,000 and 10,000 TFLOPS, with 186 GB and up to 1,200 W. Nvidia's Blackwell Ultra post gives the Blackwell GPU up to 192 GB.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -141,28 +141,29 @@
         82
       ]
     },
-    "basis": "Figures are per GPU in the GB200 NVL72 rack.",
+    "basis": "Figures are per GPU in an eight-GPU server. In the GB200 NVL72 rack the same chip is rated at 2,500, 5,000 and 10,000 TFLOPS, with 186 GB.",
     "cite": {
       "vendor": "1",
       "status": "2, 7",
       "process": "1",
       "package": "6",
       "memtype": "10",
-      "fp16": "12, 4",
-      "fp8": "8",
-      "fp4": "8",
-      "mem": "12",
-      "bw": "8",
-      "tdp": "8",
-      "c2c": "1, 8",
-      "scale": "12, 2",
+      "fp16": "2",
+      "fp8": "2, 3",
+      "fp4": "2, 3",
+      "mem": "3",
+      "bw": "3",
+      "tdp": "4",
+      "c2c": "1, 2",
+      "scale": "2, 12",
       "price": "7, 9",
       "bom": "6",
-      "export": "5",
+      "export": "5, 2, 3",
       "suppliers": {
         "SK hynix": "10",
         "Micron": "10, 11"
-      }
+      },
+      "basis": "3, 8, 12"
     },
     "sources": [
       {
@@ -260,7 +261,7 @@
         "fp8": "yes",
         "fp4": "yes"
       },
-      "precisionNote": "Dense, per GPU in the GB300 NVL72 rack. Nvidia’s Blackwell Ultra post gives the Blackwell Ultra GPU 15 PFLOPS of dense NVFP4 and 5 PFLOPS of dense FP8. FP16 comes from Nvidia’s GB300 NVL72 table, which gives 360 PFLOPS FP16/BF16 with sparsity across the rack’s 72 GPUs. Half of that, the dense rate, is 2,500 TFLOPS per GPU, the figure Epoch AI records. On the same rack basis FP16 and FP8 are unchanged from the B200. The B300’s gains are in FP4 and in attention softmax throughput. The HGX B300 baseboard is rated lower, at 108 PFLOPS dense FP4 across eight GPUs. All three formats are supported and published."
+      "precisionNote": "Dense, per GPU in the GB300 NVL72 rack. Nvidia’s Blackwell Ultra post gives the Blackwell Ultra GPU 15 PFLOPS of dense NVFP4 and 5 PFLOPS of dense FP8. FP16 comes from Nvidia’s GB300 NVL72 table, which gives 360 PFLOPS FP16/BF16 with sparsity across the rack’s 72 GPUs. Half of that, the dense rate, is 2,500 TFLOPS per GPU, the figure Epoch AI records. FP16 and FP8 are unchanged from the GB200 rack, where the B200 is rated higher than in the eight-GPU servers its own record describes. The B300’s gains are in FP4 and in attention softmax throughput. The HGX B300 baseboard is rated lower, at 108 PFLOPS dense FP4 across eight GPUs. All three formats are supported and published."
     },
     "tdpW": 1400,
     "interconnect": {
@@ -281,7 +282,7 @@
     "priceEstimate": "Epoch AI estimates $38,000 to $49,000 per GPU in GB300 NVL72 systems, from HSBC and SemiAnalysis rack prices and the cost of about 100 GB more memory than the B200",
     "bomEstimate": null,
     "exportStatus": "Controlled. It is far above the 21,000 TPP and 6,500 GB/s memory-bandwidth ceilings for case-by-case review in the BIS rule effective 15 January 2026. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
-    "notes": "It uses the same two-die 4NP silicon as the B200, with 12-high HBM3E stacks that raise capacity to 288 GB. Its tensor core is retuned for NVFP4, Nvidia's four-bit number format, and for the softmax step in attention. Nvidia describes eight 12-high stacks. Micron's 12-high HBM3E stack holds 36 GB, and eight of them make 288 GB. Nvidia publishes no die area, no package dimensions and no list price, and it names no memory supplier. Micron said in March 2025 that its 12-high 36 GB HBM3E is designed into the HGX B300 NVL16 and GB300 NVL72 platforms. SK hynix said in October 2025 that its 36 GB HBM3E is used in the GB300. Nvidia said in October 2025 that it had a \"key supply collaboration for HBM3E and HBM4\" with Samsung, and Samsung said that month that it sold HBM3E \"to all related customers\". Neither names the chip. As with the B200, the HGX board version is rated lower. Epoch AI records the HGX B300 at 7.75 TB/s and 1,100 W, against 8 TB/s and 1,400 W for the GB300 configuration above. Nvidia names no packaging variant for the B300. Epoch AI’s Blackwell cost model spreads TSMC’s CoWoS packaging spending across Blackwell units, Blackwell Ultra included.",
+    "notes": "It uses the same two-die 4NP silicon as the B200, with 12-high HBM3E stacks that raise capacity to 288 GB. Its tensor core is retuned for NVFP4, Nvidia's four-bit number format, and for the softmax step in attention. Nvidia describes eight 12-high stacks. Micron's 12-high HBM3E stack holds 36 GB, and eight of them make 288 GB. Nvidia publishes no die area, no package dimensions and no list price, and it names no memory supplier. Micron said in March 2025 that its 12-high 36 GB HBM3E is designed into the HGX B300 NVL16 and GB300 NVL72 platforms. SK hynix said in October 2025 that its 36 GB HBM3E is used in the GB300. Nvidia said in October 2025 that it had a \"key supply collaboration for HBM3E and HBM4\" with Samsung, and Samsung said that month that it sold HBM3E \"to all related customers\". Neither names the chip. The version on the eight-GPU HGX board is rated lower. Epoch AI records the HGX B300 at 7.75 TB/s and 1,100 W, against 8 TB/s and 1,400 W for the GB300 configuration above. Nvidia names no packaging variant for the B300. Epoch AI’s Blackwell cost model spreads TSMC’s CoWoS packaging spending across Blackwell units, Blackwell Ultra included.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -437,7 +438,7 @@
     "family": "Rubin",
     "vendor": "Nvidia",
     "vendorCountry": "US",
-    "announced": "2025-03",
+    "announced": "2024-06",
     "shipping": "2026-Q3",
     "status": "Shipping",
     "target": "Training and inference",
@@ -495,7 +496,7 @@
     "priceEstimate": "Nvidia publishes no price. In July 2026 SemiAnalysis’s total cost of ownership model put a Vera Rubin NVL72 at $3.57 per GPU-hour for an operator that owns it, counting capital, electricity and data center costs, against $2.36 for a GB300. Its February 2026 figure of $3.28 per GPU-hour counts a hyperscaler’s capital cost alone, over a four-year life",
     "bomEstimate": null,
     "exportStatus": "Controlled. Its performance is an order of magnitude above the January 2026 licensing thresholds. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
-    "notes": "Nvidia’s first HBM4 GPU, at 288 GB per GPU in the shipping specification. SemiAnalysis reported in March 2026 that SK hynix and Samsung were closer than Micron to the roughly 11 Gb/s HBM4 pin speed Nvidia targets. SemiAnalysis had written in February 2026 that Micron was effectively out of the picture for Rubin HBM4, so the supplier field lists SK hynix and Samsung. Nvidia gives two memory bandwidths, and each describes a different setting. Its Vera Rubin NVL72 table gives each GPU in that rack 19.2 TB/s. Its Rubin architecture post gives up to 22 TB/s of peak bandwidth, and its HGX table gives each Rubin GPU 22 TB/s. The spec panel carries the rack figure, the basis of all its Rubin figures. The same sources differ on NVLink, Nvidia's link between GPUs, at 3 TB/s in the rack table and 3.6 TB/s elsewhere. Nvidia publishes 336 billion transistors, 224 streaming multiprocessors and 896 Tensor Cores. It publishes no node, die area, package dimensions or board power. The node and power shown come from SemiAnalysis: 3NP, and 2,300 W at the maximum power setting, with an 1,800 W efficiency profile on the same hardware. Nvidia's spec table gives 4,000 TFLOPS of dense FP16 per GPU, under a quarter of the 17,500 TFLOPS FP8 rate.",
+    "notes": "Nvidia’s first HBM4 GPU, at 288 GB per GPU in the shipping specification. SemiAnalysis reported in March 2026 that SK hynix and Samsung were closer than Micron to the roughly 11 Gb/s HBM4 pin speed Nvidia targets. SemiAnalysis had written in February 2026 that Micron was effectively out of the picture for Rubin HBM4, so the supplier field lists SK hynix and Samsung. Nvidia first gave each Rubin up to 22 TB/s of memory bandwidth, in January 2026, and later lowered the figure for the rack to 19.2 TB/s. Its HGX table still gives 22 TB/s for the single chip. The spec panel carries the rack figure, the basis of all its Rubin figures. The same sources differ on NVLink, Nvidia's link between GPUs, at 3 TB/s in the rack table and 3.6 TB/s elsewhere. Nvidia publishes 336 billion transistors, 224 streaming multiprocessors and 896 Tensor Cores. It publishes no node, die area, package dimensions or board power. The node and power shown come from SemiAnalysis: 3NP, and 2,300 W at the maximum power setting, with an 1,800 W efficiency profile on the same hardware. Nvidia's spec table gives 4,000 TFLOPS of dense FP16 per GPU, under a quarter of the 17,500 TFLOPS FP8 rate.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -593,7 +594,8 @@
       "suppliers": {
         "SK hynix": "4, 5",
         "Samsung": "4, 5"
-      }
+      },
+      "announced": "10"
     },
     "sources": [
       {
@@ -631,6 +633,14 @@
       {
         "label": "SemiAnalysis InferenceX, 23 July 2026: Vera Rubin NVL72 against GB200 NVL72, inference cost of ownership",
         "url": "https://inferencex.semianalysis.com/blog/vera-rubin-nvl72-vs-gb200-nvl72-inference"
+      },
+      {
+        "label": "Nvidia, 2 June 2024: Rubin named for the first time at Computex",
+        "url": "https://blogs.nvidia.com/blog/computex-2024-jensen-huang/"
+      },
+      {
+        "label": "Nvidia technical blog, 5 January 2026: inside the Rubin platform (up to 22 TB/s)",
+        "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
       }
     ]
   },
@@ -857,7 +867,7 @@
     },
     "tdpW": 400,
     "interconnect": {
-      "chipToChip": "Not published by Nvidia. Epoch AI describes the H20 as a slightly scaled-down H200 on every measure except arithmetic, where it reaches only about 15 percent of the H200, but gives no NVLink figure either",
+      "chipToChip": "The same NVLink layout as the H100, 18 links per GPU, by Nvidia’s Fabric Manager guide. The guide gives no speed",
       "scaleUp": "HGX H20 eight-GPU baseboard",
       "scaleOut": "Not published"
     },
@@ -865,7 +875,7 @@
     "priceEstimate": "$12,000 to $15,000 per card in February 2024, as reported by Reuters. Epoch AI uses $10,000 to $15,000 for 2024 and $10,000 to $13,000 for 2025",
     "bomEstimate": null,
     "exportStatus": "Since 9 April 2025 the H20 has needed a US license for China, after the US government told Nvidia that the chip, and any chip matching its memory or interconnect bandwidth, needed one indefinitely. The US government granted licenses in August 2025 for H20 sales to certain China-based customers. Nvidia designed the H20 to sit just under the thresholds of the 2023 rule. Dense FP16 of 148 TFLOPS gives a total processing performance (TPP) of 2,368, below the 4,800 in 3A090.a and below the 2,400 line in 3A090.b. If it uses the 814 mm² Hopper die, its performance density (TPP divided by die area) works out at about 2.9, under the 3.2 that would have pulled it into 3A090.b. SemiAnalysis called this straddling the line on peak performance and performance density at once. Nvidia said in April 2025 that it expected charges of up to about $5.5 billion for H20 inventory and purchase commitments. It recorded a $4.5 billion charge in the quarter to 27 April 2025.",
-    "notes": "Nvidia’s third attempt at a China part designed to meet US export rules. Even so, in April 2025 the US government required a license for it. Nvidia publishes no datasheet, no die area, no stack count and no NVLink rate for it, so almost everything here comes from Epoch AI’s database. The 96 GB of HBM3 implies six 16 GB stacks on a die that carries six stack sites, but Nvidia has not confirmed that. SemiAnalysis reported product samples in November 2023 and mass production within the next month. Epoch AI dates first shipments to February 2024.",
+    "notes": "Nvidia’s third attempt at a China part designed to meet US export rules. Even so, in April 2025 the US government required a license for it. Nvidia publishes no datasheet, no die area, no stack count and no NVLink speed for it, so almost everything here comes from Epoch AI’s database. Nvidia's Fabric Manager guide does give the layout of its links, the same as the H100's. The 96 GB of HBM3 implies six 16 GB stacks on a die that carries six stack sites, but Nvidia has not confirmed that. SemiAnalysis reported product samples in November 2023 and mass production within the next month. Epoch AI dates first shipments to February 2024.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -931,7 +941,7 @@
       "mem": "1",
       "bw": "1",
       "tdp": "1",
-      "c2c": "2",
+      "c2c": "10, 6",
       "price": "7",
       "export": "3, 8, 4, 5, 9"
     },
@@ -971,6 +981,10 @@
       {
         "label": "Nvidia, 28 May 2025: results for the first quarter of fiscal 2026 ($4.5 billion H20 charge)",
         "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026"
+      },
+      {
+        "label": "Nvidia: Fabric Manager user guide (the H20's NVLink layout is the H100's)",
+        "url": "https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html"
       }
     ]
   },
@@ -1020,7 +1034,7 @@
     },
     "tdpW": 700,
     "interconnect": {
-      "chipToChip": "NVLink cut for the China market. The sources disagree on how far: CSIS gives 300 GB/s, Epoch AI gives 400 GB/s, both against the H100’s 900 GB/s",
+      "chipToChip": "NVLink cut for the China market: 8 links and 400 GB/s per GPU, against the H100’s 18 links and 900 GB/s",
       "scaleUp": "HGX H800 eight-GPU baseboard",
       "scaleOut": "InfiniBand, and PCIe Gen5 at 128 GB/s to the host"
     },
@@ -1028,7 +1042,7 @@
     "priceEstimate": "Reuters reported in February 2024 that eight-GPU H800 servers sold for 2 million yuan, about $280,000, at their launch a year earlier, as cited by Epoch AI",
     "bomEstimate": null,
     "exportStatus": "Its total processing performance (TPP) of 15,832 (8 × 1,979 dense FP8) and its 3.35 TB/s of memory bandwidth are under both ceilings of the BIS rule effective 15 January 2026, 21,000 TPP and 6,500 GB/s, which allows case-by-case review of exports to China and Macau. BIS’s summary of that rule limits it to chips on sale in the United States when it was published, and the exporter must certify shipments of the same chip to US customers. Nvidia built the H800 for the China market, so it cannot qualify. The H800 was controlled under the rule BIS issued on 17 October 2023. The rule’s stated effective date was 17 November 2023, but on 23 October 2023 the US government told Nvidia that its license requirements applied to the H800 immediately. Its TPP is more than three times the 4,800 threshold. The H800 cleared the October 2022 rule because that rule controlled a chip only if it crossed both the 4,800 and the 600 GB/s interconnect thresholds. When BIS removed the interconnect threshold, the rule caught the H800 at once, along with the A800. Epoch AI judges that the cut cost less than it looks, because 400 GB/s is still fast enough for the GPUs to exchange data while they compute in a frontier training run. So, by Epoch AI's measure, the H800 was about as good as the H100 on FLOP per second per dollar.",
-    "notes": "The China variant whose cuts cost Chinese buyers the least in practice. Epoch AI calculates that the H800 was about as good as the H100 on training FLOP per second per dollar, because 400 GB/s of NVLink is still fast enough for the GPUs to exchange data while they compute. By Epoch AI's account, the loss shows up in short-context inference instead. CSIS puts its interconnect at 300 GB/s and Epoch AI at 400 GB/s, and the chip-to-chip field shows both. Nvidia has published nothing about the part, and Epoch AI dates it to 21 March 2023.",
+    "notes": "The China variant whose cuts cost Chinese buyers the least in practice. Epoch AI calculates that the H800 was about as good as the H100 on training FLOP per second per dollar, because 400 GB/s of NVLink is still fast enough for the GPUs to exchange data while they compute. By Epoch AI's account, the loss shows up in short-context inference instead. Nvidia's Fabric Manager guide gives each H800 eight NVLinks, and DeepSeek, which trained on them, gives 400 GB/s. Epoch AI dates the part to 21 March 2023.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -1088,7 +1102,7 @@
       "fp8": "2",
       "mem": "7",
       "tdp": "7",
-      "c2c": "1, 2",
+      "c2c": "12, 6, 13",
       "price": "8, 10",
       "export": "11, 4, 9, 2"
     },
@@ -1136,6 +1150,14 @@
       {
         "label": "Federal Register, 15 January 2026: case-by-case review below 21,000 TPP and 6,500 GB/s, 91 FR 1684 (govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"
+      },
+      {
+        "label": "Nvidia: Fabric Manager user guide (each H800 has two NVLinks to each of four NVSwitches)",
+        "url": "https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html"
+      },
+      {
+        "label": "DeepSeek, May 2025: insights into DeepSeek-V3 (H800 NVLink cut from 900 to 400 GB/s)",
+        "url": "https://arxiv.org/abs/2505.09343"
       }
     ]
   },
@@ -1474,8 +1496,8 @@
     "family": "Ampere",
     "vendor": "Nvidia",
     "vendorCountry": "US",
-    "announced": "2020-05",
-    "shipping": "2020-Q2",
+    "announced": "2020-11",
+    "shipping": "2020-Q4",
     "status": "Superseded, but still a large part of the installed base",
     "target": "Training and inference",
     "process": {
@@ -1519,10 +1541,10 @@
       "scaleOut": "PCIe Gen4 at 64 GB/s to the host, and InfiniBand"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Epoch AI estimates $10,000 to $15,000 in 2022 and 2023, from CNBC and SemiAnalysis reports. The DGX A100 server launched in 2020 at $199,000 for eight GPUs",
+    "priceEstimate": "Epoch AI estimates $10,000 to $15,000 in 2022 and 2023, from CNBC and SemiAnalysis reports. The first DGX A100 server, with eight of the earlier 40 GB chips, launched in May 2020 at $199,000",
     "bomEstimate": null,
     "exportStatus": "Since the BIS rule effective 15 January 2026, an export to China or Macau can be reviewed case by case, because the A100’s total processing performance (TPP) of 4,992 and its 2.039 TB/s of memory bandwidth are under that rule’s ceilings of 21,000 TPP and 6,500 GB/s. BIS’s summary of the rule limits it to chips on sale in the United States when it was published. BIS drew its first export thresholds around this chip. Dense FP16 of 312 TFLOPS gives a TPP of 4,992 (TPP = 16 × FP16 TFLOPS), 192 points above the 4,800 threshold BIS wrote into export category ECCN 3A090 on 7 October 2022. That first rule also required an aggregate bidirectional transfer rate of 600 GB/s or more, which NVLink 3 meets exactly. The US government had already told Nvidia on 26 August 2022 that the A100 and the forthcoming H100 needed a license for China, Hong Kong and Russia. The requirement also covered any future chip meeting thresholds roughly equivalent to the A100. Its performance density is 4,992 divided by 826 mm², or about 6.0, so the chip also falls under the second test of 3A090.a, added in October 2023.",
-    "notes": "The reference point for every export threshold since 2022. BIS set the October 2022 line just under the A100 on both of the tests it used, peak performance and chip-to-chip bandwidth. The A800 exists because of that line. Nvidia describes five active HBM2 stacks on the 40 GB SXM4 board, so the 80 GB part carries the same five sites at 16 GB each in HBM2e. Nvidia names no memory supplier, no package dimensions and no list price. Epoch AI dates the SXM4 A100 to 14 May 2020 and the 80 GB version to 16 November 2020.",
+    "notes": "The reference point for every export threshold since 2022. BIS set the October 2022 line just under the A100 on both of the tests it used, peak performance and chip-to-chip bandwidth. The A800 exists because of that line. Nvidia describes five active HBM2 stacks on the 40 GB SXM4 board, so the 80 GB part carries the same five sites at 16 GB each in HBM2e. Nvidia names no memory supplier, no package dimensions and no list price. Nvidia announced the first A100, with 40 GB, on 14 May 2020 and the 80 GB version described here on 16 November 2020. It expected the first systems with the 80 GB version to ship that quarter.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -1576,7 +1598,7 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "6",
+      "announced": "9",
       "status": "7",
       "target": "1",
       "process": "2",
@@ -1587,7 +1609,7 @@
       "tdp": "1",
       "c2c": "2",
       "scale": "1",
-      "price": "7",
+      "price": "7, 10",
       "export": "8, 4, 3, 5"
     },
     "sources": [
@@ -1622,6 +1644,14 @@
       {
         "label": "Federal Register, 15 January 2026: case-by-case review below 21,000 TPP and 6,500 GB/s, 91 FR 1684 (govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"
+      },
+      {
+        "label": "Nvidia, 16 November 2020: the A100 80GB unveiled",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-doubles-down-announces-a100-80gb-gpu-supercharging-worlds-most-powerful-gpu-for-ai-supercomputing"
+      },
+      {
+        "label": "Nvidia, 14 May 2020: DGX A100 with eight 40 GB A100s, from $199,000",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-ships-worlds-most-advanced-ai-system-nvidia-dgx-a100-to-fight-covid-19-third-generation-dgx-packs-record-5-petaflops-of-ai-performance"
       }
     ]
   },
@@ -2101,7 +2131,7 @@
     "family": "CDNA 3 (MI300 series)",
     "vendor": "AMD",
     "vendorCountry": "US",
-    "announced": "2024-10",
+    "announced": "2024-06",
     "shipping": "2024-Q4",
     "status": "Shipping, and AMD’s licensable China part under the January 2026 rule",
     "target": "Training and inference",
@@ -2289,7 +2319,7 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "4",
+      "announced": "6",
       "status": "3",
       "process": "2",
       "package": "2",
@@ -2324,6 +2354,10 @@
       {
         "label": "Epoch AI: AI chip sales methodology, chip price and cost estimates",
         "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
+      },
+      {
+        "label": "AMD, 2 June 2024: MI325X announced for the fourth quarter",
+        "url": "https://www.amd.com/en/newsroom/press-releases/2024-6-2-amd-accelerates-pace-of-data-center-ai-innovation-.html"
       }
     ]
   },
@@ -2333,7 +2367,7 @@
     "family": "CDNA 3 (MI300 series)",
     "vendor": "AMD",
     "vendorCountry": "US",
-    "announced": "2023-12",
+    "announced": "2023-06",
     "shipping": "2023-Q4",
     "status": "Shipping, superseded by the MI325X and MI355X",
     "target": "Training and inference",
@@ -2521,7 +2555,7 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "5",
+      "announced": "8",
       "process": "2",
       "package": "2",
       "memtype": "2",
@@ -2563,6 +2597,10 @@
       {
         "label": "SemiAnalysis InferenceX MI300X chip page",
         "url": "https://inferencex.semianalysis.com/chips/mi300x"
+      },
+      {
+        "label": "AMD, 13 June 2023: MI300X introduced",
+        "url": "https://ir.amd.com/news-events/press-releases/detail/1136/amd-expands-leadership-data-center-portfolio-with-new-epyc-cpus-and-shares-details-on-next-generation-amd-instinct-accelerator-and-software-enablement-for-generative-ai"
       }
     ]
   },
@@ -3548,7 +3586,7 @@
     "family": "Trainium",
     "vendor": "Amazon (Annapurna Labs)",
     "vendorCountry": "US",
-    "announced": "2025-12",
+    "announced": "2024-12",
     "shipping": "2025-12",
     "status": "Shipping",
     "target": "Training and inference",
@@ -3653,7 +3691,7 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "2",
+      "announced": "6",
       "status": "2",
       "process": "1, 3",
       "package": "3",
@@ -3691,6 +3729,10 @@
       {
         "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
+      },
+      {
+        "label": "Amazon, 3 December 2024: Trainium3 unveiled",
+        "url": "https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available"
       }
     ]
   },
@@ -3700,7 +3742,7 @@
     "family": "Trainium",
     "vendor": "Amazon (Annapurna Labs)",
     "vendorCountry": "US",
-    "announced": "2024-12",
+    "announced": "2023-11",
     "shipping": "2024-Q4",
     "status": "In service as EC2 Trn2 instances, superseded by Trainium3",
     "target": "Training and inference",
@@ -3748,7 +3790,7 @@
     "priceEstimate": "Not sold. SemiAnalysis estimates it costs Amazon about $4,000 per chip, as cited by Epoch AI",
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. AWS uses it in-house and rents it out as EC2 Trn2 instances. Total processing performance is 10,672, from the BF16 rate (16 × 667). The rule takes the highest result across precisions, and BF16 beats FP8 (8 × 1,299 = 10,392). Either way it is more than twice the 4,800 threshold in ECCN 3A090.a.",
-    "notes": "Trainium2 is the chip that made AWS a credible second source. Amazon says Anthropic is using Project Rainier, its Trainium2 cluster, to build and deploy Claude. On most accelerators FP8 runs at twice the BF16 rate, so the two formats give the same total processing performance, the measure export controls use. On Trainium2 FP8 falls short of double, so the BF16 figure sets the chip's total processing performance. Epoch AI dates the part to 3 December 2024. AWS’s own documentation gives no date. AWS publishes compute, memory and fabric numbers and nothing about the silicon. SemiAnalysis supplies the rest shown here: N5, two compute dies on CoWoS-R, and four HBM3E stacks of 24 GB. No power figure exists. Epoch AI's own estimate puts the draw at about 500 W.",
+    "notes": "Trainium2 is the chip that made AWS a credible second source. Amazon says Anthropic is using Project Rainier, its Trainium2 cluster, to build and deploy Claude. On most accelerators FP8 runs at twice the BF16 rate, so the two formats give the same total processing performance, the measure export controls use. On Trainium2 FP8 falls short of double, so the BF16 figure sets the chip's total processing performance. Amazon announced the chip on 28 November 2023, and its Trn2 instances became generally available on 3 December 2024. AWS publishes compute, memory and fabric numbers and nothing about the silicon. SemiAnalysis supplies the rest shown here: N5, two compute dies on CoWoS-R, and four HBM3E stacks of 24 GB. No power figure exists. Epoch AI's own estimate puts the draw at about 500 W.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -3796,8 +3838,8 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "3",
-      "status": "2",
+      "announced": "8",
+      "status": "2, 9",
       "process": "6",
       "package": "6",
       "memtype": "6",
@@ -3838,6 +3880,14 @@
       {
         "label": "Amazon: AWS activates Project Rainier",
         "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+      },
+      {
+        "label": "Amazon, 28 November 2023: Graviton4 and Trainium2 announced",
+        "url": "https://press.aboutamazon.com/2023/11/aws-unveils-next-generation-aws-designed-chips"
+      },
+      {
+        "label": "Amazon, 3 December 2024: Trn2 instances generally available",
+        "url": "https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available"
       }
     ]
   },
@@ -4649,7 +4699,7 @@
     "family": "Gaudi",
     "vendor": "Intel",
     "vendorCountry": "US",
-    "announced": "2024-04",
+    "announced": "2023-12",
     "shipping": "2024-Q3",
     "status": "Shipping",
     "target": "Training and inference",
@@ -4792,7 +4842,8 @@
       "c2c": "5",
       "scale": "5",
       "price": "6",
-      "export": "4"
+      "export": "4",
+      "announced": "8"
     },
     "sources": [
       {
@@ -4822,6 +4873,10 @@
       {
         "label": "Intel newsroom, 14 October 2025: Crescent Island data center GPU",
         "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu.html"
+      },
+      {
+        "label": "Intel, 14 December 2023: Gaudi 3 shown for the first time",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1663/intel-accelerates-ai-everywhere-with-launch-of-powerful"
       }
     ]
   },
@@ -5394,7 +5449,7 @@
       ]
     },
     "compute": {
-      "fp16TFLOPS": 780,
+      "fp16TFLOPS": 752,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
       "support": {
@@ -5402,7 +5457,7 @@
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Derived from a system figure, with no vendor datasheet and no independent measurement. Huawei says its Atlas 900 A3 SuperPoD of up to 384 chips delivers up to 300 PFLOPS, which is about 780 TFLOPS per chip. SemiAnalysis gives CloudMatrix 384, the cloud service built on it, the same 300 PFLOPS of dense BF16. Epoch AI records 800. Huawei publishes no per-chip figure for the 910C. Its Atlas 900 A3 SuperPoD page gives 307.2, 288.7 or 240.3 PFLOPS FP16 across 384 chips, depending on the model, which is 800, 752 or 626 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported."
+      "precisionNote": "Dense, from Huawei. It gave 376 TFLOPS of BF16 and FP16 for each die and 752 for the chip in the first version of its CloudMatrix384 paper, dated 15 June 2025, and dropped the sentence from later versions. Huawei publishes no datasheet for the part. In September 2025 it said its Atlas 900 A3 SuperPoD of up to 384 chips delivers up to 300 PFLOPS, which is about 780 TFLOPS per chip. SemiAnalysis gives CloudMatrix 384, the cloud service built on it, the same 300 PFLOPS of dense BF16. Epoch AI records 800. Huawei's Atlas 900 A3 SuperPoD page gives 307.2, 288.7 or 240.3 PFLOPS FP16 across 384 chips, depending on the model, which is 800, 752 or 626 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported."
     },
     "tdpW": 700,
     "interconnect": {
@@ -5417,7 +5472,7 @@
     "priceEstimate": "No published per-card price. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. SMIC has been on the list since 18 December 2020. Since December 2024 license applications for any item under US export rules have met a presumption of denial, except for items used to make 200 mm wafers.",
-    "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. Huawei publishes no datasheet for the part. The 780 TFLOPS above is Huawei's system figure, up to 300 PFLOPS, divided across 384 chips and rounded. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
+    "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. Huawei publishes no datasheet for the part. The 752 TFLOPS above is Huawei's own figure for the chip, from a paper of June 2025. Its racks work out at 626 to 800 TFLOPS per chip, depending on the model. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -5498,7 +5553,7 @@
       "process": "1",
       "package": "1",
       "memtype": "1, 3",
-      "fp16": "4, 1",
+      "fp16": "11",
       "mem": "3",
       "bw": "3",
       "tdp": "3",
@@ -5551,6 +5606,10 @@
       {
         "label": "Center for Technology & Statecraft, December 2026: A US-China Net Assessment in AI Compute (910C teardowns)",
         "url": "https://techstatecraft.org/compute/"
+      },
+      {
+        "label": "Huawei and SiliconFlow, 15 June 2025: Serving Large Language Models on Huawei CloudMatrix384, version 1",
+        "url": "https://arxiv.org/abs/2506.12708v1"
       }
     ]
   },

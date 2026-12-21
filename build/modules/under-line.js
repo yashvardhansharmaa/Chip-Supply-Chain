@@ -25,20 +25,20 @@ const CHIPS = {
   'nvidia-a100': [4992, '4,992', '600 GB/s (NVLink 3)'],
   'nvidia-h100': [15832, '15,832', '900 GB/s (NVLink 4)'],
   'nvidia-a800': [4992, '4,992', '400 GB/s (CSIS)'],
-  'nvidia-h800': [15832, '15,832', '300 GB/s (CSIS) or 400 GB/s (Epoch AI)'],
-  'nvidia-h20': [2368, '2,368', 'Not published'],
+  'nvidia-h800': [15832, '15,832', '400 GB/s (8 NVLinks)'],
+  'nvidia-h20': [2368, '2,368', '18 NVLinks, no speed published'],
   'nvidia-h200-china': [15832, '15,832', '900 GB/s (NVLink 4)'],
   'amd-mi325x': [20919, '20,919', 'Not stated as one figure'],
 };
 // the words each chip-to-chip figure must match in the record's interconnect field
-const C2C_IN = { 'nvidia-a100': ['600'], 'nvidia-h100': ['900'], 'nvidia-a800': ['400 GB/s'], 'nvidia-h800': ['300 GB/s', '400 GB/s'], 'nvidia-h200-china': ['900'] };
+const C2C_IN = { 'nvidia-a100': ['600'], 'nvidia-h100': ['900'], 'nvidia-a800': ['400 GB/s'], 'nvidia-h800': ['400 GB/s', '8 links'], 'nvidia-h20': ['18 links', 'no speed'], 'nvidia-h200-china': ['900'] };
 const SHORT = { 'nvidia-h200-china': 'H200', 'nvidia-h20': 'H20', 'nvidia-h800': 'H800', 'nvidia-a800': 'A800', 'nvidia-h100': 'H100', 'nvidia-a100': 'A100', 'amd-mi325x': 'MI325X' };
 const NAMED = ['nvidia-a800', 'nvidia-h800', 'nvidia-h20']; // in wine: the chips the title names
 
 /* the rows. lanes top to bottom; at: each chip's lane in that row (a chip announced later is absent); lines: the TPP lines
    drawn, [value, label, kind]; arrows: [from, to, label], Nvidia's cut; checks: [words, where] for every number and claim
    the row's sentences print. Status, chip by chip, from its record:
-   - 2022: A100 and H100 cross 4,800 and 600 GB/s; the A800 (400 GB/s) and H800 (300 or 400) fall outside.
+   - 2022: A100 and H100 cross 4,800 and 600 GB/s; the A800 and H800 (400 GB/s each) fall outside.
    - 2023: the A800 and H800 are caught; the H200 (15,832) and MI325X (20,919) are over 4,800; the H20 sits under 2,400
      and under the 3.2 density line.
    - April 2025: the H20 needs a license, by the US government's notice to Nvidia.
@@ -49,8 +49,8 @@ const RULES = [
     head: 'License needed for chips at 4,800 TPP or more that also move 600 GB/s or more to other chips',
     at: { 'nvidia-a100': 'lic', 'nvidia-h100': 'lic', 'nvidia-a800': 'none', 'nvidia-h800': 'none' },
     lines: [[4800, '4,800', 'k']],
-    arrows: [['nvidia-a100', 'nvidia-a800', '600 → 400 GB/s'], ['nvidia-h100', 'nvidia-h800', '900 → 300 or 400 GB/s']],
-    note: 'Nvidia kept the TPP and cut the chip-to-chip bandwidth. The A800 at 400 GB/s, and the H800 at 300 GB/s by CSIS’s count or 400 GB/s by Epoch AI’s, fell outside the rule.',
+    arrows: [['nvidia-a100', 'nvidia-a800', '600 → 400 GB/s'], ['nvidia-h100', 'nvidia-h800', '900 → 400 GB/s']],
+    note: 'Nvidia kept the TPP and cut the chip-to-chip bandwidth. The A800 and H800, at 400 GB/s each, fell outside the rule.',
     checks: [['announced 7 October 2022', '3a090-2022-original'], ['Cutting NVLink to 400 GB/s put the A800 outside the rule', 'nvidia-a800'], ['The H800 cleared the October 2022 rule', 'nvidia-h800']] },
   { id: 'oct-2023', date: '17 October 2023', kind: 'announced', short: 'Oct 2023', lanes: ['lic', 'none'],
     head: 'The 600 GB/s test is gone. License needed from 4,800 TPP, with a lighter control from 2,400',
