@@ -464,7 +464,7 @@
   {
     "term": "NVLink",
     "aka": "NVSwitch, NVLink 5, NVLink 6, NV-HBI",
-    "plain": "Nvidia's own high-speed connection between its accelerators, which lets dozens of them act as one. NVLink 6 carries 3,600 gigabytes per second per GPU, according to Nvidia's January 2026 Rubin launch.",
+    "plain": "Nvidia's own high-speed connection between its accelerators, which lets dozens of them act as one. NVLink 6 carries 3,000 gigabytes per second per GPU in Nvidia's Vera Rubin NVL72 rack.",
     "why": "Nvidia controls it, while more than 50 makers of systems and components build around its racks. Since May 2025 its NVLink Fusion program has let other firms' custom chips connect to Nvidia GPUs over NVLink, and Fujitsu and Qualcomm plan CPUs that do so. UALink is a published open rival.",
     "chapter": "systems-and-networking"
   },
@@ -1143,7 +1143,7 @@
   {
     "term": "GB/s",
     "aka": "TB/s, Gb/s, Tbps, gigabytes per second, terabytes per second, gigabits per second, terabits per second",
-    "plain": "GB/s is gigabytes per second, the measure of how much data a link or a memory can move. TB/s is a thousand times more. A lowercase b, as in Gb/s or Tbps, counts bits, each an eighth of a byte. One HBM4 stack moves over 2 TB/s. NVLink 6 gives each GPU 3,600 GB/s, according to Nvidia's January 2026 Rubin launch.",
+    "plain": "GB/s is gigabytes per second, the measure of how much data a link or a memory can move. TB/s is a thousand times more. A lowercase b, as in Gb/s or Tbps, counts bits, each an eighth of a byte. One HBM4 stack moves over 2 TB/s. NVLink 6 gives each GPU 3,000 GB/s in Nvidia's Vera Rubin NVL72 rack.",
     "why": "The October 2022 US rule caught chips with a processing score of 4,800 or more and an input and output rate of 600 GB/s or more (87 FR 62186). Since January 2026, chips with total DRAM bandwidth below 6,500 GB/s and a processing score, or TPP, below 21,000 can be licensed case by case for China (91 FR 1684).",
     "chapter": "memory-and-hbm"
   },

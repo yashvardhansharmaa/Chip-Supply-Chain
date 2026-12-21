@@ -1,11 +1,11 @@
-built 2026-12-21T23:13:49.667Z
-source tiers: A 843 · B 43 · disallowed 0 · unclassified 0
+built 2026-12-21T23:53:03.549Z
+source tiers: A 844 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 44554
-sources: 886
+words: 44547
+sources: 887
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 216 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 191 KB · introduction 128 KB · suppliers 456 KB · glossary 563 KB
+size: home 191 KB · introduction 128 KB · suppliers 456 KB · glossary 564 KB
   01 design-and-eda: 2497 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2175 words, 31 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3462 words, 77 sources (D 0, ? 0), 3 figures
@@ -18,7 +18,7 @@ size: home 191 KB · introduction 128 KB · suppliers 456 KB · glossary 563 KB
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
   11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
   12 test-and-assembly: 1920 words, 44 sources (D 0, ? 0), 4 figures
-  13 systems-and-networking: 2164 words, 47 sources (D 0, ? 0), 2 figures
+  13 systems-and-networking: 2157 words, 48 sources (D 0, ? 0), 2 figures
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4969 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4150 words, 96 sources (D 0, ? 0), 4 figures

@@ -474,7 +474,7 @@ ${S.shareTags(p, versions)}
       { label: 'Memory type', key: 'memtype', html: (c) => { const m = c.memory || {}; return m.type ? esc(m.type) + (m.stacks ? sub(m.stacks + ' stacks') : '') : null; } },
       { label: 'Memory, gigabytes', num: true, key: 'mem', val: (c) => (c.memory || {}).capacityGB },
       // each memory supplier carries the source the data names for it (cite.suppliers), as the main page marks it
-      { label: 'Memory supplier', wide: true, own: true, html: (c) => { const s = (c.memory || {}).suppliers || []; return s.length ? s.map((x) => esc(x) + marksOf(c, citeOf(c, null, x))).join(', ') : null; } },
+      { label: 'Memory supplier', wide: true, own: true, html: (c) => { const s = (c.memory || {}).suppliers || []; return s.length ? s.map((x) => esc(x) + marksOf(c, citeOf(c, null, x))).join(', ') + (s.length === 1 ? ' and possibly others' : '') : null; } },
       { label: 'Package', wide: true, key: 'package', html: (c) => { const p = c.package || {}; if (!p.type && !p.assembler) return null; return (p.type ? esc(p.type) : '<span class="nil">type not published</span>') + sub(p.assembler ? 'assembled by ' + esc(p.assembler) + (p.type ? '' : '\u0001') : 'assembler not published'); } },
       { label: 'Bandwidth, terabytes/s', num: true, key: 'bw', val: (c) => (c.memory || {}).bandwidthTBs },
       { label: 'Speed at FP16, TFLOPS', num: true, fmt: 'fp16', key: 'fp16', val: (c) => (c.compute || {}).fp16TFLOPS },
@@ -483,7 +483,12 @@ ${S.shareTags(p, versions)}
       { label: 'Power, watts', num: true, key: 'tdp', val: (c) => c.tdpW },
     ];
     // an empty cell says which kind of empty it is (Landscape.nil): a format the hardware cannot run, or a figure no one has published
-    const nil = (c, col) => (col.fmt && ((c.compute || {}).support || {})[col.fmt] === 'no' ? '<span class="nil">not supported</span>' : '<span class="nil">not published</span>');
+    // "not in floating point": a chip without FP8 can still do 8-bit integer arithmetic, and its INT8 rate follows where a source gives it
+    const nil = (c, col) => {
+      const k = c.compute || {}, sp = col.fmt && (k.sparseOnly || {})[col.fmt];
+      const w = col.fmt && (k.support || {})[col.fmt] === 'no' ? 'not in floating point' : sp ? 'only with zeros skipped' : 'not published';
+      return `<span class="nil">${w}</span>` + (sp && w[0] === 'o' ? marksOf(c, citeOf(c, col.key)) : '') + (col.fmt === 'fp8' && k.int8TOPS != null ? sub('INT8: ' + esc(nf(k.int8TOPS)) + ' trillion operations/s' + marksOf(c, citeOf(c, 'int8'))) : '');
+    };
     // the cell's sources, as the data names them (cite, by each source's number in the chip's list: "4, 12"), the main page's
     // rule (Landscape.citeOf); a cell the data sources nowhere points to the chip's whole list, [all], and is never guessed
     const markAt = (c, i) => { const s = (c.sources || [])[i], id = chipIds.get(c.id), l = String((s && s.label) || ''); return s ? `<sup class="cite"><a href="#${id}-s${i + 1}" title="Source: ${esc(l || s.url)}" aria-label="Source ${i + 1}: ${esc(l || s.url)}"><span class="br">[</span>${i + 1}<span class="br">]</span></a></sup>` : ''; };
@@ -556,12 +561,12 @@ ${S.shareTags(p, versions)}
         bySide.forEach((ks, s) => { marks += `<span class="ctl-lab a-${s}${top ? ' top' : ''} ${ks.map((k) => 'in-' + k).join(' ')}" style="left:${pc(fx(p.d.t))};top:${pc(fy(p.v))}" aria-hidden="true">${esc(short(p.c))}${top ? `<b>, ${esc(nf(p.v))}</b>` : ''}</span>`; });
       });
       const links = (list) => list.map((p) => `<a href="#${chipIds.get(p.c.id)}">${esc(short(p.c))}</a>`).join(', ');
-      const no = none.filter((p) => ((p.c.compute || {}).support || {}).fp16 === 'no'), np = none.filter((p) => !no.includes(p));
+      const no = none.filter((p) => ((p.c.compute || {}).support || {}).fp16 === 'no'), sp = none.filter((p) => ((p.c.compute || {}).sparseOnly || {}).fp16), np = none.filter((p) => !no.includes(p) && !sp.includes(p));
       const tid = uid('fp16-timeline', 'sections');
       return `<section class="ref-sec" aria-labelledby="${tid}"><h2 class="ref-h2" id="${tid}">Speed at FP16, by the month each chip was announced <small>${have.length} of ${chips.length} chips have a published figure</small></h2>`
         + `<figure class="ctl" role="group" aria-label="Speed at FP16 of ${have.length} chips, by the month each was announced"><p class="ctl-unit" aria-hidden="true">${unit}</p><div class="ctl-plot">`
         + `<svg class="ctl-grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">${grid}</svg>${marks}</div></figure>`
-        + (np.length ? `<p class="ctl-none"><span>Not published at FP16</span> ${links(np)}</p>` : '') + (no.length ? `<p class="ctl-none"><span>Not supported at FP16</span> ${links(no)}</p>` : '')
+        + (np.length ? `<p class="ctl-none"><span>Not published at FP16</span> ${links(np)}</p>` : '') + (sp.length ? `<p class="ctl-none"><span>Given only with zeros skipped</span> ${links(sp)}</p>` : '') + (no.length ? `<p class="ctl-none"><span>Not supported at FP16</span> ${links(no)}</p>` : '')
         + `<p class="ref-sub ctl-note">A chip dated only to a year sits in that year's middle, on a line across the year. The highest value is the one colored dot.</p></section>`;
     })();
     const table = `<section class="ref-sec" aria-labelledby="specs"><h2 class="ref-h2" id="specs">Specs side by side <small>${chips.length} chips</small></h2>${specsSub ? `<p class="ref-sub">${specsSub}</p>` : ''}`

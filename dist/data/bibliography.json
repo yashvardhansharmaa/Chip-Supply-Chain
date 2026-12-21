@@ -8280,5 +8280,192 @@
     "date": "2026-01-05",
     "type": "article",
     "accessed": "2026-12-21"
+  },
+  "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q2/NVDA-Q2-2026-Earnings-Call-27-August-2025-5_00-PM-ET.pdf": {
+    "title": "NVIDIA Q2 fiscal 2026 earnings call, corrected transcript",
+    "publisher": "Nvidia",
+    "date": "2025-08-27",
+    "type": "transcript",
+    "accessed": "2026-12-21"
+  },
+  "https://news.skhynix.com/en/2024-ocp-global-summit-advancing-ai-and-data-center-memory/": {
+    "title": "SK hynix at the 2024 OCP Global Summit: Leading the Future of AI & Data Center Memory Solutions",
+    "publisher": "SK hynix",
+    "date": "2024-10",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://www.reuters.com/technology/nvidia-tweaks-flagship-h100-chip-export-china-h800-2023-03-21/": {
+    "title": "Nvidia tweaks flagship H100 chip for export to China as H800",
+    "publisher": "Reuters",
+    "date": "2023-03-21",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023": {
+    "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2023",
+    "publisher": "Nvidia",
+    "date": "2022-11-16",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9182/webcast_transcript/amd3q2025call.pdf": {
+    "title": "AMD Q3 2025 earnings call transcript",
+    "publisher": "AMD",
+    "date": "2025-11-04",
+    "type": "transcript",
+    "accessed": "2026-12-21"
+  },
+  "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf": {
+    "title": "AMD Q3 2026 earnings call transcript",
+    "publisher": "AMD",
+    "date": "2026-11-03",
+    "type": "transcript",
+    "accessed": "2026-12-21"
+  },
+  "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9160/webcast_transcript/AMD+Q1+2025+Earnings+Call.pdf": {
+    "title": "AMD Q1 2025 earnings call transcript",
+    "publisher": "AMD",
+    "date": "2025-05-06",
+    "type": "transcript",
+    "accessed": "2026-12-21"
+  },
+  "https://www.amd.com/en/newsroom/press-releases/2026-3-18-samsung-and-amd-expand-strategic-collaboratio.html": {
+    "title": "Samsung, AMD Expand Strategic Collaboration on Next-Generation AI Memory Solutions",
+    "publisher": "AMD",
+    "date": "2026-03-18",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://ir.amd.com/news-events/press-releases/detail/1173/amd-delivers-leadership-portfolio-of-data-center-ai-solutions-with-amd-instinct-mi300-series": {
+    "title": "AMD Delivers Leadership Portfolio of Data Center AI Solutions with AMD Instinct MI300 Series",
+    "publisher": "AMD",
+    "date": "2023-12-06",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://cloud.google.com/blog/products/compute/trillium-sixth-generation-tpu-is-in-preview": {
+    "title": "Trillium sixth-generation TPU is in preview",
+    "publisher": "Google Cloud",
+    "date": "2024-10-30",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://cloud.google.com/blog/products/ai-machine-learning/introducing-cloud-tpu-v5p-and-ai-hypercomputer": {
+    "title": "Introducing Cloud TPU v5p and AI Hypercomputer",
+    "publisher": "Google Cloud",
+    "date": "2023-12-06",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://cloud.google.com/blog/products/compute/announcing-cloud-tpu-v5e-and-a3-gpus-in-ga": {
+    "title": "Announcing Cloud TPU v5e and A3 GPUs in GA",
+    "publisher": "Google Cloud",
+    "date": "2023-08-29",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://cloud.google.com/blog/products/compute/google-unveils-worlds-largest-publicly-available-ml-cluster": {
+    "title": "Google unveils world’s largest publicly available ML cluster",
+    "publisher": "Google Cloud",
+    "date": "2022-05-11",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://cloud.google.com/blog/products/ai-machine-learning/google-breaks-ai-performance-records-in-mlperf-with-worlds-fastest-training-supercomputer": {
+    "title": "Google wins MLPerf benchmark contest with fastest ML training supercomputer",
+    "publisher": "Google Cloud",
+    "date": "2020-07-29",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://news.microsoft.com/wp-content/uploads/prod/2024/05/Satya-Nadella_Transcript_KEY01_Build2024.pdf": {
+    "title": "Satya Nadella, Microsoft Build 2024 keynote transcript",
+    "publisher": "Microsoft",
+    "date": "2024-05-21",
+    "type": "transcript",
+    "accessed": "2026-12-21"
+  },
+  "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed": {
+    "title": "Microsoft's AI Strategy Deconstructed - from Energy to Tokens",
+    "publisher": "SemiAnalysis",
+    "date": "2025-11-12",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://about.fb.com/news/2024/04/introducing-our-next-generation-infrastructure-for-ai/": {
+    "title": "Introducing Our Next Generation Infrastructure for AI",
+    "publisher": "Meta",
+    "date": "2024-04-10",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://www.intc.com/news-events/press-releases/detail/1741/computex-2025-intel-unveils-new-gpus-for-ai-and": {
+    "title": "Computex 2025: Intel Unveils New GPUs for AI and Workstations",
+    "publisher": "Intel",
+    "date": "2025-05-19",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://download.intel.com/newsroom/archive/2025/en-us-2022-05-10-intels-habana-labs-launches-secondgeneration-ai-processors-for-training-and-inferencing.pdf": {
+    "title": "Intel's Habana Labs Launches Second-Generation AI Processors for Training and Inferencing",
+    "publisher": "Intel",
+    "date": "2022-05-10",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://investors.cerebras.ai/node/7401/pdf": {
+    "title": "Cerebras Unveils CS-4: Up to 30 Times Faster than GPU-based Solutions",
+    "publisher": "Cerebras",
+    "date": "2026-08-18",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-delivers-record-revenue-third-quarter-2026": {
+    "title": "Cerebras Systems Delivers Record Revenue in Third Quarter 2026, Raises Full-Year Outlook",
+    "publisher": "Cerebras",
+    "date": "2026-11-12",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://www.prnewswire.com/news-releases/groq-announces-product-shipments-to-customers-301140112.html": {
+    "title": "Groq announces product shipments to customers",
+    "publisher": "PR Newswire",
+    "date": "2020-09-29",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://www.prnewswire.com/news-releases/groq-announces-worlds-first-architecture-capable-of-1-000-000-000-000-000-operations-per-second-on-a-single-chip-300958743.html": {
+    "title": "Groq Announces World's First Architecture Capable of 1,000,000,000,000,000 Operations per Second on a Single Chip",
+    "publisher": "PR Newswire",
+    "date": "2019-11-14",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
+  "https://www.hiascend.com/activities/dynamic-news/20260918-2": {
+    "title": "昇腾超节点系统创新，加速Agentic AI跃迁",
+    "publisher": "Huawei Ascend",
+    "date": "2026-09-18",
+    "type": "article",
+    "accessed": "2026-12-21"
+  },
+  "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002098_20250905_EBZW.pdf": {
+    "title": "关于摩尔线程智能科技（北京）股份有限公司首次公开发行股票并在科创板上市申请文件的审核问询函的回复",
+    "publisher": "Shanghai Stock Exchange",
+    "date": "2025-09-05",
+    "type": "filing",
+    "accessed": "2026-12-21"
+  },
+  "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf": {
+    "title": "AMD Instinct MI300X accelerator data sheet",
+    "publisher": "AMD",
+    "type": "pdf",
+    "accessed": "2026-12-21"
+  },
+  "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf": {
+    "title": "AMD Instinct MI325X accelerator data sheet",
+    "publisher": "AMD",
+    "type": "pdf",
+    "accessed": "2026-12-21"
   }
 }

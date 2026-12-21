@@ -192,7 +192,9 @@
 
   function chipHTML(it, used) {
     var c = it.data || {}, p = c.process || {}, m = c.memory || {}, comp = c.compute || {}, rows = [];
-    if (c.announced || c.shipping) rows.push(['Announced / shipping', [c.announced, c.shipping].filter(Boolean).map(when).join(' / ')]);
+    if (c.announced) rows.push(['Announced', when(c.announced)]);
+    var sp = CP.Landscape && CP.Landscape.shipPhrase ? CP.Landscape.shipPhrase(c) : ''; // "first shipped Q4 2024", "in service since October 2024" (src/app.js Landscape)
+    if (sp) rows.push(['Availability', sp.charAt(0).toUpperCase() + sp.slice(1)]);
     if (p.node || p.foundry) rows.push(['Made by', madeBy(p).concat(p.country ? cname(p.country) : '').filter(Boolean).join(', ')]);
     if (m.type) rows.push(['Memory', [m.type, m.stacks ? m.stacks + ' stacks' : '', m.capacityGB ? m.capacityGB + ' GB' : '', m.bandwidthTBs ? m.bandwidthTBs + ' TB/s' : ''].filter(Boolean).join(', ')]);
     var fp = []; if (comp.fp16TFLOPS) fp.push('FP16 ' + comp.fp16TFLOPS.toLocaleString('en-US')); if (comp.fp8TFLOPS) fp.push('FP8 ' + comp.fp8TFLOPS.toLocaleString('en-US')); if (comp.fp4TFLOPS) fp.push('FP4 ' + comp.fp4TFLOPS.toLocaleString('en-US'));

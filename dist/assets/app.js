@@ -1074,7 +1074,7 @@
         { label: 'Power, watts', key: 'tdp' }, { label: 'Chip-to-chip links', key: 'c2c' }, { label: 'Scale-up, in one rack', key: 'scale' },
         { label: 'Price estimate', key: 'price' }, { label: 'Cost to make, estimate', key: 'bom' }, { label: 'Export-control status', key: 'export' }
       ],
-      TFLOPS_SENTENCE: 'TFLOPS counts trillions of calculations a second. FP16, FP8 and FP4 are number formats that use 16, 8 and 4 bits per number. The fewer the bits, the more calculations a chip can do.'
+      TFLOPS_SENTENCE: 'TFLOPS counts trillions of calculations a second. FP16, FP8 and FP4 are floating-point number formats that use 16, 8 and 4 bits per number. The fewer the bits, the more calculations a chip can do.'
     };
     var byId = function (id) { for (var i = 0; i < chips.length; i++) if (chips[i].id === id) return chips[i]; return null; };
     var short = function (c) { return String(c.name).replace(/\s*\(.*\)\s*$/, ''); }; // "H100 (SXM5)" reads "H100"
@@ -1089,10 +1089,35 @@
     var nfAxis = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US'); }; // an axis tick is not a figure from the data, so it may be rounded
     var when = function (s) { // "2024-03" reads March 2024, "2023" stays 2023, "2024-Q4" reads Q4 2024
       s = String(s || ''); var m = /^(\d{4})-(\d{2})$/.exec(s); if (m) return MONTHS[+m[2] - 1] + ' ' + m[1];
-      m = /^(\d{4})-Q(\d)$/.exec(s); if (m) return 'Q' + m[2] + ' ' + m[1]; return s;
+      m = /^(\d{4})-Q(\d)$/.exec(s); if (m) return 'Q' + m[2] + ' ' + m[1];
+      m = /^(\d{4})-H([12])$/.exec(s); if (m) return 'the ' + (m[2] === '1' ? 'first' : 'second') + ' half of ' + m[1]; return s;
+    };
+    // how a chip reached its users, in the word its source supports (shippingKind in data/landscape.json; the kinds are listed at
+    // the top of data/landscape-notes.md). A chip with no kind and no date prints nothing
+    var shipKind = function (c) { return c.shippingKind || (c.shipping ? 'shipped' : ''); };
+    var shipClause = function (c) { // the end of the card's first sentence, "The TPU v6e was announced in May 2024 …"
+      var k = shipKind(c), w = when(c.shipping), same = !!c.shipping && c.shipping === c.announced;
+      return k === 'shipped' ? ', with shipping from ' + w : k === 'china' ? ', with shipping to China from ' + w : k === 'expected' ? ' and was expected to ship from ' + w
+        : k === 'service' ? ' and has been in service since' + (same ? '' : ' ' + w) : k === 'service-by' ? (same ? ', when it was already in service' : ' and was in service by ' + w)
+        : k === 'sale' ? ' and has been on sale since ' + w : k === 'sale-by' ? ' and was on sale by ' + w : k === 'available' ? (same ? ' and available from the same month' : ' and available from ' + w)
+        : k === 'not-sale' ? ' and is not yet available to customers' : k === 'not-service' ? ' and is not yet in service' : '';
+    };
+    var shipPhrase = function (c, tip) { // the same in a row or, with tip, after "announced May 2024, "
+      var k = shipKind(c), w = when(c.shipping), at = /^(the |mid-)/.test(w) ? 'in ' + w : w;
+      return k === 'shipped' ? (tip ? 'shipping from ' + w : 'first shipped ' + at) : k === 'china' ? 'first shipped to China ' + at : k === 'expected' ? 'expected to ship from ' + w
+        : k === 'service' ? 'in service since ' + w : k === 'service-by' ? 'in service by ' + w : k === 'sale' ? 'on sale since ' + w : k === 'sale-by' ? 'on sale by ' + w
+        : k === 'available' ? 'available from ' + w : k === 'not-sale' ? 'not yet available to customers' : k === 'not-service' ? 'not yet in service' : '';
+    };
+    // the Availability row. A status that opens "In service as Cloud TPU" takes its date there, and one that gives the date itself is
+    // left as it is, so the row says each thing once
+    var availText = function (c) {
+      var s = String(c.status || ''), k = shipKind(c), p = shipPhrase(c), m = /^In service(?: (?:as|inside) [^,.]+)?/.exec(s);
+      if (m && (k === 'service' || k === 'service-by')) s = m[0] + (k === 'service' ? ' since ' : ' by ') + when(c.shipping) + s.slice(m[0].length);
+      else if (p && !(c.shipping && s.indexOf(when(c.shipping)) >= 0)) s += '. ' + p.charAt(0).toUpperCase() + p.slice(1);
+      return s + (c.shippingNote ? '. ' + c.shippingNote : '');
     };
     var year = function (c) { return String(c.announced || '').slice(0, 4); };
-    var tOf = function (c) { var m = /^(\d{4})(?:-(\d{2}))?/.exec(String(c.announced || '')); if (!m) return null; return +m[1] * 12 + (m[2] ? +m[2] - 1 + 0.5 : 6); };
+    var tOf = function (c) { var q = /^(\d{4})-Q(\d)$/.exec(String(c.announced || '')); if (q) return +q[1] * 12 + (+q[2] - 1) * 3 + 1.5; var m = /^(\d{4})(?:-(\d{2}))?/.exec(String(c.announced || '')); if (!m) return null; return +m[1] * 12 + (m[2] ? +m[2] - 1 + 0.5 : 6); };
     var nar = function () { return window.innerWidth <= 760; }; // the phone layout (the site's narrow() is under 900 px)
     var r2 = function (v) { return Math.round(v * 10) / 10; };
     var slugV = function (v) { return String(v).replace(/\W+/g, '-').toLowerCase(); };
@@ -1109,8 +1134,9 @@
     var meas = {}; MEAS.forEach(function (m) { meas[m.key] = m; });
     var unitWords = { TFLOPS: 'TFLOPS', GB: 'gigabytes', 'TB/s': 'terabytes a second', W: 'watts' };
     var STAT = { fp16: 'TFLOPS at FP16', fp8: 'TFLOPS at FP8', fp4: 'TFLOPS at FP4', mem: 'GB of memory', bw: 'TB/s of bandwidth', tdp: 'Watts of power' };
-    // what is missing, in the data's own words: a format the chip does not run is "not supported", anything else "not published"
-    var nilKind = function (c, m) { if (m.get(c) != null) return ''; var s = m.fmt ? ((c.compute || {}).support || {})[m.fmt] : null; return s === 'no' ? 'no' : 'np'; };
+    // what is missing, in the data's own words: a floating-point format the chip does not run is "not supported", a rate its maker
+    // gives only with zeros skipped is "sparse" (compute.sparseOnly), anything else "not published"
+    var nilKind = function (c, m) { if (m.get(c) != null) return ''; var s = m.fmt ? ((c.compute || {}).support || {})[m.fmt] : null; return s === 'no' ? 'no' : m.fmt && ((c.compute || {}).sparseOnly || {})[m.fmt] ? 'sp' : 'np'; };
 
     /* ---- sources: each figure and part line carries the source the data names for it (cite: "4, 12" is the chip's sources 4
        and 12, by their place in its list). A part the data leaves out of cite carries "all", which leads to the chip's list ---- */
@@ -1250,7 +1276,7 @@
     /* ---- the card's pieces ---- */
     // the standfirst: when the chip was announced and first shipped, and what it is built for
     var standfirst = function (c) {
-      var t = 'The ' + esc(c.name) + ' was announced in ' + esc(when(c.announced)) + (c.shipping ? ', with shipping from ' + esc(when(c.shipping)) : '') + '.';
+      var t = 'The ' + esc(c.name) + ' was announced in ' + esc(when(c.announced)) + esc(shipClause(c)) + '.';
       var tg = c.target ? String(c.target).replace(/\.$/, '') : '';
       if (tg) t += ' It is ' + (/^built for /i.test(tg) ? esc(low1(tg)) : /^mainly /i.test(tg) ? 'built mainly for ' + esc(tg.replace(/^mainly /i, '')) : 'built for ' + esc(low1(tg))) + '.'; // "Mainly inference, …" reads "built mainly for inference, …"
       return t;
@@ -1270,8 +1296,13 @@
         if (no.length) { var k1 = no.map(function (c) { return c.id; }).join(','); if (!noFmt[k1]) { noFmt[k1] = { cs: no, f: [] }; noOrder.push(k1); } noFmt[k1].f.push(m.fmt.toUpperCase()); }
         if (np.length) { var k2 = np.map(function (c) { return c.id; }).join(','); if (!npBy[k2]) { npBy[k2] = { cs: np, ms: [] }; npOrder.push(k2); } npBy[k2].ms.push(m); }
       });
-      noOrder.forEach(function (k) { var g = noFmt[k]; out.push(join(g.f) + (g.f.length > 1 ? ' are' : ' is') + ' not supported' + (one ? '' : ' by ' + who(g.cs, n)) + '.'); });
+      noOrder.forEach(function (k) { var g = noFmt[k]; out.push('Floating-point ' + join(g.f) + (g.f.length > 1 ? ' are' : ' is') + ' not supported' + (one ? '' : ' by ' + who(g.cs, n)) + '.'); });
       npOrder.forEach(function (k) { var g = npBy[k], nm = nameMeasures(g.ms); out.push(cap1(nm.text) + (nm.plural ? ' are' : ' is') + ' not published' + (one ? '' : ' for ' + who(g.cs, n)) + '.'); });
+      // a rate given only with zeros skipped, and the integer rate of a chip with no FP8 figure, each with its source
+      ms.forEach(function (m) { sel.forEach(function (c) {
+        if (nilKind(c, m) === 'sp') out.push(esc(c.compute.sparseOnly[m.fmt]) + markOf(c, m.key) + '.');
+        if (m.fmt === 'fp8' && m.get(c) == null && c.compute.int8TOPS != null) out.push((one ? 'It' : 'The ' + esc(short(c))) + ' does 8-bit integer arithmetic (INT8) at ' + esc(nf(c.compute.int8TOPS)) + ' trillion operations a second' + markOf(c, 'int8') + '.');
+      }); });
       return out;
     };
     // the published figures, in order; what is missing is said once, under them
@@ -1281,7 +1312,8 @@
       var said = items.length ? gapSentences([c], miss, true) : ['No figure is published for the ' + esc(short(c)) + '.'].concat(gapSentences([c], miss.filter(function (m) { return nilKind(c, m) === 'no'; }), true));
       return { items: items, said: said.join(' '), any: items.length > 0 };
     };
-    // who makes each part: a first line (the maker in bold, then what it makes) and a quieter second line
+    // who makes each part: a first line (the maker in bold, then what it makes) and a quieter second line. A memory line that names
+    // one maker adds "and possibly others", because no source rules out a second (21 Dec 2026)
     var partsData = function (c) {
       var p = c.process || {}, m = c.memory || {}, k = c.package || {}, d = c.die || {}, Lt = c.layout || {}, out = [], np = [];
       var n = d.count, dies = n ? (n > 1 ? cap1(WORD[n] || String(n)) + ' dies' : 'One die') : '';
@@ -1295,7 +1327,7 @@
       sups.forEach(function (x) { var f = citeOf(c, null, x); if (f) smk = smk.concat(f); else open = true; });
       if (m.type) { var tf = citeOf(c, 'memtype'); if (tf) smk = smk.concat(tf); else open = true; }
       if (!sups.length && st !== 0 && !/no HBM/i.test(m.type || '')) np.push({ t: 'the memory maker' });
-      out.push({ key: 'hbm', k: 'Memory', who: sups.length ? join(sups.map(esc)) : '', det: m.type ? esc(m.type) : '', l2: st ? cap1(WORD[st] || String(st)) + ' stacks' : '', mk: smk.length || open ? marks(c, smk, null, open) : '' });
+      out.push({ key: 'hbm', k: 'Memory', who: sups.length ? join(sups.map(esc)) : '', more: sups.length === 1 ? ' and possibly others' : '', det: m.type ? esc(m.type) : '', l2: st ? cap1(WORD[st] || String(st)) + ' stacks' : '', mk: smk.length || open ? marks(c, smk, null, open) : '' });
       if (!k.assembler) { if (k.type) np.push({ t: 'who assembles the package' }); else np.push({ t: 'the package type' }, { t: 'its assembler' }); } // three things named read "the memory maker, the package type and its assembler"
       out.push({ key: 'pkg', k: 'Package', who: k.assembler ? esc(k.assembler) : '', det: k.type ? esc(k.type) : '', l2: planSize(c) ? esc(cap1(planSize(c))) : '', mk: k.type || k.assembler ? markOf(c, 'package') : '' });
       return { rows: out, np: np };
@@ -1304,7 +1336,7 @@
     var partLine = function (c, r) {
       var det = r.det, l1;
       if (r.who && det && det.indexOf(r.who + ' ') === 0) l1 = '<b>' + r.who + '</b>' + det.slice(r.who.length); // "TSMC 3 nm (8 XCDs)": the node already names the foundry
-      else l1 = r.who ? '<b>' + r.who + '</b>' + (det ? ', ' + (/^[A-Z][a-z]+[\s,-]/.test(det) ? det.charAt(0).toLowerCase() + det.slice(1) : det) : '') : (det ? cap1(det) : '');
+      else l1 = r.who ? '<b>' + r.who + '</b>' + (r.more || '') + (det ? ', ' + (/^[A-Z][a-z]+[\s,-]/.test(det) ? det.charAt(0).toLowerCase() + det.slice(1) : det) : '') : (det ? cap1(det) : '');
       return '<span class="l1">' + (l1 ? l1 + r.mk : '<span class="nil">–</span>') + '</span>' + (r.l2 ? '<span class="l2">' + r.l2 + '</span>' : '');
     };
     // the way back from a card (owner, 30 Nov 2026): each part's label opens the chapter of the stage that makes it
@@ -1319,7 +1351,7 @@
     };
     // the rows a card ends on, as the stage card sets its rows
     var ABOUT = [
-      { key: 'status', label: 'Availability', text: function (c) { return c.status ? esc(c.status) + (c.shipping ? '. First shipped ' + esc(when(c.shipping)) : '') + (c.shippingNote ? '. ' + esc(c.shippingNote) : '') : null; } },
+      { key: 'status', label: 'Availability', text: function (c) { return c.status ? esc(availText(c)) : null; } },
       { key: 'target', label: 'Built for', text: function (c) { return c.target ? esc(c.target) : null; } },
       { key: 'c2c', label: 'Links between chips', text: function (c) { return (c.interconnect || {}).chipToChip ? esc(c.interconnect.chipToChip) : null; } },
       { key: 'scale', label: 'In one rack', text: function (c) { return (c.interconnect || {}).scaleUp ? esc(c.interconnect.scaleUp) : null; } },
@@ -1368,7 +1400,7 @@
         var max = Math.max.apply(null, have);
         rowsF += line(esc(m.label) + ', ' + esc(unitWords[m.unit]), cols(function (c, i) {
           var v = vals[i];
-          if (v == null) { var kd = nilKind(c, m); if (kd === 'np') dashNp = true; else dashNo = true; return '<p class="cmp-v nil">' + sn(c) + '<span aria-label="' + (kd === 'no' ? 'Not supported' : 'Not published') + '">–</span></p>'; }
+          if (v == null) { var kd = nilKind(c, m); if (kd === 'no') dashNo = true; else dashNp = true; return '<p class="cmp-v nil">' + sn(c) + '<span aria-label="' + (kd === 'no' ? 'Not supported in floating point' : kd === 'sp' ? 'Given only with zeros skipped' : 'Not published') + '">–</span></p>'; }
           return '<p class="cmp-v' + (have.length > 1 && v === max ? ' top' : '') + '">' + sn(c) + esc(nf(v)) + markOf(c, m.key) + '</p>';
         }));
       });
@@ -1421,10 +1453,11 @@
       // the left margin fits the widest figure on the axis, so "30,000" keeps its first digit
       var Lp = Math.max(small ? 38 : 50, Math.ceil(textW(nfAxis(ymax))) + 12), Rp = small ? 10 : 16, Tp = F.off.length ? 40 : 26, Bp = 30;
       var pw = w - Lp - Rp, ph = h - Tp - Bp;
-      var X = function (t) { return Lp + (t - T0) / (T1 - T0) * pw; }, Y = function (v) { return Tp + ph - v / ymax * ph; };
+      var t0 = F.pts.reduce(function (a, p) { return Math.min(a, Math.floor(p.t / 12) * 12); }, T0); // the Groq LPU is from 2019: a measure it has a figure for starts a year earlier
+      var X = function (t) { return Lp + (t - t0) / (T1 - t0) * pw; }, Y = function (v) { return Tp + ph - v / ymax * ph; };
       var sel = o.sel || [], g = '';
       for (var v = 0; v <= ymax + 1e-9; v += step) g += '<line class="' + (v === 0 ? 'base' : 'grid') + '" x1="' + Lp + '" x2="' + (Lp + pw) + '" y1="' + r2(Y(v)) + '" y2="' + r2(Y(v)) + '"/><text class="tick" x="' + (Lp - 8) + '" y="' + r2(Y(v) + 4) + '" text-anchor="end">' + nfAxis(v) + '</text>';
-      for (var yr = 2020; yr <= 2026; yr++) { var xt = X(yr * 12); g += '<line class="grid" x1="' + r2(xt) + '" x2="' + r2(xt) + '" y1="' + r2(Tp + ph) + '" y2="' + r2(Tp + ph + 5) + '"/><text class="tick" x="' + r2(xt + 4) + '" y="' + r2(Tp + ph + 20) + '">' + (small && yr % 2 ? '' : yr) + '</text>'; }
+      for (var yr = t0 / 12; yr <= 2026; yr++) { var xt = X(yr * 12); g += '<line class="grid" x1="' + r2(xt) + '" x2="' + r2(xt) + '" y1="' + r2(Tp + ph) + '" y2="' + r2(Tp + ph + 5) + '"/><text class="tick" x="' + r2(xt + 4) + '" y="' + r2(Tp + ph + 20) + '">' + (small && yr % 2 ? '' : yr) + '</text>'; }
       g += '<text class="unit" x="0" y="' + (Tp - 12) + '">' + esc(m.unit) + '</text>';
       var pts = F.pts.map(function (p) {
         var isOff = F.off.indexOf(p.v) >= 0, x = X(p.t), y = isOff ? Tp - 16 : Y(p.v);
@@ -1487,7 +1520,7 @@
         hov.innerHTML = '';
         foc.innerHTML = '<circle class="kf" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="9"/>';
         var here = o.here && o.here.length === 1 && o.here[0] === p.c.id;
-        tip.innerHTML = '<p class="ct-n">' + esc(short(p.c)) + '<span>' + esc(maker(p.c)) + '</span></p><p class="ct-v">' + esc(nf(p.v)) + ' ' + esc(m.unit) + ', announced ' + esc(when(p.c.announced)) + (p.c.shipping ? ', shipping from ' + esc(when(p.c.shipping)) : '') + '</p>' +
+        tip.innerHTML = '<p class="ct-n">' + esc(short(p.c)) + '<span>' + esc(maker(p.c)) + '</span></p><p class="ct-v">' + esc(nf(p.v)) + ' ' + esc(m.unit) + ', announced ' + esc(when(p.c.announced)) + (shipPhrase(p.c, true) ? ', ' + esc(shipPhrase(p.c, true)) : '') + '</p>' +
           (here ? '' : '<a class="tbtn" href="#/landscape?pick=' + esc(p.c.id) + '" data-open="' + esc(p.c.id) + '">Open the ' + esc(short(p.c)) + '</a>');
         tip.hidden = false;
         var tw = tip.offsetWidth, th = tip.offsetHeight, left = p.x + 16, top = p.y - th / 2;
@@ -1530,7 +1563,8 @@
       var m = meas[mkey], no = sel.filter(function (c) { return nilKind(c, m) === 'no'; }), np = sel.filter(function (c) { return nilKind(c, m) === 'np'; }), s = [];
       var list = function (cs) { return join(cs.map(function (c) { return 'the ' + esc(short(c)); })); };
       if (np.length) s.push(esc(m.label) + ' is not published for ' + list(np) + '.');
-      if (no.length) s.push(m.fmt.toUpperCase() + ' is not supported by ' + list(no) + '.');
+      if (no.length) s.push('Floating-point ' + m.fmt.toUpperCase() + ' is not supported by ' + list(no) + '.');
+      sel.forEach(function (c) { if (nilKind(c, m) === 'sp') s.push(esc(c.compute.sparseOnly[m.fmt]) + '.'); });
       return s.join(' ');
     };
     var measureSelect = function (cur, id) {
@@ -1737,7 +1771,7 @@
       res.pts.forEach(function (q) { if (q.c.id === id) p = q; });
       if (!p) { // no figure on this chart: the words the chart's notes use for it
         var c = byId(id);
-        g.innerHTML = c ? '<text class="lab lab-h lit-none" x="' + (W - 2) + '" y="14" text-anchor="end">' + esc(nilKind(c, m) === 'no' ? m.fmt.toUpperCase() + ' is not supported by the ' + short(c) : m.label + ' is not published for the ' + short(c)) + '</text>' : '';
+        g.innerHTML = c ? '<text class="lab lab-h lit-none" x="' + (W - 2) + '" y="14" text-anchor="end">' + esc(nilKind(c, m) === 'no' ? 'Floating-point ' + m.fmt.toUpperCase() + ' is not supported by the ' + short(c) : nilKind(c, m) === 'sp' ? m.label + ' is given only with zeros skipped for the ' + short(c) : m.label + ' is not published for the ' + short(c)) + '</text>' : '';
         return;
       }
       var t = short(p.c) + ', ' + nf(p.v), tw = textW(t, true), right = p.x + 14 + tw < W - 4;
@@ -1837,7 +1871,7 @@
     // a chip found elsewhere (search, the Glossary) opens on its own, in place of the address it landed on
     L.openCard = function (id) { if (Router.current !== 'landscape' || !byId(id) || (S.picked.length === 1 && S.picked[0] === id)) return; setPicked([id], { push: false }); };
     L.S = S; L.byId = byId; L.short = short; L.MEAS = MEAS; L.nf = nf; L.selection = selection; L.setPicked = setPicked; L.add = add; L.remove = remove; L.setMeasure = setMeasure;
-    L.fieldOf = fieldOf; L.ordered = ordered; L.planSize = planSize; L.nilKind = nilKind; L.render = render;
+    L.shipPhrase = shipPhrase; L.fieldOf = fieldOf; L.ordered = ordered; L.planSize = planSize; L.nilKind = nilKind; L.render = render;
     return L;
   })();
 
@@ -6848,7 +6882,9 @@ try {
 
   function chipHTML(it, used) {
     var c = it.data || {}, p = c.process || {}, m = c.memory || {}, comp = c.compute || {}, rows = [];
-    if (c.announced || c.shipping) rows.push(['Announced / shipping', [c.announced, c.shipping].filter(Boolean).map(when).join(' / ')]);
+    if (c.announced) rows.push(['Announced', when(c.announced)]);
+    var sp = CP.Landscape && CP.Landscape.shipPhrase ? CP.Landscape.shipPhrase(c) : ''; // "first shipped Q4 2024", "in service since October 2024" (src/app.js Landscape)
+    if (sp) rows.push(['Availability', sp.charAt(0).toUpperCase() + sp.slice(1)]);
     if (p.node || p.foundry) rows.push(['Made by', madeBy(p).concat(p.country ? cname(p.country) : '').filter(Boolean).join(', ')]);
     if (m.type) rows.push(['Memory', [m.type, m.stacks ? m.stacks + ' stacks' : '', m.capacityGB ? m.capacityGB + ' GB' : '', m.bandwidthTBs ? m.bandwidthTBs + ' TB/s' : ''].filter(Boolean).join(', ')]);
     var fp = []; if (comp.fp16TFLOPS) fp.push('FP16 ' + comp.fp16TFLOPS.toLocaleString('en-US')); if (comp.fp8TFLOPS) fp.push('FP8 ' + comp.fp8TFLOPS.toLocaleString('en-US')); if (comp.fp4TFLOPS) fp.push('FP4 ' + comp.fp4TFLOPS.toLocaleString('en-US'));

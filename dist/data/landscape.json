@@ -223,7 +223,7 @@
     "vendor": "Nvidia",
     "vendorCountry": "US",
     "announced": "2025-03",
-    "shipping": "2025-Q3",
+    "shipping": "mid-2025",
     "status": "Shipping",
     "target": "Training and inference, weighted toward inference",
     "process": {
@@ -361,7 +361,7 @@
     "basis": "Figures are per GPU in the GB300 NVL72 rack.",
     "cite": {
       "vendor": "7",
-      "status": "2, 6",
+      "status": "2, 6, 13",
       "target": "1",
       "process": "7",
       "package": "12",
@@ -429,6 +429,10 @@
       {
         "label": "Epoch AI: B200 cost breakdown (TSMC CoWoS packaging spread across Blackwell units, Blackwell Ultra included)",
         "url": "https://epoch.ai/data-insights/b200-cost-breakdown"
+      },
+      {
+        "label": "Nvidia earnings call transcript, second quarter of fiscal 2026 (27 August 2025): GB300 production shipments",
+        "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q2/NVDA-Q2-2026-Earnings-Call-27-August-2025-5_00-PM-ET.pdf"
       }
     ]
   },
@@ -439,7 +443,7 @@
     "vendor": "Nvidia",
     "vendorCountry": "US",
     "announced": "2024-06",
-    "shipping": "2026-Q3",
+    "shipping": "2026-08",
     "status": "Shipping",
     "target": "Training and inference",
     "process": {
@@ -481,8 +485,8 @@
     },
     "tdpW": 2300,
     "interconnect": {
-      "chipToChip": "NV-HBI between the two dies. NVLink 6 at 3.6 TB/s per GPU in Nvidia’s January 2026 launch release and its HGX table, against 3 TB/s in the Vera Rubin NVL72 table. NVLink-C2C at 1.8 TB/s to the Vera CPU",
-      "scaleUp": "Vera Rubin NVL72 (72 Rubin GPUs, 36 Vera CPUs, 260 TB/s NVLink in the January 2026 launch release, 20.7 TB HBM4)",
+      "chipToChip": "NV-HBI between the two dies. NVLink 6 at 3 TB/s per GPU in the Vera Rubin NVL72 rack. Nvidia’s January 2026 launch release and its HGX table give 3.6 TB/s. NVLink-C2C at 1.8 TB/s to the Vera CPU",
+      "scaleUp": "Vera Rubin NVL72 (72 Rubin GPUs, 36 Vera CPUs, 216 TB/s NVLink, 20.7 TB HBM4)",
       "scaleOut": "Quantum-X800 InfiniBand or Spectrum-X Ethernet, at 32.4 TB/s per rack and 0.45 TB/s per GPU, both directions combined"
     },
     "systemIntegrators": [
@@ -496,7 +500,7 @@
     "priceEstimate": "Nvidia publishes no price. In July 2026 SemiAnalysis’s total cost of ownership model put a Vera Rubin NVL72 at $3.57 per GPU-hour for an operator that owns it, counting capital, electricity and data center costs, against $2.36 for a GB300. Its February 2026 figure of $3.28 per GPU-hour counts a hyperscaler’s capital cost alone, over a four-year life",
     "bomEstimate": null,
     "exportStatus": "Controlled. Its performance is an order of magnitude above the January 2026 licensing thresholds. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
-    "notes": "Nvidia’s first HBM4 GPU, at 288 GB per GPU in the shipping specification. SemiAnalysis reported in March 2026 that SK hynix and Samsung were closer than Micron to the roughly 11 Gb/s HBM4 pin speed Nvidia targets. SemiAnalysis had written in February 2026 that Micron was effectively out of the picture for Rubin HBM4, so the supplier field lists SK hynix and Samsung. Nvidia first gave each Rubin up to 22 TB/s of memory bandwidth, in January 2026, and later lowered the figure for the rack to 19.2 TB/s. Its HGX table still gives 22 TB/s for the single chip. The spec panel carries the rack figure, the basis of all its Rubin figures. The same sources differ on NVLink, Nvidia's link between GPUs, at 3 TB/s in the rack table and 3.6 TB/s elsewhere. Nvidia publishes 336 billion transistors, 224 streaming multiprocessors and 896 Tensor Cores. It publishes no node, die area, package dimensions or board power. The node and power shown come from SemiAnalysis: 3NP, and 2,300 W at the maximum power setting, with an 1,800 W efficiency profile on the same hardware. Nvidia's spec table gives 4,000 TFLOPS of dense FP16 per GPU, under a quarter of the 17,500 TFLOPS FP8 rate.",
+    "notes": "Nvidia’s first HBM4 GPU, at 288 GB per GPU in the shipping specification. SemiAnalysis reported in March 2026 that SK hynix and Samsung were closer than Micron to the roughly 11 Gb/s HBM4 pin speed Nvidia targets. SemiAnalysis had written in February 2026 that Micron was effectively out of the picture for Rubin HBM4, so the supplier field lists SK hynix and Samsung. Nvidia first gave each Rubin up to 22 TB/s of memory bandwidth, in January 2026, and later lowered the figure for the rack to 19.2 TB/s. Its HGX table still gives 22 TB/s for the single chip. The spec panel carries the rack figure, the basis of all its Rubin figures. NVLink, Nvidia's link between GPUs, follows the rack table too, at 3 TB/s per GPU against the 3.6 TB/s Nvidia gives elsewhere. Nvidia publishes 336 billion transistors, 224 streaming multiprocessors and 896 Tensor Cores. It publishes no node, die area, package dimensions or board power. The node and power shown come from SemiAnalysis: 3NP, and 2,300 W at the maximum power setting, with an 1,800 W efficiency profile on the same hardware. Nvidia's spec table gives 4,000 TFLOPS of dense FP16 per GPU, under a quarter of the 17,500 TFLOPS FP8 rate.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -575,7 +579,7 @@
     "basis": "Figures are per GPU in the Vera Rubin NVL72 rack. The power is SemiAnalysis's maximum-power profile, and its efficiency profile draws 1,800 W on the same hardware.",
     "cite": {
       "vendor": "1",
-      "status": "1",
+      "status": "1, 12",
       "target": "1",
       "process": "5",
       "package": "6",
@@ -587,8 +591,8 @@
       "bw": "1",
       "tdp": "4",
       "basis": "4",
-      "c2c": "7, 8, 1",
-      "scale": "7, 1",
+      "c2c": "1, 7, 8",
+      "scale": "1",
       "price": "9, 4",
       "export": "3",
       "suppliers": {
@@ -641,6 +645,10 @@
       {
         "label": "Nvidia technical blog, 5 January 2026: inside the Rubin platform (up to 22 TB/s)",
         "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+      },
+      {
+        "label": "Nvidia earnings call transcript, second quarter of fiscal 2027 (26 August 2026)",
+        "url": "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf"
       }
     ]
   },
@@ -651,8 +659,9 @@
     "vendor": "Nvidia",
     "vendorCountry": "US",
     "announced": "2023-11",
-    "shipping": null,
-    "status": "Shipped to China under US licenses granted from February 2026. Nvidia sold $2.4 billion of licensed Hopper data center products to China in the quarter to 25 October 2026 and said on 17 November 2026 that it was no longer shipping them",
+    "shipping": "mid-2026",
+    "shippingKind": "china",
+    "status": "Shipped to China from mid-2026 under US licenses granted from February 2026. Nvidia sold $2.4 billion of licensed Hopper data center products to China in the quarter to 25 October 2026 and said on 17 November 2026 that it was no longer shipping them",
     "target": "Training and inference",
     "process": {
       "foundry": "TSMC",
@@ -707,7 +716,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Licensable to China and Macau, case by case, since the BIS final rule effective 15 January 2026. That rule names the H200 and the AMD MI325X. It sets the ceilings at a total processing performance (TPP) below 21,000 and a total DRAM bandwidth below 6,500 GB/s. The H200's 4,800 GB/s and 15,832 TPP (8 × 1,979 dense FP8) fall under both. The rule caps aggregate TPP shipped to China at 50 percent of aggregate TPP shipped to US customers. A presidential proclamation issued at the same time adds a 25 percent tariff. Reexports and in-country transfers remain under presumption of denial. In its filing for the quarter ended 26 July 2026, Nvidia said China's government had restricted these sales and that its H200 shipments under the licenses came to less than 1 percent of that quarter's data center revenue.",
-    "notes": "The standard H200, with no China-specific changes, allowed back into China under a licensing carve-out. The Institute for Progress (IFP) reported in October 2025 that Washington was weighing the B30A, a chip built for the China market, and that Chinese regulators had banned purchases of the H20 and the RTX Pro 6000D. Nvidia names no memory supplier for the part. Micron said in February 2024 that its 24 GB 8-high HBM3E would be part of the H200, and none of the sources cited here names another supplier.",
+    "notes": "The standard H200, with no China-specific changes, allowed back into China under a licensing carve-out. The Institute for Progress (IFP) reported in October 2025 that Washington was weighing the B30A, a chip built for the China market, and that Chinese regulators had banned purchases of the H20 and the RTX Pro 6000D. Nvidia names no memory supplier for the part. Micron said in February 2024 that its 24 GB 8-high HBM3E would be part of the H200. SK hynix showed its own HBM3E beside the H200 at a trade show in October 2024 and did not say whether it supplies the chip.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -767,7 +776,7 @@
     },
     "cite": {
       "vendor": "1",
-      "status": "6, 8, 9",
+      "status": "6, 8, 9, 10",
       "process": "4",
       "memtype": "1",
       "fp16": "1",
@@ -818,6 +827,14 @@
       {
         "label": "Nvidia: financial results for the third quarter of fiscal 2027 (quarter ended 25 October 2026)",
         "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+      },
+      {
+        "label": "Nvidia earnings call transcript, second quarter of fiscal 2027 (26 August 2026)",
+        "url": "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf"
+      },
+      {
+        "label": "SK hynix, October 2024: HBM3E shown beside the Nvidia H200 at the OCP Global Summit",
+        "url": "https://news.skhynix.com/en/2024-ocp-global-summit-advancing-ai-and-data-center-memory/"
       }
     ]
   },
@@ -858,12 +875,13 @@
       "fp16TFLOPS": 148,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 296,
       "support": {
         "fp16": "yes",
         "fp8": "yes",
         "fp4": "no"
       },
-      "precisionNote": "Dense, from Epoch AI’s hardware database, which records 148 TFLOPS FP16 and BF16 for the HGX H20. Nvidia has never published an H20 datasheet, and none of the sources cited here gives a separate FP8 figure. FP8 is still supported, because the H20 is a cut-down Hopper part and Nvidia’s Hopper post lists FP8 among the supported tensor-core types. With no figure, the FP8 cell reads not published. Hopper has no four-bit datapath. In its list of tensor-core types, Nvidia’s Hopper architecture post says “The FP8, FP16, BF16, TF32, FP64, and INT8 MMA data types are supported” and names no FP4. So the FP4 cell reads not supported. Epoch AI describes the part as a slightly scaled-down H200 on every measure except arithmetic, where it reaches only about 15 percent of the H200."
+      "precisionNote": "Dense, from Epoch AI’s hardware database, which records 148 TFLOPS FP16 and BF16 for the HGX H20. Nvidia has never published an H20 datasheet, and none of the sources cited here gives a separate FP8 figure. The same database gives 296 trillion operations a second at INT8, an integer format. FP8 is still supported, because the H20 is a cut-down Hopper part and Nvidia’s Hopper post lists FP8 among the supported tensor-core types. With no figure, the FP8 cell reads not published. Hopper has no four-bit datapath. In its list of tensor-core types, Nvidia’s Hopper architecture post says “The FP8, FP16, BF16, TF32, FP64, and INT8 MMA data types are supported” and names no FP4. So the FP4 cell reads not supported. Epoch AI describes the part as a slightly scaled-down H200 on every measure except arithmetic, where it reaches only about 15 percent of the H200."
     },
     "tdpW": 400,
     "interconnect": {
@@ -943,7 +961,8 @@
       "tdp": "1",
       "c2c": "10, 6",
       "price": "7",
-      "export": "3, 8, 4, 5, 9"
+      "export": "3, 8, 4, 5, 9",
+      "int8": "1"
     },
     "sources": [
       {
@@ -1096,8 +1115,8 @@
     },
     "cite": {
       "vendor": "9",
-      "announced": "7",
-      "status": "9, 4, 7",
+      "announced": "7, 14",
+      "status": "9, 4, 7, 14",
       "fp16": "7",
       "fp8": "2",
       "mem": "7",
@@ -1158,6 +1177,10 @@
       {
         "label": "DeepSeek, May 2025: insights into DeepSeek-V3 (H800 NVLink cut from 900 to 400 GB/s)",
         "url": "https://arxiv.org/abs/2505.09343"
+      },
+      {
+        "label": "Reuters, 21 March 2023: the H800 in use at Alibaba, Baidu and Tencent",
+        "url": "https://www.reuters.com/technology/nvidia-tweaks-flagship-h100-chip-export-china-h800-2023-03-21/"
       }
     ]
   },
@@ -1198,12 +1221,13 @@
       "fp16TFLOPS": 312,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 624,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Dense, and identical to the A100. CSIS describes the A800 as a modified A100 engineered to stay below the 600 GB/s interconnect limit, and Epoch AI’s hardware database records the same 312 TFLOPS dense FP16. Nvidia never published an A800 datasheet outside China, so no vendor figure exists. Ampere has neither an eight- nor a four-bit float datapath. Nvidia’s Ampere architecture post states that “Third-generation Tensor Cores add support for TF32, BF16, FP64, INT8, INT4, and binary data types”. So the FP8 and FP4 cells read not supported."
+      "precisionNote": "Dense, and identical to the A100. CSIS describes the A800 as a modified A100 engineered to stay below the 600 GB/s interconnect limit, and Epoch AI’s hardware database records the same 312 TFLOPS dense FP16. Nvidia never published an A800 datasheet outside China, so no vendor figure exists. Ampere has neither an eight- nor a four-bit float datapath. Nvidia’s Ampere architecture post states that “Third-generation Tensor Cores add support for TF32, BF16, FP64, INT8, INT4, and binary data types”. So the FP8 and FP4 cells read not supported in floating point. Epoch AI infers the INT8 figure, an integer rate, from the A800’s PCIe card and the A100."
     },
     "tdpW": 400,
     "interconnect": {
@@ -1278,7 +1302,8 @@
       "tdp": "5",
       "c2c": "1",
       "price": "8",
-      "export": "9, 3, 2, 4"
+      "export": "9, 3, 2, 4",
+      "int8": "5"
     },
     "sources": [
       {
@@ -1375,7 +1400,7 @@
     "priceEstimate": "About $25,000 on average across Hopper GPUs, H100s and H200s together. Epoch AI divides the totals in a statement by Nvidia's CEO: 4 million Hopper GPUs, sold outside China through October 2025, for $100 billion. Epoch AI estimates $27,000 to $35,000 in 2023, falling to $22,000 to $30,000 in 2025",
     "bomEstimate": null,
     "exportStatus": "Since the BIS rule effective 15 January 2026 (91 FR 1684), an export to China or Macau can be reviewed case by case, because the H100’s total processing performance (TPP) of 15,832 and its 3.35 TB/s of memory bandwidth are under that rule’s ceilings of 21,000 TPP and 6,500 GB/s. BIS’s summary of the rule limits it to chips on sale in the United States when it was published, and each license needs certifications of US supply, customer screening and third-party testing in the United States. Before that rule, BIS reviewed licenses for the H100 to China with a presumption of denial under 15 CFR 742.6(b)(10). The US government told Nvidia on 26 August 2022, before the chip shipped, that it would need a license. Its TPP (8 × 1,979 dense FP8 TFLOPS) is more than three times the 4,800 threshold in 3A090.a, and its performance density, TPP divided by die area, is about 19.4. NVLink 4 at 900 GB/s also exceeded the 600 GB/s interconnect limit in the original October 2022 rule, so both halves of that rule caught the H100.",
-    "notes": "The chip the AI build-out of 2023 and 2024 ran on, and the one every China variant is measured against. Nvidia states that the full GH100 die carries six HBM3 or HBM2e stack sites and that the SXM5 part uses five of them for 80 GB. The H200 that follows it is the same die with 141 GB of HBM3E. Nvidia’s 8-K filing of 31 August 2022 still calls the H100 forthcoming. Nvidia announced on 20 September 2022 that the H100 was in full production and that partners planned to roll out the first products in October. Epoch AI dates the SXM5 part to September 2022. Nvidia's product page names no server makers for it and points to a catalog of qualified systems instead, so no system integrators are listed.",
+    "notes": "The chip the AI build-out of 2023 and 2024 ran on, and the one every China variant is measured against. Nvidia states that the full GH100 die carries six HBM3 or HBM2e stack sites and that the SXM5 part uses five of them for 80 GB. The H200 that follows it is the same die with 141 GB of HBM3E. Nvidia’s 8-K filing of 31 August 2022 still calls the H100 forthcoming. Nvidia announced on 20 September 2022 that the H100 was in full production and that partners planned to roll out the first products in October. Epoch AI dates the SXM5 part to September 2022. SK hynix said in June 2022 that its HBM3 would be used in the H100, and SemiAnalysis wrote in March 2024 that SK hynix had been the only supplier while H100 production ramped up. Nvidia's product page names no server makers for it and points to a catalog of qualified systems instead, so no system integrators are listed.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -1430,7 +1455,7 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "10, 7",
+      "status": "10, 7, 11",
       "target": "1",
       "process": "2",
       "memtype": "2",
@@ -1444,7 +1469,7 @@
       "price": "7",
       "export": "9, 3, 4, 6",
       "suppliers": {
-        "SK hynix": "8"
+        "SK hynix": "8, 12"
       }
     },
     "sources": [
@@ -1487,6 +1512,14 @@
       {
         "label": "Nvidia, 20 September 2022: Hopper in full production",
         "url": "https://nvidianews.nvidia.com/news/nvidia-hopper-in-full-production"
+      },
+      {
+        "label": "Nvidia, 16 November 2022: H100 shipping, first systems available",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023"
+      },
+      {
+        "label": "SemiAnalysis, March 2024: SK hynix as the only memory supplier for the H100 ramp",
+        "url": "https://newsletter.semianalysis.com/p/nvidia-b100-b200-gb200-cogs-pricing"
       }
     ]
   },
@@ -1498,6 +1531,7 @@
     "vendorCountry": "US",
     "announced": "2020-11",
     "shipping": "2020-Q4",
+    "shippingKind": "expected",
     "status": "Superseded, but still a large part of the installed base",
     "target": "Training and inference",
     "process": {
@@ -1527,12 +1561,13 @@
       "fp16TFLOPS": 312,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 624,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Dense. Nvidia’s A100 spec table gives 312 TFLOPS FP16 and BF16 tensor core and 624 TOPS INT8 for both the SXM and PCIe parts. Its doubled figures (624 TFLOPS and 1,248 TOPS) are marked with sparsity. Ampere has neither an eight- nor a four-bit float datapath. Nvidia’s Ampere architecture post states that “Third-generation Tensor Cores add support for TF32, BF16, FP64, INT8, INT4, and binary data types”. So the FP8 and FP4 cells read not supported."
+      "precisionNote": "Dense. Nvidia’s A100 spec table gives 312 TFLOPS FP16 and BF16 tensor core and 624 TOPS INT8 for both the SXM and PCIe parts. Its doubled figures (624 TFLOPS and 1,248 TOPS) are marked with sparsity. Ampere has neither an eight- nor a four-bit float datapath. Nvidia’s Ampere architecture post states that “Third-generation Tensor Cores add support for TF32, BF16, FP64, INT8, INT4, and binary data types”. So the FP8 and FP4 cells read not supported in floating point."
     },
     "tdpW": 400,
     "interconnect": {
@@ -1599,7 +1634,7 @@
     "cite": {
       "vendor": "1",
       "announced": "9",
-      "status": "7",
+      "status": "7, 9",
       "target": "1",
       "process": "2",
       "memtype": "1, 2",
@@ -1610,7 +1645,8 @@
       "c2c": "2",
       "scale": "1",
       "price": "7, 10",
-      "export": "8, 4, 3, 5"
+      "export": "8, 4, 3, 5",
+      "int8": "1, 2"
     },
     "sources": [
       {
@@ -1687,6 +1723,7 @@
       "capacityGB": 288,
       "bandwidthTBs": 8,
       "suppliers": [
+        "Samsung",
         "Micron"
       ]
     },
@@ -1717,7 +1754,7 @@
     "priceEstimate": "Epoch AI estimates $25,000 to $30,000, from analyst reports. SemiAnalysis’s cloud cost model rates it at about $1.50 per GPU-hour owned at large hyperscaler volume and $2.90 per GPU-hour at the retail tier",
     "bomEstimate": null,
     "exportStatus": "Controlled. It is above the January 2026 China licensing thresholds. AMD's licensable China part is the older MI325X, which the BIS rule names alongside the Nvidia H200.",
-    "notes": "AMD's GPU for eight-GPU servers. It matched Nvidia on HBM capacity, with 288 GB at 8 TB/s, the same as Nvidia's B300 (Blackwell Ultra). AMD launched it on 12 June 2025. Its weakness is scale-up, the linking of many GPUs into one system, because it has no rack-scale fabric to match Nvidia's 72-GPU NVL72. AMD names no packaging technology, assembler or memory supplier for it. Micron says its 36 GB 12-high HBM3E is designed into AMD's Instinct MI350 series, the family the MI355X belongs to. None of the sources cited here names another memory supplier.",
+    "notes": "AMD's GPU for eight-GPU servers. It matched Nvidia on HBM capacity, with 288 GB at 8 TB/s, the same as Nvidia's B300 (Blackwell Ultra). AMD launched it on 12 June 2025. Its weakness is scale-up, the linking of many GPUs into one system, because it has no rack-scale fabric to match Nvidia's 72-GPU NVL72. AMD names no packaging technology or assembler for it. AMD and Samsung called Samsung the primary HBM3E partner for the chip in March 2026. Micron says its 36 GB 12-high HBM3E is designed into AMD's Instinct MI350 series, the family the MI355X belongs to.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -1845,8 +1882,10 @@
       "price": "4, 2",
       "export": "6",
       "suppliers": {
+        "Samsung": "8",
         "Micron": "5"
-      }
+      },
+      "status": "7"
     },
     "sources": [
       {
@@ -1872,6 +1911,14 @@
       {
         "label": "Federal Register, 15 January 2026: case-by-case review below 21,000 TPP and 6,500 GB/s, 91 FR 1684 (govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"
+      },
+      {
+        "label": "AMD earnings call transcript, third quarter of 2025 (4 November 2025)",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9182/webcast_transcript/amd3q2025call.pdf"
+      },
+      {
+        "label": "AMD and Samsung, 18 March 2026: HBM3E for the MI350X and MI355X, HBM4 for the MI455X",
+        "url": "https://www.amd.com/en/newsroom/press-releases/2026-3-18-samsung-and-amd-expand-strategic-collaboratio.html"
       }
     ]
   },
@@ -1882,8 +1929,8 @@
     "vendor": "AMD",
     "vendorCountry": "US",
     "announced": "2026-01",
-    "shipping": null,
-    "shippingNote": "OpenAI expects to bring Helios racks online from the fourth quarter of 2026",
+    "shipping": "2026-Q3",
+    "shippingNote": "AMD said on 3 November 2026 that Anthropic, Meta, Microsoft, OpenAI and Oracle had brought their first Helios racks online",
     "status": "In production since July 2026",
     "target": "Training and inference",
     "process": {
@@ -1907,7 +1954,9 @@
       "stacks": 12,
       "capacityGB": 432,
       "bandwidthTBs": 23.3,
-      "suppliers": []
+      "suppliers": [
+        "Samsung"
+      ]
     },
     "compute": {
       "fp16TFLOPS": 5033,
@@ -1930,7 +1979,7 @@
     "priceEstimate": "AMD publishes no price. In February 2026 SemiAnalysis’s total cost of ownership model put a hyperscaler’s capital cost for an MI4XX rack at $2.86 per GPU-hour over a four-year life",
     "bomEstimate": null,
     "exportStatus": "Controlled. It is far above the January 2026 China licensing thresholds. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
-    "notes": "AMD's first rack-scale answer to Nvidia's NVL72. SemiAnalysis puts the MI400-series compute dies on TSMC N2. The MI455X's 432 GB of HBM4 across 12 stacks is 50 percent more memory than Rubin carries. AMD positions it to win on capacity per package and on an open Ethernet-based scale-up fabric. AMD's specification list gives 320 billion transistors, 256 work group processors, a 2,400 MHz peak engine clock, 192 MB of L2 cache, an Enhanced Accelerator Module form factor, direct liquid cooling and a launch date of 23 July 2026. AMD publishes no total board power and no die areas. Its datasheet counts eight compute dies and two I/O dies. AMD names no memory supplier for the part. The same page compares the part against a 288 GB, 22 TB/s competitor, which is Nvidia's Rubin.",
+    "notes": "AMD's first rack-scale answer to Nvidia's NVL72. SemiAnalysis puts the MI400-series compute dies on TSMC N2. The MI455X's 432 GB of HBM4 across 12 stacks is 50 percent more memory than Rubin carries. AMD positions it to win on capacity per package and on an open Ethernet-based scale-up fabric. AMD's specification list gives 320 billion transistors, 256 work group processors, a 2,400 MHz peak engine clock, 192 MB of L2 cache, an Enhanced Accelerator Module form factor, direct liquid cooling and a launch date of 23 July 2026. AMD publishes no total board power and no die areas. Its datasheet counts eight compute dies and two I/O dies. AMD and Samsung signed a memorandum of understanding in March 2026 on Samsung as the primary supplier of its HBM4. The same page compares the part against a 288 GB, 22 TB/s competitor, which is Nvidia's Rubin.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -2080,7 +2129,7 @@
     },
     "cite": {
       "vendor": "2",
-      "status": "1",
+      "status": "1, 8",
       "target": "4",
       "process": "2, 4",
       "memtype": "2",
@@ -2092,7 +2141,10 @@
       "c2c": "4",
       "scale": "3",
       "price": "6",
-      "export": "5"
+      "export": "5",
+      "suppliers": {
+        "Samsung": "9"
+      }
     },
     "sources": [
       {
@@ -2122,6 +2174,14 @@
       {
         "label": "SemiAnalysis: the great AI silicon shortage (process nodes)",
         "url": "https://newsletter.semianalysis.com/p/the-great-ai-silicon-shortage"
+      },
+      {
+        "label": "AMD earnings call transcript, third quarter of 2026 (3 November 2026): MI455X shipments and first Helios racks",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf"
+      },
+      {
+        "label": "AMD and Samsung, 18 March 2026: HBM3E for the MI350X and MI355X, HBM4 for the MI455X",
+        "url": "https://www.amd.com/en/newsroom/press-releases/2026-3-18-samsung-and-amd-expand-strategic-collaboratio.html"
       }
     ]
   },
@@ -2132,7 +2192,7 @@
     "vendor": "AMD",
     "vendorCountry": "US",
     "announced": "2024-06",
-    "shipping": "2024-Q4",
+    "shipping": "2025-Q1",
     "status": "Shipping, and AMD’s licensable China part under the January 2026 rule",
     "target": "Training and inference",
     "process": {
@@ -2171,7 +2231,7 @@
     },
     "tdpW": 1000,
     "interconnect": {
-      "chipToChip": "8 Infinity Fabric links, 128 GB/s peak per link",
+      "chipToChip": "7 Infinity Fabric links to other GPUs, 128 GB/s peak per link. AMD’s product page counts 8, with the one that connects to the host",
       "scaleUp": "8-GPU OAM baseboard, full mesh, with no rack-scale fabric",
       "scaleOut": "PCIe Gen5 x16 to the host"
     },
@@ -2320,7 +2380,7 @@
     "cite": {
       "vendor": "1",
       "announced": "6",
-      "status": "3",
+      "status": "3, 7",
       "process": "2",
       "package": "2",
       "memtype": "1",
@@ -2329,7 +2389,7 @@
       "mem": "1",
       "bw": "1",
       "tdp": "1",
-      "c2c": "1",
+      "c2c": "8, 1",
       "scale": "1",
       "price": "5",
       "export": "3"
@@ -2358,6 +2418,14 @@
       {
         "label": "AMD, 2 June 2024: MI325X announced for the fourth quarter",
         "url": "https://www.amd.com/en/newsroom/press-releases/2024-6-2-amd-accelerates-pace-of-data-center-ai-innovation-.html"
+      },
+      {
+        "label": "AMD earnings call transcript, first quarter of 2025 (6 May 2025): MI325X shipments",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_242e3bd476385fb3abbaf740fcb19111/amd/db/841/9160/webcast_transcript/AMD+Q1+2025+Earnings+Call.pdf"
+      },
+      {
+        "label": "AMD Instinct MI325X data sheet: seven links of 128 GB/s to other GPUs, one to the host",
+        "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf"
       }
     ]
   },
@@ -2407,7 +2475,7 @@
     },
     "tdpW": 750,
     "interconnect": {
-      "chipToChip": "8 Infinity Fabric links, 128 GB/s peak per link",
+      "chipToChip": "7 Infinity Fabric links to other GPUs, 128 GB/s peak per link. AMD’s product page counts 8, with the one that connects to the host",
       "scaleUp": "8-GPU OAM baseboard, full mesh, with no rack-scale fabric",
       "scaleOut": "PCIe Gen5 x16 to the host"
     },
@@ -2564,10 +2632,11 @@
       "mem": "1",
       "bw": "1",
       "tdp": "1",
-      "c2c": "1",
+      "c2c": "10, 1",
       "scale": "1",
       "price": "6, 7",
-      "export": "4, 3"
+      "export": "4, 3",
+      "status": "9"
     },
     "sources": [
       {
@@ -2601,6 +2670,14 @@
       {
         "label": "AMD, 13 June 2023: MI300X introduced",
         "url": "https://ir.amd.com/news-events/press-releases/detail/1136/amd-expands-leadership-data-center-portfolio-with-new-epyc-cpus-and-shares-details-on-next-generation-amd-instinct-accelerator-and-software-enablement-for-generative-ai"
+      },
+      {
+        "label": "AMD, 6 December 2023: MI300X available",
+        "url": "https://ir.amd.com/news-events/press-releases/detail/1173/amd-delivers-leadership-portfolio-of-data-center-ai-solutions-with-amd-instinct-mi300-series"
+      },
+      {
+        "label": "AMD Instinct MI300X data sheet: seven links of 128 GB/s to other GPUs, one to the host",
+        "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf"
       }
     ]
   },
@@ -2612,7 +2689,8 @@
     "vendorCountry": "US",
     "announced": "2025-04",
     "shipping": "2025-11",
-    "status": "Shipping",
+    "shippingKind": "service",
+    "status": "In service",
     "target": "Built for inference, also used for training",
     "process": {
       "foundry": "TSMC",
@@ -2797,6 +2875,7 @@
     "vendorCountry": "US",
     "announced": "2026-04",
     "shipping": null,
+    "shippingKind": "not-sale",
     "status": "Announced",
     "target": "Large-scale pre-training",
     "process": {
@@ -2848,7 +2927,7 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "2",
+      "status": "2, 5",
       "target": "1",
       "process": "3",
       "memtype": "1",
@@ -2875,6 +2954,10 @@
       {
         "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
+      },
+      {
+        "label": "Google Cloud TPU page: TPU 8t and TPU 8i “coming soon”, read 21 December 2026",
+        "url": "https://cloud.google.com/tpu"
       }
     ]
   },
@@ -2886,6 +2969,7 @@
     "vendorCountry": "US",
     "announced": "2026-04",
     "shipping": null,
+    "shippingKind": "not-sale",
     "status": "Announced",
     "target": "Inference",
     "process": {
@@ -3005,7 +3089,7 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "2",
+      "status": "2, 5",
       "target": "1",
       "process": "3",
       "memtype": "1",
@@ -3032,6 +3116,10 @@
       {
         "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
+      },
+      {
+        "label": "Google Cloud TPU page: TPU 8t and TPU 8i “coming soon”, read 21 December 2026",
+        "url": "https://cloud.google.com/tpu"
       }
     ]
   },
@@ -3042,7 +3130,8 @@
     "vendor": "Google",
     "vendorCountry": "US",
     "announced": "2024-05",
-    "shipping": null,
+    "shipping": "2024-10",
+    "shippingKind": "service",
     "status": "In service as Cloud TPU",
     "target": "Training and inference",
     "process": {
@@ -3072,6 +3161,7 @@
       "fp16TFLOPS": 918,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 1836,
       "support": {
         "fp16": "yes",
         "fp8": "unknown",
@@ -3126,7 +3216,7 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "1",
+      "status": "1, 7",
       "target": "1",
       "process": "6",
       "memtype": "6",
@@ -3137,7 +3227,8 @@
       "scale": "1",
       "price": "5",
       "bom": "5",
-      "export": "3"
+      "export": "3",
+      "int8": "1"
     },
     "sources": [
       {
@@ -3163,6 +3254,10 @@
       {
         "label": "SemiAnalysis: TPUv7, Google takes a swing at the king (v6e and v5p node, v6e memory)",
         "url": "https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the"
+      },
+      {
+        "label": "Google Cloud, 30 October 2024: Trillium available in preview",
+        "url": "https://cloud.google.com/blog/products/compute/trillium-sixth-generation-tpu-is-in-preview"
       }
     ]
   },
@@ -3173,7 +3268,8 @@
     "vendor": "Google",
     "vendorCountry": "US",
     "announced": "2023-12",
-    "shipping": null,
+    "shipping": "2023-12",
+    "shippingKind": "service-by",
     "status": "In service as Cloud TPU",
     "target": "Training",
     "process": {
@@ -3269,7 +3365,7 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "1",
+      "status": "1, 6",
       "target": "1",
       "process": "5",
       "memtype": "1",
@@ -3303,6 +3399,10 @@
       {
         "label": "SemiAnalysis: TPUv7, Google takes a swing at the king (v6e and v5p node, v6e memory)",
         "url": "https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the"
+      },
+      {
+        "label": "Google Cloud, 6 December 2023: Cloud TPU v5p introduced, with first customers",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-cloud-tpu-v5p-and-ai-hypercomputer"
       }
     ]
   },
@@ -3313,7 +3413,8 @@
     "vendor": "Google",
     "vendorCountry": "US",
     "announced": "2023-08",
-    "shipping": null,
+    "shipping": "2023-08",
+    "shippingKind": "service",
     "status": "In service as Cloud TPU",
     "target": "Inference and small-scale training",
     "process": {
@@ -3343,12 +3444,13 @@
       "fp16TFLOPS": 197,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 393,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Google’s v5e table gives 197 TFLOPs peak bf16 per chip and 393 TOPs peak Int8, both dense, and no other precision. The eight-bit path is INT8, so eight-bit work on a v5e runs as integer quantization with no eight-bit floating-point path in hardware. The FP8 cell therefore reads not supported. No Google page gives this part a four-bit rate either, and Google dates native FP4 to the eighth generation. Google’s v5e table of May 2024 gave the memory as 16 GB of HBM2 at 819 GBps, and the memory fields above carry those figures. As of December 2026 the table gives 16 GiB at 819 GBps and names no HBM generation."
+      "precisionNote": "Google’s v5e table gives 197 TFLOPs peak bf16 per chip and 393 TOPs peak Int8, both dense, and no other precision. The eight-bit path is INT8, so eight-bit work on a v5e runs as integer quantization with no eight-bit floating-point path in hardware. The FP8 cell therefore reads not supported in floating point. No Google page gives this part a four-bit rate either, and Google dates native FP4 to the eighth generation. Google’s v5e table of May 2024 gave the memory as 16 GB of HBM2 at 819 GBps, and the memory fields above carry those figures. As of December 2026 the table gives 16 GiB at 819 GBps and names no HBM generation."
     },
     "tdpW": null,
     "interconnect": {
@@ -3397,7 +3499,7 @@
     "cite": {
       "vendor": "1",
       "announced": "3",
-      "status": "1",
+      "status": "1, 8",
       "target": "1",
       "memtype": "2",
       "fp16": "1",
@@ -3407,7 +3509,8 @@
       "scale": "1",
       "price": "6",
       "bom": "6",
-      "export": "4, 3"
+      "export": "4, 3",
+      "int8": "1"
     },
     "sources": [
       {
@@ -3437,6 +3540,10 @@
       {
         "label": "Google Cloud TPU v6e (Trillium) documentation (performance per TCO of 1)",
         "url": "https://docs.cloud.google.com/tpu/docs/v6e"
+      },
+      {
+        "label": "Google Cloud, 29 August 2023: Cloud TPU v5e available in preview",
+        "url": "https://cloud.google.com/blog/products/compute/announcing-cloud-tpu-v5e-and-a3-gpus-in-ga"
       }
     ]
   },
@@ -3446,9 +3553,10 @@
     "family": "TPU",
     "vendor": "Google",
     "vendorCountry": "US",
-    "announced": "2021-05",
-    "shipping": null,
-    "status": "In service as Cloud TPU, the oldest generation Google still documents",
+    "announced": "2020-07",
+    "shipping": "2020",
+    "shippingKind": "service",
+    "status": "In service inside Google, and offered as Cloud TPU since a preview in May 2022. It is the oldest generation Google still documents",
     "target": "Training and inference",
     "process": {
       "foundry": null,
@@ -3477,12 +3585,13 @@
       "fp16TFLOPS": 275,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 275,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Google gives a single figure, “275 teraflops (bf16 or int8)” per chip, and names no other format. Eight-bit math runs no faster than bf16 on this part, and the eight-bit path is integer. There is no FP8 and no FP4 datapath, so both cells read not supported. Memory capacity is quoted as 32 GiB."
+      "precisionNote": "Google gives a single figure, “275 teraflops (bf16 or int8)” per chip, and names no other format. Eight-bit math runs no faster than bf16 on this part, and the eight-bit path is integer. There is no FP8 and no FP4 datapath, so both cells read not supported in floating point. Memory capacity is quoted as 32 GiB."
     },
     "tdpW": 192,
     "interconnect": {
@@ -3542,8 +3651,8 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "2",
-      "status": "1",
+      "announced": "7",
+      "status": "1, 5, 6",
       "target": "1",
       "process": "5",
       "memtype": "1, 5",
@@ -3555,7 +3664,8 @@
       "scale": "1, 5",
       "price": "4",
       "bom": "4",
-      "export": "3, 5"
+      "export": "3, 5",
+      "int8": "1"
     },
     "sources": [
       {
@@ -3577,6 +3687,14 @@
       {
         "label": "Google (ISCA 2023): TPU v4, an optically reconfigurable supercomputer",
         "url": "https://arxiv.org/abs/2304.01433"
+      },
+      {
+        "label": "Google Cloud, 11 May 2022: Cloud TPU v4 Pods in preview",
+        "url": "https://cloud.google.com/blog/products/compute/google-unveils-worlds-largest-publicly-available-ml-cluster"
+      },
+      {
+        "label": "Google Cloud, 29 July 2020: TPU v4 named in its MLPerf results",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/google-breaks-ai-performance-records-in-mlperf-with-worlds-fastest-training-supercomputer"
       }
     ]
   },
@@ -3588,7 +3706,8 @@
     "vendorCountry": "US",
     "announced": "2024-12",
     "shipping": "2025-12",
-    "status": "Shipping",
+    "shippingKind": "service",
+    "status": "In service",
     "target": "Training and inference",
     "process": {
       "foundry": "TSMC",
@@ -3743,7 +3862,8 @@
     "vendor": "Amazon (Annapurna Labs)",
     "vendorCountry": "US",
     "announced": "2023-11",
-    "shipping": "2024-Q4",
+    "shipping": "2024-12",
+    "shippingKind": "service",
     "status": "In service as EC2 Trn2 instances, superseded by Trainium3",
     "target": "Training and inference",
     "process": {
@@ -3899,7 +4019,8 @@
     "vendorCountry": "US",
     "announced": "2026-01",
     "shipping": "2026-01",
-    "status": "Shipping",
+    "shippingKind": "service",
+    "status": "In service",
     "target": "Inference",
     "process": {
       "foundry": "TSMC",
@@ -4042,8 +4163,9 @@
     "vendor": "Microsoft",
     "vendorCountry": "US",
     "announced": "2023-11",
-    "shipping": null,
-    "status": "Deployed inside Azure, superseded by Maia 200",
+    "shipping": "2024-05",
+    "shippingKind": "service-by",
+    "status": "Superseded by Maia 200. Microsoft said in May 2024 that its first clusters of the chip were live. SemiAnalysis wrote in November 2025 that it was not made in high volume or deployed for production workloads",
     "target": "Training and inference for Azure OpenAI workloads",
     "process": {
       "foundry": "TSMC",
@@ -4089,7 +4211,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. Microsoft deploys it only in its own Azure cloud. Total processing performance is 12,800 (16 × 800), well above the 4,800 threshold in ECCN 3A090.a.",
-    "notes": "Maia 100 is Microsoft’s first accelerator. It is also the first silicon anywhere to implement the Microscaling data format, in which small blocks of numbers share one scale factor, and that format later became the MX standard. Microsoft published the cooling design in detail, down to the sidekick heat exchanger that sits beside the rack. It later described the chip itself in its Inside Maia 100 post and at the Hot Chips 2024 conference. By Microsoft's own figures, the chip is a die of about 820 mm² on TSMC N5 with four HBM2E stacks, 64 GB at 1.8 TB/s, on CoWoS-S. Microsoft's Azure post of 3 April 2024 dates the announcement to November 2023, the date shown above. Epoch AI records the part at August 2024, when Microsoft presented it at Hot Chips. Microsoft designed the chip for up to 700 W and provisions it at 500 W, the figure shown.",
+    "notes": "Maia 100 is Microsoft’s first accelerator. It is also the first silicon anywhere to implement the Microscaling data format, in which small blocks of numbers share one scale factor, and that format later became the MX standard. Microsoft published the cooling design in detail, down to the sidekick heat exchanger that sits beside the rack. It later described the chip itself in its Inside Maia 100 post and at the Hot Chips 2024 conference. By Microsoft's own figures, the chip is a die of about 820 mm² on TSMC N5 with four HBM2E stacks, 64 GB at 1.8 TB/s, on CoWoS-S. Microsoft's Azure post of 3 April 2024 dates the announcement to November 2023, the date shown above. Epoch AI records the part at August 2024, when Microsoft presented it at Hot Chips. Satya Nadella said in May 2024 that the first clusters were live and that some Copilot and Azure OpenAI prompts would soon run on them. Microsoft designed the chip for up to 700 W and provisions it at 500 W, the figure shown.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -4148,7 +4270,8 @@
       "tdp": "5",
       "c2c": "4",
       "scale": "1",
-      "export": "3"
+      "export": "3",
+      "status": "6, 7"
     },
     "sources": [
       {
@@ -4170,6 +4293,14 @@
       {
         "label": "Microsoft at Hot Chips 2024: Maia 100 (deck)",
         "url": "https://hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf"
+      },
+      {
+        "label": "Microsoft, 21 May 2024: Satya Nadella’s Build keynote, transcript",
+        "url": "https://news.microsoft.com/wp-content/uploads/prod/2024/05/Satya-Nadella_Transcript_KEY01_Build2024.pdf"
+      },
+      {
+        "label": "SemiAnalysis, 12 November 2025: Microsoft’s AI strategy (public part)",
+        "url": "https://newsletter.semianalysis.com/p/microsofts-ai-strategy-deconstructed"
       }
     ]
   },
@@ -4181,6 +4312,7 @@
     "vendorCountry": "US",
     "announced": "2026-03",
     "shipping": null,
+    "shippingKind": "not-service",
     "status": "Lab testing finished, on the path to deployment",
     "target": "Generative AI inference",
     "process": {
@@ -4368,7 +4500,8 @@
     "vendor": "Meta",
     "vendorCountry": "US",
     "announced": "2026-03",
-    "shipping": null,
+    "shipping": "2026-03",
+    "shippingKind": "service-by",
     "status": "In production for ranking and recommendation training",
     "target": "Ranking and recommendation (DLRM) training",
     "process": {
@@ -4429,7 +4562,8 @@
       "bw": "1",
       "tdp": "1",
       "c2c": "2",
-      "scale": "1"
+      "scale": "1",
+      "status": "3"
     },
     "sources": [
       {
@@ -4453,7 +4587,8 @@
     "vendor": "Meta",
     "vendorCountry": "US",
     "announced": "2024-04",
-    "shipping": null,
+    "shipping": "2024-04",
+    "shippingKind": "service-by",
     "status": "Deployed inside Meta data centers, superseded by MTIA 300 and MTIA 400",
     "target": "Ranking and recommendation inference",
     "process": {
@@ -4483,12 +4618,13 @@
       "fp16TFLOPS": 177,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 354,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Dense. Meta’s table gives 354 TOPS INT8 and 177 TFLOPS FP16 and BF16 for the matrix engines at 1.35 GHz, with 708 and 354 quoted for the sparse case. The vector core adds 11.06 TOPS INT8, 5.53 TFLOPS FP16 and 2.76 TFLOPS FP32. Apart from FP32 on the vector core, the table carries only INT8 and FP16/BF16. There is no FP8 and no FP4 datapath, so both cells read not supported."
+      "precisionNote": "Dense. Meta’s table gives 354 TOPS INT8 and 177 TFLOPS FP16 and BF16 for the matrix engines at 1.35 GHz, with 708 and 354 quoted for the sparse case. The vector core adds 11.06 TOPS INT8, 5.53 TFLOPS FP16 and 2.76 TFLOPS FP32. Apart from FP32 on the vector core, the table carries only INT8 and FP16/BF16. There is no FP8 and no FP4 datapath, so both cells read not supported in floating point."
     },
     "tdpW": 90,
     "interconnect": {
@@ -4530,7 +4666,9 @@
       "tdp": "1",
       "c2c": "1",
       "scale": "1",
-      "export": "2"
+      "export": "2",
+      "status": "1, 4",
+      "int8": "1"
     },
     "sources": [
       {
@@ -4544,6 +4682,10 @@
       {
         "label": "Meta (ISCA 2026): MTIA 300 paper, with MTIA v2 (MTIA-2i) for comparison",
         "url": "https://aisystemcodesign.github.io/papers/MTIA300_ISCA2026.pdf"
+      },
+      {
+        "label": "Meta, 10 April 2024: the next generation of MTIA, serving models in production",
+        "url": "https://about.fb.com/news/2024/04/introducing-our-next-generation-infrastructure-for-ai/"
       }
     ]
   },
@@ -4555,6 +4697,7 @@
     "vendorCountry": "US",
     "announced": "2026-06",
     "shipping": null,
+    "shippingKind": "not-service",
     "status": "Engineering samples. OpenAI plans to begin deploying it by the end of 2026",
     "target": "LLM inference only",
     "process": {
@@ -4672,7 +4815,8 @@
       "tdp": "3",
       "c2c": "2",
       "scale": "2",
-      "export": "4"
+      "export": "4",
+      "status": "3"
     },
     "sources": [
       {
@@ -4700,7 +4844,7 @@
     "vendor": "Intel",
     "vendorCountry": "US",
     "announced": "2023-12",
-    "shipping": "2024-Q3",
+    "shipping": null,
     "status": "Shipping",
     "target": "Training and inference",
     "process": {
@@ -4831,7 +4975,7 @@
     },
     "cite": {
       "vendor": "5",
-      "status": "3",
+      "status": "9",
       "process": "5",
       "memtype": "1, 5",
       "fp16": "5",
@@ -4877,6 +5021,10 @@
       {
         "label": "Intel, 14 December 2023: Gaudi 3 shown for the first time",
         "url": "https://www.intc.com/news-events/press-releases/detail/1663/intel-accelerates-ai-everywhere-with-launch-of-powerful"
+      },
+      {
+        "label": "Intel, 19 May 2025: Gaudi 3 available in PCIe and rack-scale systems",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1741/computex-2025-intel-unveils-new-gpus-for-ai-and"
       }
     ]
   },
@@ -4887,7 +5035,8 @@
     "vendor": "Intel",
     "vendorCountry": "US",
     "announced": "2022-05",
-    "shipping": "2022-Q2",
+    "shipping": "2022-05",
+    "shippingKind": "available",
     "status": "Superseded by Gaudi 3",
     "target": "Training and inference",
     "process": {
@@ -4994,7 +5143,7 @@
     },
     "cite": {
       "vendor": "1",
-      "announced": "4",
+      "announced": "10",
       "process": "3, 4",
       "memtype": "3, 1",
       "fp16": "3",
@@ -5005,7 +5154,8 @@
       "c2c": "1",
       "scale": "1",
       "price": "6",
-      "export": "5, 7, 8, 9"
+      "export": "5, 7, 8, 9",
+      "status": "10"
     },
     "sources": [
       {
@@ -5043,6 +5193,10 @@
       {
         "label": "Federal Register, 15 January 2026: case-by-case review for chips under 21,000 TPP (govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf"
+      },
+      {
+        "label": "Intel, 10 May 2022: Gaudi 2 launched and available to Habana customers",
+        "url": "https://download.intel.com/newsroom/archive/2025/en-us-2022-05-10-intels-habana-labs-launches-secondgeneration-ai-processors-for-training-and-inferencing.pdf"
       }
     ]
   },
@@ -5053,8 +5207,8 @@
     "vendor": "Cerebras",
     "vendorCountry": "US",
     "announced": "2026-08",
-    "shipping": "2026-Q3",
-    "status": "Shipping",
+    "shipping": null,
+    "status": "Launched in August 2026. Cerebras planned the first shipments of its CS-4 system for that quarter, and said on 12 November 2026 that the CS-4 would soon be in full production",
     "target": "Mainly inference, also used for training",
     "process": {
       "foundry": "TSMC",
@@ -5088,7 +5242,10 @@
         "fp8": "unknown",
         "fp4": "unknown"
       },
-      "precisionNote": "Cerebras quotes 250 PFLOPS of AI compute per WSE-3 Turbo, double the original WSE-3, and its CS-4 datasheet gives the figure as sparse FP16. The datasheet gives no dense figure, and the table's speed rows are dense, so the chip fits none of them. Cerebras’s developer documentation says “The CS system offers support for the following data formats” and lists FP32, FP16, cbfloat16 and bfloat16. But that page documents the training software for the CS platform and predates the CS-4. Cerebras publishes no data-type list for the WSE-3 Turbo, so the FP8 and FP4 cells read not published."
+      "precisionNote": "Cerebras quotes 250 PFLOPS of AI compute per WSE-3 Turbo, double the original WSE-3, and its CS-4 datasheet gives the figure as sparse FP16. The datasheet gives no dense figure, and the table's speed rows are dense, so the chip fits none of them. Cerebras’s developer documentation says “The CS system offers support for the following data formats” and lists FP32, FP16, cbfloat16 and bfloat16. But that page documents the training software for the CS platform and predates the CS-4. Cerebras publishes no data-type list for the WSE-3 Turbo, so the FP8 and FP4 cells read not published.",
+      "sparseOnly": {
+        "fp16": "Cerebras gives the FP16 speed only with zeros skipped (sparse), at 250 PFLOPS"
+      }
     },
     "tdpW": null,
     "interconnect": {
@@ -5113,14 +5270,15 @@
     "cite": {
       "vendor": "1",
       "announced": "2",
-      "status": "2",
+      "status": "7, 8",
       "process": "6",
       "package": "4",
       "memtype": "1",
       "mem": "1",
       "bw": "3",
       "c2c": "4, 2",
-      "scale": "6"
+      "scale": "6",
+      "fp16": "6"
     },
     "sources": [
       {
@@ -5146,6 +5304,14 @@
       {
         "label": "Cerebras CS-4 datasheet",
         "url": "https://www.cerebras.ai/cs4-datasheet"
+      },
+      {
+        "label": "Cerebras, 18 August 2026: the CS-4, with first shipments planned that quarter",
+        "url": "https://investors.cerebras.ai/node/7401/pdf"
+      },
+      {
+        "label": "Cerebras, 12 November 2026: third-quarter results, CS-4 “soon in full production”",
+        "url": "https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-delivers-record-revenue-third-quarter-2026"
       }
     ]
   },
@@ -5155,8 +5321,8 @@
     "family": "Language Processing Unit",
     "vendor": "Groq",
     "vendorCountry": "US",
-    "announced": "2020",
-    "shipping": "2023",
+    "announced": "2019-11",
+    "shipping": "2020-09",
     "status": "Shipping",
     "target": "Inference only",
     "process": {
@@ -5183,15 +5349,16 @@
       "suppliers": []
     },
     "compute": {
-      "fp16TFLOPS": null,
+      "fp16TFLOPS": 188,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 750,
       "support": {
         "fp16": "yes",
         "fp8": "unknown",
         "fp4": "unknown"
       },
-      "precisionNote": "Groq publishes no FP8 figure for its 14 nm chip, so FP8 reads not published. FP16 is supported, but Groq's current pages give no figure. Epoch AI records 188 TFLOPS FP16 and 750 TOPS INT8 for this chip, from a Groq product brief whose link no longer works, so the FP16 cell stays empty. Groq names no four-bit format anywhere, but publishes no data-type list either, so FP4 reads not published. Groq's LPU page puts on-chip SRAM bandwidth at “upwards of 80 terabytes/second”, and Epoch AI records 80 TB/s from the same product brief. The 315 PFLOPS of FP8 and 40 PB/s of SRAM bandwidth on Groq's platform page are per rack for the NVIDIA Groq 3 LPX, which holds 256 next-generation LPUs."
+      "precisionNote": "Groq publishes no FP8 figure for its 14 nm chip, so FP8 reads not published. Groq's current pages give no FP16 figure either. The 188 TFLOPS shown at FP16 is Epoch AI's record of a Groq product brief whose link no longer works. The same record gives 750 trillion operations a second at INT8, an integer format. Groq names no four-bit format anywhere, but publishes no data-type list either, so FP4 reads not published. Groq's LPU page puts on-chip SRAM bandwidth at “upwards of 80 terabytes/second”, and Epoch AI records 80 TB/s from the same product brief. The 315 PFLOPS of FP8 and 40 PB/s of SRAM bandwidth on Groq's platform page are per rack for the NVIDIA Groq 3 LPX, which holds 256 next-generation LPUs."
     },
     "tdpW": 215,
     "interconnect": {
@@ -5203,7 +5370,7 @@
     "priceEstimate": null,
     "bomEstimate": "In February 2024 SemiAnalysis estimated a raw wafer cost of under $6,000 for the 14 nm GroqChip (a die of about 725 mm²), against roughly $16,000 for an H100 wafer on TSMC's 4N",
     "exportStatus": "US-designed and, for the 14 nm generation, fabricated and packaged in the United States. A chip that meets the thresholds of ECCN 3A090.a needs a license for export to China and other restricted destinations. Groq's current pages give compute only for the next-generation NVIDIA Groq 3 LPX, per rack. Groq lists a data center in Riyadh, Saudi Arabia.",
-    "notes": "The LPU is the purest SRAM-only design in production. All of its memory is SRAM on the chip itself, with no HBM at all. It runs a fully deterministic VLIW pipeline, in which the timing of every step is fixed in advance. The design works only when hundreds of chips are wired together as one machine. SemiAnalysis reports that its 14 nm first generation was fabricated at GlobalFoundries and packaged in the United States. The 230 MB of SRAM and the 215 W shown above are for the first-generation GroqChip. Epoch AI recorded them from a Groq product brief whose link no longer works. Groq's current pages give neither a power figure nor a per-chip SRAM capacity. Groq publishes no package type and no price. Its ISCA 2020 paper gives the first-generation chip 26.8 billion transistors.",
+    "notes": "The LPU is the purest SRAM-only design in production. Groq announced the first generation in November 2019 as the Tensor Streaming Processor and began shipping it to customers in September 2020. All of its memory is SRAM on the chip itself, with no HBM at all. It runs a fully deterministic VLIW pipeline, in which the timing of every step is fixed in advance. The design works only when hundreds of chips are wired together as one machine. SemiAnalysis reports that its 14 nm first generation was fabricated at GlobalFoundries and packaged in the United States. The 230 MB of SRAM and the 215 W shown above are for the first-generation GroqChip. Epoch AI recorded them from a Groq product brief whose link no longer works. Groq's current pages give neither a power figure nor a per-chip SRAM capacity. Groq publishes no package type and no price. Its ISCA 2020 paper gives the first-generation chip 26.8 billion transistors.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -5236,7 +5403,10 @@
       "scale": "1",
       "bom": "3",
       "export": "3",
-      "announced": "5"
+      "announced": "7",
+      "status": "6",
+      "fp16": "4",
+      "int8": "4"
     },
     "sources": [
       {
@@ -5258,6 +5428,14 @@
       {
         "label": "Groq: ISCA 2020 paper on the first-generation chip",
         "url": "https://groq.com/groq-isca-paper-2020/"
+      },
+      {
+        "label": "Groq, 29 September 2020: product shipments to customers",
+        "url": "https://www.prnewswire.com/news-releases/groq-announces-product-shipments-to-customers-301140112.html"
+      },
+      {
+        "label": "Groq, 14 November 2019: the Tensor Streaming Processor announced",
+        "url": "https://www.prnewswire.com/news-releases/groq-announces-worlds-first-architecture-capable-of-1-000-000-000-000-000-operations-per-second-on-a-single-chip-300958743.html"
       }
     ]
   },
@@ -5268,7 +5446,7 @@
     "vendor": "Huawei (HiSilicon)",
     "vendorCountry": "CN",
     "announced": "2022",
-    "shipping": null,
+    "shipping": "2023",
     "status": "Shipping, the high-volume Chinese accelerator before the 910C",
     "target": "Training and inference",
     "process": {
@@ -5298,12 +5476,13 @@
       "fp16TFLOPS": 400,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 800,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "CSET puts the second-generation Ascend 910B series at a theoretical maximum of 400 TFLOPS FP16, 80 TFLOPS above the first-generation 910. CSET finds that only about 75 percent of that gain is real hardware. Half of the gain comes from a higher clock, a quarter from an extra vector unit per AI core, and the last quarter from a change in how Huawei counts peak performance. Huawei publishes no per-chip figure of its own. Its Atlas 800T A2 server gives 3.0 or 2.5 PFLOPS FP16 across eight NPUs, which is 375 or 312.5 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported."
+      "precisionNote": "CSET puts the second-generation Ascend 910B series at a theoretical maximum of 400 TFLOPS FP16, 80 TFLOPS above the first-generation 910. CSET finds that only about 75 percent of that gain is real hardware. Half of the gain comes from a higher clock, a quarter from an extra vector unit per AI core, and the last quarter from a change in how Huawei counts peak performance. Huawei publishes no per-chip figure of its own. Its Atlas 800T A2 server gives 3.0 or 2.5 PFLOPS FP16 across eight NPUs, which is 375 or 312.5 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported in floating point. Epoch AI gives the 910B grades 560 to 800 trillion operations a second at INT8, an integer format, twice their FP16 speeds, and the figure here is the top of that range."
     },
     "tdpW": 400,
     "interconnect": {
@@ -5315,7 +5494,7 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Chinese design, made at SMIC and, in SemiAnalysis's judgment, mostly at TSMC of Taiwan. Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. Its total processing performance of 6,400 (16 × 400) would also put it above the 4,800 threshold in ECCN 3A090.a if it were a US export. Epoch AI rates its performance as similar to the A100's, the level the October 2022 threshold was set to keep out of China.",
-    "notes": "The 910B is Huawei's domestic answer to Nvidia's A100, and it shows that export controls have an effect. CSET finds that Huawei needed at least two years to redesign the part for SMIC, the Chinese foundry. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line. CSET dates the series to 2022. None of the sources cited here gives a first-shipment date. The 910B ships in several grades, from a 910B4 at 32 GB and 800 GB/s to a 910B1 at 64 GB and 1.6 TB/s. The figures above are for the top of that range. SemiAnalysis places the chip between the A100 and the H100 in performance. Huawei publishes no die area, transistor count, package detail or per-chip datasheet.",
+    "notes": "The 910B is Huawei's domestic answer to Nvidia's A100, and it shows that export controls have an effect. CSET finds that Huawei needed at least two years to redesign the part for SMIC, the Chinese foundry. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line. CSET found the series in documents from October 2022 and thinks it unlikely that the chips were marketed outside the company before early 2023. SemiAnalysis wrote in November 2023 that several large Chinese cloud companies were buying it. The 910B ships in several grades, from a 910B4 at 32 GB and 800 GB/s to a 910B1 at 64 GB and 1.6 TB/s. The figures above are for the top of that range. SemiAnalysis places the chip between the A100 and the H100 in performance. Huawei publishes no die area, transistor count, package detail or per-chip datasheet.",
     "layout": {
       "unit": "mm",
       "interposer": [
@@ -5371,7 +5550,9 @@
       "tdp": "2",
       "c2c": "2",
       "scale": "7",
-      "export": "8, 9, 5, 3"
+      "export": "8, 9, 5, 3",
+      "status": "1, 4",
+      "int8": "10"
     },
     "sources": [
       {
@@ -5409,6 +5590,10 @@
       {
         "label": "Federal Register, 21 May 2019: Huawei added to the Entity List, 84 FR 22961 (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2019-05-21/html/2019-10616.htm"
+      },
+      {
+        "label": "Epoch AI: AI chip sales methodology, Huawei section (INT8 at 560 to 800 trillion operations a second)",
+        "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
       }
     ]
   },
@@ -5419,7 +5604,8 @@
     "vendor": "Huawei (HiSilicon)",
     "vendorCountry": "CN",
     "announced": "2024-09",
-    "shipping": null,
+    "shipping": "2025-03",
+    "shippingKind": "sale",
     "status": "Shipping. About 50,000 were made in 2024 in limited initial production, by SemiAnalysis's estimate as Epoch AI relays it",
     "target": "Training and inference, used more for inference in practice",
     "process": {
@@ -5452,12 +5638,13 @@
       "fp16TFLOPS": 752,
       "fp8TFLOPS": null,
       "fp4TFLOPS": null,
+      "int8TOPS": 1504,
       "support": {
         "fp16": "yes",
         "fp8": "no",
         "fp4": "no"
       },
-      "precisionNote": "Dense, from Huawei. It gave 376 TFLOPS of BF16 and FP16 for each die and 752 for the chip in the first version of its CloudMatrix384 paper, dated 15 June 2025, and dropped the sentence from later versions. Huawei publishes no datasheet for the part. In September 2025 it said its Atlas 900 A3 SuperPoD of up to 384 chips delivers up to 300 PFLOPS, which is about 780 TFLOPS per chip. SemiAnalysis gives CloudMatrix 384, the cloud service built on it, the same 300 PFLOPS of dense BF16. Epoch AI records 800. Huawei's Atlas 900 A3 SuperPoD page gives 307.2, 288.7 or 240.3 PFLOPS FP16 across 384 chips, depending on the model, which is 800, 752 or 626 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported."
+      "precisionNote": "Dense, from Huawei. It gave 376 TFLOPS of BF16 and FP16 for each die and 752 for the chip in the first version of its CloudMatrix384 paper, dated 15 June 2025, and dropped the sentence from later versions. Huawei publishes no datasheet for the part. In September 2025 it said its Atlas 900 A3 SuperPoD of up to 384 chips delivers up to 300 PFLOPS, which is about 780 TFLOPS per chip. SemiAnalysis gives CloudMatrix 384, the cloud service built on it, the same 300 PFLOPS of dense BF16. Epoch AI records 800. Huawei's Atlas 900 A3 SuperPoD page gives 307.2, 288.7 or 240.3 PFLOPS FP16 across 384 chips, depending on the model, which is 800, 752 or 626 TFLOPS per chip. Huawei’s own roadmap says eight- and four-bit floats arrive with the 950 series: “Compared with the Ascend 910B and Ascend 910C, our newer chips – starting with the Ascend 950 chips – … will support more data formats, including FP32, HF32, FP16, BF16, FP8, MXFP8, HiF8, MXFP4, and HiF4.” So the FP8 and FP4 cells read not supported in floating point. The same first version of the CloudMatrix384 paper gives the chip 1,504 trillion operations a second at INT8, an integer format."
     },
     "tdpW": 700,
     "interconnect": {
@@ -5564,7 +5751,8 @@
         "Samsung": "1, 10",
         "SK hynix": "10"
       },
-      "status": "8"
+      "status": "4, 8",
+      "int8": "11"
     },
     "sources": [
       {
@@ -5621,7 +5809,8 @@
     "vendor": "Huawei (HiSilicon)",
     "vendorCountry": "CN",
     "announced": "2025-09",
-    "shipping": null,
+    "shipping": "2026-03",
+    "shippingKind": "sale",
     "status": "On sale. Huawei announced on 20 March 2026 that the Atlas 350 card built on this chip was on the market",
     "target": "Inference (prefill, the stage that reads the prompt) and recommendation",
     "process": {
@@ -5660,7 +5849,7 @@
     },
     "tdpW": 600,
     "interconnect": {
-      "chipToChip": "UnifiedBus 2.0, up to 2 TB/s per chip in both directions. On the Atlas 350 card, 424 GB/s between a pair of cards and 318 GB/s in a four-card full mesh",
+      "chipToChip": "UnifiedBus 2.0. On the Atlas 350 card, 424 GB/s between a pair of cards and 318 GB/s in a four-card full mesh, both directions combined. Huawei gives the chip itself up to 2 TB/s",
       "scaleUp": "Atlas 950 SuperPoD: up to 1,024 chips, 256 TB of memory and 1 EFLOPS mxFP8 on Huawei’s spec page, against 8,192 chips in the 2025 roadmap. Built on the 950DT",
       "scaleOut": "Atlas 950 SuperCluster, 64 Atlas 950 SuperPoDs with more than 520,000 chips in the 2025 roadmap. Huawei said in September 2026 that one of 256,000 cards was being deployed. Built on the 950DT"
     },
@@ -5728,7 +5917,7 @@
       "mem": "3",
       "bw": "3",
       "tdp": "3",
-      "c2c": "1, 3",
+      "c2c": "3, 1",
       "scale": "5, 1",
       "export": "6, 1",
       "process": "8, 4"
@@ -5784,7 +5973,8 @@
     "vendor": "Huawei (HiSilicon)",
     "vendorCountry": "CN",
     "announced": "2025-09",
-    "shipping": null,
+    "shipping": "2026-09",
+    "shippingKind": "sale",
     "status": "In use. Huawei said on 17 September 2026 that its Atlas 950 SuperPoD, built on the chip, was in large-scale commercial use",
     "target": "Inference (decode, the stage that writes the answer) and training",
     "process": {
@@ -5836,7 +6026,7 @@
     "cite": {
       "vendor": "1",
       "announced": "1",
-      "status": "6",
+      "status": "6, 8",
       "target": "1",
       "memtype": "1",
       "fp16": "2, 5",
@@ -5878,6 +6068,10 @@
       {
         "label": "Epoch AI: Will Huawei catch up to Nvidia by 2030?",
         "url": "https://epoch.ai/publications/huaweis-roadmap-to-2031"
+      },
+      {
+        "label": "Huawei Ascend, 18 September 2026: the Ascend 950 SuperPoD on the market",
+        "url": "https://www.hiascend.com/activities/dynamic-news/20260918-2"
       }
     ],
     "basis": "Figures are per chip in Huawei's 64-chip Atlas 950 cabinet. Huawei also lists versions with up to 144 GB of memory."
@@ -5889,7 +6083,8 @@
     "vendor": "Cambricon",
     "vendorCountry": "CN",
     "announced": "2023",
-    "shipping": "2024-Q3",
+    "shipping": "2024",
+    "shippingKind": "sale-by",
     "status": "Shipping",
     "target": "Training and inference",
     "process": {
@@ -5948,7 +6143,8 @@
       "memtype": "3",
       "mem": "3",
       "price": "3",
-      "export": "2, 3"
+      "export": "2, 3",
+      "status": "3"
     },
     "sources": [
       {
@@ -5971,8 +6167,8 @@
     "family": "Pinghu",
     "vendor": "Moore Threads",
     "vendorCountry": "CN",
-    "announced": "2025",
-    "shipping": "2025-Q4",
+    "announced": "2024-Q4",
+    "shipping": "2025-H1",
     "status": "Shipping",
     "target": "Training and inference",
     "process": {
@@ -6019,14 +6215,16 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Chinese design. Its maker is on the US Entity List. BIS added Moore Thread Intelligent Technology (Beijing) Co., Ltd., listed with the aliases Moore Threads and Mo'er Xianchen, together with its Chengdu and Shanghai affiliates, effective 17 October 2023. A license is required for all items subject to the Export Administration Regulations (EAR), with a presumption of denial (Entity List Additions, 88 FR 71991). Moore Threads also depends on Chinese foundry capacity. As an Entity List company it needs a US license, reviewed with a presumption of denial, for HBM as for every other item subject to the EAR.",
-    "notes": "The MTT S5000 is a Chinese full-function GPU, sold on its software compatibility. No measurement of its silicon is published. Moore Threads' product page names the PH100 “Pinghu” chip, OAM compute modules and an eight-GPU MTT MGX platform. It claims full-precision support from FP8 to FP64 and over 74 percent of the performance of leading international flagship products. It also claims at least 4,000 tokens per second of single-GPU prefill, the stage of inference that reads the prompt. For decode, the stage that writes the answer, it claims at least 1,000 tokens per second. Moore Threads publishes no foundry, node, memory type, memory bandwidth, TDP, transistor count, die count, package or price. Its STAR Market prospectus gives the Pinghu architecture's maximums: 80 GB of memory and 800 GB/s between chips. Moore Threads does document native support for the AI software frameworks PyTorch, Megatron-LM, vLLM and SGLang through its MUSA software stack. Chinese accelerators use stacks like this in place of Nvidia's CUDA.",
+    "notes": "The MTT S5000 is a Chinese full-function GPU, sold on its software compatibility. Moore Threads told the Shanghai Stock Exchange that it launched the card at the end of 2024 and first sold it in January to June 2025. No measurement of its silicon is published. Moore Threads' product page names the PH100 “Pinghu” chip, OAM compute modules and an eight-GPU MTT MGX platform. It claims full-precision support from FP8 to FP64 and over 74 percent of the performance of leading international flagship products. It also claims at least 4,000 tokens per second of single-GPU prefill, the stage of inference that reads the prompt. For decode, the stage that writes the answer, it claims at least 1,000 tokens per second. Moore Threads publishes no foundry, node, memory type, memory bandwidth, TDP, transistor count, die count, package or price. Its STAR Market prospectus gives the Pinghu architecture's maximums: 80 GB of memory and 800 GB/s between chips. Moore Threads does document native support for the AI software frameworks PyTorch, Megatron-LM, vLLM and SGLang through its MUSA software stack. Chinese accelerators use stacks like this in place of Nvidia's CUDA.",
     "layout": null,
     "cite": {
       "vendor": "1",
       "mem": "4",
       "c2c": "4",
       "scale": "1",
-      "export": "3"
+      "export": "3",
+      "status": "5",
+      "announced": "5"
     },
     "sources": [
       {
@@ -6044,6 +6242,10 @@
       {
         "label": "Moore Threads: STAR Market IPO prospectus (Shanghai Stock Exchange, September 2025)",
         "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002098_20250919_IP6Z.pdf"
+      },
+      {
+        "label": "Moore Threads, 5 September 2025: reply to the Shanghai Stock Exchange (S5000 launch and first sales)",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202509/002098_20250905_EBZW.pdf"
       }
     ]
   }
