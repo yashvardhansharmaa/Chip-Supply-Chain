@@ -1024,10 +1024,11 @@ const glPlain = (box) => String(box || '').replace(/<p>([\s\S]*)<\/p>/, (m, inne
 const glossary = readJSON(path.join(root, 'data', 'glossary.json'), []);
 const GL_SKIP = /^(a|code|sup|button|svg|figure|h1|h2|h3|h4|h5|h6|dt|dd)$/i;
 const glVariants = (() => {
-  const canon = new Set(glossary.map((g) => String(g.term).toLowerCase()));
+  const marked = glossary.filter((g) => g.mark !== false); // "mark": false keeps an entry's word plain in the prose ("semiconductor" in a firm's name, HBM's "channels")
+  const canon = new Set(marked.map((g) => String(g.term).toLowerCase()));
   const map = new Map();
-  glossary.forEach((g) => map.set(String(g.term).toLowerCase(), g.term));
-  glossary.forEach((g) => String(g.aka || '').split(/,\s*/).forEach((a) => {
+  marked.forEach((g) => map.set(String(g.term).toLowerCase(), g.term));
+  marked.forEach((g) => String(g.aka || '').split(/,\s*/).forEach((a) => {
     a = a.trim();
     // some aka fields carry a gloss rather than an alternate name ("singular of dice", "for example N2 or 18A")
     if (!a || a.includes(';') || /^(part of|singular of|when |for example|also )/i.test(a)) return;
@@ -1054,6 +1055,8 @@ function glossaryWrap(html, used) {
       if (!term || used.has(term)) return match;
       if (/^lot$/i.test(match) && /\ba\s+$/i.test(str.slice(Math.max(0, offset - 3), offset))) return match; // "a lot" is not a wafer lot
       if (/^interconnect$/i.test(match) && /\bsilicon\s+$/i.test(str.slice(Math.max(0, offset - 9), offset))) return match; // TSMC's local silicon interconnect lies inside a package
+      if (/^package$/i.test(match) && /^\s+(?:and test|includes|specification)\b/.test(str.slice(offset + match.length))) return match; // firms that package and test chips, a package of bills, the package of an HBM stack
+      if (/^advanced-node$/i.test(match) && /^\s+capacity\b/.test(str.slice(offset + match.length))) return match; // chapter 8: SemiAnalysis ties that figure to no node size, and the entry gives one
       used.add(term);
       return `<button type="button" class="gl-term" data-term="${esc(term.toLowerCase())}">${match}</button>`;
     });
@@ -2142,7 +2145,7 @@ const lkStage = (c) => LK_SHORT[c] || String(c || 'Firm').split(' ').map((w, i) 
 const LK_SUFFIX = /\s+(Holdings?|Inc\.?|Incorporated|Corporation|Corp\.?|Co\.?|Ltd\.?|Limited|Group|Technologies|Technology|Electronics|Semiconductors?|Industries|International|Systems|Design|Precision|Information|Chemical|Semi)$/i;
 const LK_NICK = { 'Hon Hai Precision': 'Foxconn', 'Carl Zeiss SMT': 'Zeiss', 'Hewlett Packard Enterprise': 'HPE', 'Tokyo Ohka Kogyo': 'TOK', 'Samsung Electronics': 'Samsung', 'Taiwan Semiconductor Manufacturing': 'TSMC', 'Semiconductor Manufacturing International': 'SMIC', 'Advanced Micro Devices': 'AMD', 'BE Semiconductor Industries': 'Besi', 'Yangtze Memory Technologies': 'YMTC', 'ChangXin Memory Technologies': 'CXMT', 'Shanghai Micro Electronics Equipment': 'SMEE', 'Alphawave Semi': 'Alphawave', 'Nippon Sanso Holdings': 'Nippon Sanso', 'Shin-Etsu Chemical': 'Shin-Etsu', 'Super Micro Computer': 'Supermicro' };
 const lkAliases = (name) => { const out = []; let n = name; for (let i = 0; i < 3; i++) { const m = n.replace(LK_SUFFIX, ''); if (m === n) break; n = m; if (n.length >= 3 && n !== name) out.push(n); } if (LK_NICK[name]) out.push(LK_NICK[name]); return out; };
-glossary.forEach((g) => { const akas = String(g.aka || '').split(/[;,]/).map((x) => x.trim()).filter((x) => x.length >= 3 && x.toLowerCase() !== g.term.toLowerCase() && !/^[a-z]+$/.test(x)); lkItems.push({ kind: 'term', id: 'lk-term-' + lkSlug(g.term), key: 'gl-' + lkSlug(g.term), name: g.term, alias: akas, label: g.chapter === 'geopolitics' ? 'Export control' : 'Term', g, text: [g.term, g.aka || '', g.plain].join(' ') }); });
+glossary.forEach((g) => { const akas = String(g.aka || '').split(/[;,]/).map((x) => x.trim()).filter((x) => x.length >= 3 && x.toLowerCase() !== g.term.toLowerCase() && !/^[a-z]+$/.test(x)); lkItems.push({ kind: 'term', id: 'lk-term-' + lkSlug(g.term), key: 'gl-' + lkSlug(g.term), name: g.term, alias: akas, label: g.label || 'Term', find: String(g.find || '').split(/,\s*/).filter(Boolean), g, text: [g.term, g.aka || '', g.plain].join(' ') }); });
 suppliers.forEach((r) => lkItems.push({ kind: 'firm', id: 'lk-firm-' + lkSlug(r.name), name: r.name, alias: lkAliases(r.name).concat(r.nativeName ? [r.nativeName] : [], r.folded || []), label: lkStage(r.category), key: r.name, native: r.nativeName || '', def: r.role || '', text: [r.name, r.nativeName || '', r.city || '', COUNTRY[r.country] || r.country || '', r.ticker || '', r.category || '', r.subcategory || '', LK_NICK[r.name] || ''].join(' ') })); // and its role, which its row holds under its link (lkWords, below)
 landscape.forEach((c) => { const al = []; const bare = c.name.replace(/\s*\(.*\)$/, ''); al.push(bare); bare.split(/\s+/).forEach((t) => { if (/\d/.test(t) && t.length >= 3 && t !== bare) al.push(t); }); const paren = (c.name.match(/\(([^)]*)\)/) || [])[1] || ''; paren.split(/[\s,]+/).forEach((t) => { if ((/^[A-Z][a-z]{3,}$/.test(t) && !/variant|configuration|China|licensed|of|the/i.test(t)) || (/\d/.test(t) && t.length >= 4)) al.push(t); }); if (c.family && c.family.length >= 5 && !/^(TPU|Ascend|Siyuan|Pinghu)\b/.test(c.family) && !/\(/.test(c.family)) al.push(c.family); lkItems.push({ kind: 'chip', id: 'lk-chip-' + lkSlug(c.id), name: `${c.vendor} ${c.name}`, alias: al.filter((x, i, arr) => arr.indexOf(x) === i), label: 'AI chip', key: c.id, def: c.notes || '', text: [c.vendor, c.name, c.family || '', (c.process || {}).node || '', (c.memory || {}).type || ''].join(' ') }); });
 // countries: any with three or more firms in the supplier list, a share in the country-share matrix, or a line on the home page's leverage table.
@@ -2169,11 +2172,13 @@ lkItems.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' 
 const LK_LETTERS = ['0-9'].concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
 const lkLetter = (n) => { const c = String(n).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '0-9'; };
 const lkPara = (cls, t) => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
+// a term read on a page that is not a chapter ("page" in data/glossary.json) names that page the same way
+const LK_PAGES = { 'export-controls': 'Export Controls', china: 'the China page', chips: 'AI Chips', suppliers: 'Suppliers' };
 const lkWords = (i) => {
-  if (i.kind === 'term') { const g = i.g, t = g.chapter ? chapterTitle(g.chapter) : null; return lkPara('gl-rk', i.label) + lkPara('gl-ra', g.aka) + lkPara('gl-rp', g.plain) + lkPara('gl-rw', g.why) + (t ? `<p class="gl-rc">Read it in <a href="${esc(g.chapter)}/" data-ch="${esc(g.chapter)}">${esc(t)}</a></p>` : ''); }
+  if (i.kind === 'term') { const g = i.g, t = g.chapter ? chapterTitle(g.chapter) : null; return lkPara('gl-rk', i.label) + lkPara('gl-ra', g.aka) + lkPara('gl-rp', g.plain) + lkPara('gl-rw', g.why) + (t ? `<p class="gl-rc">Read it in <a href="${esc(g.chapter)}/" data-ch="${esc(g.chapter)}">${esc(t)}</a></p>` : LK_PAGES[g.page] ? `<p class="gl-rc">Read it in <a href="${esc(g.page)}/">${esc(LK_PAGES[g.page])}</a></p>` : ''); }
   return lkPara('gl-rk', i.kind === 'firm' ? 'Firm · ' + i.label : i.label) + lkPara('gl-ra', i.native) + lkPara('gl-rp', i.def);
 };
-const lkRow = (i) => `<li class="gl-r" id="${esc(i.id)}" data-kind="${i.kind}" data-key="${esc(i.key || i.name)}"${i.alias && i.alias.length ? ` data-alias="${esc(i.alias.join('|'))}"` : ''} data-label="${esc(i.label)}"${i.kind === 'term' ? '' : ` data-text="${esc(i.text.toLowerCase().replace(/\s+/g, ' '))}"`}><a href="#${esc(i.kind === 'term' ? i.key : i.id)}"${i.kind === 'term' ? ` id="${esc(i.key)}"` : ''}>${esc(i.name)}</a><div class="gl-rd" hidden>${lkWords(i)}</div></li>`;
+const lkRow = (i) => `<li class="gl-r" id="${esc(i.id)}" data-kind="${i.kind}" data-key="${esc(i.key || i.name)}"${i.alias && i.alias.length ? ` data-alias="${esc(i.alias.join('|'))}"` : ''}${i.find && i.find.length ? ` data-find="${esc(i.find.join('|'))}"` : ''}${i.g && i.g.mark === false ? ' data-nolink' : ''} data-label="${esc(i.label)}"${i.kind === 'term' ? '' : ` data-text="${esc(i.text.toLowerCase().replace(/\s+/g, ' '))}"`}><a href="#${esc(i.kind === 'term' ? i.key : i.id)}"${i.kind === 'term' ? ` id="${esc(i.key)}"` : ''}>${esc(i.name)}</a><div class="gl-rd" hidden>${lkWords(i)}</div></li>`;
 const lookupListHTML = LK_LETTERS.map((L) => { const rows = lkItems.filter((i) => lkLetter(i.name) === L); return rows.length ? `<li class="gl-g" data-l="${L}"><h3 class="gl-lh" id="gl-lh-${L}" tabindex="-1">${L === '0-9' ? '0–9' : L}</h3><ul class="gl-rows">${rows.map(lkRow).join('')}</ul></li>` : ''; }).join('');
 fill('GL_ENTRIES', String(lkItems.length)); // the Glossary's count and its search's hint, in the page before the list arrives
 // what the Glossary holds, under its field at rest (src/template.html): each kind with its count, then the letters, each a link
@@ -2332,7 +2337,9 @@ writeAsset('kit.js', platesKit.code);
 const homeData = Object.assign({}, data); delete homeData.landscape;
 const entryChips = landscape.map((c) => { const k = c.compute || {}, m = c.memory || {}, p = c.process || {}; return { id: c.id, slug: c.slug, name: c.name, vendor: c.vendor, vendorCountry: c.vendorCountry, announced: c.announced, shipping: c.shipping, shippingKind: c.shippingKind, shippingAlso: c.shippingAlso, shippingChina: c.shippingChina, status: c.status, target: c.target, process: p, memory: { type: m.type, stacks: m.stacks, capacityGB: m.capacityGB, bandwidthTBs: m.bandwidthTBs }, compute: { fp16TFLOPS: k.fp16TFLOPS, fp8TFLOPS: k.fp8TFLOPS, fp4TFLOPS: k.fp4TFLOPS }, tdpW: c.tdpW, exportStatus: c.exportStatus, notes: c.notes }; });
 writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(homeData)};\n`);
-writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\n`);
+// (and the line that tells two names apart, for "EUV vs DUV": the pairs whose two names have entries)
+const glNames = new Set(glossary.map((g) => g.term)), glPairs = readJSON(path.join(root, 'data', 'glossary-pairs.json'), []).filter((p) => p.slice(0, 2).every((k) => k.split('|').some((n) => glNames.has(n))));
+writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\nwindow.CP_PAIRS = ${JSON.stringify(glPairs)};\n`);
 writeAsset('terms.js', `window.CP_TERMS = ${JSON.stringify(termsData)};\n`);
 writeAsset('search.js', `window.CP_SEARCH = ${JSON.stringify(searchData)};\n`);
 writeAsset('app.js', read(path.join(root, 'src', 'app.js')) + moduleJS + '\n' + tryPart('cite line', CITE_JS) + tryPart('figure actions', FIG_JS) + tryPart('rail toggle', RAIL_TOGGLE_JS));

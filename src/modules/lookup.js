@@ -69,11 +69,11 @@
       // the page sets typographer's quotes in its text (build/keep-ranges.js); the search reads the words as the data has them
       var plainQ = function (t) { return t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); };
       var it = { id: li.id, kind: li.getAttribute('data-kind'), key: li.getAttribute('data-key') || '', name: a.textContent, label: li.getAttribute('data-label') || '',
-        alias: li.getAttribute('data-alias') || '', text: li.getAttribute('data-text') || '', order: i, row: a, L: li.parentNode.parentNode.getAttribute('data-l') };
+        alias: li.getAttribute('data-alias') || '', text: li.getAttribute('data-text') || '', order: i, row: a, L: li.parentNode.parentNode.getAttribute('data-l'), nolink: li.hasAttribute('data-nolink'), find: (li.getAttribute('data-find') || '').toLowerCase().split('|').filter(Boolean) };
       a.setAttribute('data-id', it.id);
       it.lname = it.name.toLowerCase(); it.al = it.alias.toLowerCase().split('|').filter(Boolean);
       if (it.kind === 'term') {
-        it.t = { term: it.name, aka: w('gl-ra'), plain: w('gl-rp'), why: w('gl-rw'), ch: rc ? rc.getAttribute('data-ch') : '', chTitle: rc ? rc.textContent : '' }; it.title = it.name;
+        it.t = { term: it.name, aka: w('gl-ra'), plain: w('gl-rp'), why: w('gl-rw'), ch: rc ? rc.getAttribute('data-ch') : '', page: rc && !rc.hasAttribute('data-ch') ? rc.getAttribute('href') : '', chTitle: rc ? rc.textContent : '' }; it.title = it.name;
         if (!it.text) it.text = plainQ([it.t.term, it.t.aka, it.t.plain].join(' ').toLowerCase().replace(/\s+/g, ' ')); // a term's search words: its name, other names and definition
       } else {
         it.title = it.name; it.def = w('gl-rp');
@@ -113,7 +113,7 @@
     var map = {}, rank = { term: 0, firm: 1, country: 2 };
     var add = function (p, it) { p = String(p || '').trim(); if (p.length < 2) return; var k = p.toLowerCase(), o = map[k]; if (o && rank[o.it.kind] <= rank[it.kind]) return; map[k] = { it: it, p: p }; };
     L.items.forEach(function (it) {
-      if (it.kind === 'chip' || it.id === DEFAULT) return;
+      if (it.kind === 'chip' || it.id === DEFAULT || it.nolink) return; // (nolink: "mark": false in data/glossary.json)
       add(it.title, it);
       if (it.kind !== 'country') it.alias.split('|').forEach(function (a) { if (a && !/^for example/i.test(a)) add(a, it); });
     });
@@ -125,11 +125,12 @@
     // a name stands alone: no letter or digit on either side (the one before is matched and kept, since not every browser looks behind)
     return (XL = { map: map, re: new RegExp('(^|[^A-Za-z0-9])(' + frag.join('|') + ')(?![A-Za-z0-9])', 'g') });
   }
+  var NOTERM = /-in-package|\bpackage and test|\bseal and gate/; // a term's letters in another sense: firms that package and test chips, valves that seal and gate a chamber
   function xl(text, used) {
     var X = xlinks(), s = String(text || ''), out = '', last = 0, m, n = 0; X.re.lastIndex = 0;
     while (n < 3 && (m = X.re.exec(s))) {
       var at = m.index + m[1].length, word = m[2], hit = X.map[word.toLowerCase()];
-      if (!hit || used[hit.it.id]) { X.re.lastIndex = at + word.length; continue; }
+      if (!hit || used[hit.it.id] || NOTERM.test(s.slice(Math.max(0, at - 9), at + word.length + 9))) { X.re.lastIndex = at + word.length; continue; }
       used[hit.it.id] = 1; n++;
       out += esc(s.slice(last, at)) + '<a class="gl-x" href="#' + esc(anchorOf(hit.it)) + '" data-id="' + esc(hit.it.id) + '">' + esc(word) + '</a>';
       last = at + word.length;
@@ -143,8 +144,9 @@
     var R = (DATA.glossaryRefs || {})[it.key], home = null, also = [];
     if (R) { home = R[0] ? chs[R[0]] || null : null; also = (R[1] || []).map(function (id) { return chs[id]; }).filter(Boolean); }
     if (!home && it.t.ch) home = chs[it.t.ch] || { id: it.t.ch, title: it.t.chTitle };
+    if (!home && it.t.page) home = { href: it.t.page, title: it.t.chTitle }; // a page that is not a chapter (data/glossary.json "page")
     if (!home && !also.length) return '';
-    var a = function (c) { return '<a href="' + esc(chHref(c.id)) + '">' + esc(c.title) + '</a>'; };
+    var a = function (c) { return '<a href="' + esc(c.href || chHref(c.id)) + '">' + esc(c.title) + '</a>'; };
     return '<p class="gl-reads">' + (home ? '<span class="gl-rr"><span class="k">Read it in</span>' + a(home) + '</span>' : '') +
       (also.length ? '<span class="gl-rr gl-also"><span class="k">' + (home ? 'Also in' : 'In') + '</span>' + also.slice(0, also.length > 5 ? 4 : 5).map(a).join(', ') +
         (also.length > 5 ? '<span class="gl-rest" hidden>, ' + also.slice(4).map(a).join(', ') + '</span> <button type="button" class="gl-tbtn" data-rest>and ' + (also.length - 4) + ' more</button>' : '') + '</span>' : '') + '</p>';
@@ -514,17 +516,36 @@
   var opts = [], act = -1, expanded = false, lastQ = null;
   // as many suggestions as the window holds under the field, four to eight (six on a phone, whose keyboard takes the rest)
   var rows = function () { var top = L.state === 'home' && narrow() ? mh() + 72 : box.getBoundingClientRect().top + 54; return Math.max(4, Math.min(narrow() ? 6 : 8, Math.floor((window.innerHeight - top - 100) / 61))); };
+  // as readers type: "what is HBM?", "3nm", "EUV vs DUV". A question loses its question words, a number stands clear of its unit
+  var ASK = /^(?:what(?:'s| is) )?(?:the )?difference between |^(?:what(?:'s| is| are| does| do)|how (?:is|are|does|do)|define|explain|meaning of|definition of)\s+(?:an? |the )?|\s+(?:means?|meaning|definition|explained|work)$/g;
+  var norm = function (q) { return q.toLowerCase().replace(/[‘’]/g, "'").replace(/[?!.\s]+$/, '').replace(/\s+/g, ' ').trim().replace(ASK, '').replace(/(\d)(nm|mm|kw|mw|gw|gb|tb)\b/g, '$1 $2'); };
+  // the entry a name stands for: its own name, any other name it prints, or one of its search words
+  var called = function (it, s) { return it.lname === s || it.al.indexOf(s) >= 0 || it.find.indexOf(s) >= 0 || !!(it.t && it.t.aka && it.t.aka.toLowerCase().split(/,\s*/).indexOf(s) >= 0); };
+  var named = function (s) {
+    s = s.trim().replace(/^(?:an? |the )/, '');
+    var c = s ? L.items.filter(function (it) { return called(it, s) || (/[^s]s$/.test(s) && called(it, s.slice(0, -1))); }) : [];
+    return c.sort(function (a, b) { return ((b.lname === s) - (a.lname === s)) || ((b.kind === 'term') - (a.kind === 'term')); })[0];
+  };
+  var VS = /\s+(?:vs\.?|versus|or|and|compared (?:to|with)|different from)\s+|\s*\/\s*/;
+  function pair(lq) { // two names give the two entries, and the line that tells them apart where the data has one (data/glossary-pairs.json)
+    var w = lq.split(VS), a = w.length === 2 && named(w[0]), b = a && named(w[1]); if (!b) return null;
+    var has = function (k, it) { return k.split('|').indexOf(it.name) >= 0; };
+    var p = (window.CP_PAIRS || []).filter(function (x) { return (has(x[0], a) && has(x[1], b)) || (has(x[0], b) && has(x[1], a)); })[0];
+    [a, b].forEach(function (it) { it.via = ''; });
+    return { names: a === b ? [a] : [a, b], rest: [], say: p ? p[2] : '' };
+  }
   function matches(q) {
-    var lq = q.trim().toLowerCase(), words = lq.split(/\s+/).filter(Boolean);
-    var res = L.items.filter(function (it) { return words.every(function (w) { return it.text.indexOf(w) >= 0 || it.lname.indexOf(w) >= 0; }); });
+    var lq = norm(q) || q.trim().toLowerCase(), two = pair(lq); if (two) return two;
+    var words = lq.split(/\s+/).filter(Boolean), hit = function (it) { return called(it, lq) || (lq.length > 2 && it.find.some(function (f) { return f.indexOf(lq) === 0; })); };
+    var res = L.items.filter(function (it) { return hit(it) || words.every(function (w) { return it.text.indexOf(w) >= 0 || it.lname.indexOf(w) >= 0; }); });
     res.forEach(function (it) {
-      it.isName = it.lname.indexOf(lq) >= 0 || it.al.some(function (a) { return a.indexOf(lq) === 0; });
-      it.isExact = it.lname === lq || it.al.indexOf(lq) >= 0;
+      it.isName = it.lname.indexOf(lq) >= 0 || it.al.some(function (a) { return a.indexOf(lq) === 0; }) || hit(it);
+      it.isExact = called(it, lq);
       it.starts = it.lname.indexOf(lq) === 0;
       // a name match through another name shows that name, so "pellicle" under "euv" says why it is there
       it.via = it.isName && it.lname.indexOf(lq) < 0 ? (it.alias.split('|').filter(function (a) { return a.toLowerCase().indexOf(lq) === 0; })[0] || '') : '';
     });
-    var names = res.filter(function (it) { return it.isName; }).sort(function (a, b) { return (b.isExact - a.isExact) || (b.starts - a.starts) || (a.order - b.order); });
+    var names = res.filter(function (it) { return it.isName; }).sort(function (a, b) { return ((b.lname === lq) - (a.lname === lq)) || (b.isExact - a.isExact) || (b.starts - a.starts) || (a.order - b.order); });
     return { names: names, rest: res.filter(function (it) { return !it.isName; }) };
   }
   var optHTML = function (it, i) {
@@ -543,9 +564,9 @@
     if (all.length) {
       if (n.length) h += '<ul role="group" aria-label="Name matches">' + n.map(function (it, i) { return optHTML(it, i); }).join('') + '</ul>';
       if (r.length) h += '<ul role="group" aria-labelledby="gl-g2"><li class="gl-grp" id="gl-g2" role="presentation">In the text</li>' + r.map(function (it, i) { return optHTML(it, n.length + i); }).join('') + '</ul>';
-      h = '<div role="listbox" id="gl-opts" aria-label="Suggestions">' + h + '</div>';
+      h = (m.say ? '<p class="gl-none">' + esc(m.say) + '</p>' : '') + '<div role="listbox" id="gl-opts" aria-label="Suggestions">' + h + '</div>';
       if (all.length > cap) h += '<button type="button" class="gl-all" data-more>Show all ' + all.length + ' matches</button>';
-      say(all.length + (all.length === 1 ? ' match' : ' matches'));
+      say(m.say || all.length + (all.length === 1 ? ' match' : ' matches'));
     } else {
       var near = nearest(q);
       opts = near.concat([{ raw: q }]);
@@ -719,7 +740,7 @@
   /* a term folded into another keeps its old addresses: its #gl-, its #lk-term- and the static copy's bare anchor open the term
      that holds it now, in place (22 Nov 2026: Concentration into Chokepoint, when readers came to see one rating word). A
      retitled entry keeps its old addresses the same way (30 Nov 2026: "FP8 and FP4" became "FP16, FP8 and FP4") */
-  var RENAMED = { concentration: 'chokepoint', 'fp8-and-fp4': 'fp16-fp8-and-fp4' };
+  var RENAMED = { concentration: 'chokepoint', capex: 'capital-spending', 'fp8-and-fp4': 'fp16-fp8-and-fp4' };
   /* a firm folded into its parent keeps its old #lk-firm- address, which opens the parent's entry in place, as /suppliers/#ansys
      opens Synopsys (data/suppliers.json "folded", 24 Nov 2026: Ansys into Synopsys, ZT Systems into AMD) */
   var lkSlug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }; // build/build.js lkSlug
