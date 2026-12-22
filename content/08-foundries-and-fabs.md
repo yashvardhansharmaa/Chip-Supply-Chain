@@ -20,7 +20,7 @@
  ],
  "countries": [
  {"code": "TW", "note": "TSMC's six gigafabs, with N2 at Fab 20 Hsinchu and Fab 22 Kaohsiung, and UMC"},
- {"code": "KR", "note": "Samsung Foundry, Hwaseong and Pyeongtaek"},
+ {"code": "KR", "note": "Samsung Foundry, Giheung, Hwaseong and Pyeongtaek"},
  {"code": "US", "note": "Intel 18A at Fab 52 in Arizona, TSMC Arizona, Samsung Taylor and GlobalFoundries"},
  {"code": "JP", "note": "Rapidus Chitose, Hokkaido, and TSMC Kumamoto"},
  {"code": "CN", "note": "SMIC Shanghai and Beijing 300 mm lines, and Hua Hong"}

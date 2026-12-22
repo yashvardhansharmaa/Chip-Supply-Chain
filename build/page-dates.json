@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-21",
-    "content": "db64ca51c26cb7b5"
+    "content": "c47a9c5755e77eea"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -37,7 +37,7 @@
   "/design-and-eda/": {
     "published": "2026-09-09",
     "modified": "2026-12-21",
-    "content": "fe04eb69ada1b7c8"
+    "content": "96fb60f2d6f708bf"
   },
   "/export-controls/": {
     "published": "2026-10-21",
@@ -47,7 +47,7 @@
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
     "modified": "2026-12-21",
-    "content": "e9d96b4c42416bd1"
+    "content": "8ce6ddcd1c5c96ca"
   },
   "/geopolitics/": {
     "published": "2026-09-09",
@@ -57,7 +57,7 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-21",
-    "content": "58db674348f5c948"
+    "content": "a75f2ee53c41aa16"
   },
   "/introduction/": {
     "published": "2026-11-23",
@@ -67,7 +67,7 @@
   "/lithography/": {
     "published": "2026-09-09",
     "modified": "2026-12-21",
-    "content": "950d48137e19c3b7"
+    "content": "2dd9cda30250b0bf"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
@@ -176,8 +176,8 @@
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "b3bb013d7e313a24"
+    "modified": "2026-12-21",
+    "content": "43eae0a10e2e7087"
   },
   "/substrates-and-pcbs/": {
     "published": "2026-09-09",
@@ -192,7 +192,7 @@
   "/suppliers/": {
     "published": "2026-10-21",
     "modified": "2026-12-21",
-    "content": "717f1bb67923acbe"
+    "content": "6339805528fcb954"
   },
   "/supply-chain/": {
     "published": "2026-10-28",

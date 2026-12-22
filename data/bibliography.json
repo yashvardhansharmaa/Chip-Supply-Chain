@@ -754,6 +754,13 @@
     "type": "filing",
     "accessed": "2026-09-09"
   },
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100T41C.pdf": {
+    "title": "SUMCO, securities report (有価証券報告書), year ended December 2023",
+    "publisher": "SUMCO Corporation (filing on EDINET)",
+    "date": "2024-03-29",
+    "type": "filing",
+    "accessed": "2026-12-21"
+  },
   "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100UFKD.pdf": {
     "title": "Lasertec, securities report (有価証券報告書), 62nd fiscal year (year ended June 2024)",
     "publisher": "Financial Services Agency (EDINET)",
@@ -2285,6 +2292,13 @@
     "type": "article",
     "accessed": "2026-09-09"
   },
+  "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/": {
+    "title": "Samsung Electronics to Expand Advanced Semiconductor Manufacturing Investment in Texas to US$133 Billion",
+    "publisher": "Samsung Semiconductor",
+    "date": "2026-12-17",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
   "https://semiconductor.samsung.com/foundry/": {
     "title": "Samsung Foundry overview",
     "publisher": "Samsung Electronics",
@@ -2325,6 +2339,13 @@
     "publisher": "Lasertec",
     "type": "dataset",
     "accessed": "2026-10-20"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF": {
+    "title": "Shanghai Electric Group, Annual Report 2025 (上海电气集团股份有限公司2025年年度报告)",
+    "publisher": "Shanghai Electric Group (filing on cninfo)",
+    "date": "2026-03-31",
+    "type": "filing",
+    "accessed": "2026-12-21"
   },
   "https://static.cninfo.com.cn/finalpage/2025-10-22/1224723727.PDF": {
     "title": "西安奕材首次公开发行股票并在科创板上市招股说明书",
@@ -3123,6 +3144,12 @@
     "type": "press release",
     "accessed": "2026-09-09"
   },
+  "https://www.broadcom.com/products/fiber-optic-modules-components/components-broadband/long-reach-inp-die": {
+    "title": "Long Reach InP Die Components",
+    "publisher": "Broadcom",
+    "type": "page",
+    "accessed": "2026-12-21"
+  },
   "https://www.broadcom.com/": {
     "title": "Broadcom, company website",
     "publisher": "Broadcom",
@@ -3264,6 +3291,12 @@
     "date": "2025-05-27",
     "type": "page",
     "accessed": "2026-09-09"
+  },
+  "https://www.corning.com/worldwide/en/the-progress-report/crystal-clear/co-packaged-optics-the-future-of-data-centers": {
+    "title": "Co-packaged optics: The future of data centers",
+    "publisher": "Corning",
+    "type": "article",
+    "accessed": "2026-12-21"
   },
   "https://www.corning.com/worldwide/en/products/communication-networks.html": {
     "title": "Corning Optical Communications: Fiber Optic Connectivity Solutions",
@@ -4706,6 +4739,13 @@
     "type": "press release",
     "accessed": "2026-09-09"
   },
+  "https://www.jx-nmm.com/english/newsrelease/fy2026/20260616_02.html": {
+    "title": "Decision on Capital Investment Policy to Significantly Expand InP Substrate Production Capacity",
+    "publisher": "JX Advanced Metals",
+    "date": "2026-06-16",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
   "https://www.jx-nmm.com/english/company/glance/": {
     "title": "Quick Guide to JX Advanced Metals",
     "publisher": "JX Advanced Metals",
@@ -4807,6 +4847,12 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
+  "https://www.lumentum.com/sites/default/files/2026-01/lumentum-iso-9001-2015-2024.pdf": {
+    "title": "Lumentum, ISO 9001:2015 certificate",
+    "publisher": "Lumentum",
+    "type": "page",
+    "accessed": "2026-12-21"
+  },
   "https://www.lumentum.com/": {
     "title": "Lumentum, company website",
     "publisher": "Lumentum",
@@ -4872,6 +4918,13 @@
     "date": "2026-06-22",
     "type": "filing",
     "accessed": "2026-10-20"
+  },
+  "https://www.micron.com/content/dam/micron/global/public/programs/sustainability/documents/micron-technology-2026-sustainability-report.pdf": {
+    "title": "Micron Technology 2026 Sustainability Report",
+    "publisher": "Micron",
+    "date": "2026-04-23",
+    "type": "report",
+    "accessed": "2026-12-21"
   },
   "https://www.micron.com/about/blog/applications/ai/micron-continues-memory-industry-leadership-with-hbm3e-12-high-36gb": {
     "title": "Micron continues memory industry leadership with HBM3E 12-high 36GB",
@@ -5234,6 +5287,13 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
+  "https://www.prnewswire.com/news-releases/tenstorrent-announces-participation-in-chassis-program-joint-initiative-for-automotive-chiplet-technology-302670178.html": {
+    "title": "Tenstorrent Announces Participation in CHASSIS Program, Joint Initiative for Automotive Chiplet Technology",
+    "publisher": "PR Newswire (release by Tenstorrent)",
+    "date": "2026-01-26",
+    "type": "press release",
+    "accessed": "2026-12-21"
+  },
   "https://www.prnewswire.com/news-releases/ase-technology-holding-co-ltd-reports-its-unaudited-consolidated-financial-results-for-the-fourth-quarter-and-the-full-year-of-2025-302679779.html": {
     "title": "ASE Technology Holding Co., Ltd. Reports Its Unaudited Consolidated Financial Results for the Fourth Quarter and the Full Year of 2025",
     "publisher": "PR Newswire",
@@ -5340,6 +5400,13 @@
     "date": "2026-02-27",
     "type": "press release",
     "accessed": "2026-10-02"
+  },
+  "https://www.resonac.com/news/2024/03/29/3007.html": {
+    "title": "Resonac Increases Capacity to Produce Materials for AI Chips",
+    "publisher": "Resonac",
+    "date": "2024-03-29",
+    "type": "press release",
+    "accessed": "2026-12-21"
   },
   "https://www.resonac.com/": {
     "title": "Resonac, company website (レゾナック)",
@@ -6641,6 +6708,13 @@
     "date": "2026-06-19",
     "type": "filing",
     "accessed": "2026-10-20"
+  },
+  "https://www.trumpf.com/en_IN/newsroom/global-press-releases/press-release-detail-page/release/asml-honors-trumpf-for-new-euv-laser-9838/": {
+    "title": "ASML honors TRUMPF for new EUV laser",
+    "publisher": "TRUMPF",
+    "date": "2025-10-24",
+    "type": "press release",
+    "accessed": "2026-12-21"
   },
   "https://www.trumpf.com/en_US/products/lasers/euv-drive-laser/": {
     "title": "Good things come in ever-smaller packages",
@@ -8460,6 +8534,13 @@
     "title": "AMD Instinct MI300X accelerator data sheet",
     "publisher": "AMD",
     "type": "pdf",
+    "accessed": "2026-12-21"
+  },
+  "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-18/688037_20260418_V5LA.pdf": {
+    "title": "Kingsemi, Annual Report 2025 (沈阳芯源微电子设备股份有限公司2025年年度报告)",
+    "publisher": "Kingsemi (filing on the Shanghai Stock Exchange)",
+    "date": "2026-04-18",
+    "type": "filing",
     "accessed": "2026-12-21"
   },
   "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf": {

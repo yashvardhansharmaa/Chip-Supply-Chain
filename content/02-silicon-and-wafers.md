@@ -123,7 +123,7 @@ Polysilicon is the raw material for both wafers and solar cells, and almost all 
 
 {{figure:polysilicon-grade}}
 
-Siltronic put the 2025 market for electronic-grade silicon at $1.4 billion, with five major suppliers, none of them Chinese: Wacker, Hemlock, OCI, Tokuyama and Mitsubishi ([source](https://www.siltronic.com/fileadmin/investorrelations/2026/Q1/20260429_Siltronic_InvestorPresentation__.pdf#page=5)).
+Siltronic put the 2025 market for electronic-grade silicon at $1.4 billion, with five major suppliers, none of them Chinese: Wacker, Hemlock, OCI, Tokuyama and Mitsubishi ([source](https://www.siltronic.com/fileadmin/investorrelations/2026/Q1/20260429_Siltronic_InvestorPresentation__.pdf#page=5)). The wafer maker SUMCO bought the Mitsubishi business in March 2023 ([source](https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100T41C.pdf)).
 
 GlobalWafers of Taiwan has expanded its wafer making in the United States. It opened a $3.5 billion plant in Sherman, Texas in May 2025, which GlobalWafers calls the first fully integrated plant for advanced silicon wafers built in the United States in over twenty years ([source](https://www.sas-globalwafers.com/en/gwc_news_en_20250516/)). The same day it announced another $4 billion for phases three and four in Sherman ([source](https://www.sas-globalwafers.com/en/gwc_news_en_20250516/)). The US government had awarded it up to $406 million under the CHIPS incentives program for wafer plants in Texas and Missouri ([source](https://www.nist.gov/news-events/news/2024/12/biden-harris-administration-announces-chips-incentives-awards-globalwafers)).
 

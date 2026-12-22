@@ -566,11 +566,17 @@
     "founded": 1961,
     "ticker": "AVGO",
     "ownership": "Public",
-    "role": "Co-designs and supplies the custom AI accelerators used by Google, Meta and other hyperscalers. It is also a leading seller of Ethernet switch chips, including its Tomahawk and Jericho lines, and it supplies the PCIe and SerDes IP that connect AI clusters.",
+    "role": "Co-designs and supplies the custom AI accelerators used by Google, Meta and other hyperscalers. It is also a leading seller of Ethernet switch chips, including its Tomahawk and Jericho lines, and it supplies the PCIe and SerDes IP that connect AI clusters. It also makes lasers for optical links at its own indium phosphide fab.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Broadcom designs custom accelerators and also supplies the Ethernet networking chips that connect them in an AI cluster.",
     "source": "https://www.broadcom.com/",
+    "moreSources": [
+      {
+        "label": "Broadcom: indium phosphide lasers",
+        "url": "https://www.broadcom.com/products/fiber-optic-modules-components/components-broadband/long-reach-inp-die"
+      }
+    ],
     "revenue": {
       "amount": 63887,
       "unit": "million",
@@ -996,8 +1002,8 @@
     "nativeName": null,
     "category": "AI accelerator vendors",
     "subcategory": "RISC-V AI processors and licensable IP",
-    "country": "CA",
-    "city": "Toronto",
+    "country": "US",
+    "city": "Santa Clara",
     "founded": 2016,
     "ticker": "Private",
     "ownership": "Private, with investors including Samsung, Hyundai and LG",
@@ -1007,7 +1013,13 @@
     "aiRelevance": "Licensable AI IP lets countries and companies build accelerators they control without designing one from scratch.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://tenstorrent.com/"
+    "source": "https://tenstorrent.com/",
+    "moreSources": [
+      {
+        "label": "Tenstorrent release of January 2026, issued from Santa Clara",
+        "url": "https://www.prnewswire.com/news-releases/tenstorrent-announces-participation-in-chassis-program-joint-initiative-for-automotive-chiplet-technology-302670178.html"
+      }
+    ]
   },
   {
     "name": "SambaNova Systems",
@@ -1152,7 +1164,7 @@
     "founded": 1999,
     "ticker": "3436.T",
     "ownership": "Public",
-    "role": "The second-largest silicon wafer maker by capacity and shipments. It makes only wafers, selling polished and epitaxial 300 mm wafers to logic and memory fabs worldwide. It held an estimated 20 percent of global 300 mm wafer capacity at the end of 2024, according to Eswin's October 2025 listing prospectus, which built the estimate from end-2023 capacity figures by TECHCET, a market research firm. The same prospectus says the five largest wafer makers, SUMCO among them, have long-term agreements with fabs such as TSMC and Samsung that guarantee minimum purchase volumes.",
+    "role": "The second-largest silicon wafer maker by capacity and shipments. It sells polished and epitaxial 300 mm wafers to logic and memory fabs worldwide. In March 2023 it bought the chip-grade polysilicon business of Mitsubishi Materials, which makes the raw material for wafers. It held an estimated 20 percent of global 300 mm wafer capacity at the end of 2024, according to Eswin's October 2025 listing prospectus, which built the estimate from end-2023 capacity figures by TECHCET, a market research firm. The same prospectus says the five largest wafer makers, SUMCO among them, have long-term agreements with fabs such as TSMC and Samsung that guarantee minimum purchase volumes.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Wafer supply is the first physical limit on how many AI dies can be made. Siltronic says the five largest wafer makers, itself included, meet roughly 75 percent of global demand.",
@@ -1165,6 +1177,10 @@
       {
         "label": "Eswin prospectus, p. 24 (cninfo copy, in Chinese)",
         "url": "https://static.cninfo.com.cn/finalpage/2025-10-22/1224723727.PDF#page=24"
+      },
+      {
+        "label": "SUMCO, securities filing: the polysilicon business bought in March 2023",
+        "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100T41C.pdf"
       }
     ],
     "revenue": {
@@ -1748,7 +1764,7 @@
     "founded": 1905,
     "ticker": "5016.T",
     "ownership": "Public, listed in Tokyo in 2025 after being spun out of ENEOS",
-    "role": "Supplies the ultra-high-purity copper, tantalum and titanium sputtering targets used to deposit the metal interconnect on a chip, along with high-purity treated rolled copper foil for substrates.",
+    "role": "Supplies the ultra-high-purity copper, tantalum and titanium sputtering targets used to deposit the metal interconnect on a chip, along with high-purity treated rolled copper foil for substrates. It also makes indium phosphide wafers, which lasers for optical links are grown on, at its Isohara works in Japan. In June 2026 it said it would raise their output capacity 7 to 10 times.",
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "sputtering targets for semiconductors",
@@ -1760,6 +1776,12 @@
     "shareNote": null,
     "aiRelevance": "Copper purity sets the resistance of the dense wiring on an AI die and how long it lasts before electromigration wears it out. Electromigration is the slow drift of metal atoms pushed by electric current.",
     "source": "https://www.jx-nmm.com/english/products/",
+    "moreSources": [
+      {
+        "label": "JX Advanced Metals: indium phosphide wafer investment, June 2026",
+        "url": "https://www.jx-nmm.com/english/newsrelease/fy2026/20260616_02.html"
+      }
+    ],
     "revenue": {
       "amount": 884638,
       "unit": "million",
@@ -2001,7 +2023,7 @@
     "founded": 1916,
     "ticker": "4109.T",
     "ownership": "Public",
-    "role": "Refines hydrofluoric acid to the purity needed to etch and clean silicon without leaving metal contamination. In July 2019 Japan put its hydrogen fluoride exports to South Korea under individual licenses. South Korea then bought more from the United States and Taiwan, and production rose inside South Korea.",
+    "role": "Refines hydrofluoric acid to the purity needed to strip silicon oxide and clean wafers without leaving metal contamination. In July 2019 Japan put its hydrogen fluoride exports to South Korea under individual licenses. South Korea then bought more from the United States and Taiwan, and production rose inside South Korea.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Ultra-pure HF is used in DRAM manufacture, which makes it a direct input to HBM supply.",
@@ -2052,11 +2074,17 @@
     "founded": 1939,
     "ticker": "4004.T",
     "ownership": "Public",
-    "role": "Supplies high-purity etch gases, CMP slurries, die attach films, and the copper-clad laminates and encapsulants used in advanced packaging. It was formed from Showa Denko and Hitachi Chemical. It leads a consortium on panel-level packaging.",
+    "role": "Supplies high-purity etch gases, CMP slurries, die attach films, and the copper-clad laminates and encapsulants used in advanced packaging. It also makes the adhesive film that joins the memory chips in a stack of high-bandwidth memory (HBM). It was formed from Showa Denko and Hitachi Chemical. It leads a consortium on panel-level packaging.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Its packaging materials go into the CoWoS and fan-out packages that AI accelerators are built in.",
     "source": "https://www.resonac.com/",
+    "moreSources": [
+      {
+        "label": "Resonac: film for stacking HBM, March 2024",
+        "url": "https://www.resonac.com/news/2024/03/29/3007.html"
+      }
+    ],
     "revenue": {
       "amount": 1347125,
       "unit": "million",
@@ -2176,7 +2204,7 @@
     "city": "Shanghai",
     "founded": 2002,
     "ticker": "Private",
-    "ownership": "State-owned, backed by the Shanghai municipal government and the National IC Fund",
+    "ownership": "State-backed. Shanghai Electric, a group controlled by the city of Shanghai, lists it as an affiliate",
     "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest kind of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
     "chokepoint": "Contested",
     "shareNote": null,
@@ -2192,6 +2220,10 @@
       {
         "label": "Center for Technology & Statecraft: immersion scanners in China, September 2026",
         "url": "https://techstatecraft.org/duv/"
+      },
+      {
+        "label": "Shanghai Electric, annual report 2025: affiliated companies",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF#page=218"
       }
     ]
   },
@@ -2291,7 +2323,7 @@
     "founded": 1923,
     "ticker": "Private",
     "ownership": "Private, family-owned",
-    "role": "Builds the multi-kilowatt CO2 laser amplifier chain that vaporizes tin droplets to create EUV light. Trumpf describes the laser system as internationally unique.",
+    "role": "Builds the multi-kilowatt CO2 laser amplifier chain that vaporizes tin droplets to create EUV light. Trumpf describes the laser system as internationally unique, and its work with ASML as a \"close and exclusive partnership.\"",
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "the drive lasers in ASML's EUV scanners",
@@ -2303,7 +2335,13 @@
     "aiRelevance": "The CO2 laser's power directly sets how much EUV light a scanner gets, and so how many wafers of AI chips it can expose per hour.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.trumpf.com/en_US/solutions/applications/euv-lithography/"
+    "source": "https://www.trumpf.com/en_US/solutions/applications/euv-lithography/",
+    "moreSources": [
+      {
+        "label": "Trumpf: ASML supplier award, October 2025",
+        "url": "https://www.trumpf.com/en_IN/newsroom/global-press-releases/press-release-detail-page/release/asml-honors-trumpf-for-new-euv-laser-9838/"
+      }
+    ]
   },
   {
     "name": "VDL Groep",
@@ -2510,8 +2548,8 @@
       "by": "preliminary TechInsights data in the company's results presentation",
       "source": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/full-year-2025-results-presentation.pdf"
     },
-    "shareNote": "About 71 percent of the semiconductor and semiconductor-related vacuum valve market (2025)",
-    "aiRelevance": "VAT supplies most of the valves that every deposition and etch chamber in the world depends on.",
+    "shareNote": "About 71 percent of the 2025 market for vacuum valves used in chipmaking, displays, solar cells, LED lighting and hard disks, by early TechInsights data",
+    "aiRelevance": "Every deposition and etch chamber depends on vacuum valves, and VAT is by far their largest maker.",
     "source": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/full-year-2025-results-presentation.pdf",
     "revenue": {
       "amount": 1073516,
@@ -3366,11 +3404,17 @@
     "founded": 2001,
     "ticker": "002371.SZ",
     "ownership": "Public (Shenzhen), state-backed, with the National IC Fund as an investor",
-    "role": "China's largest semiconductor equipment maker, with plasma etch, deposition (PVD, CVD and ALD), furnace and cleaning tools. As Chinese fabs replaced foreign tools with local ones, Naura rose into the world's top ten chipmaking equipment suppliers by sales in 2025. That year three Chinese firms made the global top 20, up from one in 2022.",
+    "role": "China's largest semiconductor equipment maker, with plasma etch, deposition (PVD, CVD and ALD), furnace and cleaning tools. It controls Kingsemi of Shenyang, which makes coater/developers, the machines that coat wafers with photoresist and develop the pattern. As Chinese fabs replaced foreign tools with local ones, Naura rose into the world's top ten chipmaking equipment suppliers by sales in 2025. That year three Chinese firms made the global top 20, up from one in 2022.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Naura is the clearest measure of how far China has come in replacing American and Japanese process tools.",
     "source": "https://asia.nikkei.com/business/tech/semiconductors/china-edges-up-with-3-of-world-s-top-20-chipmaking-gear-suppliers",
+    "moreSources": [
+      {
+        "label": "Kingsemi, annual report 2025: its controlling shareholder is Naura",
+        "url": "http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-18/688037_20260418_V5LA.pdf"
+      }
+    ],
     "revenue": {
       "amount": 39353112419.78,
       "unit": "one",
@@ -3453,11 +3497,17 @@
     "founded": 1868,
     "ticker": "7735.T",
     "ownership": "Public",
-    "role": "Makes the single-wafer and batch cleaning systems that remove particles and residues between almost every process step. Cleaning is the most frequently repeated operation in a fab.",
+    "role": "Makes the single-wafer and batch cleaning systems that remove particles and residues between almost every process step. Cleaning is the most frequently repeated operation in a fab. SCREEN also makes coater/developers, where it had 2.6 percent of the 2025 market, second to Tokyo Electron at 92.6, by CSET's analysis of TechInsights data.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Defects left by cleaning add up across hundreds of steps and show up as yield loss on large AI dies.",
     "source": "https://www.screen.co.jp/spe/en/products",
+    "moreSources": [
+      {
+        "label": "CSET and ETO: firm shares, 2025",
+        "url": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+      }
+    ],
     "revenue": {
       "amount": 605748,
       "unit": "million",
@@ -3569,13 +3619,19 @@
       "country": "KR",
       "kind": "division"
     },
-    "role": "A foundry running its 2 nm class SF2 process in Korea and building a fab in Taylor, Texas. Its gate-all-around transistors, introduced at 3 nm, are in production. Large AI customers keep qualifying it as a second source.",
+    "role": "A foundry running its 2 nm class SF2 process in Korea. In December 2026 it said its first fab in Taylor, Texas, was in operation, with mass production planned for 2027. Its gate-all-around transistors, introduced at 3 nm, are in production. Large AI customers keep qualifying it as a second source.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "A credible second leading-edge foundry is the main hedge against the concentration of leading-edge production in Taiwan.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://semiconductor.samsung.com/foundry/"
+    "source": "https://semiconductor.samsung.com/foundry/",
+    "moreSources": [
+      {
+        "label": "Samsung: expansion in Texas, December 2026",
+        "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
+      }
+    ]
   },
   {
     "name": "Intel Foundry",
@@ -3884,7 +3940,7 @@
     "founded": 1978,
     "ticker": "MU",
     "ownership": "Public",
-    "role": "Micron says it is the only US-based memory manufacturer. It has fabs in the US, Japan, Taiwan and Singapore, and CHIPS Act support for new capacity in Idaho and New York.",
+    "role": "Micron says it is the only US-based memory manufacturer. It has fabs in the US, Japan, Taiwan and Singapore, and assembles and tests its chips in Malaysia, China, Taiwan, India and Singapore. It has CHIPS Act support for new capacity in Idaho and New York.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Micron makes HBM, the stacked memory placed beside AI accelerators. Samsung and SK hynix are among the competitors it names.",
@@ -3893,6 +3949,10 @@
       {
         "label": "Micron fiscal Q4 2025 results, 23 September 2025",
         "url": "https://micron.gcs-web.com/node/49371"
+      },
+      {
+        "label": "Micron, 2026 sustainability report: where it makes its chips",
+        "url": "https://www.micron.com/content/dam/micron/global/public/programs/sustainability/documents/micron-technology-2026-sustainability-report.pdf#page=32"
       }
     ],
     "revenue": {
@@ -5616,7 +5676,7 @@
     "founded": 2015,
     "ticker": "LITE",
     "ownership": "Public",
-    "role": "Supplies indium phosphide lasers, electro-absorption modulated lasers and optical modules for data center and telecom links, and is expanding capacity for AI cluster demand. It makes laser chips at a wafer fab in Sagamihara, Japan.",
+    "role": "Supplies indium phosphide lasers, electro-absorption modulated lasers and optical modules for data center and telecom links, and is expanding capacity for AI cluster demand. It makes laser chips at a wafer fab in Sagamihara, Japan. Its quality certificate also lists fabrication in San Jose and at Caswell in the United Kingdom.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of a few Western makers of the laser chips in the optics that link AI accelerators.",
@@ -5625,6 +5685,10 @@
       {
         "label": "SemiAnalysis on laser makers, April 2025",
         "url": "https://newsletter.semianalysis.com/p/tariff-armageddon-gpu-loopholes"
+      },
+      {
+        "label": "Lumentum, quality certificate: its sites",
+        "url": "https://www.lumentum.com/sites/default/files/2026-01/lumentum-iso-9001-2015-2024.pdf"
       }
     ],
     "revenue": {
@@ -5723,6 +5787,12 @@
     "shareNote": null,
     "aiRelevance": "Scaling out an AI cluster requires fiber inside and between campuses.",
     "source": "https://www.corning.com/worldwide/en/products/communication-networks.html",
+    "moreSources": [
+      {
+        "label": "Corning: Glass Core, a glass substrate for chip packages",
+        "url": "https://www.corning.com/worldwide/en/the-progress-report/crystal-clear/co-packaged-optics-the-future-of-data-centers"
+      }
+    ],
     "revenue": {
       "amount": 15629,
       "unit": "million",
