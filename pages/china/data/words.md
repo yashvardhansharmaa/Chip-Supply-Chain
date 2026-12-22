@@ -17,11 +17,11 @@ The two rows on one calendar: above, "Nvidia H100, late 2022", "Nvidia B200, lat
 
 **They keep pace, about seven months behind.** [capabilities-72, v2-03, v2-04]
 
-Since 2024 Chinese models have improved at a similar pace to US ones, about seven months behind on average, says the Center for Technology & Statecraft (CTS), a US policy group that argues for tighter export controls. [capabilities-72] The Institute for Progress, CTS's sponsor and its source for the seven months, proposes ways to widen the US lead. It finds the gap widening modestly on Epoch AI's index. [v2-03, d6-13, compute-x12] On Arena, a leaderboard built on users' votes, the gap has "effectively closed", Stanford University's AI Index said in April 2026. [capabilities-43, v2-04]
+Since 2024 Chinese models have improved at a similar pace to US ones, about seven months behind on average, says the Center for Technology & Statecraft (CTS), a nonprofit research organization. [capabilities-72] The Institute for Progress, a leading nonprofit research organization on emerging technology, proposes ways to widen the US lead. It finds the gap widening modestly on Epoch AI's index. [v2-03, d6-13, compute-x12] On Arena, a leaderboard built on users' votes, the gap has "effectively closed", Stanford University's AI Index said in April 2026. [capabilities-43, v2-04]
 
 *Figure 1. The gap, model by model.* It rests, and moves only when dragged. The handle stops at US models, from GPT-4 Turbo of 25 January 2024 to GPT-5.5 Pro, and skips GPT-5 Pro. At rest: "About 8 months." "Kimi K3.1 Pro matched GPT-5.4 Pro." In still type beside it: "Epoch AI's average, 2023 to January 2026: seven months." At US models no Chinese one has matched, the number reads as time so far: "About 8 months so far." "GPT-5.5 Pro, of 23 April 2026, had not been matched by 21 December." The number is set small, on one line. Below: "Counted from Epoch AI's scores: months from each US model to the first Chinese model that scored as high." [capabilities-01, 04, series index-us, index-china]
 
-Epoch AI, a research nonprofit funded mainly by grants and donations, combines more than 50 benchmarks into the Epoch Capabilities Index. On it, the best Chinese models trailed the best US ones by seven months on average from 2023 to January 2026. [capabilities-01, 04, v2-06]
+Epoch AI, a research nonprofit, combines more than 50 benchmarks into the Epoch Capabilities Index. On it, the best Chinese models trailed the best US ones by seven months on average from 2023 to January 2026. [capabilities-01, 04, v2-06]
 
 More (other estimates of the gap): The Institute for Progress found about 6.5 months in October 2026, from trend lines through Epoch AI's index. [capabilities-20] CAISI, the US government's AI testing center, reported roughly eight months in May 2026, from 16 benchmarks, some of them not public. [capabilities-31] On cybersecurity benchmarks alone, it put Z.ai's GLM-5.3 about four months behind in September 2026. [capabilities-x22] DeepSeek put its own V4 Pro approximately three to six months behind on reasoning benchmarks in April 2026. [capabilities-53] On Arena, the US lead shrank by early 2025 and has stayed narrow since, Stanford's AI Index says. The top US model led by 2.7 percent in March 2026. [v2-04, capabilities-43]
 
@@ -29,7 +29,7 @@ More (open-weight models, and a newer pair): Epoch AI found that from January to
 
 ## Who has more AI compute?
 
-**US companies and institutions, by about 8 to 1, one US policy group estimates.** [compute-07]
+**US companies and institutions, by about 8 to 1, CTS estimates.** [compute-07]
 
 *Figure 2. AI compute owned or rented, end of 2026, projected.* No large number on it, since the heading has it. "Wherever the chips are. Range 5.2 to 12.1. Estimated by CTS." [compute-07]
 
