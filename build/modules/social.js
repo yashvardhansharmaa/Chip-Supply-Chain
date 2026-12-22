@@ -140,6 +140,8 @@ function manifest(root) {
     { slug: 'chain', route: 'supply-chain/', eyebrow: `${SITE} · Supply Chain`, title: 'Supply Chain', line: 'Every stage of the supply chain, and who controls it.', description: `Every stage of the supply chain, and who controls it. ${chapters.length} chapters, from chip design to the data center.` },
     { slug: 'chips', route: '#/landscape', eyebrow: `${SITE} · AI Chips`, title: 'AI Chips', line: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026.', description: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026. Each entry names the foundry, process node, memory supplier and packaging plant behind the chip wherever the maker or a cited source has published them.' },
     { slug: 'suppliers', route: '#/suppliers', eyebrow: `${SITE} · Suppliers`, title: 'Suppliers', line: `What each of the ${suppliers.length || 220} firms makes, where it is based and its position in its market.` },
+    // China wears the site's own card until build/cards.py has drawn its own (cards/china.png)
+    ...(require('../../pages/index.js').PAGES.includes('china') ? [{ slug: 'china', route: 'china/', own: true, card: fs.existsSync(path.join(root, 'build', 'assets', 'cards', 'china.png')) ? 'china' : 'home', eyebrow: `${SITE} · China`, title: 'China', line: "How far China's AI models and chips trail the best US ones, and what limits them." }] : []),
     { slug: 'export-controls', route: '#/controls', eyebrow: `${SITE} · Export Controls`, title: 'Export Controls', line: `The main rules since 2018, what can still be sold to China, and China's share of revenue at ${exposureFirms} firms, from their filings.` },
     { slug: 'glossary', route: '#/glossary', eyebrow: `${SITE} · Glossary`, title: 'Glossary', line: 'Every term, firm, chip and country, with the passages that use them.' },
     // /summary/ is written by build/modules/summary-brief.js (own: no page here), the page the summary PDF prints, which sends a
@@ -147,7 +149,7 @@ function manifest(root) {
     { slug: 'summary', route: 'summary/', own: true, eyebrow: `${SITE} · Summary`, title: 'Summary', line: `The ${stages.length} stages of the AI chip supply chain in one read, with who leads each and how concentrated it is.` },
   ];
   // the share image's alt text, from the words build/cards.py and build/home_card.py put on each card
-  const CARD_TITLE = { intro: 'Start here', introduction: 'Introduction' };
+  const CARD_TITLE = { home: 'How AI chips are made', intro: 'Start here', introduction: 'Introduction' };
   const CARD_LINE = {
     home: 'An introduction to the entire semiconductor supply chain.',
     suppliers: `What each of the ${suppliers.length || 226} firms makes, where it is based and its position in its market.`,

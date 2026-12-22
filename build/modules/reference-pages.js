@@ -44,7 +44,7 @@ const BASE = S.BASE;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAY = '{{REF:DAY}}', ASOF = '{{REF:ASOF}}'; // filled after the page is hashed for its date, so neither moves the date
 const NEXT = '{{REF:NEXT}}'; // Export Controls' "Next date" row (build/latest-rule.js): it changes as days pass, so it goes in after the hash too
-const PAGES = [['suppliers', 'Suppliers'], ['export-controls', 'Export Controls'], ['chips', 'AI Chips'], ['glossary', 'Glossary']]; // (the "Reference" list at a static page's foot)
+const PAGES = [['suppliers', 'Suppliers'], ['export-controls', 'Export Controls'], ['chips', 'AI Chips']].concat(require('../../pages/index.js').PAGES.includes('china') ? [['china', 'China']] : [], [['glossary', 'Glossary']]); // (the "Reference" list at a static page's foot)
 
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // "15 Jan 2026": day first, as the board prints its dates
@@ -172,6 +172,8 @@ ${body}
   };
   // { title, shareTitle, description } for page(): the approved words with the site name after the title, or the view's name
   const titled = (slug, counts, fallback) => { const t = seoFor(slug, counts); const name = (manifest.get(slug) || {}).title || slug; return t ? { title: `${t.title} · ${S.SITE}`, shareTitle: t.title, description: t.description } : { title: `${name} · ${S.SITE}`, shareTitle: name, description: fallback }; };
+  // what the pages in pages/ need for their head
+  ctx.refs = { titled, dataset, manifest, versions, person, org, BASE };
   // an id used twice on one page is renamed and reported, so every anchor lands where it says
   const idsFor = () => { const seen = new Set(); return (want, what) => { let id = want || 'x', k = 2; while (seen.has(id)) id = `${want}-${k++}`; if (id !== want) warn(`reference pages: two ${what} share the anchor #${want}; the second is #${id}`); seen.add(id); return id; }; };
 
@@ -664,8 +666,8 @@ ${S.shareTags(p, versions)}
   }
 
   /* ---------------- write ---------------- */
-  // Suppliers first (its anchors are made first); Suppliers and the Glossary are written by build/build.js
-  const built = [['suppliers', suppliersPage], ['export-controls', controlsPage], ['chips', chipsPage], ['glossary', glossaryPage]];
+  // Suppliers first (its anchors are made first); Suppliers, China (pages/) and the Glossary are written by build/build.js
+  const built = [['suppliers', suppliersPage], ['export-controls', controlsPage], ['chips', chipsPage], ['glossary', glossaryPage]].concat(require('../../pages/index.js').PAGES.map((d) => [d, () => null]));
   ctx.referencePages = [];
   const sizes = [];
   for (const [s, make] of built) {

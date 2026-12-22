@@ -1,0 +1,20 @@
+/* Three rows of ten machines, one to ten percent. A machine in its material is Chinese-made (.a). One in half-tone (.h) is the width of
+   the range. .m is both, half and half. The rest are in line. Everything sits under .mt and uses the page's own type and colors. */
+.mt { --ln-etch: url(img/s-etch-l.webp); --ln-dep: url(img/s-dep-l.webp); --ln-lith: url(img/s-lith-l.webp); --so-etch: url(img/s-etch.webp); --so-dep: url(img/s-dep.webp); --mt-line: .36; --mt-half: .4; --mt-so: brightness(.86) contrast(1.16) saturate(1.12); }
+:root[data-theme="dark"] .mt { --ln-etch: url(img/s-etch-l-d.webp); --ln-dep: url(img/s-dep-l-d.webp); --ln-lith: url(img/s-lith-l-d.webp); --so-etch: url(img/s-etch-d.webp); --so-dep: url(img/s-dep-d.webp); --mt-line: .5; --mt-half: .42; --mt-so: none; }
+.mt ol { margin-top: 26px !important; }
+.mt li { display: grid; grid-template-columns: var(--cxl) minmax(0, 1fr); column-gap: var(--cxg); align-items: center; padding: 26px 0 28px; border-top: 1px solid var(--line-2); } .mt li:last-child { border-bottom: 1px solid var(--line-2); }
+.cx .mt h3 { font-size: 25px; line-height: 1.2; } .mt h3 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .mt h3 b { display: block; font-weight: 400; }
+.cx .mt-t p { margin-top: 7px; font-family: var(--font-ui); font-size: var(--cxu2); line-height: 1.45; color: var(--muted); }
+.mt-r { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: 11px; }
+.mt-r i { position: relative; display: block; width: 100%; width: round(down, 100%, 1px); aspect-ratio: 98 / 119; } /* whole pixels, so ten of one machine are ten times the same */
+.mt-r i::before, .mt-r i::after { content: ""; position: absolute; inset: 0; background: center bottom / contain no-repeat; }
+.mt-r i::before { filter: grayscale(1); opacity: var(--mt-line); } .mt-etch i::before { background-image: var(--ln-etch); } .mt-dep i::before { background-image: var(--ln-dep); } .mt-lith i::before { background-image: var(--ln-lith); }
+.mt-r i::after { filter: var(--mt-so); display: none; } .mt-r i.a::after, .mt-r i.h::after, .mt-r i.m::after { display: block; } .mt-etch i::after { background-image: var(--so-etch); } .mt-dep i::after { background-image: var(--so-dep); }
+.mt-r i.h::after { opacity: var(--mt-half); } .mt-r i.m::after { -webkit-mask-image: linear-gradient(90deg, #000 50%, rgba(0,0,0,var(--mt-half)) 50%); mask-image: linear-gradient(90deg, #000 50%, rgba(0,0,0,var(--mt-half)) 50%); }
+.cx .mt-s { margin-top: 14px !important; }
+/* the material comes to the machines one after the other, once, as the reader arrives */
+.mt.wait .mt-r i::after { opacity: 0; } .mt.go .mt-r i::after { transition: opacity .7s var(--ease) calc(var(--n) * .16s); }
+@media (max-width: 1100px) { .mt { --mt-line: .43; } :root[data-theme="dark"] .mt { --mt-line: .58; } .mt li { display: block; padding: 22px 0 26px; } .mt-t { display: flex; align-items: baseline; justify-content: space-between; column-gap: 24px; margin-bottom: 18px; } .mt h3 span { position: static; width: auto; height: auto; clip-path: none; } .mt h3 b { display: inline; } .cx .mt-t p { margin-top: 0; } }
+@media (max-width: 719px) { .mt ol { margin-top: 14px !important; } .mt li { padding: 18px 0 22px; } .mt-t { display: block; margin-bottom: 14px; } .cx .mt h3 { font-size: 21px; } .cx .mt-t p { margin-top: 3px; } .mt-r { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 12px; } }
+@media (prefers-reduced-motion: reduce) { .mt .mt-r i::after { transition: none !important; } }

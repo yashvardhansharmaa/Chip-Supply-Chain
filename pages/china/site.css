@@ -1,0 +1,17 @@
+/* the narrowest phones: the names under Huawei's two chips, and a long firm's name among the 24, stay inside the page */
+@media (max-width: 340px) { .cx .cxo-r .e-910c, .cx .cxo-r .e-950dt { left: auto; right: 0; } .cx .sh-n { white-space: normal; } .cx .sh-g { padding-right: 6px; } }
+/* China on paper (print.js opens the folded parts): the words of the opening, then every section, without what only works on a screen */
+@media print {
+  .cx .cxo, .cx .cxo-t, .cx .cxo-s, .cx .cxo-k { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; padding-top: 0 !important; }
+  .as .tw-d img { visibility: visible !important; -webkit-mask: none; mask: none; } .as .tw-d canvas, .as .tw-h { display: none !important; }
+  .cx .bar, .cx .copy, .cx .on, .cx .cx-go, .cx .ways, .tip { display: none !important; }
+  .cx figure, .cx li, .cx tr, .cx h2, .cx .sh { break-inside: avoid; } .cx h2, .cx h3, .cx .fig-n { break-after: avoid; } .cx .s { padding-top: 32px; }
+  .cx .rs > li { display: grid !important; grid-template-columns: 1.9in 1fr !important; gap: 0 .3in; } .cx .rs .soft { width: auto !important; max-width: 100% !important; margin: 0 !important; }
+  .cx #figure-4 li b { font-size: 14px !important; }
+}
+.cx #plans { scroll-margin-top: calc(var(--bartop) + var(--bar) + 18px); } /* the dated list, opened by its address, stops under the two bars as the figures do */
+/* the 24 firms: the one an address opens (#ex-asml) takes a short wash of the paper tint, once. In the table, how each counts China, a column a phone leaves to the cards */
+.cx .sh { scroll-margin-top: max(30vh, calc(var(--bartop) + var(--bar) + 24px)); } .cx .sh:focus { outline: none; } .cx .sh.mark { animation: sh-mark 1.8s var(--ease) both; }
+@keyframes sh-mark { 0%, 30% { background-color: var(--bg-2); box-shadow: 0 0 0 10px var(--bg-2); } 100% { background-color: transparent; box-shadow: 0 0 0 10px transparent; } }
+.cx .tb .sh-by { text-align: left; white-space: normal; } .cx .tb td.sh-by { color: var(--ink-2); } .cx .sh-x-t + .under a { color: var(--ink-2); }
+@media (max-width: 719px) { .cx .tb .sh-by { display: none; } }

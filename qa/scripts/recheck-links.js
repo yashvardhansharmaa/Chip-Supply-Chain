@@ -1,7 +1,7 @@
-// Second pass over the links the first pass could not settle: a polite user agent (the SEC requires a contact), a longer wait, GET straight away.
-const fs = require('fs');
+// Second pass over the links the first pass could not settle: a plain user agent, a longer wait, GET straight away.
+const fs = require('fs'), never = require('./never.js'); never.guard();
 const prev = JSON.parse(fs.readFileSync('qa/link-check.json', 'utf8'));
-const todo = [...new Set(prev.deadList.concat(prev.blockedList).map((r) => r.url.replace(/\\+$/, '')))];
+const todo = [...new Set(prev.deadList.concat(prev.blockedList).map((r) => r.url.replace(/\\+$/, '')))].filter((u) => !never.barred(u));
 const UA = 'Mozilla/5.0 (research; chipsupplychain.org)'; // a generic agent: never an email or other personal data in a header (owner's rule)
 const results = []; let i = 0;
 async function probe(u) {

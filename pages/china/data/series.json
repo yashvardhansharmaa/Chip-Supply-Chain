@@ -1,0 +1,417 @@
+[
+ {
+  "id": "index-us",
+  "question": 1,
+  "name": "Epoch Capabilities Index, best US model to date",
+  "unit": "index score",
+  "measure": "Index score at model release",
+  "origin": "Epoch AI file of 21 December 2026",
+  "points": [
+   {
+    "x": "2023-03-14",
+    "y": 122.76,
+    "label": "GPT-4 (Mar 2023)",
+    "interval": "118.93 to 126.17 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-01-25",
+    "y": 124.98,
+    "label": "GPT-4 Turbo (Nov 2023)",
+    "interval": "121.85 to 127.86 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-02-29",
+    "y": 125.94,
+    "label": "Claude 3 Opus",
+    "interval": "123.0 to 128.69 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-04-09",
+    "y": 126.26,
+    "label": "GPT-4 Turbo (Apr 2024)",
+    "interval": "123.09 to 129.09 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-05-13",
+    "y": 128.58,
+    "label": "GPT-4o (May 2024)",
+    "interval": "125.78 to 131.15 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-06-20",
+    "y": 130,
+    "label": "Claude 3.5 Sonnet",
+    "interval": "none: fixed point of the scale",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-09-12",
+    "y": 135.2,
+    "label": "o1-mini",
+    "interval": "132.9 to 137.32 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2024-12-17",
+    "y": 141.05,
+    "label": "o1",
+    "interval": "139.36 to 142.73 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-02-24",
+    "y": 141.29,
+    "label": "Claude 3.7 Sonnet",
+    "interval": "139.59 to 142.88 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-03-31",
+    "y": 144.28,
+    "label": "Gemini 2.5 Pro (Mar 2025)",
+    "interval": "142.31 to 146.27 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-04-16",
+    "y": 146.9,
+    "label": "o3",
+    "interval": "145.42 to 148.35 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-06-10",
+    "y": 147.32,
+    "label": "o3-pro",
+    "interval": "145.38 to 149.32 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-08-07",
+    "y": 150,
+    "label": "GPT-5",
+    "interval": "none: fixed point of the scale",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-10-07",
+    "y": 151.48,
+    "label": "GPT-5 Pro",
+    "interval": "149.46 to 153.54 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-11-18",
+    "y": 152.67,
+    "label": "Gemini 3 Pro",
+    "interval": "151.07 to 154.37 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2025-12-11",
+    "y": 157.15,
+    "label": "GPT-5.2 Pro",
+    "interval": "154.98 to 159.53 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-03-05",
+    "y": 160.25,
+    "label": "GPT-5.4 Pro",
+    "interval": "157.81 to 162.97 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-04-23",
+    "y": 162.96,
+    "label": "GPT-5.5 Pro",
+    "interval": "160.2 to 166.06 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-06-09",
+    "y": 163.64,
+    "label": "Claude Fable 5",
+    "interval": "161.35 to 166.24 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-07-24",
+    "y": 164.25,
+    "label": "Claude Opus 5",
+    "interval": "161.77 to 166.97 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-09-01",
+    "y": 166.24,
+    "label": "Claude Fable 5.1",
+    "interval": "163.63 to 169.19 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-09-03",
+    "y": 169.43,
+    "label": "GPT-6 Astra",
+    "interval": "166.54 to 172.73 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-11-09",
+    "y": 172.11,
+    "label": "Claude Fable 5.2",
+    "interval": "168.85 to 175.93 (90%)",
+    "claim_id": "capabilities-06"
+   },
+   {
+    "x": "2026-12-11",
+    "y": 174.75,
+    "label": "GPT-6.3 Astra",
+    "interval": "170.83 to 179.36 (90%)",
+    "claim_id": "capabilities-06"
+   }
+  ],
+  "draw": "Step line with index-china. The best figure for question 1",
+  "notes": "Scores are rescaled at each update, so never mix downloads."
+ },
+ {
+  "id": "index-china",
+  "question": 1,
+  "name": "Epoch Capabilities Index, best Chinese model to date",
+  "unit": "index score",
+  "measure": "Index score at model release",
+  "origin": "Epoch AI file of 21 December 2026",
+  "points": [
+   {
+    "x": "2023-09-06",
+    "y": 90.8,
+    "label": "Baichuan2-13B",
+    "interval": "79.32 to 100.76 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2023-09-24",
+    "y": 101.13,
+    "label": "Qwen-14B",
+    "interval": "91.99 to 108.8 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2023-11-02",
+    "y": 110.26,
+    "label": "Yi-34B",
+    "interval": "104.3 to 115.52 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2024-05-07",
+    "y": 120.65,
+    "label": "DeepSeek-V2 (MoE-236B, May 2024)",
+    "interval": "113.69 to 127.41 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2024-06-07",
+    "y": 122.74,
+    "label": "Qwen2-72B",
+    "interval": "119.18 to 125.96 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2024-09-19",
+    "y": 127.56,
+    "label": "Qwen2.5-72B",
+    "interval": "124.69 to 130.12 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2024-12-26",
+    "y": 131.74,
+    "label": "DeepSeek-V3",
+    "interval": "129.1 to 134.18 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-01-20",
+    "y": 138.64,
+    "label": "DeepSeek-R1",
+    "interval": "136.71 to 140.49 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-05-28",
+    "y": 140.84,
+    "label": "DeepSeek-R1 (May 2025)",
+    "interval": "138.95 to 142.62 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-07-25",
+    "y": 143.6,
+    "label": "Qwen3-235B-A22B-Thinking (Jul 2025)",
+    "interval": "141.58 to 145.54 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-09-29",
+    "y": 144.47,
+    "label": "DeepSeek-V3.2-Exp",
+    "interval": "142.13 to 146.79 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-11-06",
+    "y": 145.77,
+    "label": "Kimi K2 Thinking",
+    "interval": "143.85 to 147.64 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2025-12-01",
+    "y": 145.95,
+    "label": "DeepSeek-V3.2",
+    "interval": "144.44 to 147.5 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-01-27",
+    "y": 148.5,
+    "label": "Kimi K2.5",
+    "interval": "146.97 to 150.03 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-02-14",
+    "y": 149.89,
+    "label": "Doubao-Seed-2.0 Pro",
+    "interval": "146.69 to 153.48 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-04-07",
+    "y": 150.4,
+    "label": "GLM-5.1",
+    "interval": "148.51 to 152.32 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-04-20",
+    "y": 151.51,
+    "label": "Kimi K2.6",
+    "interval": "149.7 to 153.34 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-05-19",
+    "y": 154.37,
+    "label": "Qwen3.7-Max",
+    "interval": "152.49 to 156.39 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-07-16",
+    "y": 158.37,
+    "label": "Kimi K3",
+    "interval": "156.53 to 160.5 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-10-17",
+    "y": 158.75,
+    "label": "DeepSeek V4.1 Flash 1017",
+    "interval": "156.7 to 161.02 (90%)",
+    "claim_id": "capabilities-07"
+   },
+   {
+    "x": "2026-10-23",
+    "y": 161.07,
+    "label": "Kimi K3.1 Pro",
+    "interval": "158.94 to 163.5 (90%)",
+    "claim_id": "capabilities-07"
+   }
+  ],
+  "draw": "Step line with index-us",
+  "notes": "A reader can see the lag as the horizontal distance. Print no month count read off the chart."
+ },
+ {
+  "id": "compute-made-2026",
+  "question": 3,
+  "name": "Computing power of the chips Huawei and Nvidia make in 2026",
+  "unit": "Nvidia H100-equivalents",
+  "measure": "Peak 8-bit computing power of forecast production",
+  "origin": "Epoch AI",
+  "points": [
+   {
+    "x": "Huawei",
+    "y": 880000,
+    "kind": "forecast",
+    "claim_id": "frames-41"
+   },
+   {
+    "x": "Nvidia",
+    "y": 23000000,
+    "kind": "forecast",
+    "claim_id": "frames-41"
+   }
+  ],
+  "draw": "Beside ascend-nvidia-2026, own scale",
+  "notes": "Rests on 1.5 million Ascends."
+ },
+ {
+  "id": "china-compute-origin",
+  "question": 5,
+  "name": "Where the AI computing power installed in China comes from, end of 2026",
+  "unit": "B300-equivalents (8-bit)",
+  "measure": "Stock at the end of 2026 by supply route",
+  "origin": "CTS (sponsored by IFP), December 2026. The unlicensed part builds on Epoch AI",
+  "points": [
+   {
+    "x": "Logic and memory made in China",
+    "y": 34000,
+    "low": 25000,
+    "high": 44000,
+    "kind": "projection",
+    "claim_id": "compute-11"
+   },
+   {
+    "x": "Logic made in China, imported memory",
+    "y": 270000,
+    "low": 150000,
+    "high": 390000,
+    "kind": "projection",
+    "claim_id": "compute-11"
+   },
+   {
+    "x": "Designed in China, logic made abroad",
+    "y": 330000,
+    "low": 210000,
+    "high": 460000,
+    "kind": "projection",
+    "claim_id": "compute-11"
+   },
+   {
+    "x": "US chips, legally imported",
+    "y": 280000,
+    "low": 190000,
+    "high": 370000,
+    "kind": "projection",
+    "claim_id": "compute-11"
+   },
+   {
+    "x": "US chips brought in without the required US license",
+    "y": 550000,
+    "low": 230000,
+    "high": 1060000,
+    "kind": "projection",
+    "claim_id": "compute-11"
+   }
+  ],
+  "draw": "Five bars with intervals. The best figure for question 5 if the hold is lifted",
+  "notes": "HOLD on the unlicensed part. Counts only AI chips sold since late 2022. End of 2026 is a projection."
+ }
+]

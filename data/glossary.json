@@ -1246,6 +1246,13 @@
     "chapter": "systems-and-networking"
   },
   {
+    "term": "AI model",
+    "aka": "AI models",
+    "plain": "The trained program behind a chatbot. It is a file of billions of numbers, called weights, and chips do arithmetic with those numbers to write each word of an answer.",
+    "why": "Training builds a model once, in a run of weeks on many AI chips. After that it takes chips every time someone asks it a question.",
+    "chapter": "memory-and-hbm"
+  },
+  {
     "term": "inference",
     "aka": "inference chip, inference chips, inference accelerator, inference accelerators, training and inference",
     "plain": "Inference is running a finished AI model to answer requests, such as a prompt. Training, a run of weeks on a cluster of accelerators, builds the model first. As the chip writes an answer, the model's weights and the record of the conversation so far must move out of memory fast enough to keep its arithmetic units busy, Nvidia says. The Institute for Progress calls memory bandwidth the main determinant of inference speed, and processing power the main determinant of training performance.",
@@ -1253,10 +1260,24 @@
     "chapter": "memory-and-hbm"
   },
   {
+    "term": "token",
+    "aka": "tokens",
+    "plain": "A word or a piece of a word, the unit in which an AI model reads and writes.",
+    "why": "Chips that run models are compared by the tokens they write in a second. In DeepSeek's own service on 1 December 2026, each Huawei Ascend 950DT wrote 7,409 a second, and each chip of an unnamed competitor wrote 17,840.",
+    "chapter": "memory-and-hbm"
+  },
+  {
     "term": "model weights",
     "aka": "weights, frontier model weights, trained weights",
     "plain": "Model weights are the billions of numbers that make up a trained AI model. They are the file that runs on the chips, so copying the weights copies the model.",
     "why": "A chip reads the model's weights from memory for each word it writes, so bigger models need more HBM. The AI Diffusion rule also made frontier model weights a controlled item, ECCN 4E091. BIS removed that control on 19 November 2026 (91 FR 74970).",
+    "chapter": "geopolitics"
+  },
+  {
+    "term": "distillation",
+    "aka": "distilling, model distillation",
+    "plain": "Training one AI model on another model's answers. Developers in many countries do it.",
+    "why": "In 2026 three US security agencies, OpenAI and Anthropic accused Chinese companies of distilling US models without permission. China's commerce ministry said the agencies' accusation had no basis in fact or law, and that US companies use distillation too.",
     "chapter": "geopolitics"
   },
   {
@@ -1510,5 +1531,40 @@
     "plain": "Leases a company has signed whose terms have not yet begun, such as a lease on a data center still being built. They are not yet recorded on the balance sheet, so companies disclose them in the notes to their accounts.",
     "why": "They show rent a company has already committed to. Microsoft had $329.1 billion of them on 30 June 2026, primarily for data centers.",
     "chapter": "component-costs"
+  },
+  {
+    "term": "compute",
+    "aka": "AI compute, computing power, training compute",
+    "plain": "Computing power, as the AI field counts it. It means how many operations a group of chips can do in a second, or how many a training run uses in all.",
+    "why": "The Center for Technology & Statecraft estimates that at the end of 2026 US companies and institutions own or rent about eight times as much AI compute as Chinese ones.",
+    "chapter": "geopolitics"
+  },
+  {
+    "term": "H100 equivalent",
+    "aka": "H100 equivalents, H100e, B300 equivalents, B300-equivalents",
+    "plain": "A way to add up chips of different kinds. Each is counted as the number of one known chip, such as Nvidia's H100 or B300, that would give the same compute.",
+    "why": "Epoch AI forecasts that the Ascend chips Huawei makes in 2026 add up to 880,000 H100 equivalents, and Nvidia's chips to 23 million.",
+    "chapter": "geopolitics"
+  },
+  {
+    "term": "algorithmic efficiency",
+    "aka": "compute efficiency, algorithmic progress",
+    "plain": "How little compute an AI model needs to reach a given level of ability. Better training methods and model designs raise it.",
+    "why": "DeepSeek's V3 took about ten times less training compute than Meta's Llama 3.1 405B, which performed about as well, an Epoch AI researcher calculated in January 2025.",
+    "chapter": "geopolitics"
+  },
+  {
+    "term": "sparse attention",
+    "aka": "DeepSeek Sparse Attention",
+    "plain": "A model design in which each new word is compared with only some of the words before it, where a standard model compares it with all of them. It cuts the compute and memory that long texts need.",
+    "why": "DeepSeek published its version, DeepSeek Sparse Attention, and other Chinese labs have adopted it, a Brookings researcher told the US Congress in April 2026.",
+    "chapter": "geopolitics"
+  },
+  {
+    "term": "benchmark",
+    "aka": "benchmarks, AI benchmark, AI benchmarks",
+    "plain": "A fixed set of questions or tasks given to different AI models, so that their scores can be compared.",
+    "why": "Epoch AI combines more than 50 of them into one index. On it, the best Chinese models trailed the best US ones by seven months on average from 2023 to January 2026.",
+    "chapter": "geopolitics"
   }
 ]

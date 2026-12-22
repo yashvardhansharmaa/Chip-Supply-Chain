@@ -213,6 +213,7 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
 @media (max-width: 900px) { .tabs a:focus-visible { outline-offset: -3px; } } /* the strip scrolls and is as tall as its tabs, so an outside ring loses its top and bottom */
 .tabs { display: flex; gap: 4px; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
+.tabs .nav-x { white-space: pre; } /* a tab is a flex box on a laptop, which would drop the space after Export */
 .tabs a {
   font-family: var(--font-ui); font-weight: 400; font-size: 15px; letter-spacing: 0;
   text-decoration: none; padding: 8px 10px 7px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--ink); white-space: nowrap; flex: 0 0 auto;
@@ -734,7 +735,8 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .subtabs a:hover { color: var(--ink); }
 .subtabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 @media (max-width: 760px) { .subtabs { gap: 22px; margin-top: 28px; } .subtabs a { font-size: 16px; } }
-@media (min-width: 901px) and (max-width: 1100px) { .tabs a { padding: 0 6px; font-size: 14px; } .tabs { gap: 2px; } } /* the phone strip (900 px and below) sets its own size */
+@media (min-width: 901px) and (max-width: 1100px) { .tabs a { padding: 0 6px; font-size: 14px; } .tabs { gap: 2px; } }
+@media (min-width: 901px) and (max-width: 960px) { .tabs a { padding: 0 4px; } } /* the phone strip (900 px and below) sets its own size */
 
 .stage .stage-actions, .sheet { display: none; }
 
@@ -1087,17 +1089,18 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
   .gl-tip.is-sheet { left: 10px; right: 10px; top: auto; width: auto; max-width: none; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
-/* a phone: the wordmark is the way home, and the six tabs, Intro first (owner, 23 Nov 2026: "Intro is fine for both web and
-   mobile"), share one line. The label Intro left the strip 24 px too long at 390 px with 6 px a side, so each tab's side padding
-   is 4 px, the strip reaches 4 px into each margin so the first and last labels stand on the masthead's edges, and the labels
-   spread across the line; the type keeps its size (11.5 px, 11 px under 380 px). It fits at 390 and 375 px (the owner kept it,
-   23 Nov 2026). build/assets/masthead.css sets the static pages' strip the same way */
+/* a phone: the wordmark is the way home, and the seven tabs, Intro first (owner, 23 Nov 2026: "Intro is fine for both web and
+   mobile"), share one line. Each tab's side padding is 4 px, the strip reaches 4 px into each margin so the first and last labels
+   stand on the masthead's edges, and the labels spread across it (11.5 px, 11 px under 380 px). China made seven of them on 22 Dec
+   2026, so Export Controls reads Controls here, in full for a screen reader. It fits at 390 and 360 px; at 320 px it slides.
+   build/assets/masthead.css sets the static pages' strip the same way */
 @media (max-width: 480px) {
   :root { --masthead: 76px; }
   .tabs { gap: 0; flex-basis: calc(100% + 8px); width: calc(100% + 8px); margin-left: -4px; margin-right: -4px; justify-content: space-between; }
   .tabs a { padding: 6px 4px 9px; font-size: 11.5px; }
+  .tabs .nav-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (max-width: 380px) { .tabs a { padding-bottom: 10px; font-size: 11px; } } /* the extra pixel keeps the masthead's height, so the page sits where it does at 390 px */
+@media (max-width: 380px) { .tabs { flex-basis: calc(100% + 6px); width: calc(100% + 6px); margin-left: -3px; margin-right: -3px; } .tabs a { padding: 6px 3px 10px; font-size: 11px; } } /* the extra pixel keeps the masthead's height, so the page sits where it does at 390 px */
 
 
 /* the chapter head on a phone: the numeral beside its two labels on one ruled line, so the title starts in the first screen */

@@ -1,0 +1,18 @@
+/* Figure 5, two Ascends. The words and their places are version 1's. The drawings are rendered pictures that turn. */
+.as .tw-d { aspect-ratio: 640 / 440; } .as .tw-n b { text-wrap: balance; }
+/* two titles of unlike length, and the two pictures still stand level */
+@media (min-width: 720px) { .as .tw-c { display: grid; grid-row: span 2; grid-template-rows: subgrid; } } @media (min-width: 1360px) { .as .tw-n b { font-size: 25px; } }
+.as .tw-d img, .as .tw-d canvas, .as-g { position: absolute; }
+.as .tw-d img, .as .tw-d canvas { left: 0; width: 100%; height: auto; max-width: none; aspect-ratio: 640 / 440; top: 0; pointer-events: none;
+  /* the picture's last few percent fade into the page, so that its ground never shows as a box */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent) intersect, linear-gradient(transparent, #000 5%, #000 95%, transparent); }
+.as .tw-d canvas { visibility: hidden; } .as .tw-d.go canvas { visibility: visible; } .as .tw-d.go img { visibility: hidden; }
+.as .dk-i { display: none; } :root[data-theme="dark"] .as .lt-i { display: none; } :root[data-theme="dark"] .as .dk-i { display: block; }
+.as-g { inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .as-g path { fill: none; } .as-h { stroke: var(--bg); stroke-width: 3.5; opacity: .8; } .as-l { stroke: var(--ink); stroke-width: 1; } .as-g circle { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.as .tw-l { cursor: inherit; } .as .tw-c { cursor: inherit; }
+.as .tw-z { margin-top: 26px !important; }
+/* the picture's top inside a panel taller than the picture: 62 percent of the spare height, as in ascends.js */
+@media (max-width: 1359px) { .as .tw-d { aspect-ratio: 540 / 410; } .as .tw-d img, .as .tw-d canvas { top: calc((100% - 540 / 410 * .6875 * 100%) * .62); } }
+@media (max-width: 1229px) { .as .tw-d { aspect-ratio: 440 / 372; } .as .tw-d img, .as .tw-d canvas { top: calc((100% - 440 / 372 * .6875 * 100%) * .62); } }
+@media (max-width: 1000px) { .as .tw-d { aspect-ratio: 340 / 330; } .as .tw-d img, .as .tw-d canvas { left: -5%; width: 110%; top: calc((100% - 340 / 330 * .75625 * 100%) * .86); } }
+@media (max-width: 719px) { .as .tw-z { margin-top: 18px !important; } }

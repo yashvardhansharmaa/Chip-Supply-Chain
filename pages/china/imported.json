@@ -1,0 +1,28 @@
+{
+  "from": "china/build2",
+  "on": "2026-12-22T10:32",
+  "files": {
+    "lib.js": "321728b86259",
+    "PAGE-DRAFT-v10.md": "72de41c1f2e6",
+    "ledger.json": "6d45b688db42",
+    "series.final.json": "3e5ba644add8",
+    "sizes.json": "5f90714a14eb",
+    "light.json": "faa712a2b837",
+    "index.html": "e86333842a39",
+    "machines2.html": "de648642dee1",
+    "figs.js": "648ce0d1f1fc",
+    "figs2.js": "dbc9f2bb7e62",
+    "build.js": "91c98d031b45",
+    "head.html": "57ca9913b3f5",
+    "page.js": "b79e61bb1364",
+    "opening.js": "1e2e2e133069",
+    "ascends.js": "dc155c2ae728",
+    "machines2.js": "4a0c9d66c1e4",
+    "page.css": "97fd75563629",
+    "opening.css": "e1c84df84677",
+    "ascends.css": "24900921b31f",
+    "machines2.css": "081408b3a0a2",
+    "check.js": "26891f431fcd",
+    "use.js": "751314603c59"
+  }
+}

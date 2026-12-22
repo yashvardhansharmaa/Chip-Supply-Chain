@@ -183,13 +183,14 @@ ${leadersHTML(c)}
   /* ---------------- the end: every other page, one line each ----------------
      The walk closes on the rest of the site, after the flashcards, in place of three boxed links (design round, 21 Oct 2026;
      owner's decision 1). Until then the chain at a glance leads, and the masthead's tabs reach every page. */
+  const CHINA = require('../../pages/index.js').PAGES.includes('china') ? '<a href="china/"><b class="wk-tab">China</b><span>How far China\'s AI models and chips trail the best US ones, and what limits them.</span></a>\n' : '';
   const OTHER = `<nav class="wk-tabs" aria-label="Other pages">
 <p class="label wk-tabs-k">Other pages</p>
 <a href="#/chain"><b class="wk-tab">Supply Chain</b><span>The full semiconductor supply chain explained in detail, in ${word(all.length)} chapters, with all sources linked.</span></a>
 <a href="#/landscape"><b class="wk-tab">AI Chips</b><span>The specs of ${(data.landscape || []).length} AI chips from Nvidia, AMD, Google, Huawei and others, compared side by side.</span></a>
 <a href="#/suppliers"><b class="wk-tab">Suppliers</b><span>The ${(data.suppliers || []).length} companies behind the chain, on a map and stage by stage, and what each country makes.</span></a>
 <a href="#/controls"><b class="wk-tab">Export Controls</b><span>The main rules since 2018, what can still be sold to China, and China's share of revenue at ${new Set((data.exposure || []).map((r) => r.firm)).size} firms, from their filings.</span></a>
-<a href="#/glossary"><b class="wk-tab">Glossary</b><span>Plain definitions of every term, plus every company, chip and country, with the passages that mention them.</span></a>
+${CHINA}<a href="#/glossary"><b class="wk-tab">Glossary</b><span>Plain definitions of every term, plus every company, chip and country, with the passages that mention them.</span></a>
 </nav>`;
 
   // the home's walk view: the drawing's title, subtitle and link to the Introduction (with the walk's minutes), its rows, the

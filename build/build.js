@@ -52,7 +52,7 @@ const COUNTRY_COLOR = { US: 1, NL: 2, TW: 3, JP: 4, KR: 5, CN: 6, DE: 7, 'EU-oth
 
 /* ---------------- source tiers ---------------- */
 const tiersRaw = readJSON(path.join(root, 'data', 'source-tiers.json'), {});
-const tierOf = (url) => { const h = host(url); for (const t of ['A', 'B', 'C', 'D']) { if ((tiersRaw[t] || []).some((d) => h === d || h.endsWith('.' + d))) return t; } return '?'; };
+const tierOf = require('./tiers.js')(tiersRaw);
 const TIER_LABEL = { A: 'Primary or institutional', B: 'SemiAnalysis, Reuters, the Financial Times or Nikkei Asia', C: 'Not cited under the current policy', D: 'Not cited under the current policy', '?': 'Unclassified' };
 const tierTag = (url) => { const t = tierOf(url); return `<span class="tier tier-${t}" title="${TIER_LABEL[t]}">${t}</span>`; };
 const tierCounts = (cites) => { const c = { A: 0, B: 0, C: 0, D: 0, '?': 0 }; cites.forEach((x) => { c[tierOf(x.url)]++; }); return c; };
@@ -2107,6 +2107,10 @@ for (const f of modDir(path.join(root, 'build', 'modules')).filter((x) => x.ends
   try { const out = require(path.join(root, 'build', 'modules', f))(ctx) || {}; Object.keys(out).forEach((k) => fill(k, String(out[k]))); }
   catch (e) { warn(`build module ${f} failed: ${e.message}`); fatal.push(`build/modules/${f} threw: ${e.message}`); }
 }
+// the pages that are files of their own (pages/: China), made here so the search can list what they hold, and written below. The pages the
+// reference pages give their head (ctx.refs) are made first
+let ownPages = [];
+try { ownPages = require('../pages/index.js')(ctx); } catch (e) { warn(`pages/ failed: ${e.message}`); fatal.push(`pages/ threw: ${e.stack || e.message}`); }
 fill('SITE_URL', SITE.url); fill('SITE_HOST', SITE.host);
 // the template's counts of the chain (the home card's alt text, the printed title page, The Chain's standfirst): never typed
 fill('N_STAGES', String(stages.length)); fill('STAGES_WORD', word(stages.length)); fill('CHAPTERS_WORD', word(all.length));
@@ -2117,9 +2121,11 @@ fill('N_STAGES', String(stages.length)); fill('STAGES_WORD', word(stages.length)
 fill('ANALYTICS', SITE.analytics ? `<script>window.goatcounter={path:function(){var p=location.pathname.replace(/index\\.html$/,'');if(p!=='/')return p;return (location.hash||'').replace(/^#\\/?/,'/').replace(/\\?.*$/,'').replace(/^\\/walk\\/.*$/,'/')||'/';}};</script>\n<script async src="https://gc.zgo.at/count.js" data-goatcounter="${esc(SITE.analytics)}"></script>` : ''); fill('THESIS', thesisHTML); fill('SUBTITLE', subtitleHTML);
 // the pages, as the masthead names them (owner, 23 Nov 2026): the Introduction first, as "Intro", and no Home, since the
 // wordmark is the way home
-const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['#/landscape', 'AI Chips'], ['#/suppliers', 'Suppliers'], ['#/controls', 'Export Controls'], ['#/glossary', 'Glossary']].map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
+const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['#/landscape', 'AI Chips'], ['#/suppliers', 'Suppliers'], ['#/controls', 'Export Controls']].concat(ownPages.some((p) => p.slug === 'china') ? [['china/', 'China']] : [], [['#/glossary', 'Glossary']]).map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
 const sheetItem = (ch) => `<li><a href="${ch.id === 'geopolitics' ? '#geopolitics' : '#' + esc(ch.id)}"><span class="n">${pad(ch.number)}</span><span class="t">${esc(ch.title)}</span></a></li>`;
 const sheetChapters = stages.map(sheetItem).join('') + (acrossChapters.length ? `<li class="sheet-k" aria-hidden="true">Across the chain</li>` + acrossChapters.map(sheetItem).join('') : '');
+fill('CONTROLS_LABEL', require('./masthead.js').CONTROLS_LABEL);
+fill('CHINA_TAB', ownPages.some((p) => p.slug === 'china') ? '<a href="china/">China</a>\n      ' : ''); // (pages/index.js lists the page, and with it its tab)
 fill('SHEET_PAGES', sheetPages); fill('SHEET_CHAPTERS', sheetChapters);
 fill('CONTENTS', contentsHTML); fill('CHAIN_STANDFIRST', chainStandfirst); fill('CHAIN_KEY', chainKey); fill('CREDITS', credits); // the chapters go in page by page (the pages, below)
 // the footer opens with the masthead's own tile (src/template.html), which signs off in the ledger column on the walk and
@@ -2283,6 +2289,7 @@ const searchData = (() => {
   (data.suppliers || []).forEach((r) => idx.push({ kind: 'Supplier', title: r.name, text: r.category + ' · ' + (APP_COUNTRY[r.country] || r.country) + (r.role ? ' · ' + r.role : ''), href: '#/suppliers', q: r.name }));
   (data.landscape || []).forEach((c) => idx.push({ kind: 'Chip', title: c.vendor + ' ' + c.name, text: ((c.process || {}).node || '') + ' · ' + ((c.memory || {}).type || '') + ' · ' + (c.status || ''), href: '#/landscape?pick=' + encodeURIComponent(c.id), chip: c.id }));
   (data.timeline || []).forEach((e) => idx.push({ kind: 'Event ' + e.date, title: e.title, text: e.summary || '', href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }));
+  ownPages.forEach((p) => (p.search || []).forEach((e) => idx.push(e))); // China's sections (pages/)
   (data.exposure || []).forEach((r) => { if (r.chinaShare != null) idx.push({ kind: 'China revenue', title: r.firm + ' ' + r.fiscalYear, text: 'China was ' + r.chinaShare + '% of revenue' + (r.basis ? ' · ' + r.basis : ''), href: (data.exposureLinks || {})[r.firm] || '#/exposure' }); });
   // each flashcard: Start here's deck (the Introduction's walk, the template's intro part), then each chapter's
   const walkDoc = PT.parse(html.slice(html.indexOf('<!--intro-->'), html.indexOf('<!--/intro-->')));
@@ -2348,6 +2355,8 @@ writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(data)};\n`);
 writeAsset('terms.js', `window.CP_TERMS = ${JSON.stringify(termsData)};\n`);
 writeAsset('search.js', `window.CP_SEARCH = ${JSON.stringify(searchData)};\n`);
 writeAsset('app.js', read(path.join(root, 'src', 'app.js')) + moduleJS + '\n' + tryPart('cite line', CITE_JS) + tryPart('figure actions', FIG_JS) + tryPart('rail toggle', RAIL_TOGGLE_JS));
+// (a page's sheet names its pictures from the page's folder; the sheet itself stands in assets/)
+ownPages.forEach((p) => Object.keys(p.assets || {}).forEach((n) => writeAsset(n, /\.css$/.test(n) ? p.assets[n].replace(/url\((["']?)(?!data:|https?:|\/|\.\.\/|#)/g, (m, q) => `url(${q}../${p.slug}/`) : p.assets[n])));
 fill('STYLESHEET', `<link rel="stylesheet" href="${assetURL['site.css']}">`);
 
 /* ---------------- the pages ----------------
@@ -2488,6 +2497,26 @@ let suppliersPageHTML = '';
   suppliersPageHTML = relink(citeDays(x.split(DAY_TOKEN).join(dayStr(dates.modified)).replace('<!--suppliers-head-->', () => head)), page);
   writePage('suppliers/index.html', suppliersPageHTML);
 }
+// the pages in pages/ (AI Chips, Suppliers): each written whole, in the frame pages/shell.js gives it, dated by its main part, with its
+// downloads and pictures beside it. What an earlier build left in its folder goes
+const ownSizes = [];
+// (a page that pages/index.js no longer lists, or not yet, has no folder)
+fs.readdirSync(path.join(root, 'pages'), { withFileTypes: true }).filter((e) => e.isDirectory() && !require('../pages/index.js').PAGES.includes(e.name)).forEach((e) => fs.rmSync(path.join(root, 'dist', e.name), { recursive: true, force: true }));
+ownPages.forEach((p) => {
+  const dir = path.join(root, 'dist', p.slug), kept = new Set(['index.html']);
+  const f = require('../pages/shell.js')(ctx, p, assetURL), h = f.html(pageDate(`/${p.slug}/`, f.main));
+  writePage(`${p.slug}/index.html`, h); ownSizes.push(`${p.slug} ${(Buffer.byteLength(h) / 1024).toFixed(0)} KB`);
+  Object.keys(p.files || {}).forEach((n) => { fs.writeFileSync(path.join(dir, n), p.files[n]); kept.add(n); });
+  Object.keys(p.pictures || {}).forEach((n) => { const to = path.join(dir, n); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(p.pictures[n], to); kept.add(n); });
+  (function sweep(d) { fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const at = path.join(d, e.name); if (e.isDirectory()) { sweep(at); if (!fs.readdirSync(at).length) fs.rmdirSync(at); } else if (!kept.has(path.relative(dir, at))) fs.unlinkSync(at); }); })(dir);
+  // every picture the page's HTML and its sheet name is there. A page and its pictures are brought in together (pages/importer.js)
+  const named = [...h.matchAll(/\s(?:src|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0]))
+    .concat(Object.keys(p.assets || {}).filter((n) => /\.css$/.test(n)).flatMap((n) => [...p.assets[n].matchAll(/url\(["']?([^"')]+)/g)].map((m) => m[1]))).filter((u) => /\.(webp|avif|png|jpg|svg)$/.test(u) && !/^(https?:|data:|\/)/.test(u));
+  // and every gradient, filter or clip its sheet or its HTML names by url(#id) is in the page: a missing one leaves a shape with no fill
+  const lost = [...new Set((h + Object.keys(p.assets || {}).filter((n) => /\.css$/.test(n)).map((n) => p.assets[n]).join('\n')).match(/url\(["']?#[\w-]+/g) || [])].map((u) => u.replace(/^.*#/, '')).filter((id) => !h.includes(` id="${id}"`));
+  if (lost.length) { warn(`/${p.slug}/ names what it does not define: ${lost.join(', ')}`); fatal.push(`/${p.slug}/ is missing url(#${lost[0]})`); }
+  const gone = [...new Set(named)].filter((u) => !fs.existsSync(path.join(dir, u))); if (gone.length) { warn(`/${p.slug}/ names ${gone.length} picture(s) that did not come with it: ${gone.slice(0, 4).join(', ')}`); fatal.push(`/${p.slug}/ is missing pictures`); }
+});
 // the home page: dated by its text and DATA, the data its views draw from
 let homeHTML;
 {
@@ -2599,7 +2628,7 @@ let forwardLines = [];
 try { const FD = require('./forward-dates.js'); forwardLines = FD.report(FD(root, today), today); } catch (e) { warn(`forward dates: the check did not run: ${e.message}`); }
 const report = [`built ${new Date().toISOString()}`, `source tiers: A ${tierTotal.A} · B ${tierTotal.B} · disallowed ${tierTotal.C + tierTotal.D} · unclassified ${tierTotal['?']}`, `chapters: ${chapters.length}${geo ? ' + geopolitics' : ''}`, `words: ${totalWords}`, `sources: ${all.reduce((a, c) => a + c.cites.length, 0)}`,
   `landscape: ${landscape.length} chips · suppliers: ${suppliers.length} · timeline: ${timeline.length} · matrix: ${matrix.length} · glossary: ${glossary.length} · controls: ${controls.length} · exposure: ${exposure.length}`, `specimens: ${[...specNames].join(', ')}`,
-  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · suppliers ${(Buffer.byteLength(suppliersPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w), ...forwardLines].join('\n');
+  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · suppliers ${(Buffer.byteLength(suppliersPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB${ownSizes.map((x) => ' · ' + x).join('')}`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w), ...forwardLines].join('\n');
 fs.writeFileSync(path.join(root, 'dist', 'build-report.txt'), report);
 console.log(report);
 if (fatal.length) { console.error(`build failed: ${fatal.length} problem${fatal.length === 1 ? '' : 's'}; dist/ is incomplete, do not deploy it`); fatal.forEach((p) => console.error('  ' + p)); process.exit(1); }

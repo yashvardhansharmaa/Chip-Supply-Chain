@@ -5,6 +5,7 @@
 // fetches when it needs them (CP_ASSETS), and each fragment, which must name an id on the page it points to (a route,
 // #/<view>, on the home page). Exits 1 on a link to nothing.
 const fs = require('fs'), path = require('path');
+require('./never.js').guard();
 const LOCAL = (() => { const i = process.argv.indexOf('--local'); return i > 0 ? String(process.argv[i + 1] || '').replace(/\/$/, '') : ''; })();
 if (LOCAL) {
   if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(LOCAL)) { console.error('check-links --local takes a local preview, such as http://127.0.0.1:8779'); process.exit(1); }
@@ -16,6 +17,7 @@ if (LOCAL) {
     let r; try { const res = await fetch(u, { redirect: 'manual' }); r = { status: res.status, html: /text\/html/.test(res.headers.get('content-type') || '') ? await res.text() : '' }; if (!r.html) await res.arrayBuffer().catch(() => null); } catch (e) { r = { status: 0, html: '' }; }
     got.set(u, r); return r;
   };
+  const OWN = Object.fromEntries(require('../../pages/index.js').PAGES.map((d) => [d, require(`../../pages/${d}/build.js`)])); // the pages made in pages/
   const ids = (h) => new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')));
   (async () => {
     const bad = [], links = new Map(); // target -> the pages linking it
@@ -39,9 +41,12 @@ if (LOCAL) {
       if (r.status !== 200) { bad.push(`${u.pathname}${u.search} answers ${r.status} (linked from ${where})`); continue; }
       if (!frag || !r.html) continue;
       // a route belongs to the home page; the book serves The Chain's own (#/chain), its contents; the Introduction's page its walk's
-      // (#/intro, #/walk, #/walk/<chapter>) and Suppliers' page Suppliers' (#/suppliers with its query), since 23 Nov 2026
-      const ownRoute = (u.pathname === '/book/' && /^\/(chain|stack)$/.test(frag)) || (u.pathname === '/introduction/' && /^\/(intro|walk)(\/[a-z-]+)?$/.test(frag)) || (u.pathname === '/suppliers/' && /^\/suppliers(\?.*)?$/.test(frag));
+      // (#/intro, #/walk, #/walk/<chapter>), since 23 Nov 2026
+      const ownRoute = (u.pathname === '/book/' && /^\/(chain|stack)$/.test(frag)) || (u.pathname === '/introduction/' && /^\/(intro|walk)(\/[a-z-]+)?$/.test(frag));
       if (frag.startsWith('/')) { if (u.pathname !== '/' && !ownRoute) bad.push(`#${frag} is a route on ${u.pathname}, which has none (linked from ${where})`); else if (u.pathname === '/introduction/' && /^\/walk\/[a-z-]+$/.test(frag) && !ids(r.html).has(frag)) bad.push(`${u.pathname}#${frag}: no such step (linked from ${where})`); continue; }
+      // a page of its own (pages/) answers for its screens (#tsmc, #all/h200), which its scripts draw
+      const own = OWN[u.pathname.replace(/\//g, '')];
+      if (own && !ids(r.html).has(frag)) { if (!own.address(frag)) bad.push(`${u.pathname}#${frag}: no such place (linked from ${where})`); continue; }
       // the Glossary's page holds every entry's row (since 30 Oct 2026), and its A to Z index has addresses with no element
       // behind them (#a-z, a kind's #a-z/firms, a letter's #a-z/s; src/modules/lookup.js)
       if (!ids(r.html).has(frag) && !(u.pathname === '/glossary/' && /^a-z(\/(terms|firms|ai-chips|countries|0-9|[a-z]))?$/.test(frag))) bad.push(`${u.pathname}#${frag}: no such id (linked from ${where})`);
@@ -57,7 +62,7 @@ const html = fs.readFileSync('dist/index.html', 'utf8');
 const urls = new Set();
 (html.match(/https?:\/\/[^\s"'<>)\]]+/g) || []).forEach((u) => urls.add(u.replace(/[.,;:]+$/, '').replace(/&amp;/g, '&')));
 fs.readdirSync('data').filter((f) => f.endsWith('.json')).forEach((f) => { const s = fs.readFileSync(path.join('data', f), 'utf8'); (s.match(/https?:\/\/[^\s"'<>)\]\\]+/g) || []).forEach((u) => urls.add(u.replace(/[.,;:]+$/, ''))); });
-const list = [...urls].filter((u) => !/localhost|127\.0\.0\.1|fonts\.gstatic|fonts\.googleapis|yashvardhansharmaa\.github\.io/.test(u));
+const list = [...urls].filter((u) => !require('./never.js').barred(u) && !/localhost|127\.0\.0\.1|fonts\.gstatic|fonts\.googleapis|yashvardhansharmaa\.github\.io/.test(u));
 const limit = +((process.argv.find((a) => a.startsWith('--limit=')) || '').split('=')[1] || 0);
 const todo = limit ? list.slice(0, limit) : list;
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36 compute-chokepoints-linkcheck';

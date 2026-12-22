@@ -52,7 +52,7 @@ const H0 = '«H»', H1 = '«/H»'; // heading markers, so h1-h4 may carry a ques
 const chapterDirs = fs.readdirSync(path.join(root, 'dist')).filter((d) => d !== 'book' && d !== 'mock' && fs.existsSync(path.join(root, 'dist', d, 'index.html')))
   .filter((d) => /<article class="chapter[^"]*" id="/.test(fs.readFileSync(path.join(root, 'dist', d, 'index.html'), 'utf8')));
 // the pages of their own that are not chapters (24 Nov 2026): each is scanned as the chapters are
-const OWN_PAGES = ['introduction', 'suppliers', 'export-controls', 'glossary', 'supply-chain', 'chips'];
+const OWN_PAGES = ['introduction', 'export-controls', 'glossary', 'supply-chain'].concat(require('../../pages/index.js').PAGES);
 const ownPages = OWN_PAGES.filter((d) => fs.existsSync(path.join(root, 'dist', d, 'index.html')));
 const chapterPages = chapterDirs.concat(ownPages).map((d) => fs.readFileSync(path.join(root, 'dist', d, 'index.html'), 'utf8'));
 let html = [fs.readFileSync(distPath, 'utf8')].concat(chapterPages).join('\n')
@@ -61,6 +61,8 @@ let html = [fs.readFileSync(distPath, 'utf8')].concat(chapterPages).join('\n')
   .replace(/(<p class="fc-q"[^>]*>[\s\S]*?)\?(<\/p>)/g, '$1.$2') // flashcard questions are real questions; every other rule still reads them
   .replace(/<sup class="cite">[\s\S]*?<\/sup>/g, ' ') // citation superscripts carry the source title as a tooltip
   .replace(/<li id="[a-z0-9-]+-s\d+">[\s\S]*?<\/li>/g, '\n') // AI Chips' numbered sources under each chip: verbatim titles
+  .replace(/<ol class="src-list">[\s\S]*?<\/ol>/g, '\n') // the sources at the foot of a page in pages/ (AI Chips): verbatim titles
+  .replace(/(<a\b[^>]*\shref="#[^"]*"[^>]*>[^<?]*)\?(?=<)/g, '$1.') // a link to a question on the same page carries the question's words
   .replace(/<section[^>]*data-view="sources"[\s\S]*?<\/section>/g, '\n') // bibliography, if ever rendered statically
   .replace(/<(?:ol|ul|div)[^>]*class="[^"]*\b(?:sources|bib(?:liography)?)\b[^"]*"[\s\S]*?<\/(?:ol|ul|div)>/g, '\n');
 html = html.replace(/<(h[1-4])\b[^>]*>([\s\S]*?)<\/\1>/g, (_, tag, inner) => `\n${H0}${tag}${H1}${inner.replace(/<[^>]+>/g, ' ')}\n`);

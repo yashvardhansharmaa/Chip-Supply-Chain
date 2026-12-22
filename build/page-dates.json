@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-22",
-    "content": "98b9f67fee3ea0dd"
+    "content": "dedcd7af1efc1469"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -14,10 +14,15 @@
     "modified": "2026-12-21",
     "content": "89f130613c05e34a"
   },
+  "/china/": {
+    "published": "2026-12-22",
+    "modified": "2026-12-22",
+    "content": "413554f42ffbe719"
+  },
   "/chips/": {
     "published": "2026-10-21",
-    "modified": "2026-12-21",
-    "content": "b19a52d7042f098e"
+    "modified": "2026-12-22",
+    "content": "3990c14654a22253"
   },
   "/component-costs/": {
     "published": "2026-09-09",
@@ -41,8 +46,8 @@
   },
   "/export-controls/": {
     "published": "2026-10-21",
-    "modified": "2026-12-21",
-    "content": "055a6279047ed5eb"
+    "modified": "2026-12-22",
+    "content": "fad82095a9ed16c7"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
@@ -56,13 +61,13 @@
   },
   "/glossary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-21",
-    "content": "a75f2ee53c41aa16"
+    "modified": "2026-12-22",
+    "content": "43b6fc8850a75cd2"
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-21",
-    "content": "19585bbd1fe3fe4b"
+    "modified": "2026-12-22",
+    "content": "8d0fbc5e1eb9c000"
   },
   "/lithography/": {
     "published": "2026-09-09",
@@ -186,8 +191,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-21",
-    "content": "cbae07db66117a52"
+    "modified": "2026-12-22",
+    "content": "df050b6e7c7f1f9a"
   },
   "/suppliers/": {
     "published": "2026-10-21",

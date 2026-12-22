@@ -327,6 +327,23 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   if (/<section class="view[^"]*" data-view="suppliers"/.test(home)) fail('/', 'holds Suppliers, which belongs on its own page');
 }
 
+// China's page (22 Dec 2026, pages/china/), once pages/index.js lists it: one h1, its two answers, its sections and every source in the
+// HTML before any script runs, and an Article at its address
+if (require('../../pages/index.js').PAGES.includes('china')) {
+  const page = '/china/', url = BASE + 'china/', html = read(path.join(dist, 'china', 'index.html')) || '';
+  if (!html) fail(page, 'missing; run node build/build.js');
+  else {
+    const head = pageHead(html), body = pageBody(html);
+    if (level1(body).join() !== 'China') fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
+    headCheck(page, url, head, /\/cards\/(china|home)\.png(\?v=\d+)?$/, [120, 160]);
+    const a = ldNodes(page, head).find((x) => x['@type'] === 'Article');
+    if (!a || a.url !== url) fail(page, 'JSON-LD has no Article at its address');
+    if ((body.match(/<section class="s" id="/g) || []).length < 8) fail(page, 'its HTML does not hold its eight sections');
+    if (!/<li id="s1">/.test(body)) fail(page, 'its HTML does not list its sources');
+    dated(page, url);
+  }
+} else if (fs.existsSync(path.join(dist, 'china', 'index.html'))) fail('/china/', 'is in dist/, but pages/index.js does not list it');
+
 // the book: every chapter, for print only, kept from search engines
 {
   const html = read(path.join(dist, 'book', 'index.html')) || '';
