@@ -1,4 +1,4 @@
-built 2026-12-22T04:34:54.250Z
+built 2026-12-22T15:19:38.804Z
 source tiers: A 846 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 44480
@@ -22,4 +22,5 @@ size: home 191 KB · introduction 128 KB · suppliers 460 KB · glossary 565 KB
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4150 words, 96 sources (D 0, ? 0), 4 figures
-forward dates that have passed: none by 2026-12-21
+forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-22 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
+  data/export-controls-timeline.json:1229: "21 December 2026" ended 2026-12-21: Shipments that were on a carrier on 19 November 2026 may proceed under the earlier terms if completed by 21 December 2026.
