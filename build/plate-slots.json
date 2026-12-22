@@ -7,16 +7,16 @@
   "worst": 0
  },
  "cowos-exploded": {
-  "src": "7b4b52aa1304b78a",
-  "cap": 362,
+  "src": "a3b0b6ef1e05eb7b",
+  "cap": 350,
   "join": "one",
   "lines": [
    [
-    0.9341,
-    -259.81
+    0.9,
+    -249
    ]
   ],
-  "worst": 0.46
+  "worst": 0.47
  },
  "die-floorplan": {
   "src": "81a19dab9b7bb5fc",
@@ -79,16 +79,16 @@
   "worst": 0.39
  },
  "gpu-baseboard": {
-  "src": "0cf5b0fbec1f2add",
+  "src": "1d5b33cb799ba6de",
   "cap": 322,
   "join": "one",
   "lines": [
    [
-    0.651,
-    -111.43
+    0.6467,
+    -108.65
    ]
   ],
-  "worst": 0.43
+  "worst": 0.54
  },
  "hbm-stack": {
   "src": "c9bae2293db85ff8",
@@ -161,19 +161,19 @@
   "worst": 0
  },
  "substrate-layers": {
-  "src": "91a9740a88cf19b9",
-  "cap": 339,
+  "src": "8e67a47edcd08ce3",
+  "cap": 333,
   "join": "one",
   "lines": [
    [
-    0.6434,
-    -89.31
+    0.6323,
+    -88.02
    ]
   ],
-  "worst": 0.51
+  "worst": 0.5
  },
  "wafer-cost": {
-  "src": "b652cfdb4661fed2",
+  "src": "eb8de2c50276260f",
   "cap": 470,
   "join": "one",
   "lines": [

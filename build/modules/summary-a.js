@@ -507,7 +507,7 @@ ${svg}
 
 <section class="sa-cta">
 <a class="sa-cta-main" href="#chain">Read the whole chain, stage by stage <span>${stages.length} stages · ${chapters.length} chapters</span></a>
-<p class="sa-cta-links"><a href="#/landscape">AI Chips</a> <a href="#/controls">Export Controls</a></p>
+<p class="sa-cta-links"><a href="chips/">AI Chips</a> <a href="#/controls">Export Controls</a></p>
 </section>
 </div>`;
 

@@ -1053,6 +1053,7 @@ function glossaryWrap(html, used) {
       const term = glTermOf.get(match.toLowerCase().replace(/\s+/g, ' '));
       if (!term || used.has(term)) return match;
       if (/^lot$/i.test(match) && /\ba\s+$/i.test(str.slice(Math.max(0, offset - 3), offset))) return match; // "a lot" is not a wafer lot
+      if (/^interconnect$/i.test(match) && /\bsilicon\s+$/i.test(str.slice(Math.max(0, offset - 9), offset))) return match; // TSMC's local silicon interconnect lies inside a package
       used.add(term);
       return `<button type="button" class="gl-term" data-term="${esc(term.toLowerCase())}">${match}</button>`;
     });
@@ -1753,32 +1754,9 @@ const landscape = readJSON(path.join(root, 'data', 'landscape.json'), []);
 // per-chip package layouts live in their own file so the specimen designers and the data editors never touch the same JSON
 const landscapeLayouts = readJSONSafe(path.join(root, 'data', 'landscape-layouts.json')) || {};
 landscape.forEach((c) => { if (landscapeLayouts[c.id]) c.layout = landscapeLayouts[c.id]; }); // the researched layouts file wins over the inline field
-// AI Chips starting points: the empty page's pairs and each chip's "Try with" partners (editorial, no figures); every id must name a chip
-const landscapeCompareRaw = readJSONSafe(path.join(root, 'data', 'landscape-compare.json')) || {};
-const landscapeCompare = { pairs: landscapeCompareRaw.pairs || [], with: landscapeCompareRaw.with || {} };
-{
-  const chipIds = new Set(landscape.map((c) => c.id));
-  landscapeCompare.pairs.forEach((p) => (p.ids || []).forEach((id) => { if (!chipIds.has(id)) warn('landscape-compare: pair "' + p.label + '" names no chip ' + id); }));
-  Object.keys(landscapeCompare.with).forEach((k) => [k].concat(landscapeCompare.with[k]).forEach((id) => { if (!chipIds.has(id)) warn('landscape-compare: with.' + k + ' names no chip ' + id); }));
-  landscape.forEach((c) => { if (!landscapeCompare.with[c.id]) warn('landscape-compare: no partners for ' + c.id); });
-}
 const suppliers = readJSON(path.join(root, 'data', 'suppliers.json'), []);
 const timeline = readJSON(path.join(root, 'data', 'export-controls-timeline.json'), []);
 const matrix = readJSON(path.join(root, 'data', 'chokepoint-matrix.json'), []);
-// landscape notes: "## <heading>" blocks matched to chips by id or name
-const landscapeNotes = {};
-const notesSrc = unmarked(read(path.join(root, 'data', 'landscape-notes.md')));
-if (notesSrc && landscape.length) {
-  const blocks = notesSrc.split(/^##\s+/m).slice(1);
-  for (const b of blocks) {
-    const nl = b.indexOf('\n'); const head = b.slice(0, nl).trim().toLowerCase(); const text = b.slice(nl + 1).trim();
-    const chip = landscape.find((c) => head.includes(c.id) || head.includes(c.name.toLowerCase()))
-      || landscape.find((c) => !landscapeNotes[c.id] && c.family && head.includes(c.family.toLowerCase()) && head.includes(c.vendor.toLowerCase()));
-    if (chip) { const ctx = { id: 'landscape-' + chip.id, cites: [], figures: [] }; landscapeNotes[chip.id] = markdown(text, ctx).html; }
-  }
-  const missing = landscape.filter((c) => !landscapeNotes[c.id]).map((c) => c.id);
-  if (missing.length) warn('landscape notes missing for: ' + missing.join(', '));
-}
 const matrixNotes = unmarked(read(path.join(root, 'data', 'chokepoint-matrix-notes.md')));
 const controls = readJSON(path.join(root, 'data', 'control-thresholds.json'), []);
 const flows = readJSON(path.join(root, 'data', 'control-flows.json'), null); // the nine things that move across the chokepoint, with dated states (may not exist yet)
@@ -1955,7 +1933,7 @@ const firstDay = (file) => {
 };
 // content: a page's HTML (hashed by contentKey) or a PDF's bytes (hashed as they are)
 const pageDate = (key, content, file) => {
-  const hash = require('crypto').createHash('sha256').update(Buffer.isBuffer(content) ? content : contentKey(content)).digest('hex').slice(0, 16);
+  const hash = require('crypto').createHash('sha256').update(Buffer.isBuffer(content) ? content : contentKey(content.replace(/<header class="masthead">[\s\S]*?<\/header>|<nav class="refnav"[\s\S]*?<\/nav>/g, ''))).digest('hex').slice(0, 16);
   const e = pageDates[key] || (pageDates[key] = { published: firstDay(file) });
   if (e.content === undefined && e.hash && e.modified) e.content = hash; // the one-time switch from the whole-page hash
   delete e.hash;
@@ -2051,7 +2029,7 @@ const suppliersData = suppliers.map((r) => {
 });
 // each firm's chart address, for the search entries of the China revenue rows (the rows themselves stay as filed, since the page exports them)
 const exposureLinks = {}; Object.keys(exposureJoin.byFirm).forEach((f) => { exposureLinks[f] = exposureJoin.href(f); });
-const data = { specimenNames: SPECIMEN_NAME, landscape, landscapeNotes, landscapeCompare, suppliers: suppliersData, timeline, matrix, flows, exposure, exposureLinks, chapters: all.map((c) => { const card = c.meta.card || {}; return { id: c.id, number: c.number, stage: isStage(c), title: c.title, specimen: c.meta.specimen, oneLiner: c.meta.oneLiner || '', plain: String(c.meta.plain || '').replace(/\s*\(\[source\]\([^)\s]*\)\)/g, ''), score: +card.chokepointScore || 0, concentration: card.concentration || '', band: card.concentration || '', bandRank: BANDS[card.concentration] || 0, chokepoint: isChoke(card.concentration), substitutability: card.substitutability || null, leaders: card.leaders || [], countries: card.countries || [], substitution: card.substitution || {}, chinaStatus: card.chinaStatus || '', usStatus: card.usStatus || '' }; }) };
+const data = { specimenNames: SPECIMEN_NAME, landscape, suppliers: suppliersData, timeline, matrix, flows, exposure, exposureLinks, chapters: all.map((c) => { const card = c.meta.card || {}; return { id: c.id, number: c.number, stage: isStage(c), title: c.title, specimen: c.meta.specimen, oneLiner: c.meta.oneLiner || '', plain: String(c.meta.plain || '').replace(/\s*\(\[source\]\([^)\s]*\)\)/g, ''), score: +card.chokepointScore || 0, concentration: card.concentration || '', band: card.concentration || '', bandRank: BANDS[card.concentration] || 0, chokepoint: isChoke(card.concentration), substitutability: card.substitutability || null, leaders: card.leaders || [], countries: card.countries || [], substitution: card.substitution || {}, chinaStatus: card.chinaStatus || '', usStatus: card.usStatus || '' }; }) };
 let html = read(path.join(root, 'src', 'template.html'));
 const fill = (k, v) => { html = html.split(`{{${k}}}`).join(v); };
 // the route before boot, inlined in <head>: it shows the routed view while the rest of the page arrives (src/preroute.js),
@@ -2107,8 +2085,8 @@ for (const f of modDir(path.join(root, 'build', 'modules')).filter((x) => x.ends
   try { const out = require(path.join(root, 'build', 'modules', f))(ctx) || {}; Object.keys(out).forEach((k) => fill(k, String(out[k]))); }
   catch (e) { warn(`build module ${f} failed: ${e.message}`); fatal.push(`build/modules/${f} threw: ${e.message}`); }
 }
-// the pages that are files of their own (pages/: China), made here so the search can list what they hold, and written below. The pages the
-// reference pages give their head (ctx.refs) are made first
+// the pages that are files of their own (pages/: AI Chips and China), made here so the search can list what they hold, and written below. The
+// pages the reference pages give their head (ctx.refs) are made first
 let ownPages = [];
 try { ownPages = require('../pages/index.js')(ctx); } catch (e) { warn(`pages/ failed: ${e.message}`); fatal.push(`pages/ threw: ${e.stack || e.message}`); }
 fill('SITE_URL', SITE.url); fill('SITE_HOST', SITE.host);
@@ -2121,7 +2099,7 @@ fill('N_STAGES', String(stages.length)); fill('STAGES_WORD', word(stages.length)
 fill('ANALYTICS', SITE.analytics ? `<script>window.goatcounter={path:function(){var p=location.pathname.replace(/index\\.html$/,'');if(p!=='/')return p;return (location.hash||'').replace(/^#\\/?/,'/').replace(/\\?.*$/,'').replace(/^\\/walk\\/.*$/,'/')||'/';}};</script>\n<script async src="https://gc.zgo.at/count.js" data-goatcounter="${esc(SITE.analytics)}"></script>` : ''); fill('THESIS', thesisHTML); fill('SUBTITLE', subtitleHTML);
 // the pages, as the masthead names them (owner, 23 Nov 2026): the Introduction first, as "Intro", and no Home, since the
 // wordmark is the way home
-const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['#/landscape', 'AI Chips'], ['#/suppliers', 'Suppliers'], ['#/controls', 'Export Controls']].concat(ownPages.some((p) => p.slug === 'china') ? [['china/', 'China']] : [], [['#/glossary', 'Glossary']]).map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
+const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['chips/', 'AI Chips'], ['#/suppliers', 'Suppliers'], ['#/controls', 'Export Controls']].concat(ownPages.some((p) => p.slug === 'china') ? [['china/', 'China']] : [], [['#/glossary', 'Glossary']]).map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
 const sheetItem = (ch) => `<li><a href="${ch.id === 'geopolitics' ? '#geopolitics' : '#' + esc(ch.id)}"><span class="n">${pad(ch.number)}</span><span class="t">${esc(ch.title)}</span></a></li>`;
 const sheetChapters = stages.map(sheetItem).join('') + (acrossChapters.length ? `<li class="sheet-k" aria-hidden="true">Across the chain</li>` + acrossChapters.map(sheetItem).join('') : '');
 fill('CONTROLS_LABEL', require('./masthead.js').CONTROLS_LABEL);
@@ -2287,9 +2265,8 @@ const searchData = (() => {
   });
   glEntries.forEach((g) => idx.push({ kind: 'Term', title: g.term, text: g.plain, href: '#' + g.id }));
   (data.suppliers || []).forEach((r) => idx.push({ kind: 'Supplier', title: r.name, text: r.category + ' · ' + (APP_COUNTRY[r.country] || r.country) + (r.role ? ' · ' + r.role : ''), href: '#/suppliers', q: r.name }));
-  (data.landscape || []).forEach((c) => idx.push({ kind: 'Chip', title: c.vendor + ' ' + c.name, text: ((c.process || {}).node || '') + ' · ' + ((c.memory || {}).type || '') + ' · ' + (c.status || ''), href: '#/landscape?pick=' + encodeURIComponent(c.id), chip: c.id }));
+  ownPages.forEach((p) => (p.search || []).forEach((e) => idx.push(e))); // each chip at its own place on AI Chips, with that page's questions, and China's sections (pages/)
   (data.timeline || []).forEach((e) => idx.push({ kind: 'Event ' + e.date, title: e.title, text: e.summary || '', href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }));
-  ownPages.forEach((p) => (p.search || []).forEach((e) => idx.push(e))); // China's sections (pages/)
   (data.exposure || []).forEach((r) => { if (r.chinaShare != null) idx.push({ kind: 'China revenue', title: r.firm + ' ' + r.fiscalYear, text: 'China was ' + r.chinaShare + '% of revenue' + (r.basis ? ' · ' + r.basis : ''), href: (data.exposureLinks || {})[r.firm] || '#/exposure' }); });
   // each flashcard: Start here's deck (the Introduction's walk, the template's intro part), then each chapter's
   const walkDoc = PT.parse(html.slice(html.indexOf('<!--intro-->'), html.indexOf('<!--/intro-->')));
@@ -2351,17 +2328,23 @@ const writeAsset = (name, text) => { fs.mkdirSync(ASSET_DIR, { recursive: true }
 const tryPart = (name, code) => `/* ${name} */\ntry {\n${code}\n} catch (e) { console.warn('${name} failed', e); }\n`;
 writeAsset('site.css', siteCSS);
 writeAsset('kit.js', platesKit.code);
-writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(data)};\n`);
+// the chips are the Glossary's entries alone (AI Chips has its own data, pages/chips/): the parts of each record an entry prints
+const homeData = Object.assign({}, data); delete homeData.landscape;
+const entryChips = landscape.map((c) => { const k = c.compute || {}, m = c.memory || {}, p = c.process || {}; return { id: c.id, slug: c.slug, name: c.name, vendor: c.vendor, vendorCountry: c.vendorCountry, announced: c.announced, shipping: c.shipping, shippingKind: c.shippingKind, shippingAlso: c.shippingAlso, shippingChina: c.shippingChina, status: c.status, target: c.target, process: p, memory: { type: m.type, stacks: m.stacks, capacityGB: m.capacityGB, bandwidthTBs: m.bandwidthTBs }, compute: { fp16TFLOPS: k.fp16TFLOPS, fp8TFLOPS: k.fp8TFLOPS, fp4TFLOPS: k.fp4TFLOPS }, tdpW: c.tdpW, exportStatus: c.exportStatus, notes: c.notes }; });
+writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(homeData)};\n`);
+writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\n`);
 writeAsset('terms.js', `window.CP_TERMS = ${JSON.stringify(termsData)};\n`);
 writeAsset('search.js', `window.CP_SEARCH = ${JSON.stringify(searchData)};\n`);
 writeAsset('app.js', read(path.join(root, 'src', 'app.js')) + moduleJS + '\n' + tryPart('cite line', CITE_JS) + tryPart('figure actions', FIG_JS) + tryPart('rail toggle', RAIL_TOGGLE_JS));
+// what the pages in pages/ add: the site's search without the app, and each page's own shared files
+writeAsset('find.js', require('./find.js')(read(path.join(root, 'src', 'app.js')), preSrc, chainIds));
 // (a page's sheet names its pictures from the page's folder; the sheet itself stands in assets/)
 ownPages.forEach((p) => Object.keys(p.assets || {}).forEach((n) => writeAsset(n, /\.css$/.test(n) ? p.assets[n].replace(/url\((["']?)(?!data:|https?:|\/|\.\.\/|#)/g, (m, q) => `url(${q}../${p.slug}/`) : p.assets[n])));
 fill('STYLESHEET', `<link rel="stylesheet" href="${assetURL['site.css']}">`);
 
 /* ---------------- the pages ----------------
    One template, four kinds of page (28 Oct 2026; src/template.html marks the parts that differ):
-   - the home page, dist/index.html: home, AI Chips, Suppliers, Export Controls and the Glossary, and no chapter's text;
+   - the home page, dist/index.html: home and Export Controls, and no chapter's text;
    - The Chain's contents, dist/supply-chain/index.html: its title, the downloads, the standfirst and a row per chapter,
      under their own head (social.js contentsHead);
    - each chapter's own page, dist/<id>/index.html: The Chain with that chapter alone, under the chapter's own head
@@ -2390,6 +2373,9 @@ function relink(h, page) {
   for (const m of h.matchAll(/\sid="([^"]+)"/g)) ids.add(m[1]);
   h = h.replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, tag, body, close) => { held.push(body); return `${open}\u0000${held.length - 1}\u0000${close}`; });
   const fix = (v, routed) => {
+    // a chip or a pair on AI Chips, by the data's ids (#/landscape?pick=nvidia-h20, as the chapters write it): its place on that page
+    const pick = /^#\/landscape(?:\?pick=([a-z0-9-]+)(?:,([a-z0-9-]+))?)?$/.exec(v);
+    if (pick) { const at = (id) => (landscape.find((c) => c.id === id) || {}).slug; return page.root + 'chips/' + (pick[2] ? `#${at(pick[1])}-and-${at(pick[2])}` : pick[1] ? '#all/' + at(pick[1]) : ''); }
     if (v.charAt(0) === '#') {
       let id = v.slice(1).replace(/&amp;/g, '&'); try { id = decodeURIComponent(id); } catch (e) { }
       if (v.length < 2 || ids.has(id)) return v;
@@ -2460,7 +2446,7 @@ if (pre.CONTENTS !== 'supply-chain') warn(`preroute: src/preroute.js names the c
 if (pre.GLOSSARY !== 'glossary') warn(`preroute: src/preroute.js names the Glossary's page ${pre.GLOSSARY}/, but the build writes glossary/`);
 let glossaryPageHTML = '';
 {
-  const { h, page } = makePage('glossary', { root: '../', chapters: '', ids: [], items: lookupListHTML, scripts: ['kit.js', 'data.js', 'terms.js', 'app.js'], head: '<!--glossary-head-->' });
+  const { h, page } = makePage('glossary', { root: '../', chapters: '', ids: [], items: lookupListHTML, scripts: ['kit.js', 'data.js', 'entries.js', 'terms.js', 'app.js'], head: '<!--glossary-head-->' });
   const x = h.split(`Updated ${builtStr}`).join(`Updated ${DAY_TOKEN}`);
   const dates = pageDate('/glossary/', x.slice(x.indexOf('<main'), x.indexOf('</main>')));
   const head = ctx.glossaryHead ? ctx.glossaryHead(dates) : '';
@@ -2522,12 +2508,12 @@ let homeHTML;
 {
   const { h, page } = makePage('home', { root: '', chapters: '', ids: [], scripts: ['kit.js', 'data.js', 'terms.js', 'app.js'] });
   let x = h.split(`Updated ${builtStr}`).join(`Updated ${DAY_TOKEN}`);
-  const homeDates = pageDate('/', x + JSON.stringify(data));
+  const homeDates = pageDate('/', x + JSON.stringify(homeData));
   x = x.split(LATEST_NEXT).join(latestRows.next); // the board's next date, after the hash (above)
   // a view with a page of its own (build/modules/reference-pages.js, which runs first) gives its footer that page's day, so
   // #/controls and /export-controls/ say the same "Updated" day for the same data (28 Oct 2026; the views all said the home
   // page's); the rest say the home page's
-  const VIEW_PAGE = { landscape: '/chips/', controls: '/export-controls/' };
+  const VIEW_PAGE = { controls: '/export-controls/' };
   const homeDay = dayStr(homeDates.modified);
   x = x.split(/(?=<section class="view\b)/).map((part) => {
     const v = (/^<section class="view\b[^"]*" data-view="([a-z-]+)"/.exec(part) || [])[1], e = v && VIEW_PAGE[v] ? pageDates[VIEW_PAGE[v]] : null;
@@ -2609,7 +2595,7 @@ fs.writeFileSync(path.join(root, 'dist', 'sitemap.xml'), `<?xml version="1.0" en
   const kept = {};
   Object.keys(pageDates).sort().forEach((k) => { const e = pageDates[k]; if (e.seen) kept[k] = { published: e.published, modified: e.modified, content: e.content }; });
   const text = JSON.stringify(kept, null, 2) + '\n';
-  if (read(datesFile) !== text) fs.writeFileSync(datesFile, text);
+  if (read(datesFile) !== text && !fatal.length) fs.writeFileSync(datesFile, text); // (a build that failed wrote only some pages: the others would lose the day they first appeared)
 }
 // the datasets are served next to the page so the method notes' links resolve and researchers can fetch them directly
 fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });

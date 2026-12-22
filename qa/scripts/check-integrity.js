@@ -14,6 +14,9 @@ const markup = (f) => fs.readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/scri
 const pages = [{ path: '/', html: markup('dist/index.html') }, { path: '/glossary/', html: markup('dist/glossary/index.html') }];
 fs.readdirSync('dist').filter((d) => fs.existsSync(`dist/${d}/index.html`) && /<article class="chapter[^"]*" id="|<div class="contents" id="contents"/.test(fs.readFileSync(`dist/${d}/index.html`, 'utf8')) && d !== 'book')
   .forEach((d) => pages.push({ path: `/${d}/`, html: markup(`dist/${d}/index.html`) }));
+// the pages made in pages/ (AI Chips, 22 Dec 2026): each answers addresses that have no element behind them, by its own rule
+const OWN = {};
+require('../../pages/index.js').PAGES.forEach((d) => { pages.push({ path: `/${d}/`, html: markup(`dist/${d}/index.html`) }); OWN[`/${d}/`] = require(`../../pages/${d}/build.js`).address || (() => false); });
 pages.forEach((p) => { p.ids = new Set((p.html.match(/\sid="([^"]+)"/g) || []).map((m) => m.slice(5, -1))); });
 const byPath = new Map(pages.map((p) => [p.path, p]));
 const html = pages.map((p) => p.html).join('\n'); // every page's markup, for the checks that look across them
@@ -22,7 +25,7 @@ const views = new Set((html.match(/data-view="([^"]+)"/g) || []).map((m) => m.sl
 const problems = [];
 // 1. internal hrefs: a fragment on its own page, a route on the home page, and a link to another page (a chapter's, at an
 //    anchor) to a page in dist/ that holds the anchor
-const routes = new Set(['/', '/home', '/stack', '/chain', '/intro', '/walk', '/briefing', '/landscape', '/ai-chips', '/suppliers', '/geopolitics', '/controls', '/export-controls', '/thresholds', '/exposure', '/glossary', '/sources']); // Router VIEWS in src/app.js
+const routes = new Set(['/', '/home', '/stack', '/chain', '/intro', '/walk', '/briefing', '/suppliers', '/geopolitics', '/controls', '/export-controls', '/thresholds', '/exposure', '/glossary', '/sources']); // Router VIEWS in src/app.js
 const badHref = {};
 const bad = (p, h) => { const k = `${h} on ${p.path}`; badHref[k] = (badHref[k] || 0) + 1; };
 const routeOk = (b) => routes.has('/' + b.split('?')[0].split('/')[1]);
@@ -41,9 +44,20 @@ pages.forEach((p) => {
     let id = frag; try { id = decodeURIComponent(frag); } catch (e) { }
     // the Glossary's A to Z index: an address on its page with no element behind it (#a-z, #a-z/firms, #a-z/s; src/modules/lookup.js)
     if (target.path === '/glossary/' && /^a-z(\/(terms|firms|ai-chips|countries|0-9|[a-z]))?$/.test(id)) return;
-    if (!target.ids.has(id)) bad(p, h);
+    if (!target.ids.has(id) && !(OWN[target.path] && OWN[target.path](id))) bad(p, h);
   });
 });
+// and every search result that leads to one of those pages leads to a place on it
+{
+  const w = {}; new Function('window', fs.readFileSync('dist/assets/search.js', 'utf8'))(w);
+  let n = 0;
+  w.CP_SEARCH.forEach((e) => {
+    const m = /^([a-z][a-z0-9-]*\/)(?:#(.+))?$/.exec(e.href); if (!m) return; n++;
+    const t = byPath.get('/' + m[1]), id = m[2] || '';
+    if (!t || !OWN['/' + m[1]]) problems.push(`search result "${e.title}": no page ${m[1]}`); else if (id && !t.ids.has(id) && !OWN['/' + m[1]](id)) problems.push(`search result "${e.title}" leads to nothing: ${e.href}`);
+  });
+  console.log(`search: ${n} results on pages of their own`);
+}
 Object.keys(badHref).forEach((h) => problems.push(`internal link to nothing: ${h} (${badHref[h]}x)`));
 // 2. data cross-references
 const J = (f) => JSON.parse(fs.readFileSync('data/' + f, 'utf8'));
@@ -152,6 +166,11 @@ if (/undefined|\bNaN\b|\[object Object\]/.test(html)) problems.push('the page te
     });
   }
   cardWarn.forEach((w) => console.log('warn: ' + w));
+}
+// 5. The pages' own checks: the figures AI Chips prints against data/landscape.json, and its answers to all 703 pairs
+for (const f of ['chips-agree.js', 'chips-pairs.js']) {
+  try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, f)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
+  catch (e) { problems.push(`${f}: ${String(e.stdout || e.message).trim().split('\n').slice(-12).join(' / ')}`); }
 }
 const allowed = problems.filter((p) => ALLOWED[p]), errors = problems.filter((p) => !ALLOWED[p]);
 allowed.forEach((p) => console.log(`allowed: ${p}. Reason: ${ALLOWED[p]}`));

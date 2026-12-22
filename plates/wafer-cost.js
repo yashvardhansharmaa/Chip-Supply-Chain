@@ -15,9 +15,9 @@
    - Contents, at one scale (plate 10's sizes, this site's estimate):
      memory: eight HBM3E stacks, 11 x 11 mm, black mould sides and shiny silicon tops, in two rows of four, on garnet velvet, the
        one wine on the plate;
-     logic dies: two dies, 26 x 32.5 mm, face up, in the die-photo palette (the expert's round 3 rulings), on linen felt;
-     packaging: the substrate (95 x 68 mm, green solder mask over its amber laminate edge) and the interposer (78 x 50 mm, amber
-       polyimide over black mould, copper marking its chip sites) lying side by side as two separate parts (the expert's ruling);
+     logic dies: two dies, 26 x 33 mm, face up, in the die-photo palette (the expert's round 3 rulings), on linen felt;
+     packaging: the substrate (86.8 x 75.5 mm, green solder mask over its amber laminate edge) and the interposer (57 x 59 mm, amber
+       polyimide over black mould, copper marking its chip sites, the memory's in two rows of four; 22 Dec 2026, as plate 10) lying side by side as two separate parts (the expert's ruling);
      power delivery, board and test: the module board (92 x 120 mm, drawn) with its power parts (black inductors and power stages,
        tan capacitors, drawn, no figures) and the empty site where the package sits, on linen felt;
      packaging yield loss: nothing. No lining, its floor an outline only (the expert: outline, no material colour).
@@ -155,27 +155,27 @@ R('wafer-cost', function (m) {
     for (var q = 0; q < 7; q++) { var zz = -d / 2 + 2 + q * (d - 4) / 6; it.push({ pts: [[-w / 2 + 1.0, y, zz], [-w / 2 + 2.7, y, zz]], lw: 0.5, real: 'dpCu', fine: true }, { pts: [[w / 2 - 2.7, y, zz], [w / 2 - 1.0, y, zz]], lw: 0.5, real: 'dpCu', fine: true }); }
     return it;
   }
-  [-16, 16].forEach(function (dx) { bx(clx + dx - 13, felt, clz - 16.25, clx + dx + 13, felt + 0.8, clz + 16.25, 'dpFace', 'steel', { tag: 'logic', fmat: SIDE('dpEdge'), decals: { py: dieFace(26, 32.5, 0.401) } }); });
+  [-16, 16].forEach(function (dx) { bx(clx + dx - 13, felt, clz - 16.5, clx + dx + 13, felt + 0.8, clz + 16.5, 'dpFace', 'steel', { tag: 'logic', fmat: SIDE('dpEdge'), decals: { py: dieFace(26, 33, 0.401) } }); });
 
   // ---- power delivery, board and test: the module board (drawn) with its power parts and the package's empty site
   parts.board = m.part('board', { seq: 3, mode: 'stack' });
   bx(cells.board[0], 0, cells.board[1], cells.board[2], felt, cells.board[3], 'd5Felt', 'light', { tag: 'board' });
   var cbx = (cells.board[0] + cells.board[2]) / 2, cbz = (cells.board[1] + cells.board[3]) / 2, bh = 2.0;
-  bx(cbx - 46, felt, cbz - 60, cbx + 46, felt + bh, cbz + 60, 'pcb', 'light', { tag: 'board', fmat: SIDE('laminate'), decals: { py: [rect(-34, -47.5, 34, 47.5, bh / 2, 'sac', { lw: 0.6, noFill: true, alpha: 0.9 })] } });
+  bx(cbx - 46, felt, cbz - 60, cbx + 46, felt + bh, cbz + 60, 'pcb', 'light', { tag: 'board', fmat: SIDE('laminate'), decals: { py: [rect(-37.75, -43.4, 37.75, 43.4, bh / 2, 'sac', { lw: 0.6, noFill: true, alpha: 0.9 })] } });
   var top = felt + bh;
-  for (var k = 0; k < 7; k++) bx(cbx + 40 - 3.5, top, cbz - 48 + k * 16 - 4, cbx + 40 + 3.5, top + 3.2, cbz - 48 + k * 16 + 4, 'plastic', 'mid', { tag: 'board' });
+  for (var k = 0; k < 7; k++) bx(cbx + 42 - 3.5, top, cbz - 48 + k * 16 - 4, cbx + 42 + 3.5, top + 3.2, cbz - 48 + k * 16 + 4, 'plastic', 'mid', { tag: 'board' });
   for (k = 0; k < 5; k++) { bx(cbx - 18 + k * 10 - 1.6, top, cbz - 56, cbx - 18 + k * 10 + 1.6, top + 1.2, cbz - 54, 'mlcc', 'light', { tag: 'board' }); bx(cbx - 18 + k * 10 - 1.6, top, cbz + 54, cbx - 18 + k * 10 + 1.6, top + 1.2, cbz + 56, 'mlcc', 'light', { tag: 'board' }); }
 
   // ---- packaging: the substrate and the interposer, side by side, two separate parts (substrate behind, interposer in front)
   parts.pack = m.part('pack', { seq: 4, mode: 'stack' });
   bx(cells.pack[0], 0, cells.pack[1], cells.pack[2], felt, cells.pack[3], 'd5Felt', 'light', { tag: 'pack' });
   var cpx = (cells.pack[0] + cells.pack[2]) / 2, cpz = (cells.pack[1] + cells.pack[3]) / 2, sH = 2.4, iH = 1.0, gap = 14;
-  var zS = cpz - (68 + gap + 50) / 2 + 34, zI = zS + 34 + gap + 25;
-  bx(cpx - 47.5, felt, zS - 34, cpx + 47.5, felt + sH, zS + 34, 'subMask', 'steel', { tag: 'pack', fmat: SIDE('core') });
+  var zS = cpz - (75.5 + gap + 59) / 2 + 37.75, zI = zS + 37.75 + gap + 29.5;
+  bx(cpx - 43.4, felt, zS - 37.75, cpx + 43.4, felt + sH, zS + 37.75, 'subMask', 'steel', { tag: 'pack', fmat: SIDE('core') });
   var sites = [], tp = iH / 2;
-  [-13.5, 13.5].forEach(function (x) { sites.push(rect(x - 13, -16.25, x + 13, 16.25, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); });
-  [-33.5, 33.5].forEach(function (x) { [-17.7, -5.9, 5.9, 17.7].forEach(function (z) { sites.push(rect(x - 5.5, z - 5.5, x + 5.5, z + 5.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); }); });
-  bx(cpx - 39, felt, zI - 25, cpx + 39, felt + iH, zI + 25, 'pi', 'light', { tag: 'pack', fmat: SIDE('mould'), decals: { py: sites } });
+  [-13.5, 13.5].forEach(function (x) { sites.push(rect(x - 13, -16.5, x + 13, 16.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); });
+  [-18.7, -7, 7, 18.7].forEach(function (x) { [-22.3, 22.3].forEach(function (z) { sites.push(rect(x - 5.5, z - 5.5, x + 5.5, z + 5.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); }); });
+  bx(cpx - 28.5, felt, zI - 29.5, cpx + 28.5, felt + iH, zI + 29.5, 'pi', 'light', { tag: 'pack', fmat: SIDE('mould'), decals: { py: sites } });
 
   // ---- packaging yield loss: nothing, no lining; its floor an outline only (a clear sheet, so the pointer finds it)
   parts.yld = m.part('yield', { seq: 5, mode: 'stack' });

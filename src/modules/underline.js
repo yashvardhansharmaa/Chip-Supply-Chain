@@ -154,7 +154,7 @@
     if (!id) { rec.hidden = true; rec.innerHTML = ''; return; }
     var c = byId[id], a = String(c.announced).split('-'), ann = a[1] ? MONTHS[+a[1] - 1] + ' ' + a[0] : a[0];
     rec.innerHTML = '<p class="h">' + esc(c.vendor + ' ' + c.full) + '</p><dl><dt>TPP</dt><dd>' + esc(c.tppT) + '</dd><dt>Chip-to-chip</dt><dd>' + esc(c.c2cT) + '</dd><dt>Memory bandwidth</dt><dd>' + esc(c.bwT) + '</dd><dt>Announced</dt><dd>' + esc(ann) + '</dd></dl>' +
-      '<a href="#/landscape?pick=' + encodeURIComponent(c.id) + '">Its record on AI Chips <span aria-hidden="true">→</span></a>';
+      '<a href="chips/#all/' + c.slug + '">Its record on AI Chips <span aria-hidden="true">→</span></a>';
     rec.hidden = false;
     // beside the dot, inside the figure; under it where the side has no room
     var m = body.getBoundingClientRect(), b = (el || sec.querySelector('.ul-dot[data-id="' + id + '"]')).getBoundingClientRect();

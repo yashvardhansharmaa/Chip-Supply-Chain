@@ -1,5 +1,8 @@
 /* Specimen: a CoWoS package pulled apart.
  *
+ * Not drawn on the site since the plates replaced the specimens. The stacks here stand at the pair's two ends, which is
+ * wrong: Nvidia's picture of the B200 shows them along its long sides. plates/cowos-exploded.js has it right.
+ *
  * Real object: a Blackwell-class accelerator. Two reticle-sized logic dies side
  * by side with a die-to-die seam down the middle, four HBM stacks to the left and
  * four to the right, all sitting on one slab of silicon, which sits on an organic

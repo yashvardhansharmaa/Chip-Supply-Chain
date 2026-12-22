@@ -14,7 +14,7 @@ const TILE = '<svg class="wm-tile" viewBox="0 0 27 27" aria-hidden="true" focusa
 // with China there are seven names, and on a phone the word Export then stands for screen readers alone, so that they share one line
 const CHINA = require('../pages/index.js').PAGES.includes('china'), CONTROLS_LABEL = CHINA ? '<span class="nav-x">Export </span>Controls' : 'Export Controls';
 // [path from the page's folder, label, the app view it names]
-const NAV = [['../introduction/', 'Intro', 'walk'], ['../supply-chain/', 'Supply Chain', 'stack'], ['../chips/', 'AI Chips', 'landscape'], ['../suppliers/', 'Suppliers', 'suppliers'],
+const NAV = [['../introduction/', 'Intro', 'walk'], ['../supply-chain/', 'Supply Chain', 'stack'], ['../chips/', 'AI Chips', 'chips'], ['../suppliers/', 'Suppliers', 'suppliers'],
   ['../export-controls/', CONTROLS_LABEL, 'controls']].concat(CHINA ? [['../china/', 'China', 'china']] : [], [['../glossary/', 'Glossary', 'glossary']]);
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 const MOON = '<svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
@@ -22,11 +22,13 @@ const SUN = '<svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><
 // the theme button, as src/app.js Theme does it: the label names the other theme, the icon shows it
 const THEME_TOGGLE_JS = `<script>(function(){var d=document.documentElement,b=document.querySelector('.masthead .theme-toggle');if(!b)return;
 function sync(){var k=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',k?'Switch to light mode':'Switch to dark mode');b.querySelector('.ic-moon').toggleAttribute('hidden',k);b.querySelector('.ic-sun').toggleAttribute('hidden',!k);}
-b.addEventListener('click',function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('cp-theme',t);}catch(e){}sync();});sync();})();</script>`;
+var flip=function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('cp-theme',t);}catch(e){}sync();};
+b.addEventListener('click',function(){if(window.CP_FLIP)window.CP_FLIP(flip);else flip();});sync();})();</script>`; // a page that draws again in the new colors wraps the change itself (window.CP_FLIP; pages/)
 
-// the bar for a page; current is the NAV path of the section it belongs to ('' for none)
-function masthead(current) {
-  const tabs = NAV.map(([href, text, view]) => `<a href="${href}" data-view="${view}"${href === current ? ' aria-current="page"' : ''}>${text}</a>`).join('');
+// the bar for a page; current is the NAV path of the section it belongs to ('' for none), and to a section's other address (an
+// interactive page leads to the interactive Export Controls, as the app's pages do)
+function masthead(current, to) {
+  const tabs = NAV.map(([href, text, view]) => `<a href="${(to || {})[href] || href}" data-view="${view}"${href === current ? ' aria-current="page"' : ''}>${text}</a>`).join('');
   return `<header class="masthead"><a class="wordmark" href="../" aria-label="Chip Supply Chain, home">${TILE}<span class="wm-name">Chip Supply Chain</span></a>`
     + `<nav class="tabs" aria-label="Sections">${tabs}<a class="search-btn" href="../?search=1" aria-label="Search" title="Search the site">${SEARCH_ICON}</a>`
     + `<button class="theme-toggle" type="button" aria-label="Switch to dark mode">${MOON}${SUN}</button></nav></header>${THEME_TOGGLE_JS}`;

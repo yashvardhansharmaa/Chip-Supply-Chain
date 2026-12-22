@@ -2,6 +2,6 @@
    its parts (pages/shell.js says which); build/build.js writes them, with their shared files, their day and their search entries. */
 'use strict';
 // a page is on the site, in its menu, its search and its sitemap, once it is listed here
-const PAGES = ['china'];
+const PAGES = ['chips', 'china'];
 module.exports = (ctx) => PAGES.map((d) => require(`./${d}/build.js`)(ctx));
 module.exports.PAGES = PAGES;

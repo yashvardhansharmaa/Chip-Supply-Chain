@@ -8,6 +8,7 @@ One page for the weekly update of chipsupplychain.org. Every command runs from t
 |---|---|
 | A chapter's text, card or charts | `content/NN-<chapter>.md` (the JSON block at the top holds the card and the figures) |
 | Suppliers, chips, the China revenue panels | `data/suppliers.json`, `data/landscape.json`, `data/exposure.json` |
+| The AI Chips page (/chips/): its sentences and tests | `pages/chips/client/words.js` and `page.js`; every chip's figures come from `data/landscape.json` |
 | Export Controls | `data/export-controls-timeline.json`, `data/control-flows.json` |
 | The Glossary and the flashcards | `data/glossary.json`, `data/flashcards.json` |
 | Which chapters open on their explainer | `"openOnExplainer": true` in the chapter's JSON block moves its first explainer up to follow In plain terms (seven chapters since 21 Nov 2026). Delete the line and the chapter keeps its order. Run `node qa/redesign/check-openings.js <base>` after a change |

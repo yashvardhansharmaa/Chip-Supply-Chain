@@ -2835,9 +2835,10 @@ R('boule-and-wafer', function (m, params) {
 try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE.H, TAU = H.TAU, frame = H.frame, gridPts = H.gridPts, ring = H.ring, farHalf = H.farHalf, rng = H.rng;
 /* =====================================================================================================
    10 Advanced Packaging: a CoWoS-L package as used for Nvidia's B200, pulled apart along its stacking axis, in millimetres.
-   Footprints are this site's own estimate for the B200 (data/landscape-layouts.json, marked estimated): logic dies 26 x 32.5
-   at x +-13.5, HBM stacks 11 x 11 at x +-33.5 and z +-5.9 and +-17.7, interposer 78 x 50, substrate 95 x 68. The caption
-   says they are estimates. Thicknesses and gaps are exaggerated, as the caption says.
+   Footprints are the B200's in data/landscape-layouts.json, measured on Nvidia's own picture of the package (22 Dec 2026): logic
+   dies 26 x 33 at x +-13.5, HBM stacks 11 x 11 in two rows of four along the pair's long sides, at x +-7 and +-18.7 and z +-22.3,
+   interposer 57 x 59, substrate 86.8 x 75.5. The caption says they are not to scale. (Until then the stacks stood at the pair's
+   two ends, which was this site's guess and wrong.) Thicknesses and gaps are exaggerated, as the caption says.
    22 Nov 2026 review:
    - the interposer of CoWoS-L is redistribution wiring with small silicon bridges set in it (chapter 10, TSMC's 2025 annual
      report), so it is drawn in ink with its copper wiring, and the bridges, the "L", are drawn in silicon slate and labelled;
@@ -2856,11 +2857,11 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
    24 Nov 2026 expert accuracy review (D2): the B200's 192 GB is eight stacks of 24 GB, Micron's eight-high HBM3E, so each
    stack is drawn eight layers high (it was twelve, the 36 GB part). */
 R('cowos-exploded', function (m) {
-  var dieW = 26, dieD = 32.5, dieX = 13.5, hbmW = 11, hbmD = 11, hbmX = 33.5, hbmZ = [-17.7, -5.9, 5.9, 17.7];
-  var ipW = 78, ipD = 50, subW = 95, subD = 68;
+  var dieW = 26, dieD = 33, dieX = 13.5, hbmW = 11, hbmD = 11, hbmZ = 22.3, hbmX = [-18.7, -7, 7, 18.7];
+  var ipW = 57, ipD = 59, subW = 86.8, subD = 75.5;
   var subH = 5, ipH = 3, dieH = 2.2, hbmH = 2.8;
   var dies = [[-dieX, 0], [dieX, 0]], hbm = [];
-  hbmZ.forEach(function (z) { hbm.push([-hbmX, z]); hbm.push([hbmX, z]); });
+  hbmX.forEach(function (x) { hbm.push([x, -hbmZ]); hbm.push([x, hbmZ]); });
 
   // 1 the substrate, with the capacitors round the interposer's seat, the C4 pads on the seat, and a row of solder balls along
   // its two near edges, underneath
@@ -2877,7 +2878,7 @@ R('cowos-exploded', function (m) {
     [-1, 1].forEach(function (sg) { capItems.push(D.rect(sg * (ipW / 2 + 3.2) - 1.1, cv - 0.9, sg * (ipW / 2 + 3.2) + 1.1, cv + 0.9, subH / 2, { fill: 'dark', lw: 0.4, real: 'mlcc' })); [-1, 1].forEach(function (e) { capItems.push(D.rect(sg * (ipW / 2 + 3.2) + e * 1.1 - (e > 0 ? 0.42 : 0), cv - 0.9, sg * (ipW / 2 + 3.2) + e * 1.1 + (e < 0 ? 0.42 : 0), cv + 0.9, subH / 2, { fill: 'light', lw: 0.25, real: 'sac' })); }); });
   }
   capItems.push(D.rect(-ipW / 2, -ipD / 2, ipW / 2, ipD / 2, subH / 2, { dash: [3, 2], lw: 0.6, alpha: 0.8 }));
-  capItems.push({ dots: gridPts(18, 11, 3.8, 3.8, subH / 2, 0, 0), r: 0.5, col: 'acc2', alpha: 0.75, tag: 'c4', real: 'sac' });
+  capItems.push({ dots: gridPts(13, 13, 3.8, 3.8, subH / 2, 0, 0), r: 0.5, col: 'acc2', alpha: 0.75, tag: 'c4', real: 'sac' });
   capItems.push(D.rect(-subW / 2 + 2.5, -subD / 2 + 2.5, subW / 2 - 2.5, subD / 2 - 2.5, subH / 2, { lw: 0.45, alpha: 0.5 }));
   m.real('subMask');
   m.box({ c: [0, subH / 2, 0], s: [subW, subH, subD], decals: { py: capItems }, fmat: { px: { d: 0.11, real: 'core' }, nx: { d: 0.11, real: 'core' }, pz: { d: 0.11, real: 'core' }, nz: { d: 0.11, real: 'core' } } }, 'steel');
@@ -2890,27 +2891,29 @@ R('cowos-exploded', function (m) {
   // silicon bridges
   var pI = m.part('interposer', { ex: [0, 32, 0], seq: 1 });
   var y0 = subH, yT = ipH / 2, wiring = [];
-  // the bridges: one under the seam between the dies, one under each memory joint
+  // the bridges: one under the seam between the dies, its traces running along x, and one under each memory joint, across a die's
+  // long edge, its traces running along z
   var BR = [[0, 0, 9, dieD * 0.82]];
-  hbm.forEach(function (h) { var sg = h[0] < 0 ? -1 : 1; BR.push([sg * (dieX + dieW / 2 + 1.6), h[1] * 0.8, 6, 5]); });
-  // each bridge's traces, in (x, z) across it: 12 on the seam bridge at 2 mm, 4 on each memory bridge at 1 mm
-  var traces = function (b, i) { var n = i ? 4 : 12, pt = i ? 1 : 2, out = []; for (var t = 0; t < n; t++) out.push(b[1] + (t - (n - 1) / 2) * pt); return out; };
+  hbm.forEach(function (h) { var sg = h[1] < 0 ? -1 : 1; BR.push([h[0], sg * (dieD / 2 + 0.3), 5, 6]); });
+  // each bridge's traces, side by side across it: 12 on the seam bridge at 2 mm (their z), 4 on each memory bridge at 1 mm (their x)
+  var traces = function (b, i) { var n = i ? 4 : 12, pt = i ? 1 : 2, out = []; for (var t = 0; t < n; t++) out.push(b[i ? 0 : 1] + (t - (n - 1) / 2) * pt); return out; };
+  var at = function (i, along, across, y) { return i ? [across, y, along] : [along, y, across]; }; // a point by its place along the trace and across it
   var pad = function (x, z, y, sz) { return D.rect(x - sz / 2, z - sz / 2, x + sz / 2, z + sz / 2, y, { fill: { d: 0.62, c: 'acc2', real: 'cu' }, col: 'acc2', lw: 0.3, real: 'cu' }); };
   // the interposer's traces stop at each pocket's edge and run on to a pad under the chip: from the seam bridge out to 11 mm, from
   // each memory bridge 1 mm on either side
   BR.forEach(function (b, i) {
-    traces(b, i).forEach(function (z) {
+    traces(b, i).forEach(function (q) {
       [-1, 1].forEach(function (sd) {
-        var x0 = b[0] + sd * b[2] / 2, x1 = i ? x0 + sd * 1.2 : sd * 11;
-        wiring.push(D.line([x0, yT, z], [x1, yT, z], { col: 'acc2', lw: 0.6, real: 'cu' }));
-        wiring.push(pad(x1, z, yT, i ? 0.7 : 0.9));
+        var a0 = b[i ? 1 : 0] + sd * b[i ? 3 : 2] / 2, a1 = i ? a0 + sd * 1.2 : sd * 11, e = at(i, a1, q, yT);
+        wiring.push(D.line(at(i, a0, q, yT), e, { col: 'acc2', lw: 0.6, real: 'cu' }));
+        wiring.push(pad(e[0], e[2], yT, i ? 0.7 : 0.9));
       });
     });
   });
   // (the pad grids keep inside each chip's footprint, clear of the bridges' pockets and the bundles, and thinner)
-  var clear = function (x, z) { return !BR.some(function (b) { return Math.abs(x - b[0]) < b[2] / 2 + 2 && Math.abs(z - b[1]) < b[3] / 2 + 1.2; }) && !(Math.abs(x) < 12.5 && Math.abs(z) < 12.5); };
+  var clear = function (x, z) { return !BR.some(function (b, i) { return Math.abs(x - b[0]) < b[2] / 2 + (i ? 1.2 : 2) && Math.abs(z - b[1]) < b[3] / 2 + (i ? 2 : 1.2); }) && !(Math.abs(x) < 12.5 && Math.abs(z) < 12.5); };
   dies.forEach(function (d) { wiring.push(D.rect(d[0] - dieW / 2, d[1] - dieD / 2, d[0] + dieW / 2, d[1] + dieD / 2, yT, { lw: 0.5, alpha: 0.7, dash: [2, 1.6] })); wiring.push({ dots: gridPts(6, 8, 3.4, 3.6, yT, d[0], d[1], clear), r: 0.45, col: 'acc2', alpha: 0.8, tag: 'ubump', real: 'cu' }); });
-  hbm.forEach(function (h) { wiring.push(D.rect(h[0] - hbmW / 2, h[1] - hbmD / 2, h[0] + hbmW / 2, h[1] + hbmD / 2, yT, { lw: 0.5, alpha: 0.7, dash: [2, 1.6] })); wiring.push({ dots: gridPts(3, 3, 2.6, 2.6, yT, h[0] + (h[0] < 0 ? -1 : 1) * 1.2, h[1], clear), r: 0.45, col: 'acc2', alpha: 0.8, tag: 'ubump', real: 'cu' }); });
+  hbm.forEach(function (h) { wiring.push(D.rect(h[0] - hbmW / 2, h[1] - hbmD / 2, h[0] + hbmW / 2, h[1] + hbmD / 2, yT, { lw: 0.5, alpha: 0.7, dash: [2, 1.6] })); wiring.push({ dots: gridPts(3, 3, 2.6, 2.6, yT, h[0], h[1] + (h[1] < 0 ? -1 : 1) * 1.2, clear), r: 0.45, col: 'acc2', alpha: 0.8, tag: 'ubump', real: 'cu' }); });
   // each bridge's pocket in the interposer's face, a plain hairline
   BR.forEach(function (b) { wiring.push(D.rect(b[0] - b[2] / 2, b[1] - b[3] / 2, b[0] + b[2] / 2, b[1] + b[3] / 2, yT, { lw: 0.5, alpha: 0.5 })); });
   m.tag('ip'); m.real('pi');
@@ -2922,11 +2925,11 @@ R('cowos-exploded', function (m) {
   // each bridge with its traces across its top face, a pad at each end
   BR.forEach(function (b, i) {
     var top = [];
-    traces(b, i).forEach(function (z) { var zz = z - b[1], xe = b[2] / 2 - 0.55; top.push(D.line([-xe, 0.6, zz], [xe, 0.6, zz], { col: 'acc2', lw: 0.6, real: 'cu' })); top.push(pad(-xe, zz, 0.6, i ? 0.6 : 0.8), pad(xe, zz, 0.6, i ? 0.6 : 0.8)); });
+    traces(b, i).forEach(function (q) { var qq = q - b[i ? 0 : 1], e = b[i ? 3 : 2] / 2 - 0.55, p0 = at(i, -e, qq, 0.6), p1 = at(i, e, qq, 0.6); top.push(D.line(p0, p1, { col: 'acc2', lw: 0.6, real: 'cu' })); top.push(pad(p0[0], p0[2], 0.6, i ? 0.6 : 0.8), pad(p1[0], p1[2], 0.6, i ? 0.6 : 0.8)); });
     m.box({ c: [b[0], y0 + ipH - 0.6, b[1]], s: [b[2], 1.2, b[3]], decals: { py: top } }, 'acc');
   });
   m.tag(null);
-  m.anchor(5, 'Silicon bridges', [BR[5][0] - BR[5][2] / 2, y0 + ipH - 0.6, BR[5][1]], pB.idx);
+  m.anchor(5, 'Silicon bridges', [BR[2][0], y0 + ipH - 0.6, BR[2][1] + BR[2][3] / 2], pB.idx); // the near row's first, by its front face
   // 3 the chips: two logic dies (their ground silicon backs, plain), eight HBM stacks with their eight layers
   var pK = m.part('chips', { ex: [0, 56, 0], seq: 3 });
   var yK = y0 + ipH;
@@ -2934,7 +2937,10 @@ R('cowos-exploded', function (m) {
   dies.forEach(function (d) {
     m.box({ c: [d[0], yK + dieH / 2, d[1]], s: [dieW, dieH, dieD] }, 'steel');
   });
-  m.tag('hbm'); m.real('siBack');
+  // the stacks' tops: the dies' silicon at one even tone, as they had while they stood at the pair's ends, so the band of light runs
+  // over the two dies alone and all eight read as one kind of part
+  PLATE.REAL.siStack = PLATE.REAL.siStack || { L: '#8d929c', D: '#868b95', g: 0.9, mstrip: 0.68, cut: '#b4bac6', stopsC: [[0, 0.72], [1, 0.72]] };
+  m.tag('hbm'); m.real('siStack');
   hbm.forEach(function (h) {
     var side = [];
     for (var k = 1; k < 8; k++) {
@@ -2947,8 +2953,8 @@ R('cowos-exploded', function (m) {
     m.box({ c: [h[0], yK + hbmH / 2, h[1]], s: [hbmW, hbmH, hbmD], fmat: { px: { d: 0.3, real: 'mould' }, nx: { d: 0.3, real: 'mould' }, pz: { d: 0.3, real: 'mould' }, nz: { d: 0.3, real: 'mould' } }, decals: { pz: side, px: sideX, nx: sideNX, nz: sideNZ, py: [D.rect(-hbmW / 2 + 1.2, -hbmD / 2 + 1.2, hbmW / 2 - 1.2, hbmD / 2 - 1.2, hbmH / 2, { lw: 0.4, alpha: 0.6 })] } }, 'steel');
   });
   m.tag(null);
-  m.anchor(1, 'Logic dies', [dieX - dieW * 0.38, yK + dieH, -dieD * 0.36]);
-  m.anchor(2, 'HBM stacks', [hbmX, yK + hbmH, hbmZ[2]]);
+  m.anchor(1, 'Logic dies', [-dieX - dieW * 0.3, yK + dieH, -dieD * 0.2]); // on the left: a leader to the right would cross the far row of memory
+  m.anchor(2, 'HBM stacks', [hbmX[3], yK + hbmH, -hbmZ]); // the far row's last, the nearest to the label
   // guides between the layers: the chips' corners down to their seats, the interposer's down to its seat
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) {
     m.guide([[c[0] * (dieX + dieW / 2), y0 + ipH, c[1] * dieD / 2, pI.idx], [c[0] * (dieX + dieW / 2), yK, c[1] * dieD / 2, pK.idx]], { alpha: 0.9 });
@@ -2959,7 +2965,7 @@ R('cowos-exploded', function (m) {
   m.guide([[0, -6, 0, pS.idx], [0, yK + 12, 0, pK.idx]], { style: 'axis', alpha: 0.9 });
   return {
     elev: PLATE.ISO.elev, yaw: PLATE.ISO.yaw, sortAxis: [0, 1, 0], thumbX: 0.75,
-    calloutOpts: { 1: { tag: 'logic', side: 'r' }, 2: { tag: 'hbm', side: 'r' }, 3: { tag: 'ip', side: 'r' }, 4: { side: 'l' }, 5: { tag: 'bridge', side: 'l' } },
+    calloutOpts: { 1: { tag: 'logic', side: 'l' }, 2: { tag: 'hbm', side: 'r' }, 3: { tag: 'ip', side: 'r' }, 4: { side: 'l' }, 5: { tag: 'bridge', side: 'l' } },
     accent: [111, 139, 166], accentDark: [195, 211, 226], accent2: [176, 102, 44], accent2Dark: [224, 154, 92]
   };
 });
@@ -3557,8 +3563,8 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
    13 Systems: an eight-GPU baseboard in the units of specimens/gpu-baseboard.js, simplified and not to scale (the caption
    says so): its sizes, 510 x 400 mm and 30 mm frames in the old file, have no allowed source, so the plate carries no
    dimension. Four of the eight accelerator modules lift off the board, showing the land grids they press onto.
-   22 Nov 2026 review: each module now carries its package, drawn at this site's estimate for the B200 (95 x 68 mm, with its
-   78 x 50 interposer and two logic dies, data/landscape-layouts.json) in the board's units, so no module is smaller than the
+   22 Nov 2026 review: each module now carries its package, drawn at the B200's sizes in data/landscape-layouts.json (86.8 x 75.5 mm,
+   with its 57 x 59 interposer and two logic dies; 95 x 68 and 78 x 50 until 22 Dec 2026) in the board's units, so no module is smaller than the
    package it carries (they were 75 x 83 mm against a 100 x 72 package). The two NVLink switch chips are silicon slate, so
    they show (they were a pale gray that almost disappeared). Colours (the set's legend): silicon slate only.
    22 Nov 2026 expert review: no source names a frame round each module (chapter 13 says the modules bolt onto a baseboard),
@@ -3566,7 +3572,7 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
    stay drawn, unlabelled. */
 R('gpu-baseboard', function (m) {
   var U = 1.52 / 510; // board units per millimetre, if the board were drawn 510 mm wide
-  var BW = 1.52, BD = 1.18, BH = 0.046, top = BH / 2, PKW = 68 * U, PKD = 95 * U, MH = 0.066, LW = PKW + 0.035, LD = PKD + 0.025, kerb = 0.022;
+  var BW = 1.52, BD = 1.18, BH = 0.046, top = BH / 2, PKW = 75.5 * U, PKD = 86.8 * U, MH = 0.066, LW = PKW + 0.035, LD = PKD + 0.025, kerb = 0.022;
   var MW = LW + 0.024 + 2 * kerb + 0.006, MD = LD + 0.02 + 2 * kerb + 0.006; // each frame just clears its module
   var colX = [-0.525, -0.175, 0.175, 0.525], rowZ = 0.315;
   var board = m.part('board', { ex: [0, 0, 0], seq: 0, mode: 'stack' });
@@ -3575,7 +3581,7 @@ R('gpu-baseboard', function (m) {
   var mods = [];
   colX.forEach(function (x) { [[-rowZ, 1], [rowZ, -1]].forEach(function (r) { mods.push([x, r[0], r[1]]); }); });
   // each module's seat inside its frame: the land-grid socket it presses onto
-  mods.forEach(function (md) { dec.push({ dots: H.gridPts(11, 16, 0.017, 0.0175, top, md[0], md[1]), r: 0.6, alpha: 0.85, real: 'au' }); });
+  mods.forEach(function (md) { dec.push({ dots: H.gridPts(12, 14, 0.017, 0.0175, top, md[0], md[1]), r: 0.6, alpha: 0.85, real: 'au' }); });
   // the board's traces, bundles from each switch chip out to the modules, seen through the solder mask
   [-0.175, 0.175].forEach(function (sx) { for (var tq = 0; tq < 7; tq++) { var oz = (tq - 3) * 0.012; [-1, 1].forEach(function (sz) { colX.forEach(function (cxq) { dec.push(D.poly([[sx + oz, top, sz * 0.11], [sx + oz, top, sz * 0.15], [cxq + oz, top, sz * 0.19]], { lw: 0.3, alpha: 0.55, real: 'trace' })); }); }); } });
   m.real('pcb');
@@ -3596,7 +3602,7 @@ R('gpu-baseboard', function (m) {
   [-1, 1].forEach(function (s) { m.box({ c: [-BW / 2 + 0.062, top + 0.029, s * 0.17], s: [0.084, 0.058, 0.20] }, 'dark'); });
   for (i2 = 0; i2 < 4; i2++) { var pins = []; for (var k2 = 0; k2 < 14; k2++) pins.push(D.line([0.026, -0.017, (k2 - 6.5) * 0.0118], [0.026, 0.015, (k2 - 6.5) * 0.0118], { lw: 0.35, alpha: 0.8, real: 'au' })); m.box({ c: [BW / 2 - 0.042, top + 0.025, (i2 - 1.5) * 0.245], s: [0.052, 0.05, 0.185], decals: { px: pins } }, 'mid'); }
   // the modules, lifted off the board: each a small board carrying its package (the substrate, its interposer and two
-  // logic dies, at this site's B200 estimate)
+  // logic dies, at the B200's sizes)
   // the back row lifts out; the front row stays seated, so the switch chips between the rows stay in view
   var mp = m.part('modules', { ex: [0, 0.26, 0], seq: 1, mode: 'stack' }), mpS = null;
   m.tag('modules');
@@ -3605,8 +3611,8 @@ R('gpu-baseboard', function (m) {
     if (md[1] < 0) m.use(mp); else m.use(mpS);
     var yL = top + MH - 0.016, pk = [];
     pk.push(D.rect(-PKW / 2, -PKD / 2, PKW / 2, PKD / 2, 0.011, { lw: 0.55, fill: 'paper', real: 'subMask' }));
-    pk.push(D.rect(-25 * U, -39 * U, 25 * U, 39 * U, 0.011, { lw: 0.45, fill: 'mid', real: 'mould' }));
-    [-1, 1].forEach(function (s) { pk.push(D.rect(-16.25 * U, (s * 13.5 - 13) * U, 16.25 * U, (s * 13.5 + 13) * U, 0.011, { lw: 0.4, fill: 'mid', real: 'siBack' })); });
+    pk.push(D.rect(-29.5 * U, -28.5 * U, 29.5 * U, 28.5 * U, 0.011, { lw: 0.45, fill: 'mid', real: 'mould' }));
+    [-1, 1].forEach(function (s) { pk.push(D.rect(-16.5 * U, (s * 13.5 - 13) * U, 16.5 * U, (s * 13.5 + 13) * U, 0.011, { lw: 0.4, fill: 'mid', real: 'siBack' })); });
     m.real('steelDk');
     m.box({ c: [md[0], yL - 0.0165, md[1]], s: [LW + 0.024, 0.011, LD + 0.02] }, 'mid');
     m.real('pcbDk');
@@ -4357,9 +4363,9 @@ R('sem-column', function (m) {
 /* plates/substrate-layers.js */
 try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE.H, TAU = H.TAU, frame = H.frame, gridPts = H.gridPts, ring = H.ring, farHalf = H.farHalf, rng = H.rng;
 /* =====================================================================================================
-   11 Substrates: a build-up substrate with a quarter cut away, in millimetres: 95 x 68 mm, this site's own estimate for the
-   substrate of Nvidia's B200 (data/landscape-layouts.json, marked estimated; the caption says so), with the interposer's
-   seat, 78 x 50, on top. The cut faces carry the section, drawn far thicker than it is: the glass-cloth core, eleven bands of
+   11 Substrates: a build-up substrate with a quarter cut away, in millimetres: 86.8 x 75.5 mm, the substrate of Nvidia's
+   B200 as measured on Nvidia's picture of it (data/landscape-layouts.json, 22 Dec 2026; 95 x 68 before), with the interposer's
+   seat, 57 x 59, on top. The cut faces carry the section, drawn far thicker than it is: the glass-cloth core, eleven bands of
    build-up film on each side with copper between them (Ajinomoto counts 11 layers of its film on each side of the core in
    a 2026 AI package substrate, June 2026, chapter 11; the caption says the count is Ajinomoto's), plated through-holes and
    microvias. A cutaway: a quarter drawn pulled out of its corner sat over the board and read as a second object.
@@ -4369,7 +4375,7 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
    dimensions), so the caption says the footprint is not drawn to scale and the 95 mm and 68 mm dimensions are gone. The copper
    is finer (0.75, planes 0.85), the microvias are filled copper cones, and Copper layers is named on a build-up plane. */
 R('substrate-layers', function (m) {
-  var W = 95, Dd = 68, tc = 7.5, tb = 1.0, nb = 11, tr = 1.0, top = tc / 2 + nb * tb + tr, cTop = tc / 2;
+  var W = 86.8, Dd = 75.5, tc = 7.5, tb = 1.0, nb = 11, tr = 1.0, top = tc / 2 + nb * tb + tr, cTop = tc / 2;
   var lay = []; for (var k = 0; k <= nb; k++) lay.push(cTop + k * tb);
   var FILM_A = { d: 0.24, c: 'acc', real: 'abf' }, FILM_B = { d: 0.40, c: 'acc', real: 'abf2' };
   // the section on a cut face, as decal items in (u, y), u running 0..L along the face
@@ -4431,10 +4437,10 @@ R('substrate-layers', function (m) {
   var Lsh = [[-W / 2, -Dd / 2], [W / 2, -Dd / 2], [W / 2, 0], [0, 0], [0, Dd / 2], [-W / 2, Dd / 2]];
   var secZ = section(W / 2, function (u, y) { return [u, y, 0.001]; }), secX = section(Dd / 2, function (u, y) { return [0.001, y, u]; });
   // the top: the die's shadow with its bump pads, and the capacitor pads round it, both stopped by the cut
-  var sw = 78, sd = 50, tp = [];
+  var sw = 57, sd = 59, tp = [];
   tp.push({ pts: [[0, top, -sd / 2], [-sw / 2, top, -sd / 2], [-sw / 2, top, sd / 2], [0, top, sd / 2]], lw: 0.7, dash: [2.4, 1.6] });
   tp.push({ pts: [[0, top, -sd / 2], [sw / 2, top, -sd / 2], [sw / 2, top, 0]], lw: 0.7, dash: [2.4, 1.6] });
-  tp.push({ dots: H.gridPts(30, 20, sw / 31, sd / 21, top, 0, 0, function (x, z) { return !(x > 0.5 && z > 0.5); }), r: 0.55, alpha: 0.6, real: 'sac' });
+  tp.push({ dots: H.gridPts(22, 24, sw / 23, sd / 25, top, 0, 0, function (x, z) { return !(x > 0.5 && z > 0.5); }), r: 0.55, alpha: 0.6, real: 'sac' });
   for (var q = 0; q < 30; q++) { var cu = (q - 14.5) * (W * 0.94 / 30); if (Math.abs(cu) > sw / 2 + 2) continue; [-1, 1].forEach(function (sg) { if (cu > 0 && sg > 0) return; tp.push(D.rect(cu - 0.9, sg * (sd / 2 + 4.2) - 1.4, cu + 0.9, sg * (sd / 2 + 4.2) + 1.4, top, { fill: 'dark', lw: 0.3, real: 'sac' })); }); }
   m.real('subMask');
   var sMat = { 2: 'paper', 3: 'paper' }, sDec = { 2: secZ, 3: secX };
@@ -4474,9 +4480,9 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
    - Contents, at one scale (plate 10's sizes, this site's estimate):
      memory: eight HBM3E stacks, 11 x 11 mm, black mould sides and shiny silicon tops, in two rows of four, on garnet velvet, the
        one wine on the plate;
-     logic dies: two dies, 26 x 32.5 mm, face up, in the die-photo palette (the expert's round 3 rulings), on linen felt;
-     packaging: the substrate (95 x 68 mm, green solder mask over its amber laminate edge) and the interposer (78 x 50 mm, amber
-       polyimide over black mould, copper marking its chip sites) lying side by side as two separate parts (the expert's ruling);
+     logic dies: two dies, 26 x 33 mm, face up, in the die-photo palette (the expert's round 3 rulings), on linen felt;
+     packaging: the substrate (86.8 x 75.5 mm, green solder mask over its amber laminate edge) and the interposer (57 x 59 mm, amber
+       polyimide over black mould, copper marking its chip sites, the memory's in two rows of four; 22 Dec 2026, as plate 10) lying side by side as two separate parts (the expert's ruling);
      power delivery, board and test: the module board (92 x 120 mm, drawn) with its power parts (black inductors and power stages,
        tan capacitors, drawn, no figures) and the empty site where the package sits, on linen felt;
      packaging yield loss: nothing. No lining, its floor an outline only (the expert: outline, no material colour).
@@ -4614,27 +4620,27 @@ R('wafer-cost', function (m) {
     for (var q = 0; q < 7; q++) { var zz = -d / 2 + 2 + q * (d - 4) / 6; it.push({ pts: [[-w / 2 + 1.0, y, zz], [-w / 2 + 2.7, y, zz]], lw: 0.5, real: 'dpCu', fine: true }, { pts: [[w / 2 - 2.7, y, zz], [w / 2 - 1.0, y, zz]], lw: 0.5, real: 'dpCu', fine: true }); }
     return it;
   }
-  [-16, 16].forEach(function (dx) { bx(clx + dx - 13, felt, clz - 16.25, clx + dx + 13, felt + 0.8, clz + 16.25, 'dpFace', 'steel', { tag: 'logic', fmat: SIDE('dpEdge'), decals: { py: dieFace(26, 32.5, 0.401) } }); });
+  [-16, 16].forEach(function (dx) { bx(clx + dx - 13, felt, clz - 16.5, clx + dx + 13, felt + 0.8, clz + 16.5, 'dpFace', 'steel', { tag: 'logic', fmat: SIDE('dpEdge'), decals: { py: dieFace(26, 33, 0.401) } }); });
 
   // ---- power delivery, board and test: the module board (drawn) with its power parts and the package's empty site
   parts.board = m.part('board', { seq: 3, mode: 'stack' });
   bx(cells.board[0], 0, cells.board[1], cells.board[2], felt, cells.board[3], 'd5Felt', 'light', { tag: 'board' });
   var cbx = (cells.board[0] + cells.board[2]) / 2, cbz = (cells.board[1] + cells.board[3]) / 2, bh = 2.0;
-  bx(cbx - 46, felt, cbz - 60, cbx + 46, felt + bh, cbz + 60, 'pcb', 'light', { tag: 'board', fmat: SIDE('laminate'), decals: { py: [rect(-34, -47.5, 34, 47.5, bh / 2, 'sac', { lw: 0.6, noFill: true, alpha: 0.9 })] } });
+  bx(cbx - 46, felt, cbz - 60, cbx + 46, felt + bh, cbz + 60, 'pcb', 'light', { tag: 'board', fmat: SIDE('laminate'), decals: { py: [rect(-37.75, -43.4, 37.75, 43.4, bh / 2, 'sac', { lw: 0.6, noFill: true, alpha: 0.9 })] } });
   var top = felt + bh;
-  for (var k = 0; k < 7; k++) bx(cbx + 40 - 3.5, top, cbz - 48 + k * 16 - 4, cbx + 40 + 3.5, top + 3.2, cbz - 48 + k * 16 + 4, 'plastic', 'mid', { tag: 'board' });
+  for (var k = 0; k < 7; k++) bx(cbx + 42 - 3.5, top, cbz - 48 + k * 16 - 4, cbx + 42 + 3.5, top + 3.2, cbz - 48 + k * 16 + 4, 'plastic', 'mid', { tag: 'board' });
   for (k = 0; k < 5; k++) { bx(cbx - 18 + k * 10 - 1.6, top, cbz - 56, cbx - 18 + k * 10 + 1.6, top + 1.2, cbz - 54, 'mlcc', 'light', { tag: 'board' }); bx(cbx - 18 + k * 10 - 1.6, top, cbz + 54, cbx - 18 + k * 10 + 1.6, top + 1.2, cbz + 56, 'mlcc', 'light', { tag: 'board' }); }
 
   // ---- packaging: the substrate and the interposer, side by side, two separate parts (substrate behind, interposer in front)
   parts.pack = m.part('pack', { seq: 4, mode: 'stack' });
   bx(cells.pack[0], 0, cells.pack[1], cells.pack[2], felt, cells.pack[3], 'd5Felt', 'light', { tag: 'pack' });
   var cpx = (cells.pack[0] + cells.pack[2]) / 2, cpz = (cells.pack[1] + cells.pack[3]) / 2, sH = 2.4, iH = 1.0, gap = 14;
-  var zS = cpz - (68 + gap + 50) / 2 + 34, zI = zS + 34 + gap + 25;
-  bx(cpx - 47.5, felt, zS - 34, cpx + 47.5, felt + sH, zS + 34, 'subMask', 'steel', { tag: 'pack', fmat: SIDE('core') });
+  var zS = cpz - (75.5 + gap + 59) / 2 + 37.75, zI = zS + 37.75 + gap + 29.5;
+  bx(cpx - 43.4, felt, zS - 37.75, cpx + 43.4, felt + sH, zS + 37.75, 'subMask', 'steel', { tag: 'pack', fmat: SIDE('core') });
   var sites = [], tp = iH / 2;
-  [-13.5, 13.5].forEach(function (x) { sites.push(rect(x - 13, -16.25, x + 13, 16.25, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); });
-  [-33.5, 33.5].forEach(function (x) { [-17.7, -5.9, 5.9, 17.7].forEach(function (z) { sites.push(rect(x - 5.5, z - 5.5, x + 5.5, z + 5.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); }); });
-  bx(cpx - 39, felt, zI - 25, cpx + 39, felt + iH, zI + 25, 'pi', 'light', { tag: 'pack', fmat: SIDE('mould'), decals: { py: sites } });
+  [-13.5, 13.5].forEach(function (x) { sites.push(rect(x - 13, -16.5, x + 13, 16.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); });
+  [-18.7, -7, 7, 18.7].forEach(function (x) { [-22.3, 22.3].forEach(function (z) { sites.push(rect(x - 5.5, z - 5.5, x + 5.5, z + 5.5, tp, 'cu', { lw: 0.55, noFill: true, alpha: 0.9 })); }); });
+  bx(cpx - 28.5, felt, zI - 29.5, cpx + 28.5, felt + iH, zI + 29.5, 'pi', 'light', { tag: 'pack', fmat: SIDE('mould'), decals: { py: sites } });
 
   // ---- packaging yield loss: nothing, no lining; its floor an outline only (a clear sheet, so the pointer finds it)
   parts.yld = m.part('yield', { seq: 5, mode: 'stack' });

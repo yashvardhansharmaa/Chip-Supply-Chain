@@ -54,7 +54,6 @@ const DATASETS = {
   'bibliography.json': { kind: 'object', what: 'source titles' },
   'suppliers.json': { kind: 'array', what: 'suppliers', needs: ['name', 'country', 'category'] },
   'landscape.json': { kind: 'array', what: 'chips', needs: ['id', 'name'] },
-  'landscape-compare.json': { kind: 'object', what: 'chip pairs' },
   'exposure.json': { kind: 'array', what: 'China revenue rows', needs: ['firm'] },
   'control-flows.json': { kind: 'object', what: 'export-control flows', list: 'flows' },
   'export-controls-timeline.json': { kind: 'array', what: 'timeline entries', needs: ['id', 'date'] },

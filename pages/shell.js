@@ -34,7 +34,10 @@ module.exports = function (ctx, p, url) {
   const share = Object.assign({}, p0, { seo: { title: t.shareTitle, description: t.description } }); // the share tags say what the search result says
   const at = S.BASE + p.slug + '/';
   const analytics = SITE_CONFIG.analytics ? `\n<script async src="https://gc.zgo.at/count.js" data-goatcounter="${esc(SITE_CONFIG.analytics)}"></script>` : '';
-  const assets = {}; ['search.js', 'find.js'].concat(p.early || []).filter((n) => url[n]).forEach((n) => { assets[n] = '../' + url[n]; });
+  // China stays as it went live on 22 Dec 2026: its search opens on the home page, and its bar leads to /export-controls/. It takes the search
+  // that opens in place, and the way to the interactive Export Controls, with its own next release
+  const asLive = p.slug === 'china';
+  const assets = {}; ['search.js'].concat(asLive ? [] : ['find.js'], p.early || []).forEach((n) => { assets[n] = '../' + url[n]; });
   const html = (dates) => {
     const day = ctx.dayStr(dates.modified), footer = String(ctx.footerKey || '').split(`Updated ${ctx.builtStr}`).join(`Updated ${day}`);
     const ld = Object.assign({ '@context': 'https://schema.org' }, p.ld(at), { url: at, inLanguage: 'en', datePublished: dates.published, dateModified: dates.modified, isPartOf: { '@type': 'WebSite', name: S.SITE, url: S.BASE } });
@@ -59,7 +62,7 @@ ${S.THEME_JS}${p.head ? '\n' + p.head : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${masthead('../' + p.slug + '/', { '../export-controls/': '../#/controls', '../chips/': '../#/landscape' })}
+${masthead('../' + p.slug + '/', asLive ? {} : { '../export-controls/': '../#/controls' })}
 <main id="main"${p.mainClass ? ` class="${esc(p.mainClass)}"` : ''} tabindex="-1">
 ${p.main}
 </main>

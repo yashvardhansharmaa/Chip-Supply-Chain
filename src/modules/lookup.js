@@ -39,7 +39,7 @@
   // an AI chip's facts in words, as AI Chips sets them: "2024-04" reads April 2024, "2024-Q4" Q4 2024; the node alone where it
   // already names the foundry ("TSMC 5 nm", not "TSMC TSMC 5 nm")
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var when = function (s) { s = String(s || ''); var m = /^(\d{4})-(\d{2})$/.exec(s); if (m) return MONTHS[+m[2] - 1] + ' ' + m[1]; m = /^(\d{4})-Q(\d)$/.exec(s); return m ? 'Q' + m[2] + ' ' + m[1] : s; };
+  var when = function (s) { s = String(s || ''); var m = /^(\d{4})-(\d{2})$/.exec(s); if (m) return MONTHS[+m[2] - 1] + ' ' + m[1]; m = /^(\d{4})-Q(\d)$/.exec(s); if (m) return 'Q' + m[2] + ' ' + m[1]; m = /^(\d{4})-H([12])$/.exec(s); return m ? 'the ' + (m[2] === '1' ? 'first' : 'second') + ' half of ' + m[1] : s; };
   var nf = function (v) { var p = String(v).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p.length > 1 ? '.' + p[1] : ''); };
   var madeBy = function (p) { return p.foundry && p.node && p.node.indexOf(p.foundry + ' ') === 0 ? [p.node] : [p.foundry, p.node]; };
   var chHref = function (id) { return CP.addr(id === 'geopolitics' ? '#/geopolitics' : '#' + id); }; // each chapter's own page
@@ -190,10 +190,19 @@
       '<p class="gl-links"><a href="#/suppliers" data-sup="' + esc(r.name || it.name) + '">In the supplier list →</a>' + (r.source && CP.safeUrl(r.source) !== '#' ? '<a href="' + CP.safeUrl(r.source) + '" target="_blank" rel="noopener">Company page ↗</a>' : '') + '</p>';
   }
 
+  // how a chip reached its users, in the word its source supports (shippingKind in data/landscape.json; the kinds are listed at the
+  // top of data/landscape-notes.md), a second fact about another version of it (shippingAlso), and when it first shipped to China. A chip with no kind and no date prints nothing
+  function shipPhrase(c) {
+    var k = c.shippingKind || (c.shipping ? 'shipped' : ''), at = function (s) { var w = when(s); return /^(the |mid-)/.test(w) ? 'in ' + w : w; }, w = when(c.shipping);
+    var t = k === 'shipped' ? 'first shipped ' + at(c.shipping) : k === 'shipped-by' ? 'first shipped by ' + w : k === 'expected' ? 'expected to ship from ' + w
+      : k === 'service' ? 'in service since ' + w : k === 'service-by' ? 'in service by ' + w : k === 'sale' ? 'on sale since ' + w : k === 'sale-by' ? 'on sale by ' + w
+      : k === 'available' ? 'available from ' + w : k === 'not-sale' ? 'not yet available to customers' : k === 'not-service' ? 'not yet in service' : '';
+    return t + (c.shippingAlso ? ', and ' + c.shippingAlso : '') + (c.shippingChina ? (t ? ', and ' : '') + 'first shipped to China ' + at(c.shippingChina) : '');
+  }
   function chipHTML(it, used) {
     var c = it.data || {}, p = c.process || {}, m = c.memory || {}, comp = c.compute || {}, rows = [];
     if (c.announced) rows.push(['Announced', when(c.announced)]);
-    var sp = CP.Landscape && CP.Landscape.shipPhrase ? CP.Landscape.shipPhrase(c) : ''; // "first shipped Q4 2024", "in service since October 2024" (src/app.js Landscape)
+    var sp = shipPhrase(c); // "first shipped Q4 2024", "in service since October 2024"
     if (sp) rows.push(['Availability', sp.charAt(0).toUpperCase() + sp.slice(1)]);
     if (p.node || p.foundry) rows.push(['Made by', madeBy(p).concat(p.country ? cname(p.country) : '').filter(Boolean).join(', ')]);
     if (m.type) rows.push(['Memory', [m.type, m.stacks ? m.stacks + ' stacks' : '', m.capacityGB ? m.capacityGB + ' GB' : '', m.bandwidthTBs ? m.bandwidthTBs + ' TB/s' : ''].filter(Boolean).join(', ')]);
@@ -206,7 +215,7 @@
       (c.status ? '<p class="gl-meta">' + esc(c.status) + '</p>' : '') +
       (it.def ? '<p class="gl-def">' + xl(it.def, used) + '</p>' : '') +
       (c.exportStatus ? '<p class="gl-p"><b>Export status.</b> ' + xl(c.exportStatus, used) + '</p>' : '') +
-      facts(rows) + '<p class="gl-links"><a href="#/landscape?pick=' + esc(encodeURIComponent(c.id)) + '" data-chip="' + esc(c.id) + '">On AI Chips →</a></p>';
+      facts(rows) + '<p class="gl-links"><a href="' + esc(CP.addr('chips/#all/' + c.slug)) + '">On AI Chips →</a></p>';
   }
 
   /* a country: the stages it leads, the stage cards that name it, its shares, its firms. The firms whose country differs
@@ -356,13 +365,13 @@
     corpus().forEach(function (p, i) { var s = sentence(p.text, re); if (s) hits.push({ src: 'Chapter ' + p.num, sub: p.title, html: mark(s), href: CP.addr('#' + p.chapter), para: i }); });
     (Array.isArray(DATA.timeline) ? DATA.timeline : ((DATA.timeline || {}).events || [])).forEach(function (e) { var t = [e.gist || '', e.title || '', e.summary || ''].join(' '); if (!test(t)) return; var s = sentence(e.gist && test(e.gist) ? e.gist : (e.summary || e.title), re) || e.title; hits.push({ src: 'Export Controls', sub: e.date, html: mark(s), href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }); }); // the entry's own address opens it
     (Array.isArray(DATA.flows) ? DATA.flows : ((DATA.flows || {}).flows || [])).forEach(function (f) { (f.states || []).forEach(function (st) { if (st.label && test(st.label)) hits.push({ src: 'Export Controls', sub: f.name, html: mark(st.label), href: st.event ? '#/controls/' + encodeURIComponent(st.event) : '#/controls' }); }); }); // a board state links to the entry that set it
-    (DATA.landscape || []).forEach(function (c) { if (kind === 'chip' && c.id === key) return; var s = sentence([c.notes || '', c.exportStatus || ''].join(' '), re); if (s) hits.push({ src: 'AI Chips', sub: c.vendor + ' ' + c.name, html: mark(s), href: '#/landscape?pick=' + encodeURIComponent(c.id), chip: c.id }); });
+    (DATA.landscape || []).forEach(function (c) { if (kind === 'chip' && c.id === key) return; var s = sentence([c.notes || '', c.exportStatus || ''].join(' '), re); if (s) hits.push({ src: 'AI Chips', sub: c.vendor + ' ' + c.name, html: mark(s), href: CP.addr('chips/#all/' + c.slug) }); });
     (DATA.suppliers || []).forEach(function (r) { if (kind === 'firm' && r.name === key) return; var s = sentence([r.role || '', r.shareNote || '', r.aiRelevance || ''].join(' '), re); if (s) hits.push({ src: 'Suppliers', sub: r.name, html: mark(s), href: '#/suppliers', sup: r.name }); });
     return hits;
   }
   var LIMIT = 6, lastHits = [];
   var rowHTML = function (h) {
-    var attrs = h.para != null ? ' data-para="' + h.para + '"' : h.chip ? ' data-chip="' + esc(h.chip) + '"' : h.sup ? ' data-sup="' + esc(h.sup) + '"' : '';
+    var attrs = h.para != null ? ' data-para="' + h.para + '"' : h.sup ? ' data-sup="' + esc(h.sup) + '"' : '';
     return '<li><a href="' + esc(h.href) + '"' + attrs + '><span class="gl-src"><b>' + esc(h.src) + '</b> ' + esc(h.sub) + '</span><span class="gl-txt">' + h.html + '</span></a></li>';
   };
   function passagesHTML(hits, kind) {
@@ -673,12 +682,10 @@
         return;
       }
       // the supplier list takes the whole filter from the link (a firm's name, or a country), so an older search cannot narrow it.
-      // The supplier list and AI Chips are the home page's: the link goes there with what it should do (CP.go, src/app.js Router.after)
+      // The supplier list is another page's: the link goes there with what it should do (CP.go, src/app.js Router.after)
       var out = function (a, act) { if (CP.go && CP.go(a.getAttribute('href'), act)) { e.preventDefault(); return true; } return false; };
       var s = e.target.closest('a[data-sup]'); if (s) { var q = s.getAttribute('data-sup'); if (!out(s, { q: q })) setTimeout(function () { if (CP.Suppliers && CP.Suppliers.show) CP.Suppliers.show({ q: q }); }, 60); return; }
       var sc = e.target.closest('a[data-supcc]'); if (sc) { var cc = sc.getAttribute('data-supcc'); if (!out(sc, { country: cc })) setTimeout(function () { if (CP.Suppliers && CP.Suppliers.show) CP.Suppliers.show({ country: cc }); }, 60); return; }
-      // a chip opens its card on the chart, adding nothing
-      var ch = e.target.closest('a[data-chip]'); if (ch) { var id = ch.getAttribute('data-chip'); if (!out(ch, { chip: id })) setTimeout(function () { if (CP.Landscape && CP.Landscape.openCard) CP.Landscape.openCard(id, { show: true }); }, 60); return; }
       var more = e.target.closest('[data-rest]');
       if (more) { var rest = more.parentNode.querySelector('.gl-rest'); rest.hidden = false; more.parentNode.removeChild(more); focusEl(rest.querySelector('a')); return; }
       var all = e.target.closest('[data-all]');

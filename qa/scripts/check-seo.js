@@ -28,7 +28,10 @@
  * Suppliers' page, /suppliers/ (the interactive Suppliers since 23 Nov 2026, with the route map first): one level-one heading,
  * Suppliers; its title, description and canonical; the share tags with the Suppliers card; a Dataset at its address; every
  * firm in the HTML before any script runs, after the route map; no "Open the interactive page"; its sitemap entry and date.
- * The home page holds neither the walk nor Suppliers.
+ * AI Chips' page, /chips/ (22 Dec 2026, pages/chips/): its question as the one level-one heading, the first answer and a row for every
+ * chip in the HTML before any script runs; its title, description and canonical; the share tags with its card; a Dataset at its
+ * address; its sitemap entry and date.
+ * The home page holds neither the walk, nor Suppliers, nor AI Chips.
  * And for the site: the sitemap lists each address once, leaves out the forwarding pages (a merged chapter's old address and the
  * view pages /home/, /intro/, /chain/, and /summary/), the book (/book/, for print) and the PDFs; robots.txt names the sitemap,
  * blocks no chapter and blocks the book, which is also noindex; the home page's JSON-LD parses, its HTML, before any script runs,
@@ -327,6 +330,23 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   if (/<section class="view[^"]*" data-view="suppliers"/.test(home)) fail('/', 'holds Suppliers, which belongs on its own page');
 }
 
+// AI Chips' page (22 Dec 2026, pages/chips/): a question as its one h1, its answer and every chip in the HTML before any script runs
+{
+  const page = '/chips/', url = BASE + 'chips/';
+  const html = read(path.join(dist, 'chips', 'index.html')) || '';
+  if (!html) fail(page, 'missing; run node build/build.js');
+  else {
+    const head = pageHead(html), body = pageBody(html), chips = JSON.parse(read(path.join(root, 'data', 'landscape.json')) || '[]');
+    if (level1(body).length !== 1 || !/\?$/.test(level1(body)[0])) fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
+    headCheck(page, url, head, /\/cards\/chips\.png(\?v=\d+)?$/, [120, 160]);
+    const ds = ldNodes(page, head).find((x) => x['@type'] === 'Dataset');
+    if (!ds || ds.url !== url) fail(page, 'JSON-LD has no Dataset at its address');
+    if (!/<p class="yes">[^<]{20}/.test(body)) fail(page, 'its answer is not in the HTML');
+    chips.forEach((c) => { if (!body.includes(`<tr id="chip-${c.slug}">`)) fail(page, `its HTML has no row for ${c.id}`); });
+    dated(page, url);
+  }
+  if (/data-view="landscape"/.test(read(path.join(dist, 'index.html')) || '')) fail('/', 'holds AI Chips, which belongs on its own page');
+}
 // China's page (22 Dec 2026, pages/china/), once pages/index.js lists it: one h1, its two answers, its sections and every source in the
 // HTML before any script runs, and an Article at its address
 if (require('../../pages/index.js').PAGES.includes('china')) {
@@ -387,4 +407,4 @@ if (errors.length) {
   errors.forEach((e) => console.error('  ' + e));
   process.exit(1);
 }
-console.log(`check-seo: ${chapters.length} chapter pages, the Introduction, Suppliers, ${entries.length} sitemap entries, no problems${notes.length ? ` (${notes.length} note${notes.length === 1 ? '' : 's'})` : ''}`);
+console.log(`check-seo: ${chapters.length} chapter pages, the Introduction, Suppliers, AI Chips, ${entries.length} sitemap entries, no problems${notes.length ? ` (${notes.length} note${notes.length === 1 ? '' : 's'})` : ''}`);

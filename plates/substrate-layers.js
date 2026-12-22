@@ -1,7 +1,7 @@
 /* =====================================================================================================
-   11 Substrates: a build-up substrate with a quarter cut away, in millimetres: 95 x 68 mm, this site's own estimate for the
-   substrate of Nvidia's B200 (data/landscape-layouts.json, marked estimated; the caption says so), with the interposer's
-   seat, 78 x 50, on top. The cut faces carry the section, drawn far thicker than it is: the glass-cloth core, eleven bands of
+   11 Substrates: a build-up substrate with a quarter cut away, in millimetres: 86.8 x 75.5 mm, the substrate of Nvidia's
+   B200 as measured on Nvidia's picture of it (data/landscape-layouts.json, 22 Dec 2026; 95 x 68 before), with the interposer's
+   seat, 57 x 59, on top. The cut faces carry the section, drawn far thicker than it is: the glass-cloth core, eleven bands of
    build-up film on each side with copper between them (Ajinomoto counts 11 layers of its film on each side of the core in
    a 2026 AI package substrate, June 2026, chapter 11; the caption says the count is Ajinomoto's), plated through-holes and
    microvias. A cutaway: a quarter drawn pulled out of its corner sat over the board and read as a second object.
@@ -11,7 +11,7 @@
    dimensions), so the caption says the footprint is not drawn to scale and the 95 mm and 68 mm dimensions are gone. The copper
    is finer (0.75, planes 0.85), the microvias are filled copper cones, and Copper layers is named on a build-up plane. */
 R('substrate-layers', function (m) {
-  var W = 95, Dd = 68, tc = 7.5, tb = 1.0, nb = 11, tr = 1.0, top = tc / 2 + nb * tb + tr, cTop = tc / 2;
+  var W = 86.8, Dd = 75.5, tc = 7.5, tb = 1.0, nb = 11, tr = 1.0, top = tc / 2 + nb * tb + tr, cTop = tc / 2;
   var lay = []; for (var k = 0; k <= nb; k++) lay.push(cTop + k * tb);
   var FILM_A = { d: 0.24, c: 'acc', real: 'abf' }, FILM_B = { d: 0.40, c: 'acc', real: 'abf2' };
   // the section on a cut face, as decal items in (u, y), u running 0..L along the face
@@ -73,10 +73,10 @@ R('substrate-layers', function (m) {
   var Lsh = [[-W / 2, -Dd / 2], [W / 2, -Dd / 2], [W / 2, 0], [0, 0], [0, Dd / 2], [-W / 2, Dd / 2]];
   var secZ = section(W / 2, function (u, y) { return [u, y, 0.001]; }), secX = section(Dd / 2, function (u, y) { return [0.001, y, u]; });
   // the top: the die's shadow with its bump pads, and the capacitor pads round it, both stopped by the cut
-  var sw = 78, sd = 50, tp = [];
+  var sw = 57, sd = 59, tp = [];
   tp.push({ pts: [[0, top, -sd / 2], [-sw / 2, top, -sd / 2], [-sw / 2, top, sd / 2], [0, top, sd / 2]], lw: 0.7, dash: [2.4, 1.6] });
   tp.push({ pts: [[0, top, -sd / 2], [sw / 2, top, -sd / 2], [sw / 2, top, 0]], lw: 0.7, dash: [2.4, 1.6] });
-  tp.push({ dots: H.gridPts(30, 20, sw / 31, sd / 21, top, 0, 0, function (x, z) { return !(x > 0.5 && z > 0.5); }), r: 0.55, alpha: 0.6, real: 'sac' });
+  tp.push({ dots: H.gridPts(22, 24, sw / 23, sd / 25, top, 0, 0, function (x, z) { return !(x > 0.5 && z > 0.5); }), r: 0.55, alpha: 0.6, real: 'sac' });
   for (var q = 0; q < 30; q++) { var cu = (q - 14.5) * (W * 0.94 / 30); if (Math.abs(cu) > sw / 2 + 2) continue; [-1, 1].forEach(function (sg) { if (cu > 0 && sg > 0) return; tp.push(D.rect(cu - 0.9, sg * (sd / 2 + 4.2) - 1.4, cu + 0.9, sg * (sd / 2 + 4.2) + 1.4, top, { fill: 'dark', lw: 0.3, real: 'sac' })); }); }
   m.real('subMask');
   var sMat = { 2: 'paper', 3: 'paper' }, sDec = { 2: secZ, 3: secX };

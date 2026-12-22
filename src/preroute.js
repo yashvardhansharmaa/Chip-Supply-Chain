@@ -1,6 +1,6 @@
 /* The route before boot. build/build.js inlines this file into <head> (the PREROUTE placeholder in src/template.html), where it runs
    before any of the body has arrived. It reads the address by the router's own rules (src/app.js Router.route) and sets
-   <html data-route="walk|stack|landscape|suppliers|controls|glossary"> (and data-sub="exposure" for the China revenue
+   <html data-route="walk|stack|suppliers|controls|glossary"> (and data-sub="exposure" for the China revenue
    panel, data-sub="country" for the Suppliers By country tab). The template's CSS then shows only that view while the rest of the file streams in, so the view a reader asked
    for paints as soon as its own markup has arrived. boot() takes over with the router's hidden attributes and html.booted.
    On The Chain it also sets <html data-chain>: "contents" for #/chain, or the chapter that holds the anchor, read from the
@@ -14,7 +14,8 @@
    the other views, and book/ holds the contents and every chapter for print (build/build.js). Since 30 Oct 2026 the Glossary
    is a page of its own too (glossary/), with every entry's words in its HTML, and since 23 Nov 2026 the Introduction (introduction/),
    the walk through the stages that ran under the home's hero, so the home's walk view is the drawing alone, and Suppliers
-   (suppliers/), the interactive page at the address its static reference page had. The build writes the page's kind into PAGE. A hash this page
+   (suppliers/), the interactive page at the address its static reference page had. AI Chips left the home page on 22 Dec 2026
+   for a page of its own (chips/, made by pages/chips/), which reads the old addresses it is sent (#/landscape?pick=…). The build writes the page's kind into PAGE. A hash this page
    does not serve (on the home page an old chapter link, /#lithography--who-makes-it, or an old Glossary link, /#gl-euv; on a
    chapter page a view's route) is sent to the page that serves it with location.replace before anything paints (away()), and
    the router does the same for a hash set later (CP_PRE.away). */
@@ -22,12 +23,12 @@
   'use strict';
   // the #/<name> routes, as Router.route maps them (VIEWS and ALIAS in src/app.js); an unknown name goes home
   var NAMED = { home: 'walk', intro: 'walk', briefing: 'walk', walk: 'walk', chain: 'stack', stack: 'stack', geopolitics: 'stack', sources: 'stack',
-    landscape: 'landscape', 'ai-chips': 'landscape', suppliers: 'suppliers', controls: 'controls', 'export-controls': 'controls', thresholds: 'controls',
+    landscape: 'chips', 'ai-chips': 'chips', chips: 'chips', suppliers: 'suppliers', controls: 'controls', 'export-controls': 'controls', thresholds: 'controls',
     exposure: 'controls', glossary: 'glossary' };
   // a bare anchor (#lithography, #gl-euv) opens the view that holds the element; these are the ids of the views other than
   // The Chain, and anything else opens The Chain, as the router does for a chapter, a section or an id it cannot find. The
   // Glossary's A to Z index has addresses of its own with no element behind them (#a-z, #a-z/firms, #a-z/s; src/modules/lookup.js)
-  var OWN = [[/^(gl|lk)-|^glossary$|^a-z(\/|$)/, 'glossary'], [/^(sup-|atlas|the-route)/, 'suppliers'], [/^(aic|cx|picker)/, 'landscape'],
+  var OWN = [[/^(gl|lk)-|^glossary$|^a-z(\/|$)/, 'glossary'], [/^(sup-|atlas|the-route)/, 'suppliers'], [/^aic(-|$)/, 'chips'],
     [/^(cf|tl-|ex-|exposure|controls|timeline)/, 'controls'], [/^(wk-|intro-)/, 'walk']];
   function own(id) { for (var i = 0; i < OWN.length; i++) if (OWN[i][0].test(id)) return OWN[i][1]; return 'stack'; }
   var CHAPTERS = []; // the chapters of The Chain, in order: build/build.js writes their ids here
@@ -36,6 +37,7 @@
   var CONTENTS = 'supply-chain'; // The Chain's contents have their own page, <root>supply-chain/ (build/build.js writes it there)
   var GLOSSARY = 'glossary'; // and the Glossary its own, <root>glossary/ (30 Oct 2026; its kind is "glossary")
   var INTRO = 'introduction'; // and the Introduction its own, <root>introduction/ (23 Nov 2026; its kind is "introduction")
+  var CHIPS = 'chips'; // AI Chips' own page, <root>chips/ (22 Dec 2026), which does not load the app
   var SUPPLIERS = 'suppliers'; // and Suppliers its own, <root>suppliers/ (23 Nov 2026; its kind is "suppliers")
   // the Introduction's addresses: its routes (#/intro, #/walk, the retired #/briefing), a step of its walk (#/walk/<chapter>,
   // #/walk/flashcards) and its flashcards' ids (intro--flashcards). The walk view's other addresses (#/, #/home, an unknown
@@ -107,6 +109,8 @@
     var h = String(hash || ''), q = String(search || ''), up = page.root || '';
     if (page.kind !== 'home' && (h === '' || h === '#')) return ''; // the page's own top
     var r = route(h, q, list), at = function (c, a) { return up + c + '/' + q + (a && a !== c ? '#' + a : ''); };
+    // AI Chips' page takes a chosen chip, a pair or a measure (#/landscape?pick=a,b&measure=mem) and answers it itself
+    if (r.view === 'chips') return up + CHIPS + '/' + q + (/^#\/(landscape|ai-chips)\/?$/.test(h) || /^#(aic|\/chips\b)/.test(h) ? '' : h);
     if (r.view === 'glossary') return page.kind === GLOSSARY ? '' : up + GLOSSARY + '/' + q + (/^#\//.test(h) ? '' : h);
     // (on the Introduction's page a bare id of its walk, as #wk-hero, is its own too)
     if (r.view === 'suppliers') return page.kind === SUPPLIERS ? '' : up + SUPPLIERS + '/' + q + (h === '#/suppliers' ? '' : h);
@@ -118,7 +122,7 @@
     if (page.kind === 'chapter' && r.chapter === page.chapter) return '';
     return at(r.chapter, r.anchor);
   }
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { route: route, chapterOf: chapterOf, moved: moved, away: away, introOf: introOf, CONTENTS: CONTENTS, GLOSSARY: GLOSSARY, INTRO: INTRO, SUPPLIERS: SUPPLIERS }; return; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { route: route, chapterOf: chapterOf, moved: moved, away: away, introOf: introOf, CONTENTS: CONTENTS, GLOSSARY: GLOSSARY, INTRO: INTRO, SUPPLIERS: SUPPLIERS, CHIPS: CHIPS }; return; }
 
   var html = document.documentElement, pre = root.CP_PRE = { view: null, touched: false, moved: moved, page: PAGE, chapters: CHAPTERS, away: function (h, s) { return away(h, s == null ? location.search : s); }, route: function (h) { return route(h, location.search); } }, r = null;
   try {

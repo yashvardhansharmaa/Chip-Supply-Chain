@@ -1,7 +1,7 @@
 {
   "advanced-packaging": {
-    "v": 19,
-    "sha": "3807e3c8f6eab5f6"
+    "v": 20,
+    "sha": "4aa6b35c68de5b71"
   },
   "chain": {
     "v": 17,
@@ -16,12 +16,12 @@
     "sha": "7073bef6bc939b4c"
   },
   "chips": {
-    "v": 17,
-    "sha": "056af163363b5538"
+    "v": 18,
+    "sha": "5f9a62d248e1f3c7"
   },
   "component-costs": {
-    "v": 21,
-    "sha": "ce9606b678ded6df"
+    "v": 22,
+    "sha": "343374648cebf573"
   },
   "data-centers-and-power": {
     "v": 22,
@@ -84,8 +84,8 @@
     "sha": "aedcd305801041d4"
   },
   "substrates-and-pcbs": {
-    "v": 19,
-    "sha": "aabdd0b759cd0cd1"
+    "v": 20,
+    "sha": "1587e16d33e95ef8"
   },
   "summary": {
     "v": 11,
@@ -96,8 +96,8 @@
     "sha": "691ea218452da632"
   },
   "systems-and-networking": {
-    "v": 19,
-    "sha": "5f5a912ebfec2f04"
+    "v": 20,
+    "sha": "6f082a829f2560ac"
   },
   "test-and-assembly": {
     "v": 19,

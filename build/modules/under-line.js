@@ -111,7 +111,7 @@ module.exports = function (ctx) {
     (C2C_IN[id] || []).forEach((w) => need(w, ic, `${id} chip-to-chip`));
     const bw = (c.memory || {}).bandwidthTBs;
     if (typeof bw !== 'number') { bad.push(`${id}: its record gives no memory bandwidth`); return; }
-    chips.push({ id, name: SHORT[id], full: c.name, vendor: c.vendor, announced: String(c.announced), tpp, tppT, c2cT,
+    chips.push({ id, slug: c.slug, name: SHORT[id], full: c.name, vendor: c.vendor, announced: String(c.announced), tpp, tppT, c2cT,
       bwT: `${Math.round(bw * 1000).toLocaleString('en-US')} GB/s`, named: NAMED.includes(id) }); // the record's TB/s in GB/s, the unit the lines use
   });
   RULES.forEach((r) => r.checks.forEach(([w, where]) => {
@@ -144,7 +144,7 @@ module.exports = function (ctx) {
         <div class="fig-head"><p class="fig-title fig-find">${esc(FINDING)}</p><p class="fig-sub">${esc(TITLE)}</p></div>
         <div class="fig-body">${key}<ol class="ul-ladder">${ladder}</ol><p class="ul-axis" aria-hidden="true">Total processing performance (TPP), the rules’ measure of a chip’s computing power <span>→</span></p>
           <div class="ul-rec" aria-live="polite" hidden></div>${table}</div>
-        <div class="fig-strip"><span class="fs-src"><span class="fs-k">Source:</span> ${SOURCES.map(ext).join(', ')}, and each chip's record on <a href="#/landscape">AI Chips</a></span><span class="fs-acts" data-kind="scatter"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="controls-ul-cite">Cite</button><a class="fs-csv" href="${csv}" download="chip-supply-chain-chips-under-the-line.csv">CSV</a></span>${cite}</div>
+        <div class="fig-strip"><span class="fs-src"><span class="fs-k">Source:</span> ${SOURCES.map(ext).join(', ')}, and each chip's record on <a href="chips/">AI Chips</a></span><span class="fs-acts" data-kind="scatter"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="controls-ul-cite">Cite</button><a class="fs-csv" href="${csv}" download="chip-supply-chain-chips-under-the-line.csv">CSV</a></span>${cite}</div>
       </figure>
       <script type="application/json" id="controls-ul-data">${json}</script>
       </section>`;

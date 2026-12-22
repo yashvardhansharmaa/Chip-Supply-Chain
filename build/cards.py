@@ -309,7 +309,7 @@ def page_html(p, ch, row, home):
                     '{{HERE}}': ('<div class="here" style="left:%dpx;width:%dpx;top:%dpx"></div>' % (row.xs[p['stage'] - 1], row.sz[p['stage'] - 1][0], CH_BASE + SHELF_GAP)) if p.get('stage') else '',
                     '{{SHELF_X}}': '64', '{{VIEW_TEXT_BOTTOM}}': '0'})
     else:
-        line = VIEW_LINE.get(p['slug'], p['line']).replace('{firms}', str(supplier_count() or 226))
+        line = VIEW_LINE.get(p['slug'], p['line']).replace('{firms}', str(supplier_count() or 226)).replace("'", '\u2019')
         rep.update({'{{KIND}}': 'view', '{{TITLE}}': esc(VIEW_TITLE.get(p['slug'], p['title'])), '{{LINE}}': esc(line), '{{SENTENCES}}': '[]',
                     '{{COL}}': '0', '{{BIG}}': '', '{{HERE}}': '', '{{FRIEZE}}': home['html'],
                     '{{FRIEZE_BOTTOM}}': str(home['bottom']), '{{FRIEZE_H}}': str(home['h']), '{{SHELF_TOP}}': str(home['shelf_top']),
@@ -323,7 +323,20 @@ def page_html(p, ch, row, home):
 
 def shrink(path, colors=256):
     """Quantize a PNG to a palette with Pillow, median cut, no dither: the drawings' colours over a flat white ground."""
-    im = Image.open(path).convert('RGB').quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    src = Image.open(path).convert('RGB')
+    im = src.quantize(colors=min(colors, 248), method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # the logo's one red chip is a few dozen pixels, too few for the median cut to keep: its reds get places of their own (22 Dec 2026;
+    # until then the chip came out gray on most cards). Only the wordmark's strip is looked at, so no drawing's red moves
+    a, idx = np.asarray(src).astype(int), np.asarray(im).copy()
+    red = np.zeros(idx.shape, bool)
+    red[:110] = (a[:110, :, 0] - a[:110, :, 1] > 40) & (a[:110, :, 0] - a[:110, :, 2] > 30)
+    red[:, 700:] = False  # (a chapter's large drawing begins right of the wordmark)
+    if red.any():
+        own = Image.fromarray(a[red].astype(np.uint8).reshape(1, -1, 3), 'RGB').quantize(colors=8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        pal = im.getpalette()[:3 * 248] + [0] * (3 * 248 - len(im.getpalette()[:3 * 248])) + (own.getpalette() + [0] * 24)[:24]
+        idx[red] = 248 + np.asarray(own).reshape(-1)
+        im = Image.fromarray(idx, 'P')
+        im.putpalette(pal)
     im.save(path, optimize=True)
     return os.path.getsize(path)
 

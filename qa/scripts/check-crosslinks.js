@@ -5,9 +5,8 @@
  *      once in its chapter, does not carry its link on the approved words, holds a second solid link in its paragraph, or
  *      a linked date breaks across lines on a phone; or a chapter holds a link to a data page that is not on the list;
  *   2. a sentence link does not land where the list says: a rule's entry opened and in view on the Export Controls
- *      timeline, a firm's chart in view, a chip's card open;
- *   3. a chip card's three part labels do not open their chapters (every card: Foundries and Fabs, Memory and HBM, Advanced
- *      Packaging), or a Suppliers segment's name does not link to its chapter while a firm's card is open (18 segments), links
+ *      timeline, a firm's chart in view, a chip's plate open on AI Chips;
+ *   3. a Suppliers segment's name does not link to its chapter while a firm's card is open (18 segments), links
  *      at rest or in the two segments with no one chapter, or links By country. Every link is opened and its landing read;
  *   4. the term help is wrong: a code's mark that opens no panel or another entry's, an entry marked twice in one view, an
  *      expected code with no mark, a panel that opens over its word, under the masthead or outside the window, a word in a
@@ -15,7 +14,7 @@
  *      link, marks that change under an open panel, or the Glossary's old address #gl-fp8-and-fp4 not opening the entry.
  * Nothing leaves this machine: Chrome resolves every host but 127.0.0.1 and the font hosts to nothing (qa/redesign/cdp.js).
  *
- * usage: node qa/scripts/check-crosslinks.js [--dist dist] [--port 8859] [--only links,cards,segments,terms] [--verbose] */
+ * usage: node qa/scripts/check-crosslinks.js [--dist dist] [--port 8859] [--only links,segments,terms] [--verbose] */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -38,8 +37,12 @@ const LINKS = [
   ['lithography', 'lithography equipment from 7 September 2024.', '7 September 2024', '#/controls/2024-09-06-dutch-extension'],
   ['lithography', 'listed entities from 29 September 2025.', '29 September 2025', '#/controls/2025-09-29-affiliates-rule'],
   ['lithography', "The Export Controls page measures China's share against total net sales.", 'Export Controls page', '#/exposure/asml'],
+  // three December 2026 rules, added with their entries on 21 December 2026
+  ['foundries-and-fabs', 'On 15 December 2026 it added a worldwide license requirement', '15 December 2026', '#/controls/2026-12-15-backside-power'],
+  ['geopolitics', 'which Congress passed in December 2026, includes the Chip Security Act', 'passed in December 2026', '#/controls/2026-12-21-export-controls-act-passed'],
+  ['geopolitics', 'The House passed it on 21 December by 331 votes to 0', '21 December', '#/controls/2026-12-21-export-controls-act-passed'],
   ['geopolitics', 'The export rules of October 2022 were the first', 'The export rules of October 2022', '#/controls/2022-10-07-october-rules'],
-  ['geopolitics', "sales of Nvidia's H20 chip to China", "Nvidia's H20 chip", '#/landscape?pick=nvidia-h20'],
+  ['geopolitics', "sales of Nvidia's H20 chip to China", "Nvidia's H20 chip", 'chips/#all/h20'],
   ['geopolitics', 'A license under the 15 January 2026 rule for H200-class chips', 'the 15 January 2026 rule', '#/controls/2026-01-15-h200-case-by-case'],
   ['geopolitics', 'deep-ultraviolet tools on 1 September 2023 and widened', '1 September 2023', '#/controls/2023-09-01-dutch-licence'],
   ['geopolitics', 'took effect on 23 July 2023, apply', '23 July 2023', '#/controls/2023-07-23-japan-tools'],
@@ -49,12 +52,10 @@ const LINKS = [
   ['geopolitics', '4 April 2025. It required export licenses for seven medium and heavy rare earths.', '4 April 2025', '#/controls/2025-04-04-rare-earths'],
   ['geopolitics', '9 October 2025. It announced that from 1 December 2025', '9 October 2025', '#/controls/2025-10-09-rare-earth-reach'],
   ['geopolitics', '9 November 2025. MOFCOM suspended its ban', '9 November 2025', '#/controls/2025-11-09-us-ban-suspended'],
-  ['geopolitics', 'enough for about 1.6 million Ascend 910C packages.', 'Ascend 910C', '#/landscape?pick=huawei-ascend-910c'],
+  ['geopolitics', 'enough for about 1.6 million Ascend 910C packages.', 'Ascend 910C', 'chips/#all/910c'],
   ['geopolitics', 'Against total net sales, the measure in the chart, it fell from 36.1 percent to 29.1 percent.', 'total net sales', '#/exposure/asml'],
 ];
-// the chapter each part of a chip card opens, in the card's order, and each Suppliers segment's chapter (src/app.js
-// PART_CHAPTER and Suppliers.SEG_CHAPTER; the two segments with none span several stages)
-const PARTS = [['Logic die', 'foundries-and-fabs'], ['Memory', 'memory-and-hbm'], ['Package', 'advanced-packaging']];
+// each Suppliers segment's chapter (src/app.js Suppliers.SEG_CHAPTER; the two segments with none span several stages)
 const SEGMENTS = {
   'Design and EDA': 'design-and-eda', 'IP and architecture': 'design-and-eda', 'AI accelerator vendors': 'design-and-eda',
   'Silicon and wafers': 'silicon-and-wafers', 'Photoresist and materials': 'chemicals-gases-and-photoresist', 'Chemicals and gases': 'chemicals-gases-and-photoresist',
@@ -65,14 +66,14 @@ const SEGMENTS = {
 };
 const PLAIN_SEGMENTS = ['Equipment subsystems and components', 'Optics and photonics'];
 // the codes and the Glossary entry each opens (src/app.js Codes); every one must show a mark somewhere in the walk below
-const CODE_ENTRY = { 'country groups': 'Country Groups', 'foreign direct product rule': 'foreign direct product rule', 'entity list': 'Entity List', tpp: 'TPP', veu: 'VEU', '3a090': '3A090', hbm: 'HBM', 'fp16, fp8 and fp4': 'FP16, FP8 and FP4', flops: 'FLOPS' };
+const CODE_ENTRY = { 'country groups': 'Country Groups', 'foreign direct product rule': 'foreign direct product rule', 'entity list': 'Entity List', tpp: 'TPP', veu: 'VEU', '3a090': '3A090', hbm: 'HBM' };
 
 /* ---------- the built data ---------- */
 const DATA = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(DIST, 'assets', 'data.js'), 'utf8'))(w); return w.CP_DATA; })();
 const GLOSSARY = JSON.parse(fs.readFileSync(path.join(root, 'data', 'glossary.json'), 'utf8'));
 const TITLE = Object.fromEntries(DATA.chapters.map((c) => [c.id, c.title]));
 const EVENT = Object.fromEntries(DATA.timeline.map((e) => [e.id, e]));
-const CHIP = Object.fromEntries(DATA.landscape.map((c) => [c.id, c]));
+const CHIP = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(root, 'data', 'landscape.json'), 'utf8')).map((c) => [c.slug, c]));
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const fails = [], notes = [];
@@ -114,7 +115,7 @@ const BLOCKS = `(() => {
   const plain = (el) => { const c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('sup, .sr-only'), (x) => x.remove()); return c.textContent.replace(/[\\u2018\\u2019]/g, "'").replace(/\\s+/g, ' ').trim(); };
   return JSON.stringify(els.map((el) => ({ text: plain(el), links: [].filter.call(el.querySelectorAll('a[href]'), (a) => !a.closest('sup')).map((a) => ({ words: a.textContent.replace(/[\\u2018\\u2019]/g, "'"), href: a.getAttribute('href'), cls: a.className, lines: a.getClientRects().length })) })));
 })()`;
-const DATA_LINK = /#\/(controls\/|exposure\/|landscape\?pick=)/;
+const DATA_LINK = /#\/(controls\/|exposure\/)|chips\/#/;
 async function checkSentences(chrome) {
   for (const w of [1440, 390]) {
     for (const ch of DATA.chapters.map((c) => c.id)) {
@@ -174,15 +175,14 @@ async function checkLandings(chrome) {
       if (!land.inView || !/ASML/.test(land.text)) fail(`landing: "${words}" (${ch}) → the chart is ${land.inView ? '' : 'not '}in view and reads "${land.text}"`);
       if (/36\.1 percent to 29\.1 percent/.test(sentence) && !(/\b36(\.1)?%/.test(land.text) && /\b29(\.1)?%/.test(land.text))) fail(`landing: "${words}" (${ch}) → the chart does not show 36 and 29 percent: "${land.text}"`);
       ok(`"${words}" (${ch}) → ${land.text.slice(0, 90)}`);
-    } else if ((m = /pick=(.+)$/.exec(href))) {
+    } else if ((m = /^chips\/#all\/(.+)$/.exec(href))) {
       const c = CHIP[m[1]];
-      land = await until(p, `(() => { const h = document.querySelector('.view[data-view="landscape"]:not([hidden]) #aic-card h2'); return h ? JSON.stringify({ hash: location.hash, path: location.pathname, name: h.textContent, parts: document.querySelectorAll('#aic-card .parts > li').length }) : null; })()`, 12000);
-      if (!land) { fail(`landing: "${words}" (${ch}) → ${href}: no card opened`); await p.close(); continue; }
+      land = await until(p, `(() => { const h = document.querySelector('.plr h3'); return h ? JSON.stringify({ at: location.pathname + location.hash, name: h.textContent }) : null; })()`, 12000);
+      if (!land) { fail(`landing: "${words}" (${ch}) → ${href}: no plate opened`); await p.close(); continue; }
       land = JSON.parse(land);
-      const nameIn = String(c.name).split(/\s+/).some((x) => x.length > 2 && words.includes(x)) || words.includes(c.name);
-      if (land.path !== '/' || !land.hash.startsWith(href)) fail(`landing: "${words}" (${ch}) lands on ${land.path}${land.hash}, not /${href}`);
-      if (!nameIn || !land.name.includes(c.name.split(' (')[0])) fail(`landing: "${words}" (${ch}) → the card is "${land.name}" (${c.vendor} ${c.name})`);
-      ok(`"${words}" (${ch}) → card ${land.name}`);
+      if (land.at !== '/' + href) fail(`landing: "${words}" (${ch}) lands on ${land.at}, not /${href}`);
+      if (!words.includes(land.name) && !land.name.includes(words)) fail(`landing: "${words}" (${ch}) → the plate is "${land.name}" (${c.vendor} ${c.name})`);
+      ok(`"${words}" (${ch}) → plate ${land.name}`);
     }
     if (p.errors.length) fail(`landing "${words}" (${ch}): ${p.errors.join(' | ')}`);
     await p.close();
@@ -192,42 +192,6 @@ async function checkLandings(chrome) {
 /* ---------- 3: the way back from cards ---------- */
 // the chapter landed on: its address and its title (the h1 says "Chapter 4: " first, for a screen reader)
 const landed = `(() => { const h = document.querySelector('article.chapter h1'); return h && document.documentElement.classList.contains('booted') ? JSON.stringify({ path: location.pathname, h1: h.textContent.replace(/\\s+/g, ' ').trim().replace(/^Chapter \\d+: /, '') }) : null; })()`;
-async function checkCards(chrome) {
-  const p = await open(chrome, `${B}/#/landscape`, { width: 1440, wait: 2500 });
-  const cards = [];
-  for (const c of DATA.landscape) { // every card's three labels, read on the card
-    await p.ev(`(location.hash = '#/landscape?pick=${c.id}', 1)`);
-    const got = await until(p, `(() => { const card = document.getElementById('aic-card'), h = card && card.querySelector('h2'); if (!h || !/[?&]pick=${c.id}$/.test(location.hash) || card.getAttribute('data-seen') === '1') return null; card.setAttribute('data-seen', '1'); return JSON.stringify([].map.call(card.querySelectorAll('.parts > li'), (li) => { const k = li.querySelector('.k'), a = k && k.querySelector('a'); return { k: k ? k.textContent : '', href: a ? a.href : '', only: !!a && a.textContent === k.textContent, lines: a ? a.getClientRects().length : 0 }; })); })()`);
-    if (!got) { fail(`cards: ${c.id}: no card opened`); continue; }
-    const rows = JSON.parse(got);
-    if (rows.length !== 3) fail(`cards: ${c.id}: ${rows.length} part rows, not three`);
-    rows.forEach((r, i) => {
-      const [label, chap] = PARTS[i] || [];
-      if (!label || !r.k.startsWith(label)) fail(`cards: ${c.id}: row ${i + 1} is labelled "${r.k}", not ${label}`);
-      else if (r.href !== `${B}/${chap}/` || !r.only) fail(`cards: ${c.id}: "${r.k}" links to ${r.href || 'nothing'}, not /${chap}/`);
-      else cards.push({ id: c.id, k: r.k, href: r.href, chap });
-    });
-  }
-  // one card's labels are clicked, as a reader would
-  for (let i = 0; i < 3; i++) {
-    await go(p, `${B}/#/landscape?pick=nvidia-b200`, `document.querySelectorAll('#aic-card .parts .k a').length === 3`);
-    await p.ev(`(document.querySelectorAll('#aic-card .parts .k a')[${i}].click(), 1)`);
-    const l = JSON.parse(await until(p, `(location.pathname !== '/' ? ${landed} : null)`) || 'null');
-    if (!l || l.path !== `/${PARTS[i][1]}/` || l.h1 !== TITLE[PARTS[i][1]]) fail(`cards: a click on ${PARTS[i][0]} (B200) lands on ${l ? l.path + ' "' + l.h1 + '"' : 'nothing'}`);
-    else ok(`cards: a click on ${PARTS[i][0]} (B200) → ${l.path} "${l.h1}"`);
-  }
-  // and every card's every link is opened
-  let opened = 0;
-  for (const c of cards) {
-    const l = JSON.parse(await go(p, c.href, landed) || 'null');
-    if (!l || l.path !== `/${c.chap}/` || l.h1 !== TITLE[c.chap]) fail(`cards: ${c.id} "${c.k}" → ${c.href} lands on ${l ? l.path + ' "' + l.h1 + '"' : 'nothing'}`);
-    else opened++;
-  }
-  ok(`cards: ${DATA.landscape.length} cards, ${cards.length} label links read, ${opened} opened and landed on their chapter`);
-  if (cards.length !== DATA.landscape.length * 3) fail(`cards: ${cards.length} label links, where ${DATA.landscape.length} cards should hold ${DATA.landscape.length * 3}`);
-  if (p.errors.length) fail(`cards: ${p.errors.join(' | ')}`);
-  await p.close();
-}
 async function checkSegments(chrome) {
   const ready = `document.querySelectorAll('#sup-ladder .sup-rung').length > 0 && document.documentElement.classList.contains('booted')`;
   const p = await open(chrome, `${B}/suppliers/`, { width: 1440, wait: 1500 });
@@ -264,12 +228,12 @@ async function checkSegments(chrome) {
 }
 
 /* ---------- 4: term help on the codes ---------- */
-// every mark that shows in the view, with its view (the strip, the dated list as it reads closed, an opened entry, the board and its key, the AI Chips sentence)
+// every mark that shows in the view, with its view (the strip, the dated list as it reads closed, an opened entry, the board and its key)
 const MARKS = `(() => {
   const shown = (el) => !!(el && el.getClientRects().length && !el.closest('[hidden]'));
   const v = document.querySelector('.view:not([hidden])');
   return JSON.stringify([].filter.call(v.querySelectorAll('.gl-term'), shown).map((m, i) => { m.setAttribute('data-ck', i); const li = m.closest('.tl-e'), pn = m.closest('.tl-panel');
-    const view = m.closest('.ec-a') ? 'strip' : m.closest('#cf-side') ? (m.closest('.cf-hist') ? 'drawer' : 'board') : pn ? 'entry ' + li.getAttribute('data-ev') : li ? 'list' : m.closest('.aic .head') ? 'chips' : 'other';
+    const view = m.closest('.ec-a') ? 'strip' : m.closest('#cf-side') ? (m.closest('.cf-hist') ? 'drawer' : 'board') : pn ? 'entry ' + li.getAttribute('data-ev') : li ? 'list' : 'other';
     return { i, view, term: m.getAttribute('data-term'), text: m.textContent, code: m.hasAttribute('data-code'), tag: m.tagName, inLink: !!m.closest('a') }; }));
 })()`;
 const family = (m) => (m.term === 'country groups' ? (/A:\d/.test(m.text) && !/D:\d/.test(m.text) ? 'A' : 'D') : '');
@@ -292,7 +256,7 @@ async function readMarks(p, where, w, seen, o = {}) {
     if (!m.code) continue;
     const entry = GLOSSARY.find((g) => g.term.toLowerCase() === m.term);
     if (!entry || CODE_ENTRY[m.term] !== entry.term) { fail(`terms ${where} ${w}: "${m.text}" names the entry "${m.term}", which ${entry ? 'is not one of the codes\' entries' : 'the Glossary does not hold'}`); continue; }
-    seen[m.term + family(m)] = 1; if (/^FP(8|4)$/.test(m.text)) seen[m.text] = 1;
+    seen[m.term + family(m)] = 1;
     const stay = o.board === 'stay' && m.view === 'board';
     if (stay && !(await p.ev(`(() => { const r = document.querySelector('[data-ck="${m.i}"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()`))) { ok(`terms ${where} ${w}: board · "${m.text}" is below the window here, read further down the list`); continue; }
     const raw = await p.ev(panelOf(m.i, stay));
@@ -304,7 +268,7 @@ async function readMarks(p, where, w, seen, o = {}) {
     if (!t.sheet) {
       if (!t.below && !t.above) fail(`terms ${where} ${w}: "${m.text}" (${m.view}): the panel covers its word`);
       if (!t.clearOfMast || !t.inWindow) fail(`terms ${where} ${w}: "${m.text}" (${m.view}): the panel is ${t.clearOfMast ? '' : 'under the masthead '}${t.inWindow ? '' : 'outside the window'}`);
-      if ((m.view === 'strip' || m.view === 'chips') && !t.below) fail(`terms ${where} ${w}: "${m.text}" stands in the page's head and its panel opens above it`);
+      if (m.view === 'strip' && !t.below) fail(`terms ${where} ${w}: "${m.text}" stands in the page's head and its panel opens above it`);
     }
     ok(`terms ${where} ${w}: ${m.view} · "${m.text}" → ${t.head}${t.sheet ? ' (sheet)' : t.below ? ' (below)' : ' (above)'}${t.scrolls ? ' (scrolls inside)' : ''}`);
   }
@@ -368,24 +332,8 @@ async function checkTerms(chrome) {
       if (p.errors.length) fail(`terms controls By subject: ${p.errors.join(' | ')}`);
       await p.close();
     }
-    // AI Chips: the head's sentence, and the chart changed to FP8 and FP4
-    p = await open(chrome, `${B}/#/landscape`, { width: w, wait: 2500 });
-    await until(p, `document.querySelector('.aic .head .finding')`);
-    marks = await readMarks(p, 'AI Chips', w, seen);
-    if (count(marks, 'chips') !== 2) fail(`terms AI Chips ${w}: ${count(marks, 'chips')} marks in the head's sentence, not two`);
-    const others = marks.filter((m) => m.code && m.view !== 'chips').length;
-    if (others) fail(`terms AI Chips ${w}: ${others} marks outside the head's sentence`);
-    for (const fp of ['fp8', 'fp4']) {
-      const has = await p.ev(`(() => { const s = document.querySelector('#aic-m-head, .aic .head select.mselect'); if (!s || ![].some.call(s.options, (o) => o.value === '${fp}')) return false; s.value = '${fp}'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-      if (!has) { fail(`terms AI Chips ${w}: the chart has no ${fp} choice`); continue; }
-      await sleep(500);
-      await readMarks(p, 'AI Chips ' + fp, w, seen);
-    }
-    if (p.errors.length) fail(`terms AI Chips ${w}: ${p.errors.join(' | ')}`);
-    await p.close();
   }
   Object.keys(CODE_ENTRY).forEach((t) => { (t === 'country groups' ? ['country groupsA', 'country groupsD'] : [t]).forEach((k) => { if (!seen[k]) fail(`terms: no mark anywhere for ${k}`); }); });
-  ['FP8', 'FP4'].forEach((k) => { if (!seen[k]) fail(`terms: ${k} is not marked when the chart shows it`); });
 
   /* a touch screen, the strip as a list: a mark inside a row's link takes a 44 px target, a tap on it opens the sheet and
      leaves the address alone, and a tap on the rest of the row opens the rule */
@@ -425,12 +373,11 @@ async function checkTerms(chrome) {
   const server = await serve(), chrome = launch(), t0 = Date.now();
   try {
     if (want('links')) { await checkSentences(chrome); await checkLandings(chrome); }
-    if (want('cards')) await checkCards(chrome);
     if (want('segments')) await checkSegments(chrome);
     if (want('terms')) await checkTerms(chrome);
   } catch (e) { fail('the check stopped: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : e)); }
   await chrome.close(); server.close();
   const secs = Math.round((Date.now() - t0) / 1000);
   if (fails.length) { console.error(`check-crosslinks: ${fails.length} problem${fails.length === 1 ? '' : 's'} (${notes.length} checks passed, ${secs} s)`); process.exit(1); }
-  console.log(`check-crosslinks: ${LINKS.length} sentence links, ${DATA.landscape.length} chip cards, ${Object.keys(SEGMENTS).length} segments and the term marks: ${notes.length} checks, no problems (${secs} s)`);
+  console.log(`check-crosslinks: ${LINKS.length} sentence links, ${Object.keys(SEGMENTS).length} segments and the term marks: ${notes.length} checks, no problems (${secs} s)`);
 })();

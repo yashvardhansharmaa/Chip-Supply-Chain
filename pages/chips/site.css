@@ -1,0 +1,12 @@
+/* AI Chips on paper (print.js opens the questions): the question, the answer and the two chips, then every question with its answer,
+   the 38 chips in two columns and the sources. What only works on a screen goes, and so do the drawings that move */
+@media print {
+  .pp { padding: 0; }
+  .pp .duel { max-width: none; min-height: 0; padding: 0; }
+  .pp .sec, .pp .panel { max-width: none; padding-left: 0; padding-right: 0; }
+  .pop, .tip, .nx, .pp .lk, .pp .lk2, .pp .tabs5, .pp .sr, .how, .sort5, .dlx, .q > summary::after, .hb canvas, .rf .mi, .pp .cp, .rf th [data-sort]::after, .rf .nmb::after { display: none !important; }
+  #asks { margin-top: 24px; } .sec h2, .q > summary, .d-cap { break-after: avoid; } .pp figure, .ck, .rf > tbody > tr, .ms li, .cn5 tr { break-inside: avoid; }
+  .q > .two { padding-bottom: 18px; }
+  .rf > tbody { columns: 2; column-gap: 32px; } .rf > tbody > tr { min-height: 0; padding: 8px 0; } .rf .nmb { padding: 0; font-size: 15px; } .rf > tbody > tr > td, .rf > tbody > tr > td:last-child { font-size: 11px; }
+  .src5 { margin: 18px 0; } .src5 ol { max-width: none; columns: 2; column-gap: 32px; font-size: 10.5px; line-height: 1.4; } .src5 li { break-inside: avoid; margin-bottom: 5px; }
+}

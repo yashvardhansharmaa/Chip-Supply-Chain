@@ -25,11 +25,11 @@ PC.register('package', function (p) {
   var SILICON = [111, 139, 166], SILICON_DARK = [195, 211, 226];
   var plan = !!(p && p.plan); // the AI Chips page asks for a near top-down view so layouts compare across chips
   var L = (p && p.layout) || {
-    interposer: [78, 50],
-    dies: [{ x: -13.5, y: 0, w: 26, h: 32.5 }, { x: 13.5, y: 0, w: 26, h: 32.5 }],
-    hbm: [{ x: -33.5, y: 17.7, w: 11, h: 11 }, { x: -33.5, y: 5.9, w: 11, h: 11 }, { x: -33.5, y: -5.9, w: 11, h: 11 }, { x: -33.5, y: -17.7, w: 11, h: 11 },
-          { x: 33.5, y: 17.7, w: 11, h: 11 }, { x: 33.5, y: 5.9, w: 11, h: 11 }, { x: 33.5, y: -5.9, w: 11, h: 11 }, { x: 33.5, y: -17.7, w: 11, h: 11 }],
-    substrate: [95, 68]
+    interposer: [57, 59],
+    dies: [{ x: -13.5, y: 0, w: 26, h: 33 }, { x: 13.5, y: 0, w: 26, h: 33 }],
+    hbm: [{ x: -18.7, y: 22.3, w: 11, h: 11 }, { x: -7, y: 22.3, w: 11, h: 11 }, { x: 7, y: 22.3, w: 11, h: 11 }, { x: 18.7, y: 22.3, w: 11, h: 11 },
+          { x: -18.7, y: -22.3, w: 11, h: 11 }, { x: -7, y: -22.3, w: 11, h: 11 }, { x: 7, y: -22.3, w: 11, h: 11 }, { x: 18.7, y: -22.3, w: 11, h: 11 }],
+    substrate: [86.8, 75.5]
   };
 
   var S = 1 / 60;    // mm -> scene units, in plan

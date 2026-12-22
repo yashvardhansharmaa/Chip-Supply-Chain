@@ -217,50 +217,50 @@
  },
  "advanced-packaging": {
   "specimen": "cowos-exploded",
-  "src": "7b4b52aa1304b78a",
+  "src": "a3b0b6ef1e05eb7b",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.331,
-   "line": 0.33
+   "thumb": 0.33,
+   "line": 0.336
   },
   "line": [
-   148,
+   152,
    132
   ],
   "door": [
-   356,
+   368,
    342
   ],
   "lineart": [
-   148,
+   152,
    132
   ]
  },
  "substrates-and-pcbs": {
   "specimen": "substrate-layers",
-  "src": "91a9740a88cf19b9",
+  "src": "8e67a47edcd08ce3",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.407,
-   "line": 0.418
+   "thumb": 0.426,
+   "line": 0.433
   },
   "line": [
    182,
-   128
+   126
   ],
   "door": [
-   516,
+   526,
    342
   ],
   "lineart": [
    182,
-   128
+   126
   ]
  },
  "test-and-assembly": {
@@ -289,14 +289,14 @@
  },
  "systems-and-networking": {
   "specimen": "gpu-baseboard",
-  "src": "0cf5b0fbec1f2add",
+  "src": "1d5b33cb799ba6de",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.351,
-   "line": 0.364
+   "thumb": 0.35,
+   "line": 0.362
   },
   "line": [
    182,
@@ -337,14 +337,14 @@
  },
  "component-costs": {
   "specimen": "wafer-cost",
-  "src": "b652cfdb4661fed2",
+  "src": "eb8de2c50276260f",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.363,
-   "line": 0.361
+   "thumb": 0.362,
+   "line": 0.36
   },
   "line": [
    182,

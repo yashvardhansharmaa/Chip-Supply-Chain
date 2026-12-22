@@ -20,6 +20,13 @@ const PATTERNS = [
   ['self-reference', /\bthis site\b|\bthe site's\b|\bour |\bwe /i],
   ['not only ... but', /\bnot only\b[^.;\n]{0,80}\bbut\b/],
   ['whether ... or not', /\bwhether\b[^.;\n]{0,60}\bor not\b/],
+  // overexplaining (22 Dec 2026, the owner on a key to the page's own labels: "you don't need to overexplain things")
+  ['overexplains: how to read a picture', /\b(?:shorter|longer|taller|higher|lower|darker|larger|smaller) (?:is|means) (?:faster|slower|better|worse|more|less)\b/i],
+  ['overexplains: defines a plain word', /\bA (?:fair|good|real|published) (?:test|comparison|figure|result) (?:is|means|gives)\b/],
+  ['overexplains: a key to our own labels', /\b(?:Measured|Claimed|Estimated|Confirmed|Reported|On paper)\s*[.:]?\s+(?:Someone|Somebody|A (?:figure|number|claim|result)|[Tt]he maker[’']s figure)\b/],
+  ['overexplains: how a list was made', /\b(?:Each|Every) (?:part|row|firm|chip|country|item) is (?:placed|sorted|ranked|ordered|listed) by\b/i],
+  ['overexplains: the list about itself', /\b(?:not )?on this list\b|\bchosen by hand\b/i],
+  ['overexplains: the page about itself', /\b(?:by|from) the source beside it\b|\bnamed by a source on this page\b|\bthis (?:chart|figure|table|list|drawing) (?:shows|leaves|covers|counts|uses|is)\b/i],
   ['"This is why/how/what"', /(?:^|[.!?:] )(?:This|That) is (?:why|how|what)\b/],
 ];
 const QUESTION = /[^.!?\n]{3,}\?(?=\s|$)/;
@@ -60,7 +67,6 @@ let html = [fs.readFileSync(distPath, 'utf8')].concat(chapterPages).join('\n')
   .replace(/<details class="chapter-sources"[\s\S]*?<\/details>/g, '\n') // each chapter's source list: verbatim titles
   .replace(/(<p class="fc-q"[^>]*>[\s\S]*?)\?(<\/p>)/g, '$1.$2') // flashcard questions are real questions; every other rule still reads them
   .replace(/<sup class="cite">[\s\S]*?<\/sup>/g, ' ') // citation superscripts carry the source title as a tooltip
-  .replace(/<li id="[a-z0-9-]+-s\d+">[\s\S]*?<\/li>/g, '\n') // AI Chips' numbered sources under each chip: verbatim titles
   .replace(/<ol class="src-list">[\s\S]*?<\/ol>/g, '\n') // the sources at the foot of a page in pages/ (AI Chips): verbatim titles
   .replace(/(<a\b[^>]*\shref="#[^"]*"[^>]*>[^<?]*)\?(?=<)/g, '$1.') // a link to a question on the same page carries the question's words
   .replace(/<section[^>]*data-view="sources"[\s\S]*?<\/section>/g, '\n') // bibliography, if ever rendered statically
@@ -72,6 +78,12 @@ let heading = '(top)';
 for (const line of lines) {
   if (line.startsWith(H0)) { const i = line.indexOf(H1); heading = line.slice(i + H1.length).trim(); scan(heading, `page > ${line.slice(H0.length, i)} "${heading}"`, true); continue; }
   scan(line, `page > under "${heading}"`, false);
+}
+
+/* ---- what the scripts of the pages in pages/ can say (AI Chips: all 703 pairs both ways round, the panels and the plates) ---- */
+for (const d of require('../../pages/index.js').PAGES) {
+  const said = require(`../../pages/${d}/build.js`).said;
+  if (said) for (const line of said()) scan(line, `${d}, written by its scripts`, false);
 }
 
 /* ---- the data prose ---- */
@@ -111,7 +123,7 @@ else (async () => {
   const seen = new Set(lines);
   const PROBE = `(function(){
     var rm = function (sel) { document.querySelectorAll(sel).forEach(function (e) { e.remove(); }); };
-    rm('script, style, details.chapter-sources, sup.cite, section[data-view="sources"], .sources, .bib, .bibliography, .row-src, .sx-src, .src-list');
+    rm('script, style, details.chapter-sources, sup.cite, main sup, section[data-view="sources"], .sources, .bib, .bibliography, .row-src, .sx-src, .src-list');
     document.querySelectorAll('li[id]').forEach(function (e) { if (/-s\\d+$/.test(e.id)) e.remove(); });
     document.querySelectorAll('details').forEach(function (d) { d.open = true; });
     document.querySelectorAll('.fc-q').forEach(function (e) { e.textContent = e.textContent.replace(/\\?\\s*$/, '.'); });

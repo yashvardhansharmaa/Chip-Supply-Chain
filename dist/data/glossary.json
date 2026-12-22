@@ -275,7 +275,7 @@
   {
     "term": "FP16, FP8 and FP4",
     "aka": "8-bit and 4-bit floating point, FP8, FP4, FP16, BF16, INT8, number formats",
-    "plain": "Ways of writing a number using only 16, 8 or 4 binary digits, or bits, fewer than standard formats use. Each number is less precise, but the chip can perform and store far more of them. That trade-off suits machine learning, which can work with less exact numbers.",
+    "plain": "Ways of writing a number using only 16, 8 or 4 binary digits, or bits, fewer than standard formats use. Each number is less precise, but the chip can perform and store far more of them. That trade-off suits machine learning, which can work with less exact numbers. BF16 is a second 16-bit format. INT8 holds whole numbers only, so its speed is given in TOPS, trillions of operations a second.",
     "why": "Lower precision raises a chip's headline speed, so a performance figure quoted without its number format cannot be compared. US export rules allow for this by weighting each operation by its bit length.",
     "chapter": "introduction-and-goals"
   },
@@ -1566,5 +1566,54 @@
     "plain": "A fixed set of questions or tasks given to different AI models, so that their scores can be compared.",
     "why": "Epoch AI combines more than 50 of them into one index. On it, the best Chinese models trailed the best US ones by seven months on average from 2023 to January 2026.",
     "chapter": "geopolitics"
+  },
+  {
+    "term": "memory bandwidth",
+    "aka": "DRAM bandwidth",
+    "plain": "How much data a chip can read from its memory each second, given in gigabytes or terabytes per second. The H100's is 3.35 TB/s and the B200's is 8 TB/s.",
+    "why": "It often limits how fast a chip writes an answer, because data must move out of memory for every token. Since January 2026 the United States reviews license applications for China case by case only for chips below 6,500 GB/s of total DRAM bandwidth and 21,000 TPP (91 FR 1684).",
+    "chapter": "memory-and-hbm"
+  },
+  {
+    "term": "training",
+    "aka": "model training, pretraining, fine-tuning, fine-tune",
+    "plain": "Building an AI model by running data through it and adjusting its weights, the numbers it holds, until its answers improve. Fine-tuning is further training of a finished model on a smaller set of data.",
+    "why": "A large model trains for weeks on a cluster of accelerators. The Institute for Progress calls processing power the main determinant of training performance, and memory bandwidth the main determinant of inference speed.",
+    "chapter": "memory-and-hbm"
+  },
+  {
+    "term": "interconnect",
+    "aka": "interconnects, interconnect bandwidth",
+    "plain": "The connections that carry data from chip to chip, so that many chips can work on one model. Nvidia's is NVLink. The speed is given in gigabytes or terabytes per second.",
+    "why": "Large models are split across many chips, which pass results to each other as they work. The October 2022 US rule covered chips with a processing score of 4,800 or more and an input and output rate of 600 GB/s or more (87 FR 62186). For China Nvidia then made the H800, with 400 GB/s of NVLink bandwidth against the H100's 900.",
+    "chapter": "systems-and-networking"
+  },
+  {
+    "term": "MLPerf",
+    "aka": "MLPerf Training, MLPerf Inference, MLCommons",
+    "plain": "The industry's shared speed tests for AI machines, published by MLCommons. MLPerf Training times how long a system takes to train a model to a target quality. MLPerf Inference counts how much a system answers each second, in tokens for a language model.",
+    "why": "Every entry does the same job, so the results can be compared. Companies enter their own machines and choose what to submit. No Huawei chip has entered the training tests since 2021, as of December 2026.",
+    "chapter": "introduction-and-goals"
+  },
+  {
+    "term": "sparsity",
+    "aka": "structured sparsity",
+    "plain": "Zeros among a model's numbers, which some chips can skip to finish sooner. Makers often print a chip's speed with sparsity, which is usually twice the plain rate, called dense.",
+    "why": "A figure with sparsity cannot be set beside one without it. Nvidia's page gives the H100 1,979 TFLOPS in FP16 with sparsity, which is 989 without.",
+    "chapter": "introduction-and-goals"
+  },
+  {
+    "term": "prefill and decode",
+    "aka": "prefill, decode",
+    "plain": "The two stages of inference. In prefill a chip reads the whole prompt at once. In decode it writes the answer, one token at a time.",
+    "why": "Prefill keeps a chip's arithmetic units busy, so it depends on compute. Decode waits on memory, so it depends on memory bandwidth. Some services run the two on separate chips, as DeepSeek did on 1 December 2026.",
+    "chapter": "memory-and-hbm"
+  },
+  {
+    "term": "I/O die",
+    "aka": "I/O dies, input-output die, input-output dies, input/output die",
+    "plain": "A separate piece of silicon in a chip's package that carries data in and out. It leaves the compute dies free for arithmetic.",
+    "why": "It can be made on an older process than the compute dies. TSMC makes the compute dies of AMD's MI455X on N2 and its I/O dies on N3P.",
+    "chapter": "advanced-packaging"
   }
 ]

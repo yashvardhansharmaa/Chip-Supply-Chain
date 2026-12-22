@@ -8548,5 +8548,54 @@
     "publisher": "AMD",
     "type": "pdf",
     "accessed": "2026-12-21"
+  },
+  "https://s206.q4cdn.com/479360582/files/doc_events/2026/Jul/22/2026_Q2_Earnings_Transcript.pdf": {
+    "title": "Alphabet earnings call for the second quarter of 2026, transcript",
+    "publisher": "Alphabet",
+    "date": "2026-07-22",
+    "type": "transcript",
+    "accessed": "2026-12-22"
+  },
+  "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production": {
+    "title": "NVIDIA’s New Ampere Data Center GPU in Full Production",
+    "publisher": "Nvidia",
+    "date": "2020-05-14",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://storage.googleapis.com/gweb-cloudblog-publish/images/4_v1_nUZDsJM.max-1800x1800.png": {
+    "title": "Diagram of the TPU 8i, in “TPU 8t and TPU 8i technical deep dive”",
+    "publisher": "Google Cloud",
+    "date": "2026-04-22",
+    "type": "image",
+    "accessed": "2026-12-22"
+  },
+  "https://storage.googleapis.com/gweb-cloudblog-publish/images/1_v4.max-1600x1600.png": {
+    "title": "Diagram of the TPU 8t, in “TPU 8t and TPU 8i technical deep dive”",
+    "publisher": "Google Cloud",
+    "date": "2026-04-22",
+    "type": "image",
+    "accessed": "2026-12-22"
+  },
+  "https://storage.googleapis.com/gweb-cloudblog-publish/images/1_Z5xATZ3.max-2000x2000.png": {
+    "title": "Diagram of Ironwood, in “Inside the Ironwood TPU codesigned AI stack”",
+    "publisher": "Google Cloud",
+    "date": "2025-11-06",
+    "type": "image",
+    "accessed": "2026-12-22"
+  },
+  "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf": {
+    "title": "AMD CDNA 5 white paper",
+    "publisher": "AMD",
+    "date": "2026-07-22",
+    "type": "pdf",
+    "accessed": "2026-12-22"
+  },
+  "https://hc2026.hotchips.org/assets/program/conference/day2/HC2026.Meta.LokeChenSingh.V06.pdf": {
+    "title": "MTIA 400, slides at Hot Chips 2026",
+    "publisher": "Meta",
+    "date": "2026-08-25",
+    "type": "pdf",
+    "accessed": "2026-12-22"
   }
 }

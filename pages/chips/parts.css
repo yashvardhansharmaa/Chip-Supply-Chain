@@ -1,0 +1,26 @@
+
+/* ================= the chips, part by part (client/parts.js) ================= */
+/* The light is a gray laid over a part and blended as color-dodge, which makes the picture under it brighter by one factor, as a stronger lamp
+   would, while the rest of the chip goes a little darker. --k: a fellow's light, --p: the light on the part pointed at. Each material takes its
+   own, so that steel does not burn out and black silicon still shows */
+.pp .pt { position: absolute; max-width: none; transform-origin: 0 0; overflow: visible; outline: 0; pointer-events: none; }
+.ch .ci, .xp .ci { transition: filter 0.24s ease; } .lit > .ci { filter: brightness(0.86); } :root[data-theme="dark"] .lit > .ci { filter: brightness(0.7); }
+.pt-l { display: none; mix-blend-mode: color-dodge; } .pp .pt-l.live { display: block; } .pt-l path { --k: 17%; --p: 23%; fill: hsl(0, 0%, var(--k)); opacity: 0; transition: opacity 0.2s ease, fill 0.2s ease; } .pt-l .is-k, .pt-l .is-p { opacity: 1; } .pt-l .is-p { fill: hsl(0, 0%, var(--p)); }
+.pt-l .l-hbm { --k: 31%; --p: 44%; } .pt-l .l-glass { --p: 22%; } .pt-l .l-off { --p: 43%; } .pt-l :is(.l-io, .l-fc, .l-ct) { --k: 40%; --p: 51%; } .pt-l .l-ip { --k: 41%; --p: 50%; } .pt-l .l-sub { --k: 16%; --p: 17%; } .pt-l .l-br { --k: 14%; --p: 17%; }
+:root[data-theme="dark"] .pt-l path { --k: 33%; --p: 39%; } :root[data-theme="dark"] .pt-l :is(.l-hbm, .l-glass) { --k: 36%; --p: 45%; } :root[data-theme="dark"] .pt-l .l-off { --p: 57%; } :root[data-theme="dark"] .pt-l :is(.l-io, .l-fc, .l-ct) { --k: 51%; --p: 59%; } :root[data-theme="dark"] .pt-l .l-ip { --k: 45%; --p: 52%; } :root[data-theme="dark"] .pt-l .l-sub { --k: 41%; --p: 45%; }
+/* the plate's parts hang over the page itself, so a white one would be lost on it */
+.xp .pt-l .l-hbm { --k: 20%; --p: 29%; } .xp .pt-l .l-glass { --k: 8%; --p: 13%; } .xp .pt-l .l-ip { --p: 36%; } :root[data-theme="dark"] .xp .pt-l .l-hbm { --k: 34%; --p: 44%; } :root[data-theme="dark"] .xp .pt-l .l-glass { --k: 36%; --p: 45%; } :root[data-theme="dark"] .xp .pt-l .l-ip { --p: 44%; }
+.pt-h path { opacity: 0; transition: opacity 0.2s ease; } .pt-h .hit { pointer-events: all; cursor: pointer; } .rim { fill: none; stroke-width: calc(1.4 * var(--u, 1px)); stroke-linecap: round; }
+.pt-h.keys .is-p .rim { stroke: var(--accent); stroke-width: calc(2.2 * var(--u, 1px)); } .pt-h .is-p .rim { opacity: 1; } .pt-h .is-p .hit { opacity: 0.16; }
+/* the sign that the chips answer: the light passes over the memory once */
+.pt-l path.hint { fill: hsl(0, 0%, 25%); animation: hint 1.5s ease-in-out both; } :root[data-theme="dark"] .pt-l path.hint { fill: hsl(0, 0%, 21%); } @keyframes hint { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
+/* the words, where the year stands at rest */
+.d-pt { font: 400 15px/19px var(--font-ui); color: var(--ink-2); } .d-pt b { display: block; font-weight: 600; color: var(--ink); } .d-pt > span { display: block; } .d-pt .gl-term { pointer-events: auto; }
+.pic .d-pt { position: absolute; width: max-content; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity 0.18s ease; } .pic .d-pt.on { opacity: 1; visibility: visible; } .d-pt.r { text-align: right; transform: translateX(-100%); }
+.d-pt i { display: none; font: 400 20px/24px var(--font-display); font-variation-settings: var(--opsz-name); color: var(--ink); } .d-pt.far i { display: block; } .d-lab .d-cn i, .est { transition: opacity 0.18s ease; } .d-lab.says .d-cn i, .pic.says .est { opacity: 0; }
+/* the plate: the number on the drawing and its line in the list take the accent together */
+.xp .nm { pointer-events: all; cursor: pointer; transition: fill 0.2s ease; } .xp circle.on { fill: var(--accent); stroke: var(--accent); } .xp text.on { fill: var(--bg); } .pl-p li { transition: opacity 0.2s ease; } .pl-p.says li:not(.on) { opacity: 0.5; } .pl-p li.on > b { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.pl-f figcaption { position: relative; } .pl-f figcaption > span { transition: opacity 0.18s ease; } .pl-f .d-pt { display: none; }
+@media (max-width: 1279px) { .pl-f .says .d-pt { display: block; position: absolute; } .pl-f .says > span { opacity: 0; } }
+@media (max-width: 899px) { .d-pt { font-size: 13px; line-height: 16px; } .d-pt i { font-size: 17px; line-height: 20px; } }
+@media (prefers-reduced-motion: reduce) { .pt path, .ch .ci, .xp .ci, .pic .d-pt, .d-lab .d-cn i, .est, .pl-p li, .xp .nm, .pl-f figcaption > span { transition: none; } }

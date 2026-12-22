@@ -179,7 +179,7 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
 .num, .tabular { font-variant-numeric: tabular-nums; }
 
 /* ---------- display type: Source Serif 4, its optical size following the size, never bold ---------- */
-.wk-title, .ch-title, .view-head h1, .view-head h2, .view-head .vt, .aic .vt, .thesis, .contents h2, .chapter .prose h2, .chapter .prose h3, .wk-t, .wk-end-t,
+.wk-title, .ch-title, .view-head h1, .view-head h2, .view-head .vt, .thesis, .contents h2, .chapter .prose h2, .chapter .prose h3, .wk-t, .wk-end-t,
 .brief-head .t, .gl-entry dt, .timeline h4, .sources-list h3, .prevnext .pn .t, .fig-title,
 .ct-tip b, .gl-tip b, .cp-search-results b, .sheet-head b, .ex-rank .name, .ex-panel figcaption b, .ex-tip b {
   font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); letter-spacing: 0;
@@ -488,25 +488,10 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 @media (min-width: 901px) { body:has(.stage[data-hidden="0"]) .to-top { top: calc(var(--masthead) + 14px); bottom: auto; } }
 .to-top:hover { color: var(--ink); border-color: var(--ink); }
 
-/* ---------- landscape ---------- */
+/* ---------- a view's head ---------- */
 .view-head { padding: clamp(36px, 7vh, 72px) 0 18px; }
 .view-head h1, .view-head h2, .view-head .vt { font-weight: 400; font-size: var(--t-title); line-height: 1; text-transform: none; letter-spacing: -0.015em; margin-bottom: 14px; }
 .view-head .dek { font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-2); max-width: 30em; }
-.picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
-/* the picker: hairline chips, the maker's country as a code at the right edge, no tints */
-.picker button { position: relative; border: 1px solid var(--line-2); border-radius: 0; padding: 8px 40px 8px 11px; text-align: left; background: none; min-width: 128px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
-.picker button:hover { border-color: var(--ink); }
-.picker button[data-cc]::after { content: attr(data-cc); position: absolute; right: 9px; top: 9px; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap-s); letter-spacing: var(--tr-cap-s); color: var(--muted); }
-.picker button[aria-pressed="true"]::after { color: var(--bg); opacity: 0.7; }
-.picker .vrow { flex-basis: 100%; display: flex; gap: 8px 14px; align-items: flex-start; }
-.picker .vname { flex: 0 0 112px; padding-top: 9px; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap-s); letter-spacing: 0; color: var(--ink-2); }
-.picker .vchips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
-.picker button[aria-pressed="true"], .picker button[data-cc][aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-@media (max-width: 699px) { .picker .vrow { flex-direction: column; gap: 6px; } .picker .vname { flex-basis: auto; padding-top: 4px; } } /* flex-basis: auto, or the 112 px basis becomes a 112 px gap in the column */
-.picker button b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-ui); line-height: 1.2; }
-.picker button span { display: block; font-family: var(--font-mono); font-size: var(--fs-cap-s); letter-spacing: 0; opacity: 0.75; margin-top: 3px; }
-.picker .group { flex-basis: 100%; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); margin: 10px 0 -2px; padding-top: 10px; border-top: 1px solid var(--line); }
-.picker .group:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 
 /* ---------- suppliers ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 14px; }

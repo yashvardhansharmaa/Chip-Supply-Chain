@@ -1,6 +1,7 @@
 [
   {
     "id": "nvidia-b200",
+    "slug": "b200",
     "name": "B200",
     "family": "Blackwell",
     "vendor": "Nvidia",
@@ -15,7 +16,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": 208,
       "reticleLimited": true
@@ -69,76 +71,76 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        80,
-        58
+        57,
+        59
       ],
       "dies": [
         {
-          "x": -14,
+          "x": -13.5,
           "y": 0,
           "w": 26,
-          "h": 32
+          "h": 33
         },
         {
-          "x": 14,
+          "x": 13.5,
           "y": 0,
           "w": 26,
-          "h": 32
+          "h": 33
         }
       ],
       "hbm": [
         {
-          "x": -34,
-          "y": 19.5,
+          "x": -18.7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": 6.5,
+          "x": -7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -6.5,
+          "x": 7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -19.5,
+          "x": 18.7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 19.5,
+          "x": -18.7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 6.5,
+          "x": -7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -6.5,
+          "x": 7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -19.5,
+          "x": 18.7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         }
       ],
       "substrate": [
-        104,
-        82
+        86.8,
+        75.5
       ]
     },
     "basis": "Figures are per GPU in an eight-GPU server. In the GB200 NVL72 rack the same chip is rated at 2,500, 5,000 and 10,000 TFLOPS, with 186 GB.",
@@ -218,6 +220,7 @@
   },
   {
     "id": "nvidia-b300",
+    "slug": "b300",
     "name": "B300 (GB300 NVL72)",
     "family": "Blackwell Ultra",
     "vendor": "Nvidia",
@@ -232,7 +235,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": 208,
       "reticleLimited": true
@@ -286,76 +290,76 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        80,
-        58
+        57,
+        59
       ],
       "dies": [
         {
-          "x": -14,
+          "x": -13.5,
           "y": 0,
           "w": 26,
-          "h": 32
+          "h": 33
         },
         {
-          "x": 14,
+          "x": 13.5,
           "y": 0,
           "w": 26,
-          "h": 32
+          "h": 33
         }
       ],
       "hbm": [
         {
-          "x": -34,
-          "y": 19.5,
+          "x": -18.7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": 6.5,
+          "x": -7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -6.5,
+          "x": 7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -19.5,
+          "x": 18.7,
+          "y": -22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 19.5,
+          "x": -18.7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 6.5,
+          "x": -7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -6.5,
+          "x": 7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -19.5,
+          "x": 18.7,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         }
       ],
       "substrate": [
-        104,
-        82
+        86.8,
+        75.5
       ]
     },
     "basis": "Figures are per GPU in the GB300 NVL72 rack.",
@@ -438,6 +442,7 @@
   },
   {
     "id": "nvidia-vr200",
+    "slug": "rubin",
     "name": "Rubin (VR200)",
     "family": "Rubin",
     "vendor": "Nvidia",
@@ -452,7 +457,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 2,
+      "otherAre": "input-output",
       "areaMm2Each": null,
       "transistorsB": 336,
       "reticleLimited": true
@@ -504,76 +511,90 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        86,
-        64
+        71,
+        62
       ],
       "dies": [
         {
-          "x": -14.5,
+          "x": -15.5,
           "y": 0,
-          "w": 27,
+          "w": 26,
           "h": 33
         },
         {
-          "x": 14.5,
+          "x": 11.1,
           "y": 0,
-          "w": 27,
+          "w": 26,
+          "h": 33
+        }
+      ],
+      "io": [
+        {
+          "x": -31.4,
+          "y": 0,
+          "w": 5.3,
+          "h": 33
+        },
+        {
+          "x": 29.3,
+          "y": 0,
+          "w": 9.4,
           "h": 33
         }
       ],
       "hbm": [
         {
-          "x": -36,
-          "y": 22.5,
-          "w": 12,
-          "h": 14
+          "x": -21.9,
+          "y": -23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": -36,
-          "y": 7.5,
-          "w": 12,
-          "h": 14
+          "x": -9.3,
+          "y": -23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": -36,
-          "y": -7.5,
-          "w": 12,
-          "h": 14
+          "x": 5.2,
+          "y": -23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": -36,
-          "y": -22.5,
-          "w": 12,
-          "h": 14
+          "x": 17.9,
+          "y": -23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": 36,
-          "y": 22.5,
-          "w": 12,
-          "h": 14
+          "x": -21.9,
+          "y": 23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": 36,
-          "y": 7.5,
-          "w": 12,
-          "h": 14
+          "x": -9.3,
+          "y": 23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": 36,
-          "y": -7.5,
-          "w": 12,
-          "h": 14
+          "x": 5.2,
+          "y": 23.1,
+          "w": 12.4,
+          "h": 12.3
         },
         {
-          "x": 36,
-          "y": -22.5,
-          "w": 12,
-          "h": 14
+          "x": 17.9,
+          "y": 23.1,
+          "w": 12.4,
+          "h": 12.3
         }
       ],
       "substrate": [
-        112,
-        90
+        100,
+        86
       ]
     },
     "basis": "Figures are per GPU in the Vera Rubin NVL72 rack. The power is SemiAnalysis's maximum-power profile, and its efficiency profile draws 1,800 W on the same hardware.",
@@ -654,13 +675,15 @@
   },
   {
     "id": "nvidia-h200-china",
+    "slug": "h200",
     "name": "H200",
     "family": "Hopper",
     "vendor": "Nvidia",
     "vendorCountry": "US",
     "announced": "2023-11",
-    "shipping": "mid-2026",
-    "shippingKind": "china",
+    "shipping": "2024-08",
+    "shippingKind": "service",
+    "shippingChina": "mid-2026",
     "status": "Shipped to China from mid-2026 under US licenses granted from February 2026. Nvidia sold $2.4 billion of licensed Hopper data center products to China in the quarter to 25 October 2026 and said on 17 November 2026 that it was no longer shipping them",
     "target": "Training and inference",
     "process": {
@@ -669,7 +692,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 814,
       "transistorsB": 80,
       "reticleLimited": true
@@ -720,63 +744,63 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        66,
-        46
+        48,
+        36
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31
+          "w": 25.4,
+          "h": 32
         }
       ],
       "hbm": [
         {
-          "x": -25,
-          "y": 13,
-          "w": 11,
-          "h": 12
+          "x": -17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -25,
+          "x": -17.7,
           "y": 0,
-          "w": 11,
-          "h": 12
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -25,
-          "y": -13,
-          "w": 11,
-          "h": 12
+          "x": -17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 25,
-          "y": 13,
-          "w": 11,
-          "h": 12
+          "x": 17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 25,
+          "x": 17.7,
           "y": 0,
-          "w": 11,
-          "h": 12
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 25,
-          "y": -13,
-          "w": 11,
-          "h": 12
+          "x": 17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         }
       ],
       "substrate": [
-        88,
-        66
+        58,
+        55
       ]
     },
     "cite": {
       "vendor": "1",
-      "status": "6, 8, 9, 10",
+      "status": "12, 6, 8, 9, 10",
       "process": "4",
       "memtype": "1",
       "fp16": "1",
@@ -835,11 +859,16 @@
       {
         "label": "SK hynix, October 2024: HBM3E shown beside the Nvidia H200 at the OCP Global Summit",
         "url": "https://news.skhynix.com/en/2024-ocp-global-summit-advancing-ai-and-data-center-memory/"
+      },
+      {
+        "label": "Nvidia: financial results for the second quarter of fiscal 2025 (August 2024)",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025"
       }
     ]
   },
   {
     "id": "nvidia-h20",
+    "slug": "h20",
     "name": "H20 (HGX H20, China variant)",
     "family": "Hopper",
     "vendor": "Nvidia",
@@ -854,7 +883,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -866,7 +896,7 @@
     },
     "memory": {
       "type": "HBM3",
-      "stacks": null,
+      "stacks": 6,
       "capacityGB": 96,
       "bandwidthTBs": 4,
       "suppliers": []
@@ -893,62 +923,62 @@
     "priceEstimate": "$12,000 to $15,000 per card in February 2024, as reported by Reuters. Epoch AI uses $10,000 to $15,000 for 2024 and $10,000 to $13,000 for 2025",
     "bomEstimate": null,
     "exportStatus": "Since 9 April 2025 the H20 has needed a US license for China, after the US government told Nvidia that the chip, and any chip matching its memory or interconnect bandwidth, needed one indefinitely. The US government granted licenses in August 2025 for H20 sales to certain China-based customers. Nvidia designed the H20 to sit just under the thresholds of the 2023 rule. Dense FP16 of 148 TFLOPS gives a total processing performance (TPP) of 2,368, below the 4,800 in 3A090.a and below the 2,400 line in 3A090.b. If it uses the 814 mm² Hopper die, its performance density (TPP divided by die area) works out at about 2.9, under the 3.2 that would have pulled it into 3A090.b. SemiAnalysis called this straddling the line on peak performance and performance density at once. Nvidia said in April 2025 that it expected charges of up to about $5.5 billion for H20 inventory and purchase commitments. It recorded a $4.5 billion charge in the quarter to 27 April 2025.",
-    "notes": "Nvidia’s third attempt at a China part designed to meet US export rules. Even so, in April 2025 the US government required a license for it. Nvidia publishes no datasheet, no die area, no stack count and no NVLink speed for it, so almost everything here comes from Epoch AI’s database. Nvidia's Fabric Manager guide does give the layout of its links, the same as the H100's. The 96 GB of HBM3 implies six 16 GB stacks on a die that carries six stack sites, but Nvidia has not confirmed that. SemiAnalysis reported product samples in November 2023 and mass production within the next month. Epoch AI dates first shipments to February 2024.",
+    "notes": "Nvidia’s third attempt at a China part designed to meet US export rules. Even so, in April 2025 the US government required a license for it. Nvidia publishes no datasheet, no die area and no NVLink speed for it, so almost everything here comes from Epoch AI’s database. Nvidia's Fabric Manager guide does give the layout of its links, the same as the H100's. It has six stacks, as SemiAnalysis reports. Nvidia publishes no count. SemiAnalysis reported product samples in November 2023 and mass production within the next month. Epoch AI dates first shipments to February 2024.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        54,
-        38
+        48,
+        36
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31.5
+          "w": 25.4,
+          "h": 32
         }
       ],
       "hbm": [
         {
-          "x": -20,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
+          "x": -17.7,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
+          "x": 17.7,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         }
       ],
       "substrate": [
-        72,
-        56
+        58,
+        55
       ]
     },
     "cite": {
@@ -1004,11 +1034,16 @@
       {
         "label": "Nvidia: Fabric Manager user guide (the H20's NVLink layout is the H100's)",
         "url": "https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/index.html"
+      },
+      {
+        "label": "SemiAnalysis: Huawei Ascend production ramp (its table of chips and stacks)",
+        "url": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp"
       }
     ]
   },
   {
     "id": "nvidia-h800",
+    "slug": "h800",
     "name": "H800 (China variant of the H100)",
     "family": "Hopper",
     "vendor": "Nvidia",
@@ -1023,7 +1058,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 814,
       "transistorsB": 80,
       "reticleLimited": true
@@ -1065,52 +1101,59 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        54,
-        38
+        48,
+        36
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31.5
+          "w": 25.4,
+          "h": 32
         }
       ],
       "hbm": [
         {
-          "x": -20,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
+          "x": -17.7,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": -5.9,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": 5.9,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": 0,
+          "w": 9.7,
+          "h": 10.5
+        },
+        {
+          "x": 17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5,
+          "inactive": true
         }
       ],
       "substrate": [
-        72,
-        56
+        58,
+        55
       ]
     },
     "cite": {
@@ -1120,6 +1163,7 @@
       "fp16": "7",
       "fp8": "2",
       "mem": "7",
+      "bw": "7",
       "tdp": "7",
       "c2c": "12, 6, 13",
       "price": "8, 10",
@@ -1186,6 +1230,7 @@
   },
   {
     "id": "nvidia-a800",
+    "slug": "a800",
     "name": "A800 (China variant of the A100)",
     "family": "Ampere",
     "vendor": "Nvidia",
@@ -1200,7 +1245,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 826,
       "transistorsB": 54.2,
       "reticleLimited": true
@@ -1243,52 +1289,59 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        55,
-        39
+        43,
+        37
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31.8
+          "w": 25.6,
+          "h": 32.3
         }
       ],
       "hbm": [
         {
-          "x": -20.5,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": -16.8,
+          "y": -11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": -20.5,
+          "x": -16.8,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": -20.5,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": -16.8,
+          "y": 11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": 20.5,
-          "y": -5.9,
-          "w": 11,
-          "h": 11
+          "x": 16.8,
+          "y": -11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": 20.5,
-          "y": 5.9,
-          "w": 11,
-          "h": 11
+          "x": 16.8,
+          "y": 0,
+          "w": 7.6,
+          "h": 11.6
+        },
+        {
+          "x": 16.8,
+          "y": 11.9,
+          "w": 7.6,
+          "h": 11.6,
+          "inactive": true
         }
       ],
       "substrate": [
-        73,
-        57
+        55,
+        55
       ]
     },
     "cite": {
@@ -1299,6 +1352,7 @@
       "process": "5",
       "fp16": "5",
       "mem": "5",
+      "bw": "5",
       "tdp": "5",
       "c2c": "1",
       "price": "8",
@@ -1346,6 +1400,7 @@
   },
   {
     "id": "nvidia-h100",
+    "slug": "h100",
     "name": "H100 (SXM5)",
     "family": "Hopper",
     "vendor": "Nvidia",
@@ -1360,7 +1415,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 814,
       "transistorsB": 80,
       "reticleLimited": true
@@ -1404,52 +1460,59 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        54,
-        38
+        48,
+        36
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31.5
+          "w": 25.4,
+          "h": 32
         }
       ],
       "hbm": [
         {
-          "x": -20,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
+          "x": -17.7,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": -20,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": -17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": -5.9,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": -10.8,
+          "w": 9.7,
+          "h": 10.5
         },
         {
-          "x": 20,
-          "y": 5.9,
-          "w": 11,
-          "h": 11
+          "x": 17.7,
+          "y": 0,
+          "w": 9.7,
+          "h": 10.5
+        },
+        {
+          "x": 17.7,
+          "y": 10.8,
+          "w": 9.7,
+          "h": 10.5,
+          "inactive": true
         }
       ],
       "substrate": [
-        72,
-        56
+        58,
+        55
       ]
     },
     "cite": {
@@ -1525,13 +1588,15 @@
   },
   {
     "id": "nvidia-a100",
+    "slug": "a100",
     "name": "A100 (80 GB SXM)",
     "family": "Ampere",
     "vendor": "Nvidia",
     "vendorCountry": "US",
     "announced": "2020-11",
-    "shipping": "2020-Q4",
-    "shippingKind": "expected",
+    "shipping": "2020-05",
+    "shippingKind": "shipped-by",
+    "shippingAlso": "the 80 GB version was expected in the fourth quarter of that year",
     "status": "Superseded, but still a large part of the installed base",
     "target": "Training and inference",
     "process": {
@@ -1540,7 +1605,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 826,
       "transistorsB": 54.2,
       "reticleLimited": true
@@ -1583,58 +1649,65 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        55,
-        39
+        43,
+        37
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 26,
-          "h": 31.8
+          "w": 25.6,
+          "h": 32.3
         }
       ],
       "hbm": [
         {
-          "x": -20.5,
-          "y": -11.8,
-          "w": 11,
-          "h": 11
+          "x": -16.8,
+          "y": -11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": -20.5,
+          "x": -16.8,
           "y": 0,
-          "w": 11,
-          "h": 11
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": -20.5,
-          "y": 11.8,
-          "w": 11,
-          "h": 11
+          "x": -16.8,
+          "y": 11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": 20.5,
-          "y": -5.9,
-          "w": 11,
-          "h": 11
+          "x": 16.8,
+          "y": -11.9,
+          "w": 7.6,
+          "h": 11.6
         },
         {
-          "x": 20.5,
-          "y": 5.9,
-          "w": 11,
-          "h": 11
+          "x": 16.8,
+          "y": 0,
+          "w": 7.6,
+          "h": 11.6
+        },
+        {
+          "x": 16.8,
+          "y": 11.9,
+          "w": 7.6,
+          "h": 11.6,
+          "inactive": true
         }
       ],
       "substrate": [
-        73,
-        57
+        55,
+        55
       ]
     },
     "cite": {
       "vendor": "1",
       "announced": "9",
-      "status": "7, 9",
+      "status": "11, 7, 9",
       "target": "1",
       "process": "2",
       "memtype": "1, 2",
@@ -1688,11 +1761,16 @@
       {
         "label": "Nvidia, 14 May 2020: DGX A100 with eight 40 GB A100s, from $199,000",
         "url": "https://nvidianews.nvidia.com/news/nvidia-ships-worlds-most-advanced-ai-system-nvidia-dgx-a100-to-fight-covid-19-third-generation-dgx-packs-record-5-petaflops-of-ai-performance"
+      },
+      {
+        "label": "Nvidia, 14 May 2020: the A100 in full production and shipping to customers",
+        "url": "https://nvidianews.nvidia.com/news/nvidias-new-ampere-data-center-gpu-in-full-production"
       }
     ]
   },
   {
     "id": "amd-mi355x",
+    "slug": "mi355x",
     "name": "Instinct MI355X",
     "family": "CDNA 4 (MI350 series)",
     "vendor": "AMD",
@@ -1707,7 +1785,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 10,
+      "compute": 8,
+      "other": 2,
+      "otherAre": "input-output, under the compute dies",
       "areaMm2Each": null,
       "transistorsB": 185,
       "reticleLimited": false
@@ -1758,112 +1838,126 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        78,
+        51,
         56
+      ],
+      "base": [
+        {
+          "x": 0,
+          "y": -12.4,
+          "w": 26,
+          "h": 24.6
+        },
+        {
+          "x": 0,
+          "y": 12.4,
+          "w": 26,
+          "h": 24.6
+        }
       ],
       "dies": [
         {
-          "x": -18,
-          "y": 8,
-          "w": 11,
-          "h": 15
+          "x": -5.9,
+          "y": -18.3,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": -6,
-          "y": 8,
-          "w": 11,
-          "h": 15
+          "x": 5.9,
+          "y": -18.3,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": 6,
-          "y": 8,
-          "w": 11,
-          "h": 15
+          "x": -5.9,
+          "y": -6.5,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": 18,
-          "y": 8,
-          "w": 11,
-          "h": 15
+          "x": 5.9,
+          "y": -6.5,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": -18,
-          "y": -8,
-          "w": 11,
-          "h": 15
+          "x": -5.9,
+          "y": 6.5,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": -6,
-          "y": -8,
-          "w": 11,
-          "h": 15
+          "x": 5.9,
+          "y": 6.5,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": 6,
-          "y": -8,
-          "w": 11,
-          "h": 15
+          "x": -5.9,
+          "y": 18.3,
+          "w": 11.3,
+          "h": 11.3
         },
         {
-          "x": 18,
-          "y": -8,
-          "w": 11,
-          "h": 15
+          "x": 5.9,
+          "y": 18.3,
+          "w": 11.3,
+          "h": 11.3
         }
       ],
       "hbm": [
         {
-          "x": -32,
-          "y": 19.5,
+          "x": -19,
+          "y": -17.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": 6.5,
+          "x": 19,
+          "y": -17.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -6.5,
+          "x": -19,
+          "y": -6.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -19.5,
+          "x": 19,
+          "y": -6.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 19.5,
+          "x": -19,
+          "y": 6.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 6.5,
+          "x": 19,
+          "y": 6.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -6.5,
+          "x": -19,
+          "y": 17.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -19.5,
+          "x": 19,
+          "y": 17.7,
           "w": 11,
-          "h": 12
+          "h": 11
         }
       ],
       "substrate": [
-        102,
-        78
+        72,
+        76.8
       ]
     },
     "cite": {
@@ -1924,6 +2018,7 @@
   },
   {
     "id": "amd-mi455x",
+    "slug": "mi455x",
     "name": "Instinct MI455X",
     "family": "CDNA 5 (MI400 series)",
     "vendor": "AMD",
@@ -1935,11 +2030,13 @@
     "target": "Training and inference",
     "process": {
       "foundry": "TSMC",
-      "node": "TSMC 2 nm and 3 nm FinFET, in AMD's wording, with no die-by-die split published",
+      "node": "N2 (8 compute dies) plus N3P (2 fabric and cache dies and 2 input-output dies)",
       "country": "TW"
     },
     "die": {
-      "count": 10,
+      "compute": 8,
+      "other": 4,
+      "otherAre": "2 fabric and cache, 2 input-output",
       "areaMm2Each": null,
       "transistorsB": 320,
       "reticleLimited": false
@@ -1979,159 +2076,201 @@
     "priceEstimate": "AMD publishes no price. In February 2026 SemiAnalysis’s total cost of ownership model put a hyperscaler’s capital cost for an MI4XX rack at $2.86 per GPU-hour over a four-year life",
     "bomEstimate": null,
     "exportStatus": "Controlled. It is far above the January 2026 China licensing thresholds. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
-    "notes": "AMD's first rack-scale answer to Nvidia's NVL72. SemiAnalysis puts the MI400-series compute dies on TSMC N2. The MI455X's 432 GB of HBM4 across 12 stacks is 50 percent more memory than Rubin carries. AMD positions it to win on capacity per package and on an open Ethernet-based scale-up fabric. AMD's specification list gives 320 billion transistors, 256 work group processors, a 2,400 MHz peak engine clock, 192 MB of L2 cache, an Enhanced Accelerator Module form factor, direct liquid cooling and a launch date of 23 July 2026. AMD publishes no total board power and no die areas. Its datasheet counts eight compute dies and two I/O dies. AMD and Samsung signed a memorandum of understanding in March 2026 on Samsung as the primary supplier of its HBM4. The same page compares the part against a 288 GB, 22 TB/s competitor, which is Nvidia's Rubin.",
+    "notes": "AMD's first rack-scale answer to Nvidia's NVL72. The MI455X's 432 GB of HBM4 across 12 stacks is 50 percent more memory than Rubin carries. AMD positions it to win on capacity per package and on an open Ethernet-based scale-up fabric. AMD's specification list gives 320 billion transistors, 256 work group processors, a 2,400 MHz peak engine clock, 192 MB of L2 cache, an Enhanced Accelerator Module form factor, direct liquid cooling and a launch date of 23 July 2026. AMD publishes no total board power and no die areas. Its CDNA 5 white paper shows eight compute dies, two fabric and cache dies and two input-output dies. It puts the compute dies on TSMC's N2 process and the others on N3P. Its datasheet names only the compute and input-output dies. AMD and Samsung signed a memorandum of understanding in March 2026 on Samsung as the primary supplier of its HBM4. The same page compares the part against a 288 GB, 22 TB/s competitor, which is Nvidia's Rubin.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        88,
-        82
+        55,
+        90
+      ],
+      "base": [
+        {
+          "x": 0,
+          "y": -16.9,
+          "w": 26,
+          "h": 33.6
+        },
+        {
+          "x": 0,
+          "y": 16.9,
+          "w": 26,
+          "h": 33.6
+        }
       ],
       "dies": [
         {
-          "x": -18,
-          "y": 9,
-          "w": 11,
-          "h": 16
+          "x": -5.6,
+          "y": -24.4,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": -6,
-          "y": 9,
-          "w": 11,
-          "h": 16
+          "x": 5.6,
+          "y": -24.4,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": 6,
-          "y": 9,
-          "w": 11,
-          "h": 16
+          "x": -5.6,
+          "y": -9.6,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": 18,
-          "y": 9,
-          "w": 11,
-          "h": 16
+          "x": 5.6,
+          "y": -9.6,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": -18,
-          "y": -9,
-          "w": 11,
-          "h": 16
+          "x": -5.6,
+          "y": 9.6,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": -6,
-          "y": -9,
-          "w": 11,
-          "h": 16
+          "x": 5.6,
+          "y": 9.6,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": 6,
-          "y": -9,
-          "w": 11,
-          "h": 16
+          "x": -5.6,
+          "y": 24.4,
+          "w": 11.2,
+          "h": 14.7
         },
         {
-          "x": 18,
-          "y": -9,
-          "w": 11,
-          "h": 16
+          "x": 5.6,
+          "y": 24.4,
+          "w": 11.2,
+          "h": 14.7
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -38.6,
+          "w": 26,
+          "h": 9.4
         },
         {
           "x": 0,
-          "y": 25,
-          "w": 46,
-          "h": 8
+          "y": 38.6,
+          "w": 26,
+          "h": 9.4
+        }
+      ],
+      "blank": [
+        {
+          "x": -19.8,
+          "y": -38.6,
+          "w": 12.4,
+          "h": 9.4
         },
         {
-          "x": 0,
-          "y": -25,
-          "w": 46,
-          "h": 8
+          "x": 19.8,
+          "y": -38.6,
+          "w": 12.4,
+          "h": 9.4
+        },
+        {
+          "x": -19.8,
+          "y": 38.6,
+          "w": 12.4,
+          "h": 9.4
+        },
+        {
+          "x": 19.8,
+          "y": 38.6,
+          "w": 12.4,
+          "h": 9.4
         }
       ],
       "hbm": [
         {
-          "x": -36,
-          "y": 32.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": -28.3,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": -36,
-          "y": 19.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": -28.3,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": -36,
-          "y": 6.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": -17,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": -36,
-          "y": -6.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": -17,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": -36,
-          "y": -19.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": -5.6,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": -36,
-          "y": -32.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": -5.6,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": 32.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": 5.6,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": 19.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": 5.6,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": 6.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": 17,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": -6.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": 17,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": -19.5,
-          "w": 12,
-          "h": 11
+          "x": -19.8,
+          "y": 28.3,
+          "w": 12.4,
+          "h": 10.8
         },
         {
-          "x": 36,
-          "y": -32.5,
-          "w": 12,
-          "h": 11
+          "x": 19.8,
+          "y": 28.3,
+          "w": 12.4,
+          "h": 10.8
         }
       ],
       "substrate": [
-        114,
-        106
+        101.5,
+        121.7
       ]
     },
     "cite": {
       "vendor": "2",
       "status": "1, 8",
       "target": "4",
-      "process": "2, 4",
+      "process": "2, 4, 10",
       "memtype": "2",
       "fp16": "4",
       "fp8": "4",
@@ -2182,11 +2321,16 @@
       {
         "label": "AMD and Samsung, 18 March 2026: HBM3E for the MI350X and MI355X, HBM4 for the MI455X",
         "url": "https://www.amd.com/en/newsroom/press-releases/2026-3-18-samsung-and-amd-expand-strategic-collaboratio.html"
+      },
+      {
+        "label": "AMD CDNA 5 white paper, page 14",
+        "url": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf#page=14"
       }
     ]
   },
   {
     "id": "amd-mi325x",
+    "slug": "mi325x",
     "name": "Instinct MI325X",
     "family": "CDNA 3 (MI300 series)",
     "vendor": "AMD",
@@ -2201,7 +2345,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 12,
+      "compute": 8,
+      "other": 4,
+      "otherAre": "input-output, under the compute dies",
       "areaMm2Each": null,
       "transistorsB": 153,
       "reticleLimited": false
@@ -2243,138 +2389,164 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        62,
-        50
+        53,
+        63
       ],
       "base": [
         {
-          "x": -9.5,
-          "y": 8.75,
-          "w": 18.5,
-          "h": 17
+          "x": -6.65,
+          "y": -14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": 9.5,
-          "y": 8.75,
-          "w": 18.5,
-          "h": 17
+          "x": 6.65,
+          "y": -14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": -9.5,
-          "y": -8.75,
-          "w": 18.5,
-          "h": 17
+          "x": -6.65,
+          "y": 14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": 9.5,
-          "y": -8.75,
-          "w": 18.5,
-          "h": 17
+          "x": 6.65,
+          "y": 14.85,
+          "w": 13.1,
+          "h": 29.5
         }
       ],
       "dies": [
         {
-          "x": -14,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": -22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -5,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": -22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 5,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": -7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 14,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": -7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -14,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": 7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -5,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": 7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 5,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": 22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 14,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": 22.3,
+          "w": 11,
+          "h": 11.5
+        }
+      ],
+      "blank": [
+        {
+          "x": -18.9,
+          "y": -14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": 18.9,
+          "y": -14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": -18.9,
+          "y": 14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": 18.9,
+          "y": 14.7,
+          "w": 10.6,
+          "h": 4.9
         }
       ],
       "hbm": [
         {
-          "x": -25.5,
-          "y": -17.1,
-          "w": 11,
+          "x": -18.9,
+          "y": -22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": -5.7,
-          "w": 11,
+          "x": 18.9,
+          "y": -22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": 5.7,
-          "w": 11,
+          "x": -18.9,
+          "y": -6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": 17.1,
-          "w": 11,
+          "x": 18.9,
+          "y": -6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": -17.1,
-          "w": 11,
+          "x": -18.9,
+          "y": 6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": -5.7,
-          "w": 11,
+          "x": 18.9,
+          "y": 6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": 5.7,
-          "w": 11,
+          "x": -18.9,
+          "y": 22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": 17.1,
-          "w": 11,
+          "x": 18.9,
+          "y": 22.9,
+          "w": 10.6,
           "h": 11
         }
       ],
       "substrate": [
-        76.8,
-        72
+        72,
+        76.8
       ]
     },
     "cite": {
@@ -2431,6 +2603,7 @@
   },
   {
     "id": "amd-mi300x",
+    "slug": "mi300x",
     "name": "Instinct MI300X",
     "family": "CDNA 3 (MI300 series)",
     "vendor": "AMD",
@@ -2445,7 +2618,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 12,
+      "compute": 8,
+      "other": 4,
+      "otherAre": "input-output, under the compute dies",
       "areaMm2Each": null,
       "transistorsB": 153,
       "reticleLimited": false
@@ -2487,138 +2662,164 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        62,
-        50
+        53,
+        63
       ],
       "base": [
         {
-          "x": -9.5,
-          "y": 8.75,
-          "w": 18.5,
-          "h": 17
+          "x": -6.65,
+          "y": -14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": 9.5,
-          "y": 8.75,
-          "w": 18.5,
-          "h": 17
+          "x": 6.65,
+          "y": -14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": -9.5,
-          "y": -8.75,
-          "w": 18.5,
-          "h": 17
+          "x": -6.65,
+          "y": 14.85,
+          "w": 13.1,
+          "h": 29.5
         },
         {
-          "x": 9.5,
-          "y": -8.75,
-          "w": 18.5,
-          "h": 17
+          "x": 6.65,
+          "y": 14.85,
+          "w": 13.1,
+          "h": 29.5
         }
       ],
       "dies": [
         {
-          "x": -14,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": -22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -5,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": -22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 5,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": -7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 14,
-          "y": 7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": -7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -14,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": 7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": -5,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": 7.4,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 5,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": -6.65,
+          "y": 22.3,
+          "w": 11,
+          "h": 11.5
         },
         {
-          "x": 14,
-          "y": -7.5,
-          "w": 8,
-          "h": 14
+          "x": 6.65,
+          "y": 22.3,
+          "w": 11,
+          "h": 11.5
+        }
+      ],
+      "blank": [
+        {
+          "x": -18.9,
+          "y": -14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": 18.9,
+          "y": -14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": -18.9,
+          "y": 14.7,
+          "w": 10.6,
+          "h": 4.9
+        },
+        {
+          "x": 18.9,
+          "y": 14.7,
+          "w": 10.6,
+          "h": 4.9
         }
       ],
       "hbm": [
         {
-          "x": -25.5,
-          "y": -17.1,
-          "w": 11,
+          "x": -18.9,
+          "y": -22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": -5.7,
-          "w": 11,
+          "x": 18.9,
+          "y": -22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": 5.7,
-          "w": 11,
+          "x": -18.9,
+          "y": -6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": -25.5,
-          "y": 17.1,
-          "w": 11,
+          "x": 18.9,
+          "y": -6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": -17.1,
-          "w": 11,
+          "x": -18.9,
+          "y": 6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": -5.7,
-          "w": 11,
+          "x": 18.9,
+          "y": 6.4,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": 5.7,
-          "w": 11,
+          "x": -18.9,
+          "y": 22.9,
+          "w": 10.6,
           "h": 11
         },
         {
-          "x": 25.5,
-          "y": 17.1,
-          "w": 11,
+          "x": 18.9,
+          "y": 22.9,
+          "w": 10.6,
           "h": 11
         }
       ],
       "substrate": [
-        76.8,
-        72
+        72,
+        76.8
       ]
     },
     "cite": {
@@ -2683,6 +2884,7 @@
   },
   {
     "id": "google-tpu-v7-ironwood",
+    "slug": "tpu-v7",
     "name": "TPU v7 (Ironwood)",
     "family": "TPU",
     "vendor": "Google",
@@ -2698,7 +2900,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 1,
+      "otherAre": "links",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -2709,7 +2913,7 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "HBM3E",
+      "type": "HBM3E (8-high)",
       "stacks": 8,
       "capacityGB": 192,
       "bandwidthTBs": 7.38,
@@ -2736,83 +2940,105 @@
       "Celestica",
       "Inventec"
     ],
-    "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $9,800 to $14,700 per chip, median $12,000",
+    "priceEstimate": "Epoch AI estimates Google pays Broadcom $9,800 to $14,700 per chip, median $12,000",
     "bomEstimate": "Epoch AI estimates $4,600 to $5,500 to make, for the chip module without networking",
-    "exportStatus": "Not sold on the open market as merchant silicon. Google uses it in its own data centers and rents it out as Cloud TPU. So export control applies to physical shipments of racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
-    "notes": "Google's seventh-generation TPU (Tensor Processing Unit). It is built for inference, and its superpod links 9,216 chips in a 3D torus. For a TPU, Google is unusually specific about the package. The Cloud TPU documentation states that Ironwood is composed of two distinct chiplets, each a self-contained unit with one TensorCore, two SparseCores and 96 GiB of HBM. The architecture post names eight HBM3E stacks for 192 GiB at a peak 7.4 TB/s, which is the 7,380 GB/s in the documentation. So each chiplet has four stacks, and the package drawing shows them that way. Google still publishes no node, die area, transistor count, package, HBM supplier or power figure. The N3E node shown comes from SemiAnalysis.",
+    "exportStatus": "Google uses it in its own data centers and rents it out as Cloud TPU. Alphabet began delivering TPU systems to customers' data centers in the second quarter of 2026. Export control applies to physical shipments abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
+    "notes": "Google's seventh-generation TPU (Tensor Processing Unit). It is built for inference, and its superpod links 9,216 chips in a 3D torus. For a TPU, Google is unusually specific about the package. The Cloud TPU documentation states that Ironwood is composed of two distinct chiplets, each a self-contained unit with one TensorCore, two SparseCores and 96 GiB of HBM. The architecture post names eight HBM3E stacks for 192 GiB at a peak 7.4 TB/s, which is the 7,380 GB/s in the documentation. Google's diagram shows two compute dies, a smaller die for links, and eight stacks of 8-high HBM3E. Google still publishes no node, die area, transistor count, package, HBM supplier or power figure. The N3E node shown comes from SemiAnalysis.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        76,
-        54
+        52,
+        58
       ],
       "dies": [
         {
-          "x": -13,
-          "y": 0,
-          "w": 24,
-          "h": 30
+          "x": 0,
+          "y": -10,
+          "w": 26.2,
+          "h": 24.6
         },
         {
-          "x": 13,
-          "y": 0,
-          "w": 24,
-          "h": 30
+          "x": 0,
+          "y": 14.9,
+          "w": 26.2,
+          "h": 24.7
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -25,
+          "w": 26.2,
+          "h": 5.1
+        }
+      ],
+      "blank": [
+        {
+          "x": -18.5,
+          "y": -24.3,
+          "w": 10.3,
+          "h": 4.9
+        },
+        {
+          "x": 18.5,
+          "y": -24.3,
+          "w": 10.3,
+          "h": 4.9
         }
       ],
       "hbm": [
         {
-          "x": -32,
-          "y": 18,
+          "x": -18.9,
+          "y": -15.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": 6,
+          "x": 18.9,
+          "y": -15.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -6,
+          "x": -18.9,
+          "y": -3.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -18,
+          "x": 18.9,
+          "y": -3.6,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 18,
+          "x": -18.9,
+          "y": 8.5,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 6,
+          "x": 18.9,
+          "y": 8.5,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -6,
+          "x": -18.9,
+          "y": 20.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -18,
+          "x": 18.9,
+          "y": 20.7,
           "w": 11,
-          "h": 12
+          "h": 11
         }
       ],
       "substrate": [
-        98,
-        76
+        79,
+        94
       ]
     },
     "cite": {
@@ -2830,7 +3056,7 @@
       "scale": "2, 1",
       "price": "6",
       "bom": "6",
-      "export": "8"
+      "export": "9, 10, 8"
     },
     "sources": [
       {
@@ -2864,11 +3090,24 @@
       {
         "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
+      },
+      {
+        "label": "Alphabet earnings call, 22 July 2026, transcript: the first deliveries of TPU systems",
+        "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Jul/22/2026_Q2_Earnings_Transcript.pdf#page=12"
+      },
+      {
+        "label": "Alphabet Form 10-Q for the quarter ended 30 September 2026: TPU sales contracts",
+        "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf#page=34"
+      },
+      {
+        "label": "Google’s diagram of Ironwood, from its architecture post",
+        "url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/1_Z5xATZ3.max-2000x2000.png"
       }
     ]
   },
   {
     "id": "google-tpu-8t",
+    "slug": "tpu-8t",
     "name": "TPU 8t",
     "family": "TPU",
     "vendor": "Google",
@@ -2884,7 +3123,9 @@
       "country": "TW"
     },
     "die": {
-      "count": null,
+      "compute": 1,
+      "other": 1,
+      "otherAre": "links",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -2895,8 +3136,8 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "HBM (generation not stated) plus 128 MB on-chip Vmem",
-      "stacks": null,
+      "type": "HBM3E (12-high) plus 128 MB on-chip Vmem",
+      "stacks": 6,
       "capacityGB": 216,
       "bandwidthTBs": 6.528,
       "suppliers": []
@@ -2921,16 +3162,94 @@
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold as merchant silicon. As with Ironwood, export control applies to physical shipments of racks abroad",
-    "notes": "Google split its eighth TPU generation into two chips, one for training and one for inference. The TPU 8t is the training chip. It keeps SparseCores for embeddings and uses an Arm Axion host CPU. Google publishes HBM capacity, bandwidth, on-chip memory, FP4 peak and pod size. It publishes no node, die count, package, stack count, power or availability date, beyond saying the chip will be generally available later in 2026. SemiAnalysis puts the eighth generation on TSMC N3",
-    "layout": null,
+    "exportStatus": "As with Ironwood, export control applies to physical shipments of racks abroad",
+    "notes": "Google split its eighth TPU generation into two chips, one for training and one for inference. The TPU 8t is the training chip. It keeps SparseCores for embeddings and uses an Arm Axion host CPU. Google publishes HBM capacity, bandwidth, on-chip memory, FP4 peak and pod size. Google's diagram shows one compute die, a smaller die for links, and six stacks of 12-high HBM3E. Google publishes no node, package, power or availability date, beyond saying the chip will be generally available later in 2026. SemiAnalysis puts the eighth generation on TSMC N3",
+    "layout": {
+      "unit": "mm",
+      "interposer": [
+        50,
+        44
+      ],
+      "dies": [
+        {
+          "x": 0,
+          "y": -4,
+          "w": 25.6,
+          "h": 31.7
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": 16.3,
+          "w": 25.6,
+          "h": 8.4
+        }
+      ],
+      "blank": [
+        {
+          "x": -18.3,
+          "y": 16.4,
+          "w": 11,
+          "h": 8.2
+        },
+        {
+          "x": 18.3,
+          "y": 16.4,
+          "w": 11,
+          "h": 8.2
+        }
+      ],
+      "hbm": [
+        {
+          "x": -18.3,
+          "y": -15.5,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 18.3,
+          "y": -15.5,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": -18.3,
+          "y": -4.4,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 18.3,
+          "y": -4.4,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": -18.3,
+          "y": 6.6,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 18.3,
+          "y": 6.6,
+          "w": 11,
+          "h": 11
+        }
+      ],
+      "substrate": [
+        71,
+        75
+      ]
+    },
     "cite": {
       "vendor": "1",
       "announced": "2",
       "status": "2, 5",
       "target": "1",
       "process": "3",
-      "memtype": "1",
+      "memtype": "6, 1",
       "fp4": "1",
       "mem": "1",
       "bw": "1",
@@ -2958,11 +3277,16 @@
       {
         "label": "Google Cloud TPU page: TPU 8t and TPU 8i “coming soon”, read 21 December 2026",
         "url": "https://cloud.google.com/tpu"
+      },
+      {
+        "label": "Google’s diagram of the TPU 8t, from its technical deep dive",
+        "url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/1_v4.max-1600x1600.png"
       }
     ]
   },
   {
     "id": "google-tpu-8i",
+    "slug": "tpu-8i",
     "name": "TPU 8i (Zebrafish)",
     "family": "TPU",
     "vendor": "Google",
@@ -2978,7 +3302,9 @@
       "country": "TW"
     },
     "die": {
-      "count": null,
+      "compute": 2,
+      "other": 1,
+      "otherAre": "links and collectives",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -2989,8 +3315,8 @@
       "sizeMm": null
     },
     "memory": {
-      "type": "HBM (generation not stated) plus 384 MB on-die Vmem",
-      "stacks": null,
+      "type": "HBM3E (12-high) plus 384 MB on-die Vmem",
+      "stacks": 8,
       "capacityGB": 288,
       "bandwidthTBs": 8.601,
       "suppliers": []
@@ -3015,75 +3341,103 @@
     "systemIntegrators": [],
     "priceEstimate": null,
     "bomEstimate": null,
-    "exportStatus": "Not sold as merchant silicon. As with Ironwood, export control applies to physical shipments of racks abroad.",
-    "notes": "Google split its eighth TPU generation into two chips, one for training and one for inference. The TPU 8i is the inference chip. It replaces Ironwood's four SparseCores with a dedicated Collectives Acceleration Engine (CAE), which cuts on-chip latency for collectives, the operations in which chips share results, about fivefold. It also carries 384 MB of on-chip Vmem. Google says each TPU 8i chip has \"two Tensor Cores (TC) on-core dies and one CAE on the chiplet die\". That wording names core dies and a separate chiplet die but gives no die count. So the die-count field is empty, and the package drawing shows one core die and one chiplet die. The TPU 8t training chip has 216 GB of HBM at 6,528 GB/s, 12.6 PFLOPS of FP4 and a 3D torus reaching 9,600 chips. Google has named no design partner, node, packaging, HBM generation, stack count, power figure or availability date for either chip. SemiAnalysis puts the eighth generation on TSMC N3. Google says both eighth-generation chips will be generally available later in 2026. Its Cloud TPU release notes carry no such entry as of 27 September 2026.",
+    "exportStatus": "As with Ironwood, export control applies to physical shipments of racks abroad.",
+    "notes": "Google split its eighth TPU generation into two chips, one for training and one for inference. The TPU 8i is the inference chip. It replaces Ironwood's four SparseCores with a dedicated Collectives Acceleration Engine (CAE), which cuts on-chip latency for collectives, the operations in which chips share results, about fivefold. It also carries 384 MB of on-chip Vmem. Google says each TPU 8i chip has \"two Tensor Cores (TC) on-core dies and one CAE on the chiplet die\". Google's diagram shows two compute dies, a smaller die for links and collectives, and eight stacks of 12-high HBM3E. The TPU 8t training chip has 216 GB of HBM at 6,528 GB/s, 12.6 PFLOPS of FP4 and a 3D torus reaching 9,600 chips. Google has named no design partner, node, packaging, power figure or availability date for either chip. SemiAnalysis puts the eighth generation on TSMC N3. Google says both eighth-generation chips will be generally available later in 2026. Its Cloud TPU release notes carry no such entry as of 27 September 2026.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        70,
-        52
+        52.4,
+        61.6
       ],
       "dies": [
         {
           "x": 0,
-          "y": 0,
-          "w": 28,
-          "h": 30
+          "y": -8.4,
+          "w": 26.4,
+          "h": 24.5
+        },
+        {
+          "x": 0,
+          "y": 16.3,
+          "w": 26.4,
+          "h": 24.6
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -25.1,
+          "w": 26.4,
+          "h": 8.4
+        }
+      ],
+      "blank": [
+        {
+          "x": -19.1,
+          "y": -24.5,
+          "w": 10.5,
+          "h": 8
+        },
+        {
+          "x": 19.1,
+          "y": -24.5,
+          "w": 10.5,
+          "h": 8
         }
       ],
       "hbm": [
         {
-          "x": -26,
-          "y": 18,
-          "w": 12,
-          "h": 12
+          "x": -19.1,
+          "y": -14.7,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": -26,
-          "y": 6,
-          "w": 12,
-          "h": 12
+          "x": 19.1,
+          "y": -14.7,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": -26,
-          "y": -6,
-          "w": 12,
-          "h": 12
+          "x": -19.1,
+          "y": -3.3,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": -26,
-          "y": -18,
-          "w": 12,
-          "h": 12
+          "x": 19.1,
+          "y": -3.3,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": 26,
-          "y": 18,
-          "w": 12,
-          "h": 12
+          "x": -19.1,
+          "y": 11.1,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": 26,
-          "y": 6,
-          "w": 12,
-          "h": 12
+          "x": 19.1,
+          "y": 11.1,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": 26,
-          "y": -6,
-          "w": 12,
-          "h": 12
+          "x": -19.1,
+          "y": 22.5,
+          "w": 11,
+          "h": 11
         },
         {
-          "x": 26,
-          "y": -18,
-          "w": 12,
-          "h": 12
+          "x": 19.1,
+          "y": 22.5,
+          "w": 11,
+          "h": 11
         }
       ],
       "substrate": [
-        92,
-        74
+        81,
+        93.4
       ]
     },
     "cite": {
@@ -3092,7 +3446,7 @@
       "status": "2, 5",
       "target": "1",
       "process": "3",
-      "memtype": "1",
+      "memtype": "6, 1",
       "fp4": "1",
       "mem": "1",
       "bw": "1",
@@ -3120,11 +3474,16 @@
       {
         "label": "Google Cloud TPU page: TPU 8t and TPU 8i “coming soon”, read 21 December 2026",
         "url": "https://cloud.google.com/tpu"
+      },
+      {
+        "label": "Google’s diagram of the TPU 8i, from its technical deep dive",
+        "url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/4_v1_nUZDsJM.max-1800x1800.png"
       }
     ]
   },
   {
     "id": "google-tpu-v6e",
+    "slug": "tpu-v6e",
     "name": "TPU v6e (Trillium)",
     "family": "TPU",
     "vendor": "Google",
@@ -3140,7 +3499,8 @@
       "country": null
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -3176,41 +3536,49 @@
       "scaleOut": "Data center network, 25.6 Tbps per pod, four 200 Gbps NICs per eight-chip host"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $3,400 to $5,000 per chip, median $4,100",
+    "priceEstimate": "Epoch AI estimates Google pays Broadcom $3,400 to $5,000 per chip, median $4,100",
     "bomEstimate": "Epoch AI estimates $1,600 to $1,900 to make, for the chip module without networking",
-    "exportStatus": "Not sold as merchant silicon. Google uses it internally and rents it out as Cloud TPU, so export control applies to the physical shipment of racks abroad. Total processing performance is 14,688 from either bf16 (16 × 918) or INT8 (8 × 1,836), three times the 4,800 threshold in ECCN 3A090.a.",
+    "exportStatus": "Google uses it internally and rents it out as Cloud TPU. Export control applies to the physical shipment of racks abroad. Total processing performance is 14,688 from either bf16 (16 × 918) or INT8 (8 × 1,836), three times the 4,800 threshold in ECCN 3A090.a.",
     "notes": "The last TPU before Ironwood. Google does not name the memory type. SemiAnalysis gives two stacks of HBM3, which is consistent with 1,638 GB/s across 32 GB. Google publishes compute, memory and fabric numbers for its TPUs and nothing else. The N5 node and the stack count here come from SemiAnalysis. The other silicon fields are empty. Epoch AI estimates the power draw at about 380 W. Because that is an estimate and Google publishes no figure, the power field is empty.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        50,
-        34
+        33,
+        33
       ],
       "dies": [
         {
-          "x": 0,
+          "x": 5.6,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 19,
+          "h": 30.2
+        }
+      ],
+      "blank": [
+        {
+          "x": -9.6,
+          "y": 12.2,
+          "w": 11,
+          "h": 5.6
         }
       ],
       "hbm": [
         {
-          "x": -18.5,
-          "y": 0,
+          "x": -9.6,
+          "y": -7.9,
           "w": 11,
           "h": 11
         },
         {
-          "x": 18.5,
-          "y": 0,
+          "x": -9.6,
+          "y": 3.6,
           "w": 11,
           "h": 11
         }
       ],
       "substrate": [
-        66,
-        50
+        57,
+        57
       ]
     },
     "cite": {
@@ -3263,6 +3631,7 @@
   },
   {
     "id": "google-tpu-v5p",
+    "slug": "tpu-v5p",
     "name": "TPU v5p",
     "family": "TPU",
     "vendor": "Google",
@@ -3278,7 +3647,8 @@
       "country": null
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -3313,9 +3683,9 @@
       "scaleOut": "Data center network, 50 Gbps per chip"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $5,000 to $7,600 per chip, median $6,000",
+    "priceEstimate": "Epoch AI estimates Google pays Broadcom $5,000 to $7,600 per chip, median $6,000",
     "bomEstimate": "Epoch AI estimates $2,300 to $2,900 to make, for the chip module without networking",
-    "exportStatus": "Not sold as merchant silicon. As with the rest of the TPU line, export control applies to physical shipments of racks abroad. Total processing performance is 7,344, above the 4,800 threshold in ECCN 3A090.a. The figure comes from BF16 (16 × 459), because the rule takes the highest result and FP8 gives 3,672 (8 × 459).",
+    "exportStatus": "As with the rest of the TPU line, export control applies to physical shipments of racks abroad. Total processing performance is 7,344, above the 4,800 threshold in ECCN 3A090.a. The figure comes from BF16 (16 × 459), because the rule takes the highest result and FP8 gives 3,672 (8 × 459).",
     "notes": "The training TPU of the pre-Ironwood era. Its pod of 8,960 chips, linked in a 3D torus to work as one system, was the largest such system Google had built at the time. Each chip carries two TensorCores and four SparseCores. Its FP8 rate equals its BF16 rate. That is the clearest sign that the v5 generation was designed before chipmakers competed mainly on low-precision throughput. Google publishes compute, memory and fabric numbers for its TPUs and nothing else. The N5 node here comes from SemiAnalysis. The other silicon fields are empty.",
     "layout": {
       "unit": "mm",
@@ -3408,6 +3778,7 @@
   },
   {
     "id": "google-tpu-v5e",
+    "slug": "tpu-v5e",
     "name": "TPU v5e",
     "family": "TPU",
     "vendor": "Google",
@@ -3423,7 +3794,8 @@
       "country": null
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": 325,
       "transistorsB": null,
       "reticleLimited": null
@@ -3459,9 +3831,9 @@
       "scaleOut": "Data center network, 6.4 Tbps per pod, two 100 Gbps NICs per eight-chip host"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $2,000 to $3,500 per chip, median $2,700",
+    "priceEstimate": "Epoch AI estimates Google pays Broadcom $2,000 to $3,500 per chip, median $2,700",
     "bomEstimate": "Epoch AI estimates $950 to $1,400 to make, for the chip module without networking",
-    "exportStatus": "Not sold as merchant silicon. Total processing performance is 3,152 (16 × 197), below the 4,800 in ECCN 3A090.a, as are the H20, the TPU v4 and MTIA v2. But the second test, performance density, would catch it. Epoch AI puts the die at 325 mm², which gives a performance density near 9.7, well above the 5.92 that pulls any chip of 1,600 TPP or more into 3A090.a. Google does not publish the die area, so the density figure rests on Epoch AI’s die area.",
+    "exportStatus": "Total processing performance is 3,152 (16 × 197), below the 4,800 in ECCN 3A090.a, as are the H20, the TPU v4 and MTIA v2. But the second test, performance density, would catch it. Epoch AI puts the die at 325 mm², which gives a performance density near 9.7, well above the 5.92 that pulls any chip of 1,600 TPP or more into 3A090.a. Google does not publish the die area, so the density figure rests on Epoch AI’s die area.",
     "notes": "Google describes Cloud TPU v5e as a combined training and inference product. Its specification table lists an expected performance per total cost of ownership of 0.65x, against 1 in the v6e table. Its total processing performance sits under the 4,800 export threshold, yet a pod of 256 chips delivers 50.63 PFLOPs. Google publishes compute, memory and fabric numbers for its TPUs and nothing else: no foundry, no process node, no die area, no transistor count, no package type and no HBM stack count. Those fields are empty except the die area. The 325 mm² figure is Epoch AI’s, and it is shown because the export-control arithmetic depends on it.",
     "layout": {
       "unit": "mm",
@@ -3549,6 +3921,7 @@
   },
   {
     "id": "google-tpu-v4",
+    "slug": "tpu-v4",
     "name": "TPU v4",
     "family": "TPU",
     "vendor": "Google",
@@ -3564,7 +3937,8 @@
       "country": null
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": 22,
       "reticleLimited": null
@@ -3600,53 +3974,53 @@
       "scaleOut": "Optical circuit switching between cubes"
     },
     "systemIntegrators": [],
-    "priceEstimate": "Not sold. Epoch AI estimates Google pays Broadcom $2,700 to $4,500 per chip, median $3,400",
+    "priceEstimate": "Epoch AI estimates Google pays Broadcom $2,700 to $4,500 per chip, median $3,400",
     "bomEstimate": "Epoch AI estimates the chip module costs $1,100 to $1,500 to make, without networking",
-    "exportStatus": "Not sold as merchant silicon. Total processing performance is 4,400 (16 × 275), 400 points below the 4,800 threshold in ECCN 3A090.a. A second test, added in October 2023, divides that figure by the die area. Google's ISCA 2023 paper puts the die below 600 mm², so the chip's performance density is above that test's line of 5.92, and the test would catch it.",
+    "exportStatus": "Total processing performance is 4,400 (16 × 275), 400 points below the 4,800 threshold in ECCN 3A090.a. A second test, added in October 2023, divides that figure by the die area. Google's ISCA 2023 paper puts the die below 600 mm², so the chip's performance density is above that test's line of 5.92, and the test would catch it.",
     "notes": "TPU v4 is the generation that made TPUs credible outside Google. It is also the only TPU with a published power figure. Google's ISCA 2023 paper reports 90 W at idle and a measured minimum, mean and maximum draw of 121, 170 and 192 W, and the power figure in the table is that measured maximum. Each chip has two TensorCores and HBM2 memory. As of October 2026, Google's Cloud TPU documentation names the HBM generation for this part and for no later TPU. The chips connect in a 3D mesh, which Google says can be configured as a 3D torus, a mesh whose edges wrap around, on some slice shapes. Google's TPU pages give only compute, memory and fabric numbers. Its ISCA 2023 paper on TPU v4 adds the rest: 7 nm, 22 billion transistors, one die with four HBM stacks, and six chip-to-chip links at 50 GB/s. The table above uses those figures. Epoch AI records a 7 nm process and a 340 W thermal design power (TDP) for the part. A TDP is a design rating, but the 192 W is Google's own measured maximum, so the table leaves Epoch's figure out.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        50,
-        34
+        45,
+        31
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 23.5,
+          "h": 26.3
         }
       ],
       "hbm": [
         {
-          "x": -18.5,
-          "y": -6,
-          "w": 11,
-          "h": 11
+          "x": -15.8,
+          "y": -7,
+          "w": 7.8,
+          "h": 11.8
         },
         {
-          "x": -18.5,
-          "y": 6,
-          "w": 11,
-          "h": 11
+          "x": -15.8,
+          "y": 7,
+          "w": 7.8,
+          "h": 11.8
         },
         {
-          "x": 18.5,
-          "y": -6,
-          "w": 11,
-          "h": 11
+          "x": 15.8,
+          "y": -7,
+          "w": 7.8,
+          "h": 11.8
         },
         {
-          "x": 18.5,
-          "y": 6,
-          "w": 11,
-          "h": 11
+          "x": 15.8,
+          "y": 7,
+          "w": 7.8,
+          "h": 11.8
         }
       ],
       "substrate": [
-        66,
-        50
+        61,
+        60
       ]
     },
     "cite": {
@@ -3700,6 +4074,7 @@
   },
   {
     "id": "aws-trainium3",
+    "slug": "trainium3",
     "name": "Trainium3",
     "family": "Trainium",
     "vendor": "Amazon (Annapurna Labs)",
@@ -3715,7 +4090,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -3759,53 +4135,77 @@
     "notes": "Like Trainium2, Trainium3 uses CoWoS-R packaging. Its interposer, the layer that wires the compute dies to the memory stacks, is organic (a polymer) and has six copper RDL wiring layers. SemiAnalysis describes that interposer as cheaper than silicon and less rigid. For this generation Alchip took over the back-end physical design, the detailed layout of the chip, from Marvell. AWS's architecture page gives eight NeuronCore-v4, 144 GiB of device memory at 4.9 TB/s and 2.56 TB/s of chip-to-chip bandwidth per device. It gives no power figure, die area, transistor count or HBM stack count. The four-stack arrangement and the CoWoS-R description come from SemiAnalysis. Epoch AI lists 700 W for the part and names SemiAnalysis's Trainium3 deep dive as its source for that figure.",
     "layout": {
       "unit": "mm",
-      "interposer": [
-        70,
-        42
+      "interposers": [
+        {
+          "x": -20.9,
+          "y": 0,
+          "w": 37.5,
+          "h": 33.3
+        },
+        {
+          "x": 20.9,
+          "y": 0,
+          "w": 37.5,
+          "h": 33.3
+        }
       ],
       "dies": [
         {
-          "x": -13,
+          "x": -15.2,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 26,
+          "h": 30.6
         },
         {
-          "x": 13,
+          "x": 15.2,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 26,
+          "h": 30.6
+        }
+      ],
+      "blank": [
+        {
+          "x": -33.9,
+          "y": 0,
+          "w": 11,
+          "h": 6
+        },
+        {
+          "x": 33.9,
+          "y": 0,
+          "w": 11,
+          "h": 6
         }
       ],
       "hbm": [
         {
-          "x": -31,
-          "y": 7,
+          "x": -33.9,
+          "y": -9.3,
           "w": 11,
-          "h": 12
+          "h": 11.7
         },
         {
-          "x": -31,
-          "y": -7,
+          "x": 33.9,
+          "y": -9.3,
           "w": 11,
-          "h": 12
+          "h": 11.7
         },
         {
-          "x": 31,
-          "y": 7,
+          "x": -33.9,
+          "y": 9.3,
           "w": 11,
-          "h": 12
+          "h": 11.7
         },
         {
-          "x": 31,
-          "y": -7,
+          "x": 33.9,
+          "y": 9.3,
           "w": 11,
-          "h": 12
+          "h": 11.7
         }
       ],
       "substrate": [
-        92,
-        62
+        96,
+        73
       ]
     },
     "cite": {
@@ -3857,6 +4257,7 @@
   },
   {
     "id": "aws-trainium2",
+    "slug": "trainium2",
     "name": "Trainium2",
     "family": "Trainium",
     "vendor": "Amazon (Annapurna Labs)",
@@ -3872,7 +4273,8 @@
       "country": null
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -3913,47 +4315,77 @@
     "notes": "Trainium2 is the chip that made AWS a credible second source. Amazon says Anthropic is using Project Rainier, its Trainium2 cluster, to build and deploy Claude. On most accelerators FP8 runs at twice the BF16 rate, so the two formats give the same total processing performance, the measure export controls use. On Trainium2 FP8 falls short of double, so the BF16 figure sets the chip's total processing performance. Amazon announced the chip on 28 November 2023, and its Trn2 instances became generally available on 3 December 2024. AWS publishes compute, memory and fabric numbers and nothing about the silicon. SemiAnalysis supplies the rest shown here: N5, two compute dies on CoWoS-R, and four HBM3E stacks of 24 GB. No power figure exists. Epoch AI's own estimate puts the draw at about 500 W.",
     "layout": {
       "unit": "mm",
-      "interposer": [
-        52,
-        36
+      "interposers": [
+        {
+          "x": -20.9,
+          "y": 0,
+          "w": 37.5,
+          "h": 33.3
+        },
+        {
+          "x": 20.9,
+          "y": 0,
+          "w": 37.5,
+          "h": 33.3
+        }
       ],
       "dies": [
         {
-          "x": 0,
+          "x": -15.2,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 26,
+          "h": 30.6
+        },
+        {
+          "x": 15.2,
+          "y": 0,
+          "w": 26,
+          "h": 30.6
+        }
+      ],
+      "blank": [
+        {
+          "x": -33.9,
+          "y": 0,
+          "w": 11,
+          "h": 6
+        },
+        {
+          "x": 33.9,
+          "y": 0,
+          "w": 11,
+          "h": 6
         }
       ],
       "hbm": [
         {
-          "x": -19.5,
-          "y": -6,
+          "x": -33.9,
+          "y": -9.3,
           "w": 11,
-          "h": 11
+          "h": 11.7
         },
         {
-          "x": -19.5,
-          "y": 6,
+          "x": 33.9,
+          "y": -9.3,
           "w": 11,
-          "h": 11
+          "h": 11.7
         },
         {
-          "x": 19.5,
-          "y": -6,
+          "x": -33.9,
+          "y": 9.3,
           "w": 11,
-          "h": 11
+          "h": 11.7
         },
         {
-          "x": 19.5,
-          "y": 6,
+          "x": 33.9,
+          "y": 9.3,
           "w": 11,
-          "h": 11
+          "h": 11.7
         }
       ],
       "substrate": [
-        70,
-        54
+        96,
+        73
       ]
     },
     "cite": {
@@ -4013,6 +4445,7 @@
   },
   {
     "id": "microsoft-maia-200",
+    "slug": "maia-200",
     "name": "Maia 200",
     "family": "Maia",
     "vendor": "Microsoft",
@@ -4028,7 +4461,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": 140,
       "reticleLimited": null
@@ -4040,7 +4474,7 @@
     },
     "memory": {
       "type": "HBM3E plus 272 MB on-die SRAM",
-      "stacks": null,
+      "stacks": 6,
       "capacityGB": 216,
       "bandwidthTBs": 7,
       "suppliers": []
@@ -4066,62 +4500,62 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. Microsoft deploys it only in its own Azure cloud. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
-    "notes": "Maia 200 is the exception among 2026 flagships. It uses only Ethernet, its network interface (NIC) is built into the die, it needs no proprietary scale-up cabling, and a two-tier network links up to 6,144 accelerators. Microsoft publishes over 140 billion transistors on TSMC's N3 process, 216 GB of HBM3E at 7 TB/s, 272 MB of on-die SRAM and a 750 W power rating for the chip. It publishes no die area, packaging technology or HBM stack count, and its architecture deep dive names no CoWoS variant. Epoch AI's die figure of roughly 820 mm² belongs to Maia 100, the earlier part. None of the sources cited here gives a Maia 200 die area.",
+    "notes": "Maia 200 is the exception among 2026 flagships. It uses only Ethernet, its network interface (NIC) is built into the die, it needs no proprietary scale-up cabling, and a two-tier network links up to 6,144 accelerators. Microsoft publishes over 140 billion transistors on TSMC's N3 process, 216 GB of HBM3E at 7 TB/s, 272 MB of on-die SRAM and a 750 W power rating for the chip. It publishes no die area or packaging technology, and its architecture deep dive names no CoWoS variant. Microsoft gives no stack count, but its photograph shows six. Epoch AI's die figure of roughly 820 mm² belongs to Maia 100, the earlier part. None of the sources cited here gives a Maia 200 die area.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        68,
-        48
+        52,
+        37
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 28,
-          "h": 29
+          "w": 24.9,
+          "h": 33.3
         }
       ],
       "hbm": [
         {
-          "x": -26,
-          "y": 13,
+          "x": -18.1,
+          "y": -11,
           "w": 11,
-          "h": 12
+          "h": 10.8
         },
         {
-          "x": -26,
+          "x": -18.1,
           "y": 0,
           "w": 11,
-          "h": 12
+          "h": 10.8
         },
         {
-          "x": -26,
-          "y": -13,
+          "x": -18.1,
+          "y": 11,
           "w": 11,
-          "h": 12
+          "h": 10.8
         },
         {
-          "x": 26,
-          "y": 13,
+          "x": 18.1,
+          "y": -11,
           "w": 11,
-          "h": 12
+          "h": 10.8
         },
         {
-          "x": 26,
+          "x": 18.1,
           "y": 0,
           "w": 11,
-          "h": 12
+          "h": 10.8
         },
         {
-          "x": 26,
-          "y": -13,
+          "x": 18.1,
+          "y": 11,
           "w": 11,
-          "h": 12
+          "h": 10.8
         }
       ],
       "substrate": [
-        90,
-        68
+        77,
+        76
       ]
     },
     "cite": {
@@ -4158,6 +4592,7 @@
   },
   {
     "id": "microsoft-maia-100",
+    "slug": "maia-100",
     "name": "Maia 100",
     "family": "Maia",
     "vendor": "Microsoft",
@@ -4173,7 +4608,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 820,
       "transistorsB": null,
       "reticleLimited": null
@@ -4306,6 +4742,7 @@
   },
   {
     "id": "meta-mtia-400",
+    "slug": "mtia-400",
     "name": "MTIA 400",
     "family": "MTIA",
     "vendor": "Meta",
@@ -4317,25 +4754,27 @@
     "target": "Generative AI inference",
     "process": {
       "foundry": null,
-      "node": null,
+      "node": "3 nm for the compute and control chiplets",
       "country": null
     },
     "die": {
-      "count": null,
+      "compute": 2,
+      "other": 3,
+      "otherAre": "1 control, 2 networking",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
     },
     "package": {
-      "type": "Multi-chip package. Meta states that MTIA 400 combines two compute chiplets and has not published the rest of the chiplet count",
+      "type": "2.5D package of five chiplets: two for compute, one for control and the link to the host, and two for networking",
       "assembler": "Broadcom (advanced packaging, per Meta)",
       "sizeMm": null
     },
     "memory": {
-      "type": "HBM (generation not stated)",
-      "stacks": null,
+      "type": "HBM3E",
+      "stacks": 8,
       "capacityGB": 288,
-      "bandwidthTBs": 9.2,
+      "bandwidthTBs": 9.4,
       "suppliers": []
     },
     "compute": {
@@ -4359,98 +4798,138 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold at all. Meta uses it only inside its own data centers. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
-    "notes": "Meta says it can ship a new chip roughly every six months. MTIA 400 is the second of four successive generations Meta described in March 2026. MTIA 450 doubles HBM bandwidth again, and Meta quotes MTIA 500 at 4.5 times the HBM bandwidth and 25 times the compute of MTIA 300. Broadcom supplies the XPU design platform, the advanced packaging and the Ethernet networking. Meta publishes no foundry, node, HBM generation, die area, transistor count or HBM supplier for MTIA 400. Its March 2026 blog gives 288 GB of HBM at 9.2 TB/s and a module TDP of 1,200 W. Epoch AI lists 9.4 TB/s, which it takes from Meta’s Hot Chips 2026 update.",
+    "notes": "Meta says it can ship a new chip roughly every six months. MTIA 400 is the second of four successive generations Meta described in March 2026. MTIA 450 doubles HBM bandwidth again, and Meta quotes MTIA 500 at 4.5 times the HBM bandwidth and 25 times the compute of MTIA 300. Broadcom supplies the XPU design platform, the advanced packaging and the Ethernet networking. Meta gives five chiplets, two for compute, one for control and the link to the host and two for networking, and eight stacks of HBM3E holding 288 GB. Its Hot Chips slides of August 2026 give 9.4 TB/s at peak. Its blog of March 2026 gave 9.2 TB/s, and gives a module TDP of 1,200 W. Meta publishes no foundry, die area, transistor count or HBM supplier for MTIA 400.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        76,
-        58
+        57,
+        86
       ],
       "dies": [
         {
-          "x": -11,
-          "y": 2,
-          "w": 20,
-          "h": 26
-        },
-        {
-          "x": 11,
-          "y": 2,
-          "w": 20,
-          "h": 26
+          "x": 0,
+          "y": -18,
+          "w": 26.8,
+          "h": 32.8
         },
         {
           "x": 0,
-          "y": -20,
-          "w": 22,
-          "h": 10
+          "y": 15.1,
+          "w": 26.8,
+          "h": 33.2
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -37.9,
+          "w": 26.8,
+          "h": 6.9
         },
         {
-          "x": -19,
-          "y": -20,
-          "w": 12,
-          "h": 10
+          "x": -13.5,
+          "y": 36.5,
+          "w": 26.9,
+          "h": 9.7
         },
         {
-          "x": 19,
-          "y": -20,
-          "w": 12,
-          "h": 10
+          "x": 13.5,
+          "y": 36.5,
+          "w": 26.9,
+          "h": 9.7
+        }
+      ],
+      "blank": [
+        {
+          "x": -19.1,
+          "y": -34.6,
+          "w": 11,
+          "h": 13.4
+        },
+        {
+          "x": -19.1,
+          "y": 0.1,
+          "w": 11,
+          "h": 10.2
+        },
+        {
+          "x": -19.1,
+          "y": 30,
+          "w": 11,
+          "h": 3.2
+        },
+        {
+          "x": 19.1,
+          "y": -34.6,
+          "w": 11,
+          "h": 13.4
+        },
+        {
+          "x": 19.1,
+          "y": 0.1,
+          "w": 11,
+          "h": 10.2
+        },
+        {
+          "x": 19.1,
+          "y": 30,
+          "w": 11,
+          "h": 3.2
         }
       ],
       "hbm": [
         {
-          "x": -32,
-          "y": 19.5,
+          "x": -19.1,
+          "y": -22,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": 6.5,
+          "x": 19.1,
+          "y": -22,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -6.5,
+          "x": -19.1,
+          "y": -10.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": -32,
-          "y": -19.5,
+          "x": 19.1,
+          "y": -10.7,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 19.5,
+          "x": -19.1,
+          "y": 11,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": 6.5,
+          "x": 19.1,
+          "y": 11,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -6.5,
+          "x": -19.1,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         },
         {
-          "x": 32,
-          "y": -19.5,
+          "x": 19.1,
+          "y": 22.3,
           "w": 11,
-          "h": 12
+          "h": 11
         }
       ],
       "substrate": [
-        100,
-        80
+        88,
+        116
       ]
     },
     "cite": {
@@ -4458,17 +4937,18 @@
       "announced": "1",
       "status": "1",
       "target": "1",
-      "package": "1, 3",
-      "memtype": "1",
+      "package": "6, 3",
+      "memtype": "6",
       "fp16": "1",
       "fp8": "1",
       "fp4": "1",
       "mem": "1",
-      "bw": "1, 4",
+      "bw": "6",
       "tdp": "1",
       "c2c": "2",
       "scale": "1",
-      "export": "5"
+      "export": "5",
+      "process": "6"
     },
     "sources": [
       {
@@ -4490,11 +4970,16 @@
       {
         "label": "Federal Register, 25 October 2023: the advanced-computing rule (ECCNs 3A090 and 4A090, govinfo PDF)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf"
+      },
+      {
+        "label": "Meta: MTIA 400, slides at Hot Chips 2026, slide 10",
+        "url": "https://hc2026.hotchips.org/assets/program/conference/day2/HC2026.Meta.LokeChenSingh.V06.pdf#page=10"
       }
     ]
   },
   {
     "id": "meta-mtia-300",
+    "slug": "mtia-300",
     "name": "MTIA 300",
     "family": "MTIA",
     "vendor": "Meta",
@@ -4510,7 +4995,9 @@
       "country": null
     },
     "die": {
-      "count": 3,
+      "compute": 1,
+      "other": 2,
+      "otherAre": "networking",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": true
@@ -4549,7 +5036,77 @@
     "bomEstimate": null,
     "exportStatus": "Not sold. Meta uses it only inside its own data centers.",
     "notes": "MTIA 300 is Meta’s first training chip, built to train its ranking and recommendation models. The compute chiplet measures 25.6 by 31.4 mm and fills a full reticle, the largest area a lithography scanner can print in one exposure. It has a spare row of processing elements to improve yield, the share of chips that come out working. Two network chiplets of 25.6 by 9.3 mm carry the network interfaces, so data reaches the network without a hop over PCIe to a separate network card. Power is rated at 912 W, with 667 W typical. Meta names no foundry or node for the part, but its ISCA 2026 paper describes the package as CoWoS.",
-    "layout": null,
+    "layout": {
+      "unit": "mm",
+      "interposer": [
+        50.3,
+        51.9
+      ],
+      "dies": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 25.6,
+          "h": 31.4
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -20.6,
+          "w": 25.6,
+          "h": 9.3
+        },
+        {
+          "x": 0,
+          "y": 20.6,
+          "w": 25.6,
+          "h": 9.3
+        }
+      ],
+      "hbm": [
+        {
+          "x": -19.2,
+          "y": -12,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": -19.2,
+          "y": 0,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": -19.2,
+          "y": 12,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 19.2,
+          "y": -12,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 19.2,
+          "y": 0,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 19.2,
+          "y": 12,
+          "w": 11,
+          "h": 11
+        }
+      ],
+      "substrate": [
+        77.5,
+        77.5
+      ]
+    },
     "cite": {
       "vendor": "1",
       "announced": "3",
@@ -4582,6 +5139,7 @@
   },
   {
     "id": "meta-mtia-v2",
+    "slug": "mtia-v2",
     "name": "MTIA v2",
     "family": "MTIA",
     "vendor": "Meta",
@@ -4597,7 +5155,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 421,
       "transistorsB": null,
       "reticleLimited": false
@@ -4691,6 +5250,7 @@
   },
   {
     "id": "openai-jalapeno",
+    "slug": "jalapeno",
     "name": "Jalapeño",
     "family": "OpenAI Intelligence Processor",
     "vendor": "OpenAI with Broadcom",
@@ -4706,7 +5266,9 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 1,
+      "other": 1,
+      "otherAre": "input-output",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": true
@@ -4718,8 +5280,8 @@
     },
     "memory": {
       "type": "HBM4 (per SemiAnalysis)",
-      "stacks": null,
-      "capacityGB": null,
+      "stacks": 6,
+      "capacityGB": 216,
       "bandwidthTBs": 15.4,
       "suppliers": []
     },
@@ -4746,62 +5308,70 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Not sold as merchant silicon. OpenAI plans to deploy it in its own and partner data centers. So export control applies to physical shipments of its racks abroad, under the advanced-computing rules of the Export Administration Regulations (EAR).",
-    "notes": "Jalapeño is OpenAI's custom inference chip (an ASIC), as large as one lithography exposure allows. It reached tape-out, the hand-off of the finished design for manufacturing, in nine months. It was developed under the 10 gigawatt co-development deal OpenAI signed with Broadcom in October 2025. It is rated at 700 W against the 1,400 W of Nvidia's GB300. OpenAI reports 1.5 to 1.9 times the peak throughput per watt of the Nvidia GB200 and GB300 systems it compared, normalized by each chip's rated power. OpenAI has published no physical details and describes the chip's performance in delivered tokens per second. The node, memory, bandwidth, package and FP4 figures shown come from SemiAnalysis. The package drawing is estimated throughout. SemiAnalysis describes two dies, a compute die of that maximum size and an I/O chiplet.",
+    "notes": "Jalapeño is OpenAI's custom inference chip (an ASIC), as large as one lithography exposure allows. It reached tape-out, the hand-off of the finished design for manufacturing, in nine months. It was developed under the 10 gigawatt co-development deal OpenAI signed with Broadcom in October 2025. It is rated at 700 W against the 1,400 W of Nvidia's GB300. OpenAI reports 1.5 to 1.9 times the peak throughput per watt of the Nvidia GB200 and GB300 systems it compared, normalized by each chip's rated power. OpenAI has published no physical details and describes the chip's performance in delivered tokens per second. The node, memory, bandwidth, package and FP4 figures shown come from SemiAnalysis. SemiAnalysis describes two dies, a compute die of that maximum size and an I/O chiplet, and 216 GB in six stacks of HBM4.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        70,
-        48
+        56,
+        43
       ],
       "dies": [
         {
           "x": 0,
-          "y": 0,
-          "w": 28,
-          "h": 31
+          "y": 4.5,
+          "w": 26,
+          "h": 30.8
+        }
+      ],
+      "io": [
+        {
+          "x": 0,
+          "y": -15.6,
+          "w": 26,
+          "h": 9.4
         }
       ],
       "hbm": [
         {
-          "x": -26,
-          "y": 13,
-          "w": 11,
-          "h": 12
+          "x": -20,
+          "y": -6.8,
+          "w": 12.8,
+          "h": 10.6
         },
         {
-          "x": -26,
-          "y": 0,
-          "w": 11,
-          "h": 12
+          "x": 20,
+          "y": -6.8,
+          "w": 12.8,
+          "h": 10.6
         },
         {
-          "x": -26,
-          "y": -13,
-          "w": 11,
-          "h": 12
+          "x": -20,
+          "y": 4.1,
+          "w": 12.8,
+          "h": 10.6
         },
         {
-          "x": 26,
-          "y": 13,
-          "w": 11,
-          "h": 12
+          "x": 20,
+          "y": 4.1,
+          "w": 12.8,
+          "h": 10.6
         },
         {
-          "x": 26,
-          "y": 0,
-          "w": 11,
-          "h": 12
+          "x": -20,
+          "y": 15,
+          "w": 12.8,
+          "h": 10.6
         },
         {
-          "x": 26,
-          "y": -13,
-          "w": 11,
-          "h": 12
+          "x": 20,
+          "y": 15,
+          "w": 12.8,
+          "h": 10.6
         }
       ],
       "substrate": [
-        92,
-        68
+        76,
+        62
       ]
     },
     "cite": {
@@ -4816,7 +5386,8 @@
       "c2c": "2",
       "scale": "2",
       "export": "4",
-      "status": "3"
+      "status": "3",
+      "mem": "2"
     },
     "sources": [
       {
@@ -4839,6 +5410,7 @@
   },
   {
     "id": "intel-gaudi3",
+    "slug": "gaudi-3",
     "name": "Gaudi 3",
     "family": "Gaudi",
     "vendor": "Intel",
@@ -4853,7 +5425,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 0,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -4901,76 +5474,114 @@
     "layout": {
       "unit": "mm",
       "interposer": [
-        80,
-        58
+        46,
+        64
       ],
       "dies": [
         {
-          "x": -14,
-          "y": 0,
-          "w": 26,
-          "h": 30
+          "x": 0,
+          "y": -14.8,
+          "w": 22.3,
+          "h": 29.5
         },
         {
-          "x": 14,
+          "x": 0,
+          "y": 14.8,
+          "w": 22.3,
+          "h": 29.5
+        }
+      ],
+      "blank": [
+        {
+          "x": -16.4,
+          "y": -15.3,
+          "w": 10,
+          "h": 4.4
+        },
+        {
+          "x": -16.4,
           "y": 0,
-          "w": 26,
-          "h": 30
+          "w": 10,
+          "h": 3
+        },
+        {
+          "x": -16.4,
+          "y": 15.3,
+          "w": 10,
+          "h": 4.4
+        },
+        {
+          "x": 16.4,
+          "y": -15.3,
+          "w": 10,
+          "h": 4.4
+        },
+        {
+          "x": 16.4,
+          "y": 0,
+          "w": 10,
+          "h": 3
+        },
+        {
+          "x": 16.4,
+          "y": 15.3,
+          "w": 10,
+          "h": 4.4
         }
       ],
       "hbm": [
         {
-          "x": -34,
-          "y": 19.5,
-          "w": 11,
-          "h": 12
+          "x": -16.4,
+          "y": -23.2,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": -34,
-          "y": 6.5,
-          "w": 11,
-          "h": 12
+          "x": 16.4,
+          "y": -23.2,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -6.5,
-          "w": 11,
-          "h": 12
+          "x": -16.4,
+          "y": -7.3,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": -34,
-          "y": -19.5,
-          "w": 11,
-          "h": 12
+          "x": 16.4,
+          "y": -7.3,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 19.5,
-          "w": 11,
-          "h": 12
+          "x": -16.4,
+          "y": 7.3,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": 34,
-          "y": 6.5,
-          "w": 11,
-          "h": 12
+          "x": 16.4,
+          "y": 7.3,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -6.5,
-          "w": 11,
-          "h": 12
+          "x": -16.4,
+          "y": 23.2,
+          "w": 10,
+          "h": 11
         },
         {
-          "x": 34,
-          "y": -19.5,
-          "w": 11,
-          "h": 12
+          "x": 16.4,
+          "y": 23.2,
+          "w": 10,
+          "h": 11
         }
       ],
       "substrate": [
-        104,
-        82
+        72,
+        82.5
       ]
     },
     "cite": {
@@ -5030,6 +5641,7 @@
   },
   {
     "id": "intel-gaudi2",
+    "slug": "gaudi-2",
     "name": "Gaudi 2",
     "family": "Gaudi",
     "vendor": "Intel",
@@ -5045,7 +5657,8 @@
       "country": "TW"
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -5202,6 +5815,7 @@
   },
   {
     "id": "cerebras-wse3-turbo",
+    "slug": "wse-3-turbo",
     "name": "WSE-3 Turbo (CS-4)",
     "family": "Wafer Scale Engine",
     "vendor": "Cerebras",
@@ -5216,7 +5830,8 @@
       "country": "TW"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 46225,
       "transistorsB": 4000,
       "reticleLimited": false
@@ -5317,6 +5932,7 @@
   },
   {
     "id": "groq-lpu",
+    "slug": "lpu",
     "name": "LPU",
     "family": "Language Processing Unit",
     "vendor": "Groq",
@@ -5331,7 +5947,8 @@
       "country": "US"
     },
     "die": {
-      "count": 1,
+      "compute": 1,
+      "other": 0,
       "areaMm2Each": 725,
       "transistorsB": 26.8,
       "reticleLimited": false
@@ -5441,6 +6058,7 @@
   },
   {
     "id": "huawei-ascend-910b",
+    "slug": "910b",
     "name": "Ascend 910B",
     "family": "Ascend",
     "vendor": "Huawei (HiSilicon)",
@@ -5455,8 +6073,9 @@
       "country": null
     },
     "die": {
-      "count": null,
-      "areaMm2Each": null,
+      "compute": 1,
+      "other": 0,
+      "areaMm2Each": 666,
       "transistorsB": null,
       "reticleLimited": null
     },
@@ -5467,7 +6086,7 @@
     },
     "memory": {
       "type": "HBM2E",
-      "stacks": null,
+      "stacks": 4,
       "capacityGB": 64,
       "bandwidthTBs": 1.6,
       "suppliers": []
@@ -5494,50 +6113,76 @@
     "priceEstimate": null,
     "bomEstimate": null,
     "exportStatus": "Chinese design, made at SMIC and, in SemiAnalysis's judgment, mostly at TSMC of Taiwan. Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. Its total processing performance of 6,400 (16 × 400) would also put it above the 4,800 threshold in ECCN 3A090.a if it were a US export. Epoch AI rates its performance as similar to the A100's, the level the October 2022 threshold was set to keep out of China.",
-    "notes": "The 910B is Huawei's domestic answer to Nvidia's A100, and it shows that export controls have an effect. CSET finds that Huawei needed at least two years to redesign the part for SMIC, the Chinese foundry. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line. CSET found the series in documents from October 2022 and thinks it unlikely that the chips were marketed outside the company before early 2023. SemiAnalysis wrote in November 2023 that several large Chinese cloud companies were buying it. The 910B ships in several grades, from a 910B4 at 32 GB and 800 GB/s to a 910B1 at 64 GB and 1.6 TB/s. The figures above are for the top of that range. SemiAnalysis places the chip between the A100 and the H100 in performance. Huawei publishes no die area, transistor count, package detail or per-chip datasheet.",
+    "notes": "The 910B is Huawei's domestic answer to Nvidia's A100, and it shows that export controls have an effect. CSET finds that Huawei needed at least two years to redesign the part for SMIC, the Chinese foundry. CSET also finds that Huawei cut the number of active AI cores between the first and second generations, most likely because of yield or capacity limits on SMIC’s 7 nm line. CSET found the series in documents from October 2022 and thinks it unlikely that the chips were marketed outside the company before early 2023. SemiAnalysis wrote in November 2023 that several large Chinese cloud companies were buying it. The 910B ships in several grades, from a 910B4 at 32 GB and 800 GB/s to a 910B1 at 64 GB and 1.6 TB/s. The figures above are for the top of that range. SemiAnalysis places the chip between the A100 and the H100 in performance. It has one die of about 666 square millimeters and four stacks, as SemiAnalysis reports. Huawei publishes no die area, transistor count, package detail or per-chip datasheet.",
     "layout": {
       "unit": "mm",
       "interposer": [
-        50,
-        34
+        33.2,
+        42.4
       ],
       "dies": [
         {
           "x": 0,
           "y": 0,
-          "w": 24,
-          "h": 28
+          "w": 31.2,
+          "h": 21.3
+        }
+      ],
+      "blank": [
+        {
+          "x": -14,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 14,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": -14,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 14,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
         }
       ],
       "hbm": [
         {
-          "x": -18,
-          "y": -5.6,
-          "w": 11,
-          "h": 10.5
+          "x": -6,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": -18,
-          "y": 5.6,
-          "w": 11,
-          "h": 10.5
+          "x": 6,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 18,
-          "y": -5.6,
-          "w": 11,
-          "h": 10.5
+          "x": -6,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 18,
-          "y": 5.6,
-          "w": 11,
-          "h": 10.5
+          "x": 6,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         }
       ],
       "substrate": [
-        66,
-        50
+        50,
+        66
       ]
     },
     "cite": {
@@ -5594,11 +6239,16 @@
       {
         "label": "Epoch AI: AI chip sales methodology, Huawei section (INT8 at 560 to 800 trillion operations a second)",
         "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
+      },
+      {
+        "label": "SemiAnalysis: Huawei Ascend production ramp (its table of chips and stacks)",
+        "url": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp"
       }
     ]
   },
   {
     "id": "huawei-ascend-910c",
+    "slug": "910c",
     "name": "Ascend 910C",
     "family": "Ascend",
     "vendor": "Huawei (HiSilicon)",
@@ -5614,8 +6264,9 @@
       "country": null
     },
     "die": {
-      "count": 2,
-      "areaMm2Each": null,
+      "compute": 2,
+      "other": 0,
+      "areaMm2Each": 666,
       "transistorsB": null,
       "reticleLimited": null
     },
@@ -5659,80 +6310,140 @@
     "priceEstimate": "No published per-card price. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. SMIC has been on the list since 18 December 2020. Since December 2024 license applications for any item under US export rules have met a presumption of denial, except for items used to make 200 mm wafers.",
-    "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. Huawei publishes no datasheet for the part. The 752 TFLOPS above is Huawei's own figure for the chip, from a paper of June 2025. Its racks work out at 626 to 800 TFLOPS per chip, depending on the model. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
+    "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. It has two dies of about 666 square millimeters each, as SemiAnalysis reports. Huawei publishes no datasheet for the part. The 752 TFLOPS above is Huawei's own figure for the chip, from a paper of June 2025. Its racks work out at 626 to 800 TFLOPS per chip, depending on the model. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
     "layout": {
       "unit": "mm",
-      "interposer": [
-        80,
-        58
+      "interposers": [
+        {
+          "x": -17.7,
+          "y": 0,
+          "w": 33.2,
+          "h": 42.4
+        },
+        {
+          "x": 17.7,
+          "y": 0,
+          "w": 33.2,
+          "h": 42.4
+        }
       ],
       "dies": [
         {
-          "x": -14,
+          "x": -17.7,
           "y": 0,
-          "w": 26,
-          "h": 30
+          "w": 31.2,
+          "h": 21.3
         },
         {
-          "x": 14,
+          "x": 17.7,
           "y": 0,
-          "w": 26,
-          "h": 30
+          "w": 31.2,
+          "h": 21.3
+        }
+      ],
+      "blank": [
+        {
+          "x": -31.7,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": -3.7,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 3.7,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 31.7,
+          "y": -15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": -31.7,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": -3.7,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 3.7,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
+        },
+        {
+          "x": 31.7,
+          "y": 15.7,
+          "w": 3.7,
+          "h": 9.6
         }
       ],
       "hbm": [
         {
-          "x": -34,
-          "y": 19.5,
-          "w": 11,
-          "h": 12
+          "x": -23.7,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": -34,
-          "y": 6.5,
-          "w": 11,
-          "h": 12
+          "x": -11.7,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": -34,
-          "y": -6.5,
-          "w": 11,
-          "h": 12
+          "x": -23.7,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": -34,
-          "y": -19.5,
-          "w": 11,
-          "h": 12
+          "x": -11.7,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 34,
-          "y": 19.5,
-          "w": 11,
-          "h": 12
+          "x": 11.7,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 34,
-          "y": 6.5,
-          "w": 11,
-          "h": 12
+          "x": 23.7,
+          "y": -15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 34,
-          "y": -6.5,
-          "w": 11,
-          "h": 12
+          "x": 11.7,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         },
         {
-          "x": 34,
-          "y": -19.5,
-          "w": 11,
-          "h": 12
+          "x": 23.7,
+          "y": 15.7,
+          "w": 10.7,
+          "h": 9.6
         }
       ],
       "substrate": [
-        104,
-        82
+        79,
+        69.5
       ]
     },
     "cite": {
@@ -5798,11 +6509,16 @@
       {
         "label": "Huawei and SiliconFlow, 15 June 2025: Serving Large Language Models on Huawei CloudMatrix384, version 1",
         "url": "https://arxiv.org/abs/2506.12708v1"
+      },
+      {
+        "label": "SemiAnalysis: Huawei Ascend production ramp (its table of chips and stacks)",
+        "url": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp"
       }
     ]
   },
   {
     "id": "huawei-ascend-950pr",
+    "slug": "950pr",
     "forwardChecked": "2026-11-28",
     "name": "Ascend 950PR",
     "family": "Ascend 950",
@@ -5819,7 +6535,9 @@
       "country": "CN"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 2,
+      "otherAre": "input-output",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -5862,47 +6580,87 @@
     "notes": "Huawei calls the 950PR's memory, HiBL 1.0, its proprietary high-bandwidth memory (HBM) and has not said who makes it. Epoch AI judges that it is probably closer to LPDDR, a cheaper and slower kind, and Reuters' sources call it traditional DDR. Huawei sells the chip as the Atlas 350 card, which it says can run alone or in groups of four linked by UnifiedBus, Huawei's chip-to-chip connection. Huawei dated the 950PR to the first quarter of 2026 and announced the card on the market on 20 March 2026. The card's spec table gives 112 GB at 1.4 TB/s, well short of the 144 GB at 4 TB/s Huawei promises for the 950DT. Huawei's architecture white paper, dated November 2026 and linked from its processor page, puts two compute dies, two input-output dies and eight memory modules in each package. Epoch AI estimates each compute die at about 400 square millimeters. Huawei publishes no node, die area, package type or price.",
     "layout": {
       "unit": "mm",
-      "interposer": [
-        66,
-        46
+      "base": [
+        {
+          "x": -22.2,
+          "y": 0,
+          "w": 7.4,
+          "h": 16
+        },
+        {
+          "x": 22.2,
+          "y": 0,
+          "w": 7.4,
+          "h": 16
+        }
       ],
       "dies": [
         {
-          "x": 0,
+          "x": -8.6,
           "y": 0,
-          "w": 26,
-          "h": 30
+          "w": 17,
+          "h": 23.5
+        },
+        {
+          "x": 8.6,
+          "y": 0,
+          "w": 17,
+          "h": 23.5
         }
       ],
       "hbm": [
         {
-          "x": -25,
-          "y": 9,
-          "w": 11,
-          "h": 14
+          "x": -20.1,
+          "y": -23.5,
+          "w": 13,
+          "h": 12
         },
         {
-          "x": -25,
-          "y": -9,
-          "w": 11,
-          "h": 14
+          "x": -6.7,
+          "y": -23.5,
+          "w": 13,
+          "h": 12
         },
         {
-          "x": 25,
-          "y": 9,
-          "w": 11,
-          "h": 14
+          "x": 6.7,
+          "y": -23.5,
+          "w": 13,
+          "h": 12
         },
         {
-          "x": 25,
-          "y": -9,
-          "w": 11,
-          "h": 14
+          "x": 20.1,
+          "y": -23.5,
+          "w": 13,
+          "h": 12
+        },
+        {
+          "x": -20.1,
+          "y": 23.5,
+          "w": 13,
+          "h": 12
+        },
+        {
+          "x": -6.7,
+          "y": 23.5,
+          "w": 13,
+          "h": 12
+        },
+        {
+          "x": 6.7,
+          "y": 23.5,
+          "w": 13,
+          "h": 12
+        },
+        {
+          "x": 20.1,
+          "y": 23.5,
+          "w": 13,
+          "h": 12
         }
       ],
       "substrate": [
-        88,
-        66
+        80,
+        64
       ]
     },
     "cite": {
@@ -5968,6 +6726,7 @@
   },
   {
     "id": "huawei-ascend-950dt",
+    "slug": "950dt",
     "name": "Ascend 950DT",
     "family": "Ascend 950",
     "vendor": "Huawei (HiSilicon)",
@@ -5983,7 +6742,9 @@
       "country": "CN"
     },
     "die": {
-      "count": 2,
+      "compute": 2,
+      "other": 2,
+      "otherAre": "input-output",
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -6022,7 +6783,67 @@
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it. Huawei presents HiZQ 2.0 as its own HBM for the 950DT.",
     "notes": "The 950DT is the version of the Ascend 950 built for training and for decode, the stage of inference that writes the answer. It uses the same die as the 950PR, paired with the faster HiZQ 2.0 memory instead of HiBL 1.0. Huawei's architecture white paper, dated November 2026 and linked from its processor page, puts two compute dies, two input-output dies and four memory modules in each package. Huawei's 2025 roadmap gave the chip 144 GB of memory, and its spec table still lists a version with that much. The cabinet and the Atlas 650E server carry 96 GB per chip. Huawei publishes no node, die area, package type or power figure for the chip.",
-    "layout": null,
+    "layout": {
+      "unit": "mm",
+      "base": [
+        {
+          "x": -22.2,
+          "y": 0,
+          "w": 7.4,
+          "h": 16
+        },
+        {
+          "x": 22.2,
+          "y": 0,
+          "w": 7.4,
+          "h": 16
+        }
+      ],
+      "dies": [
+        {
+          "x": -8.6,
+          "y": 0,
+          "w": 17,
+          "h": 23.5
+        },
+        {
+          "x": 8.6,
+          "y": 0,
+          "w": 17,
+          "h": 23.5
+        }
+      ],
+      "hbm": [
+        {
+          "x": -8.6,
+          "y": -17.8,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 8.6,
+          "y": -17.8,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": -8.6,
+          "y": 17.8,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "x": 8.6,
+          "y": 17.8,
+          "w": 11,
+          "h": 11
+        }
+      ],
+      "substrate": [
+        80,
+        64
+      ]
+    },
     "cite": {
       "vendor": "1",
       "announced": "1",
@@ -6078,6 +6899,7 @@
   },
   {
     "id": "cambricon-siyuan-590",
+    "slug": "siyuan-590",
     "name": "Siyuan 590 (MLU590)",
     "family": "Siyuan",
     "vendor": "Cambricon",
@@ -6093,7 +6915,8 @@
       "country": "CN"
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -6136,7 +6959,6 @@
     "bomEstimate": null,
     "exportStatus": "Cambricon has been on the US Entity List since 16 December 2022, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. Its listing carries the Entity List's foreign direct product footnote, so chips made abroad with US-derived technology or equipment need a license too. Epoch AI reports that SMIC makes the chip.",
     "notes": "In the methodology for its chip-sales estimates, Epoch AI puts the Siyuan 590 on SMIC's N+2 process, broadly equivalent to TSMC's 7 nm, with 80 GB of HBM. Cambricon itself discloses almost nothing. Its site still lists only the MLU270 and MLU370, with no product page for the 590 or the newer 690. A separate Epoch AI entry for the Siyuan 590 gives SMIC, a 7 nm process and 200 W. But that entry cites a Substack newsletter and a LinkedIn post, with nothing primary behind them, so the other silicon, memory and power fields stay empty.",
-    "layout": null,
     "cite": {
       "vendor": "1",
       "process": "3",
@@ -6163,6 +6985,7 @@
   },
   {
     "id": "moore-threads-mtt-s5000",
+    "slug": "mtt-s5000",
     "name": "MTT S5000",
     "family": "Pinghu",
     "vendor": "Moore Threads",
@@ -6177,7 +7000,8 @@
       "country": "CN"
     },
     "die": {
-      "count": null,
+      "compute": null,
+      "other": null,
       "areaMm2Each": null,
       "transistorsB": null,
       "reticleLimited": null
@@ -6216,7 +7040,6 @@
     "bomEstimate": null,
     "exportStatus": "Chinese design. Its maker is on the US Entity List. BIS added Moore Thread Intelligent Technology (Beijing) Co., Ltd., listed with the aliases Moore Threads and Mo'er Xianchen, together with its Chengdu and Shanghai affiliates, effective 17 October 2023. A license is required for all items subject to the Export Administration Regulations (EAR), with a presumption of denial (Entity List Additions, 88 FR 71991). Moore Threads also depends on Chinese foundry capacity. As an Entity List company it needs a US license, reviewed with a presumption of denial, for HBM as for every other item subject to the EAR.",
     "notes": "The MTT S5000 is a Chinese full-function GPU, sold on its software compatibility. Moore Threads told the Shanghai Stock Exchange that it launched the card at the end of 2024 and first sold it in January to June 2025. No measurement of its silicon is published. Moore Threads' product page names the PH100 “Pinghu” chip, OAM compute modules and an eight-GPU MTT MGX platform. It claims full-precision support from FP8 to FP64 and over 74 percent of the performance of leading international flagship products. It also claims at least 4,000 tokens per second of single-GPU prefill, the stage of inference that reads the prompt. For decode, the stage that writes the answer, it claims at least 1,000 tokens per second. Moore Threads publishes no foundry, node, memory type, memory bandwidth, TDP, transistor count, die count, package or price. Its STAR Market prospectus gives the Pinghu architecture's maximums: 80 GB of memory and 800 GB/s between chips. Moore Threads does document native support for the AI software frameworks PyTorch, Megatron-LM, vLLM and SGLang through its MUSA software stack. Chinese accelerators use stacks like this in place of Nvidia's CUDA.",
-    "layout": null,
     "cite": {
       "vendor": "1",
       "mem": "4",

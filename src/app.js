@@ -1,4 +1,4 @@
-/* CHIP SUPPLY CHAIN runtime: theme, router, the specimen stage (the chapters' plates, src/plate.js), section tracking, landscape / suppliers / geopolitics views. */
+/* CHIP SUPPLY CHAIN runtime: theme, router, the specimen stage (the chapters' plates, src/plate.js), section tracking, suppliers / geopolitics views. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -619,8 +619,8 @@
   };
 
   /* ---------------- router ---------------- */
-  var VIEWS = ['home', 'stack', 'chain', 'intro', 'walk', 'briefing', 'landscape', 'ai-chips', 'suppliers', 'geopolitics', 'controls', 'export-controls', 'thresholds', 'exposure', 'glossary', 'sources'];
-  var ALIAS = { chain: 'stack', home: 'walk', intro: 'walk', briefing: 'walk', geopolitics: 'stack', thresholds: 'controls', sources: 'stack', 'export-controls': 'controls', 'ai-chips': 'landscape' }; // the tab names typed as routes land on their pages // the Sources page was retired; its sources sit at the end of each chapter // the licence-thresholds tab was retired; its route lands on the board
+  var VIEWS = ['home', 'stack', 'chain', 'intro', 'walk', 'briefing', 'suppliers', 'geopolitics', 'controls', 'export-controls', 'thresholds', 'exposure', 'glossary', 'sources'];
+  var ALIAS = { chain: 'stack', home: 'walk', intro: 'walk', briefing: 'walk', geopolitics: 'stack', thresholds: 'controls', sources: 'stack', 'export-controls': 'controls' }; // the tab names typed as routes land on their pages // the Sources page was retired; its sources sit at the end of each chapter // the licence-thresholds tab was retired; its route lands on the board
   var MODULE_VIEWS = {}; // modules register { activate(), stage: bool } per view through window.CP.register
   /* Each chapter has a page of its own since 28 Oct 2026 (build/build.js), and so do The Chain's contents: PAGE says which page
      this is, the home page (the views), the contents page (/supply-chain/), a chapter's page (that chapter alone), the
@@ -631,7 +631,9 @@
   var PAGE = (window.CP_PRE && window.CP_PRE.page) || { kind: 'book', chapter: '', root: '' };
   var INTRO = 'introduction'; // the Introduction's page, introduction/ (23 Nov 2026): the walk alone (src/preroute.js INTRO)
   // (Suppliers' page, suppliers/, is kind "suppliers": src/preroute.js SUPPLIERS)
-  var away = function (h) { return window.CP_PRE && window.CP_PRE.away ? window.CP_PRE.away(h) : ''; };
+  // an address on a page that is not the app's (AI Chips, "chips/#all/h200"; pages/, 22 Dec 2026) is a path from the site's root
+  var OWNPAGE = /^[a-z][a-z0-9-]*\/(#|$)/;
+  var away = function (h) { return OWNPAGE.test(h) ? PAGE.root + h : window.CP_PRE && window.CP_PRE.away ? window.CP_PRE.away(h) : ''; };
   var addr = function (h) { return away(h) || h; };
   /* An action that used to follow a route on the same page (a search result's chip card, supplier filter or flashcard, a
      glossary passage's paragraph) and now crosses to another page is kept for that page in sessionStorage; the page it
@@ -652,7 +654,7 @@
   };
   var go = function (href, act) {
     var to = away(href); if (!to) return false;
-    try { if (act) sessionStorage.setItem(AFTER, JSON.stringify(act)); } catch (e) { }
+    try { if (act && !OWNPAGE.test(href)) sessionStorage.setItem(AFTER, JSON.stringify(act)); } catch (e) { }
     location.href = to; return true;
   };
   var Router = {
@@ -690,9 +692,8 @@
       var act = null; try { act = JSON.parse(sessionStorage.getItem(AFTER) || 'null'); sessionStorage.removeItem(AFTER); } catch (e) { act = null; }
       if (act) setTimeout(function () { self.after(act); }, 60);
     },
-    /* the kept action (go()): a chip's card on AI Chips, a filter on Suppliers, a deck at one card, a passage flashed */
+    /* the kept action (go()): a filter on Suppliers, a deck at one card, a passage flashed */
     after: function (act) {
-      if (act.chip) Landscape.openCard(act.chip, { show: true });
       if (act.q) Suppliers.show({ q: act.q });
       if (act.country) Suppliers.show({ country: act.country }); // a Glossary country's firms (src/modules/lookup.js)
       if (act.card && Tools.openCard) Tools.openCard(act.card.id, act.card.i);
@@ -750,7 +751,7 @@
       }
       this.from = this.current; // the walk reads this to tell a return from a step within it
       this.current = v; this.currentSub = sub;
-      if (changed || turned) Sections.currentId = null; // a new view draws its own specimen on arrival: the chain its chapter's, AI Chips its package or chip
+      if (changed || turned) Sections.currentId = null; // a new view draws its own specimen on arrival: the chain its chapter's
       if (sub) {
         $$('.view[data-view="controls"] .sub').forEach(function (s) { s.hidden = s.getAttribute('data-sub') !== sub; });
         $$('#controls-subtabs a').forEach(function (a) { if (a.getAttribute('data-sub') === sub) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
@@ -778,10 +779,9 @@
       if (narrow()) { var strip = $('.tabs'), onTab = $('.tabs a[aria-current="page"]'); if (strip && onTab) { var sr = strip.getBoundingClientRect(), tr = onTab.getBoundingClientRect(); if (tr.left < sr.left) strip.scrollLeft -= sr.left - tr.left; else if (tr.right > sr.right) strip.scrollLeft += tr.right - sr.right; } } // the phone tab strip scrolls; keep the current tab in view by moving the strip alone (scrollIntoView would also move the Tab starting point to the tab, so the first Tab skipped the skip link)
       // the printed cover's art is fetched only on the way to print (src/template.html), never because The Chain was read
       var mv = MODULE_VIEWS[v];
-      Stage.setVisible(v === 'stack' || (v === 'walk' && PAGE.kind !== 'home') || !!(mv && mv.stage)); // AI Chips draws its own packages, and the home's walk view is the drawing alone, so the stage does not show there
+      Stage.setVisible(v === 'stack' || (v === 'walk' && PAGE.kind !== 'home') || !!(mv && mv.stage)); // the home's walk view is the drawing alone, so the stage does not show there
       if (mv && mv.activate) { try { mv.activate(); } catch (err) { console.warn('view module failed', v, err); } }
-      if (v === 'landscape') Landscape.activate();
-      else if (v === 'suppliers') Suppliers.activate();
+      if (v === 'suppliers') Suppliers.activate();
       else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); else Geo.terms(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
       // an entry's address (#/controls/<event-id>) opens and marks that entry; leaving it for the board's own address (the tab, a
       // link) is a new place too, so the mark goes, a By subject choice the entry set aside comes back, and the page starts at the top
@@ -831,7 +831,7 @@
     title: function () {
       if (!this.titles) { try { this.titles = JSON.parse(document.querySelector('meta[name="cp-titles"]').getAttribute('content')) || {}; } catch (e) { this.titles = {}; } }
       var T = this.titles, v = this.current, ch = v === 'stack' && this.chain !== 'contents' && Sections.currentId ? '/' + Sections.currentId + '/' : '';
-      var page = { walk: PAGE.kind === INTRO ? '/' + INTRO + '/' : '/', landscape: '/chips/', suppliers: '/suppliers/', controls: '/export-controls/', glossary: '/glossary/', stack: '/supply-chain/' }[v];
+      var page = { walk: PAGE.kind === INTRO ? '/' + INTRO + '/' : '/', suppliers: '/suppliers/', controls: '/export-controls/', glossary: '/glossary/', stack: '/supply-chain/' }[v];
       document.title = (ch && T[ch]) || (page && T[page]) || (v === 'stack' ? 'Supply Chain · Chip Supply Chain' : T['/'] || 'Chip Supply Chain');
     },
     /* what The Chain shows for an anchor: the chapter that holds it, or the contents (#/chain, the contents' own ids, an id
@@ -1040,840 +1040,6 @@
       html.classList.add('slim-on');
     }
   };
-
-  /* ---------------- AI Chips: the shelves ----------------
-     Design round seven, option B "the shelves" (qa/design7/b/ in the main checkout, chosen 28 Oct 2026; the build brief is
-     qa/design7/BUILD-SHELVES.md). The head sets the title and the standfirst beside the field chart: every chip by the month
-     it was announced, against the figure its one select names, the largest in wine, and one line naming the chips with no
-     figure. Under it one ruled shelf per maker (countries as they first appear, China last), each maker's packages drawn from
-     above at one scale, oldest first. The WSE-3 Turbo is a whole wafer, so it is drawn at a smaller scale with its own scale
-     bar, inside its own row. A chip opens in place, under its maker's shelf, as a chip card set like the stage card: the
-     name and the plan with its numbered parts, the six figures in large type, then ruled rows (who makes it, where it stands
-     on the chart, the attributes in words, how the speed is counted, the notes and the sources). "Compare with another chip"
-     opens the picker (a bottom sheet on a phone) and widens the card into two to four columns, each headed by its package at
-     one shared scale, the largest figure of each row in wine. Nothing on a shelf or on the chart adds to a comparison: a name
-     opens that one chip, and the chart's tip offers "Open the …". The choice and the chart's figure live in the address
-     (#/landscape?pick=a,b&measure=mem), each choice a history entry, so a shared link opens on it and Back returns. Every
-     figure prints the data's own digits, thousands grouped, and carries the source the data names for it (the chip's "cite",
-     since 28 Oct 2026: no source is guessed from its label, and a part no listed source states carries the list mark "all").
-     The specimen stage does not show on this page.
-     src/modules/chips.css styles it. */
-  var Landscape = (function () {
-    var chips = DATA.landscape || [], NOTES = DATA.landscapeNotes || {}, CMP = DATA.landscapeCompare || { pairs: [], with: {} };
-    var L = {
-      chips: chips,
-      // the rows that carry a source, each with the key of its entry in a chip's "cite" (data/landscape.json): "4, 12" is the
-      // chip's sources 4 and 12, and a row the data leaves out of cite carries the list mark "all". The memory makers have theirs
-      // in cite.suppliers, by name. build/modules/reference-pages.js marks /chips/ by the same keys, and
-      // qa/redesign/datacheck-chips.js reads its expected marks from the data
-      SRC: [
-        { label: 'Vendor', key: 'vendor' }, { label: 'Announced', key: 'announced' }, { label: 'Availability', key: 'status' },
-        { label: 'Built for', key: 'target' }, { label: 'Foundry, process node', key: 'process' }, { label: 'Package', key: 'package' },
-        { label: 'Memory type', key: 'memtype' }, { label: 'Speed at FP16, TFLOPS', key: 'fp16' }, { label: 'Speed at FP8, TFLOPS', key: 'fp8' },
-        { label: 'Speed at FP4, TFLOPS', key: 'fp4' }, { label: 'Memory, gigabytes', key: 'mem' }, { label: 'Bandwidth, terabytes/s', key: 'bw' },
-        { label: 'Power, watts', key: 'tdp' }, { label: 'Chip-to-chip links', key: 'c2c' }, { label: 'Scale-up, in one rack', key: 'scale' },
-        { label: 'Price estimate', key: 'price' }, { label: 'Cost to make, estimate', key: 'bom' }, { label: 'Export-control status', key: 'export' }
-      ],
-      TFLOPS_SENTENCE: 'TFLOPS counts trillions of calculations a second. FP16, FP8 and FP4 are floating-point number formats that use 16, 8 and 4 bits per number. The fewer the bits, the more calculations a chip can do.'
-    };
-    var byId = function (id) { for (var i = 0; i < chips.length; i++) if (chips[i].id === id) return chips[i]; return null; };
-    var short = function (c) { return String(c.name).replace(/\s*\(.*\)\s*$/, ''); }; // "H100 (SXM5)" reads "H100"
-    var maker = function (c) { return String(c.vendor).replace(/\s*\(.*\)\s*$/, ''); }; // "Huawei (HiSilicon)" reads "Huawei"
-    var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-    var cap1 = function (t) { t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); };
-    var low1 = function (t) { return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
-    var join = function (l, w) { w = w || 'and'; return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' ' + w + ' ' + l[l.length - 1]; };
-    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    // a figure as the data gives it: every digit kept, thousands grouped (2.039 stays 2.039, 1307.4 reads 1,307.4)
-    var nf = function (v) { var t = String(v), neg = t.charAt(0) === '-', p = (neg ? t.slice(1) : t).split('.'); return (neg ? '-' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p.length > 1 ? '.' + p[1] : ''); };
-    var nfAxis = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US'); }; // an axis tick is not a figure from the data, so it may be rounded
-    var when = function (s) { // "2024-03" reads March 2024, "2023" stays 2023, "2024-Q4" reads Q4 2024
-      s = String(s || ''); var m = /^(\d{4})-(\d{2})$/.exec(s); if (m) return MONTHS[+m[2] - 1] + ' ' + m[1];
-      m = /^(\d{4})-Q(\d)$/.exec(s); if (m) return 'Q' + m[2] + ' ' + m[1];
-      m = /^(\d{4})-H([12])$/.exec(s); if (m) return 'the ' + (m[2] === '1' ? 'first' : 'second') + ' half of ' + m[1]; return s;
-    };
-    // how a chip reached its users, in the word its source supports (shippingKind in data/landscape.json; the kinds are listed at
-    // the top of data/landscape-notes.md). A chip with no kind and no date prints nothing
-    var shipKind = function (c) { return c.shippingKind || (c.shipping ? 'shipped' : ''); };
-    var shipClause = function (c) { // the end of the card's first sentence, "The TPU v6e was announced in May 2024 …"
-      var k = shipKind(c), w = when(c.shipping), same = !!c.shipping && c.shipping === c.announced;
-      return k === 'shipped' ? ', with shipping from ' + w : k === 'china' ? ', with shipping to China from ' + w : k === 'expected' ? ' and was expected to ship from ' + w
-        : k === 'service' ? ' and has been in service since' + (same ? '' : ' ' + w) : k === 'service-by' ? (same ? ', when it was already in service' : ' and was in service by ' + w)
-        : k === 'sale' ? ' and has been on sale since ' + w : k === 'sale-by' ? ' and was on sale by ' + w : k === 'available' ? (same ? ' and available from the same month' : ' and available from ' + w)
-        : k === 'not-sale' ? ' and is not yet available to customers' : k === 'not-service' ? ' and is not yet in service' : '';
-    };
-    var shipPhrase = function (c, tip) { // the same in a row or, with tip, after "announced May 2024, "
-      var k = shipKind(c), w = when(c.shipping), at = /^(the |mid-)/.test(w) ? 'in ' + w : w;
-      return k === 'shipped' ? (tip ? 'shipping from ' + w : 'first shipped ' + at) : k === 'china' ? 'first shipped to China ' + at : k === 'expected' ? 'expected to ship from ' + w
-        : k === 'service' ? 'in service since ' + w : k === 'service-by' ? 'in service by ' + w : k === 'sale' ? 'on sale since ' + w : k === 'sale-by' ? 'on sale by ' + w
-        : k === 'available' ? 'available from ' + w : k === 'not-sale' ? 'not yet available to customers' : k === 'not-service' ? 'not yet in service' : '';
-    };
-    // the Availability row. A status that opens "In service as Cloud TPU" takes its date there, and one that gives the date itself is
-    // left as it is, so the row says each thing once
-    var availText = function (c) {
-      var s = String(c.status || ''), k = shipKind(c), p = shipPhrase(c), m = /^In service(?: (?:as|inside) [^,.]+)?/.exec(s);
-      if (m && (k === 'service' || k === 'service-by')) s = m[0] + (k === 'service' ? ' since ' : ' by ') + when(c.shipping) + s.slice(m[0].length);
-      else if (p && !(c.shipping && s.indexOf(when(c.shipping)) >= 0)) s += '. ' + p.charAt(0).toUpperCase() + p.slice(1);
-      return s + (c.shippingNote ? '. ' + c.shippingNote : '');
-    };
-    var year = function (c) { return String(c.announced || '').slice(0, 4); };
-    var tOf = function (c) { var q = /^(\d{4})-Q(\d)$/.exec(String(c.announced || '')); if (q) return +q[1] * 12 + (+q[2] - 1) * 3 + 1.5; var m = /^(\d{4})(?:-(\d{2}))?/.exec(String(c.announced || '')); if (!m) return null; return +m[1] * 12 + (m[2] ? +m[2] - 1 + 0.5 : 6); };
-    var nar = function () { return window.innerWidth <= 760; }; // the phone layout (the site's narrow() is under 900 px)
-    var r2 = function (v) { return Math.round(v * 10) / 10; };
-    var slugV = function (v) { return String(v).replace(/\W+/g, '-').toLowerCase(); };
-
-    /* ---- the six figures ---- */
-    var MEAS = [
-      { key: 'fp16', label: 'Speed at FP16', unit: 'TFLOPS', fmt: 'fp16', get: function (c) { return (c.compute || {}).fp16TFLOPS; } },
-      { key: 'fp8', label: 'Speed at FP8', unit: 'TFLOPS', fmt: 'fp8', get: function (c) { return (c.compute || {}).fp8TFLOPS; } },
-      { key: 'fp4', label: 'Speed at FP4', unit: 'TFLOPS', fmt: 'fp4', get: function (c) { return (c.compute || {}).fp4TFLOPS; } },
-      { key: 'mem', label: 'Memory', unit: 'GB', words: 'the memory', get: function (c) { return (c.memory || {}).capacityGB; } },
-      { key: 'bw', label: 'Bandwidth', unit: 'TB/s', words: 'the bandwidth', get: function (c) { return (c.memory || {}).bandwidthTBs; } },
-      { key: 'tdp', label: 'Power', unit: 'W', words: 'the power', get: function (c) { return c.tdpW; } }
-    ];
-    var meas = {}; MEAS.forEach(function (m) { meas[m.key] = m; });
-    var unitWords = { TFLOPS: 'TFLOPS', GB: 'gigabytes', 'TB/s': 'terabytes a second', W: 'watts' };
-    var STAT = { fp16: 'TFLOPS at FP16', fp8: 'TFLOPS at FP8', fp4: 'TFLOPS at FP4', mem: 'GB of memory', bw: 'TB/s of bandwidth', tdp: 'Watts of power' };
-    // what is missing, in the data's own words: a floating-point format the chip does not run is "not supported", a rate its maker
-    // gives only with zeros skipped is "sparse" (compute.sparseOnly), anything else "not published"
-    var nilKind = function (c, m) { if (m.get(c) != null) return ''; var s = m.fmt ? ((c.compute || {}).support || {})[m.fmt] : null; return s === 'no' ? 'no' : m.fmt && ((c.compute || {}).sparseOnly || {})[m.fmt] ? 'sp' : 'np'; };
-
-    /* ---- sources: each figure and part line carries the source the data names for it (cite: "4, 12" is the chip's sources 4
-       and 12, by their place in its list). A part the data leaves out of cite carries "all", which leads to the chip's list ---- */
-    var citeOf = function (c, key, sup) { // the indexes into c.sources, or null where the data names none
-      var C = c.cite || {}, v = sup != null ? (C.suppliers || {})[sup] : C[key], n = (c.sources || []).length;
-      if (v == null || v === '') return null;
-      var out = String(v).split(/\s*,\s*/).map(function (x) { return +x - 1; }).filter(function (i) { return i >= 0 && i < n; });
-      return out.length ? out : null;
-    };
-    // the notes' citations, renumbered to the chip's own list by URL, so one numbered list serves the figures, the parts and the
-    // notes; a cited URL the list lacks is added at its end
-    var srcCache = {};
-    var srcList = function (c) {
-      if (srcCache[c.id]) return srcCache[c.id];
-      var list = (c.sources || []).map(function (s) { return { label: s.label || s.url, url: s.url }; }), at = {};
-      list.forEach(function (s, i) { at[s.url] = i; });
-      var raw = String(NOTES[c.id] || '').replace(/^\s*<p><code>[^<]*<\/code><\/p>\s*/, '');
-      var html = raw.replace(/<sup class="cite"><a href="([^"]+)"([^>]*)>[^<]*<\/a><\/sup>/g, function (all, href, attrs) {
-        var u = href.replace(/&amp;/g, '&'), i = at[u];
-        if (i == null) { var t = /data-t="([^"]*)"/.exec(attrs), p = /data-p="([^"]*)"/.exec(attrs); list.push({ label: (t ? t[1] : esc(u)) + (p ? ', ' + p[1] : ''), url: u, raw: true }); i = at[u] = list.length - 1; }
-        return marks(c, [i], list);
-      });
-      srcCache[c.id] = { list: list, notes: html };
-      return srcCache[c.id];
-    };
-    // the numbered marks; all adds the list mark after them, for a line whose parts the data sources only in part
-    var marks = function (c, idxs, list, all) {
-      list = list || srcList(c).list; var seen = [];
-      idxs.forEach(function (i) { if (i != null && i >= 0 && list[i] && seen.indexOf(i) < 0) seen.push(i); });
-      var a = seen.sort(function (x, y) { return x - y; }).map(function (i) {
-        var s = list[i], lab = s.raw ? s.label : esc(s.label);
-        return '<a href="' + safeUrl(s.url) + '" target="_blank" rel="noopener" title="Source ' + (i + 1) + ': ' + lab + '" aria-label="Source ' + (i + 1) + ': ' + lab + '">' + (i + 1) + '</a>';
-      });
-      if (all) a.push('<a href="#aic-srcs-' + esc(c.id) + '" data-srcs="' + esc(c.id) + '" title="No one source states this: the sources for the ' + esc(short(c)) + ' are listed under Sources" aria-label="The sources for the ' + esc(short(c)) + ', listed under Sources">all</a>');
-      return a.length ? '<sup class="cm">' + a.join('<span aria-hidden="true">,</span>') + '</sup>' : '';
-    };
-    var markOf = function (c, key) { var i = citeOf(c, key); return i ? marks(c, i) : marks(c, [], null, true); };
-    // the line under the figures that names what they describe, where a chip ships in more than one setting (the Nvidia racks)
-    var basisLine = function (c, who) {
-      if (!c.basis) return '';
-      var t = esc(c.basis); if (who) t = t.replace(/^Figures are/, esc(who) + ' figures are');
-      var i = citeOf(c, 'basis');
-      return '<p class="srcline">' + (i ? t.replace(/\.$/, '') + marks(c, i) + '.' : t) + '</p>';
-    };
-
-    /* ---- the package plan, drawn from above at one scale (millimeters times k pixels) ---- */
-    var planBounds = function (Lt) {
-      if (!Lt) return null;
-      if (Lt.waferScale) { var d = Lt.diameterMm || 300; return [d, d]; }
-      if (Lt.substrate) return [Lt.substrate[0], Lt.substrate[1]];
-      if (Lt.interposer) return [Lt.interposer[0], Lt.interposer[1]];
-      var w = 0, h = 0;
-      ['interposers', 'base', 'dies', 'hbm'].forEach(function (k) { (Lt[k] || []).forEach(function (r) { w = Math.max(w, Math.abs(r.x) * 2 + r.w); h = Math.max(h, Math.abs(r.y) * 2 + r.h); }); });
-      return (w && h) ? [w, h] : null;
-    };
-    var REF = 'nvidia-b200';
-    // o: big (hatched, for a card), mid (a shelf), callouts (numbered parts, with words unless words is false), pad, ref (the
-    // outline of the B200 at the same scale, beside the wafer), sel (the reader's chip, in wine)
-    var planSVG = function (c, k, o) {
-      o = o || {}; var Lt = c.layout, b = planBounds(Lt); if (!b) return '';
-      var W = b[0] * k, Hh = b[1] * k, pad = o.pad == null ? 2 : o.pad, cw = o.callouts ? (o.words === false ? 46 : 150) : 0;
-      var refW = 0, refB = null;
-      if (o.ref && Lt.waferScale) { refB = planBounds((byId(REF) || {}).layout); if (refB) refW = refB[0] * k + 26; }
-      var cx = pad + refW + W / 2, cy = pad + Hh / 2, TW = refW + W + pad * 2 + cw, TH = Hh + pad * 2;
-      var X = function (x) { return cx + x * k; }, Y = function (y) { return cy - y * k; };
-      var rect = function (r, cls) { return '<rect class="' + cls + '" x="' + r2(X(r.x - r.w / 2)) + '" y="' + r2(Y(r.y + r.h / 2)) + '" width="' + r2(r.w * k) + '" height="' + r2(r.h * k) + '"/>'; };
-      var box = function (d, cls, rx) { return '<rect class="' + cls + '" x="' + r2(cx - d[0] * k / 2) + '" y="' + r2(cy - d[1] * k / 2) + '" width="' + r2(d[0] * k) + '" height="' + r2(d[1] * k) + '"' + (rx ? ' rx="' + rx + '"' : '') + '/>'; };
-      var g = '', targets = [], i;
-      if (Lt.waferScale) {
-        var d = Lt.diameterMm || 300, s = Lt.squareMm || 215, gx = (Lt.dieGrid || [])[0] || 0, gy = (Lt.dieGrid || [])[1] || 0;
-        g += '<circle class="p-wafer" cx="' + r2(cx) + '" cy="' + r2(cy) + '" r="' + r2(d / 2 * k) + '"/>' + box([s, s], 'p-die');
-        for (i = 1; i < gx; i++) g += '<line class="p-grid" x1="' + r2(X(-s / 2 + s * i / gx)) + '" y1="' + r2(Y(s / 2)) + '" x2="' + r2(X(-s / 2 + s * i / gx)) + '" y2="' + r2(Y(-s / 2)) + '"/>';
-        for (i = 1; i < gy; i++) g += '<line class="p-grid" x1="' + r2(X(-s / 2)) + '" y1="' + r2(Y(-s / 2 + s * i / gy)) + '" x2="' + r2(X(s / 2)) + '" y2="' + r2(Y(-s / 2 + s * i / gy)) + '"/>';
-        targets.push({ n: 1, w: 'Wafer-scale die', x: X(s * 0.36), y: Y(s * 0.16) });
-        if (refB) {
-          var rw = refB[0] * k, rh = refB[1] * k, rx = pad, ry = cy + Hh / 2 - rh;
-          g += '<rect class="p-ref" x="' + r2(rx) + '" y="' + r2(ry) + '" width="' + r2(rw) + '" height="' + r2(rh) + '" rx="1.5"/><text class="p-ref-t" x="' + r2(rx) + '" y="' + r2(ry - 9) + '">B200, for scale</text>';
-        }
-      } else {
-        if (Lt.substrate) g += box(Lt.substrate, 'p-sub', Math.max(1.5, 1.4 * k));
-        if (Lt.interposer) g += box(Lt.interposer, 'p-int');
-        (Lt.interposers || []).forEach(function (r) { g += rect(r, 'p-int'); });
-        (Lt.base || []).forEach(function (r) { g += rect(r, 'p-base'); });
-        (Lt.dies || []).forEach(function (r) { g += rect(r, 'p-die'); });
-        (Lt.hbm || []).forEach(function (r) { g += rect(r, r.inactive ? 'p-hbm p-off' : 'p-hbm'); }); // an inactive stack (the A100's and H100's sixth site) in outline
-        if (o.callouts) {
-          var dies = (Lt.dies || []).slice().sort(function (a, b2) { return (b2.x + b2.w / 2) - (a.x + a.w / 2) || (b2.y - a.y); });
-          if (dies[0]) targets.push({ n: 1, w: (c.die || {}).count > 1 || (Lt.dies || []).length > 1 ? 'Logic dies' : 'Logic die', x: X(dies[0].x + dies[0].w * 0.12), y: Y(dies[0].y + dies[0].h * 0.28) });
-          var hb = (Lt.hbm || []).slice(), hx = -1e9; hb.forEach(function (r) { hx = Math.max(hx, r.x + r.w / 2); });
-          hb = hb.filter(function (r) { return r.x + r.w / 2 > hx - 0.5; }).sort(function (a, b2) { return a.y - b2.y; });
-          var hpick = hb[Math.floor((hb.length - 1) / 3)] || hb[0];
-          if (hpick) targets.push({ n: 2, w: 'Memory stacks', x: X(hpick.x + hpick.w * 0.2), y: Y(hpick.y) });
-          if (Lt.substrate) {
-            var inner = 0; if (Lt.interposer) inner = Lt.interposer[0] / 2; (Lt.interposers || []).concat(Lt.hbm || [], Lt.dies || []).forEach(function (r) { inner = Math.max(inner, r.x + r.w / 2); });
-            targets.push({ n: 3, w: 'Package', x: X((inner + Lt.substrate[0] / 2) / 2), y: Y(-(Lt.substrate[1] / 2) * 0.82) });
-          }
-        }
-      }
-      var co = '';
-      if (o.callouts && targets.length) {
-        var lx = refW + W + pad * 2 + 22, minGap = 30, j;
-        targets.sort(function (a, b2) { return a.y - b2.y; });
-        var ys = targets.map(function (t) { return Math.max(12, Math.min(TH - 12, t.y)); });
-        for (j = 1; j < ys.length; j++) if (ys[j] - ys[j - 1] < minGap) ys[j] = ys[j - 1] + minGap;
-        var over = ys.length ? ys[ys.length - 1] - (TH - 12) : 0; if (over > 0) for (j = 0; j < ys.length; j++) ys[j] -= over;
-        targets.forEach(function (t, q) {
-          var ly = r2(ys[q]), ex = lx - 11, path = 'M' + r2(t.x) + ' ' + r2(t.y) + ' L' + r2(ex - 12) + ' ' + ly + ' L' + r2(ex) + ' ' + ly;
-          co += '<path class="lead-halo" d="' + path + '"/><path class="lead" d="' + path + '"/><circle class="lead-dot" cx="' + r2(t.x) + '" cy="' + r2(t.y) + '" r="2.6"/>' +
-            '<circle class="co-c" cx="' + r2(lx) + '" cy="' + ly + '" r="10.5"/><text class="co-n" x="' + r2(lx) + '" y="' + ly + '">' + t.n + '</text>' +
-            (o.words === false ? '' : '<text class="co-t" x="' + r2(lx + 18) + '" y="' + ly + '">' + esc(t.w) + '</text>');
-        });
-      }
-      return '<svg class="plan' + (o.big ? ' big' : o.mid ? ' mid' : '') + (o.sel ? ' sel' : '') + '" width="' + r2(TW) + '" height="' + r2(TH) + '" viewBox="0 0 ' + r2(TW) + ' ' + r2(TH) + '" role="img" aria-label="The ' + esc(c.name) + ' package, drawn from above">' + g + co + '</svg>';
-    };
-    var planSize = function (c) {
-      var Lt = c.layout || {}, p = c.package || {};
-      if (Lt.waferScale) return (Lt.squareMm ? Lt.squareMm + ' × ' + Lt.squareMm + ' mm, ' : '') + 'cut from a ' + (Lt.diameterMm || 300) + ' mm wafer';
-      if (Lt.substrate) return Lt.substrate[0] + ' × ' + Lt.substrate[1] + ' mm' + (Lt.estimated && !Lt.publishedSize ? ', estimated' : '');
-      if (p.sizeMm) return String(p.sizeMm) + ' mm';
-      return '';
-    };
-    var drawnParts = function (c) { var Lt = c.layout || {}, o = {}; if (Lt.waferScale) { o.die = 1; return o; } if ((Lt.dies || []).length) o.die = 1; if ((Lt.hbm || []).length) o.hbm = 1; if (Lt.substrate) o.pkg = 1; return o; };
-    var scaleBar = function (k, max) { var steps = [5, 10, 20, 50, 100], s = steps[0]; for (var i = 0; i < steps.length; i++) if (steps[i] * k <= (max || 120)) s = steps[i]; return '<span class="scalebar"><i style="width:' + Math.round(s * k) + 'px"></i>' + s + ' mm</span>'; };
-    // one scale for every card: the largest package (the Ascend 910C, 116 mm) fills the drawing's span
-    var FIELD_MM = (function () { var big = 0; chips.forEach(function (c) { var Lt = c.layout; if (Lt && !Lt.waferScale) { var b = planBounds(Lt); if (b) big = Math.max(big, b[0], b[1]); } }); return big || 120; })();
-    var defs = function () {
-      if (document.getElementById('aic-defs')) return;
-      var d = document.createElement('div');
-      d.innerHTML = '<svg id="aic-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-        '<pattern id="aic-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="aic-hd" width="5" height="5"/><line class="aic-hl" x1="0" y1="0" x2="0" y2="5"/></pattern>' +
-        '<pattern id="aic-hatch-s" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="aic-hd" width="3.2" height="3.2"/><line class="aic-hl aic-s" x1="0" y1="0" x2="0" y2="3.2"/></pattern>' +
-        '<pattern id="aic-hatch-w" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="aic-hd" width="3.2" height="3.2"/><line class="aic-hl aic-w" x1="0" y1="0" x2="0" y2="3.2"/></pattern>' +
-        '<pattern id="aic-stack" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect class="aic-hbk" width="6" height="3.2"/><line class="aic-hs" x1="0" y1="0.5" x2="6" y2="0.5"/></pattern></defs></svg>';
-      document.body.appendChild(d.firstChild);
-    };
-
-    /* ---- the card's pieces ---- */
-    // the standfirst: when the chip was announced and first shipped, and what it is built for
-    var standfirst = function (c) {
-      var t = 'The ' + esc(c.name) + ' was announced in ' + esc(when(c.announced)) + esc(shipClause(c)) + '.';
-      var tg = c.target ? String(c.target).replace(/\.$/, '') : '';
-      if (tg) t += ' It is ' + (/^built for /i.test(tg) ? esc(low1(tg)) : /^mainly /i.test(tg) ? 'built mainly for ' + esc(tg.replace(/^mainly /i, '')) : 'built for ' + esc(low1(tg))) + '.'; // "Mainly inference, …" reads "built mainly for inference, …"
-      return t;
-    };
-    // speeds are named together ("the FP8 and FP4 speeds"); the verb follows the number of things named
-    var nameMeasures = function (ms) {
-      var sp = ms.filter(function (m) { return m.fmt; }).map(function (m) { return m.fmt.toUpperCase(); }), other = ms.filter(function (m) { return !m.fmt; }).map(function (m) { return m.words; });
-      var items = (sp.length ? ['the ' + join(sp) + ' speed' + (sp.length > 1 ? 's' : '')] : []).concat(other);
-      return { text: join(items), plural: sp.length > 1 || items.length > 1 };
-    };
-    var who = function (cs, n) { return cs.length === n && n > 1 ? (n === 2 ? 'either chip' : 'any of these ' + WORD[n] + ' chips') : join(cs.map(function (c) { return 'the ' + esc(short(c)); })); };
-    // one sentence for each group of "not supported", one for each group of "not published", so they never contradict
-    var gapSentences = function (sel, ms, one) {
-      var out = [], n = sel.length, noFmt = {}, noOrder = [], npBy = {}, npOrder = [];
-      ms.forEach(function (m) {
-        var no = sel.filter(function (c) { return nilKind(c, m) === 'no'; }), np = sel.filter(function (c) { return nilKind(c, m) === 'np'; });
-        if (no.length) { var k1 = no.map(function (c) { return c.id; }).join(','); if (!noFmt[k1]) { noFmt[k1] = { cs: no, f: [] }; noOrder.push(k1); } noFmt[k1].f.push(m.fmt.toUpperCase()); }
-        if (np.length) { var k2 = np.map(function (c) { return c.id; }).join(','); if (!npBy[k2]) { npBy[k2] = { cs: np, ms: [] }; npOrder.push(k2); } npBy[k2].ms.push(m); }
-      });
-      noOrder.forEach(function (k) { var g = noFmt[k]; out.push('Floating-point ' + join(g.f) + (g.f.length > 1 ? ' are' : ' is') + ' not supported' + (one ? '' : ' by ' + who(g.cs, n)) + '.'); });
-      npOrder.forEach(function (k) { var g = npBy[k], nm = nameMeasures(g.ms); out.push(cap1(nm.text) + (nm.plural ? ' are' : ' is') + ' not published' + (one ? '' : ' for ' + who(g.cs, n)) + '.'); });
-      // a rate given only with zeros skipped, and the integer rate of a chip with no FP8 figure, each with its source
-      ms.forEach(function (m) { sel.forEach(function (c) {
-        if (nilKind(c, m) === 'sp') out.push(esc(c.compute.sparseOnly[m.fmt]) + markOf(c, m.key) + '.');
-        if (m.fmt === 'fp8' && m.get(c) == null && c.compute.int8TOPS != null) out.push((one ? 'It' : 'The ' + esc(short(c))) + ' does 8-bit integer arithmetic (INT8) at ' + esc(nf(c.compute.int8TOPS)) + ' trillion operations a second' + markOf(c, 'int8') + '.');
-      }); });
-      return out;
-    };
-    // the published figures, in order; what is missing is said once, under them
-    var figuresHTML = function (c) {
-      var items = [], miss = [];
-      MEAS.forEach(function (m) { var v = m.get(c); if (v == null) miss.push(m); else items.push({ m: m, v: v }); });
-      var said = items.length ? gapSentences([c], miss, true) : ['No figure is published for the ' + esc(short(c)) + '.'].concat(gapSentences([c], miss.filter(function (m) { return nilKind(c, m) === 'no'; }), true));
-      return { items: items, said: said.join(' '), any: items.length > 0 };
-    };
-    // who makes each part: a first line (the maker in bold, then what it makes) and a quieter second line. A memory line that names
-    // one maker adds "and possibly others", because no source rules out a second (21 Dec 2026)
-    var partsData = function (c) {
-      var p = c.process || {}, m = c.memory || {}, k = c.package || {}, d = c.die || {}, Lt = c.layout || {}, out = [], np = [];
-      var n = d.count, dies = n ? (n > 1 ? cap1(WORD[n] || String(n)) + ' dies' : 'One die') : '';
-      var area = d.areaMm2Each != null ? nf(d.areaMm2Each) + ' mm²' + (n > 1 ? ' each' : '') : '';
-      var l2 = [dies ? dies + (area ? ' of ' + area : '') : (area ? 'A die of ' + area : ''), d.transistorsB ? nf(d.transistorsB) + ' billion transistors' : ''].filter(Boolean);
-      l2 = l2.length === 2 ? l2[0] + ', with ' + l2[1] : l2.length ? cap1(l2[0]) : '';
-      if (!p.foundry) np.push({ t: 'the foundry' }); if (!p.node) np.push({ t: 'the process node' });
-      out.push({ key: 'die', k: Lt.waferScale ? 'Logic die' : (n > 1 || (!n && (Lt.dies || []).length > 1) ? 'Logic dies' : 'Logic die'), who: p.foundry ? esc(p.foundry) : '', det: [p.node, p.country ? cname(p.country) : ''].filter(Boolean).map(esc).join(', '), l2: l2, mk: p.foundry || p.node ? markOf(c, 'process') : '' });
-      // the memory line's marks: each maker's source and the memory type's, and "all" for any of them the data sources nowhere
-      var sups = m.suppliers || [], st = m.stacks, smk = [], open = false;
-      sups.forEach(function (x) { var f = citeOf(c, null, x); if (f) smk = smk.concat(f); else open = true; });
-      if (m.type) { var tf = citeOf(c, 'memtype'); if (tf) smk = smk.concat(tf); else open = true; }
-      if (!sups.length && st !== 0 && !/no HBM/i.test(m.type || '')) np.push({ t: 'the memory maker' });
-      out.push({ key: 'hbm', k: 'Memory', who: sups.length ? join(sups.map(esc)) : '', more: sups.length === 1 ? ' and possibly others' : '', det: m.type ? esc(m.type) : '', l2: st ? cap1(WORD[st] || String(st)) + ' stacks' : '', mk: smk.length || open ? marks(c, smk, null, open) : '' });
-      if (!k.assembler) { if (k.type) np.push({ t: 'who assembles the package' }); else np.push({ t: 'the package type' }, { t: 'its assembler' }); } // three things named read "the memory maker, the package type and its assembler"
-      out.push({ key: 'pkg', k: 'Package', who: k.assembler ? esc(k.assembler) : '', det: k.type ? esc(k.type) : '', l2: planSize(c) ? esc(cap1(planSize(c))) : '', mk: k.type || k.assembler ? markOf(c, 'package') : '' });
-      return { rows: out, np: np };
-    };
-    var npSentence = function (np, lead) { if (!np.length) return ''; var t = join(np.map(function (x) { return x.t; })); return (lead ? lead + t : cap1(t)) + (np.length > 1 ? ' are' : ' is') + ' not published.'; };
-    var partLine = function (c, r) {
-      var det = r.det, l1;
-      if (r.who && det && det.indexOf(r.who + ' ') === 0) l1 = '<b>' + r.who + '</b>' + det.slice(r.who.length); // "TSMC 3 nm (8 XCDs)": the node already names the foundry
-      else l1 = r.who ? '<b>' + r.who + '</b>' + (r.more || '') + (det ? ', ' + (/^[A-Z][a-z]+[\s,-]/.test(det) ? det.charAt(0).toLowerCase() + det.slice(1) : det) : '') : (det ? cap1(det) : '');
-      return '<span class="l1">' + (l1 ? l1 + r.mk : '<span class="nil">–</span>') + '</span>' + (r.l2 ? '<span class="l2">' + r.l2 + '</span>' : '');
-    };
-    // the way back from a card (owner, 30 Nov 2026): each part's label opens the chapter of the stage that makes it
-    var PART_CHAPTER = { die: 'foundries-and-fabs', hbm: 'memory-and-hbm', pkg: 'advanced-packaging' };
-    var partsHTML = function (c) {
-      var P = partsData(c), dp = drawnParts(c), num = { die: 1, hbm: 2, pkg: 3 };
-      var li = P.rows.map(function (r) {
-        var has = dp[r.key], ch = PART_CHAPTER[r.key];
-        return '<li><span class="no' + (has ? '' : ' none') + '" aria-hidden="true">' + (has ? num[r.key] : '') + '</span><span class="k">' + (ch ? '<a href="' + safeUrl(addr('#' + ch)) + '">' + esc(r.k) + '</a>' : esc(r.k)) + '</span><span class="v">' + partLine(c, r) + '</span></li>';
-      }).join('');
-      return { list: '<ol class="parts">' + li + '</ol>', said: npSentence(P.np) };
-    };
-    // the rows a card ends on, as the stage card sets its rows
-    var ABOUT = [
-      { key: 'status', label: 'Availability', text: function (c) { return c.status ? esc(availText(c)) : null; } },
-      { key: 'target', label: 'Built for', text: function (c) { return c.target ? esc(c.target) : null; } },
-      { key: 'c2c', label: 'Links between chips', text: function (c) { return (c.interconnect || {}).chipToChip ? esc(c.interconnect.chipToChip) : null; } },
-      { key: 'scale', label: 'In one rack', text: function (c) { return (c.interconnect || {}).scaleUp ? esc(c.interconnect.scaleUp) : null; } },
-      { key: 'price', label: 'Price estimate', text: function (c) { return c.priceEstimate ? esc(c.priceEstimate) : null; } },
-      { key: 'bom', label: 'Cost to make', text: function (c) { return c.bomEstimate ? esc(c.bomEstimate) : null; } },
-      { key: 'export', label: 'Export controls', text: function (c) { return c.exportStatus ? esc(c.exportStatus) : null; } }
-    ];
-    var aboutWords = { status: 'the availability', target: 'what it is built for', c2c: 'the links between chips', scale: 'the rack it fits', price: 'a price estimate', bom: 'an estimate of the cost to make it', export: 'its export-control status' };
-    var endStop = function (t, mk) { t = String(t); return /[.!?]$/.test(t) ? t + mk : t + mk + '.'; };
-    var aboutHTML = function (c) {
-      var np = [], items = [];
-      ABOUT.forEach(function (r) { var t = r.text(c); if (t == null) { np.push(aboutWords[r.key]); return; } items.push({ label: r.label, html: endStop(t, markOf(c, r.key)) }); });
-      return { items: items, said: np.length ? 'No source gives ' + join(np) + '.' : '' };
-    };
-    var notesHTML = function (c) {
-      var Sx = srcList(c), body = Sx.notes || (c.notes ? '<p>' + esc(c.notes) + '</p>' : '');
-      var srcs = Sx.list.map(function (s, i) { return '<li id="aic-src-' + esc(c.id) + '-' + (i + 1) + '"><a href="' + safeUrl(s.url) + '" target="_blank" rel="noopener">' + (s.raw ? s.label : esc(s.label)) + '</a></li>'; }).join('');
-      return { notes: '<div class="notes">' + body + '</div>', sources: '<ol class="srcs" id="aic-srcs-' + esc(c.id) + '" tabindex="-1" aria-label="Sources for the ' + esc(c.name) + '">' + srcs + '</ol>' };
-    };
-    var speedNote = function (c) { var n = (c.compute || {}).precisionNote; return n ? esc(n) : ''; };
-
-    /* ---- the comparison: one column per chip, each headed by its name and its package at one shared scale. o.side puts each
-       row's label in a column at the left, as the stage card sets its rows ---- */
-    var cmpHTML = function (sel, o) {
-      o = o || {}; var n = sel.length, width = o.width || 900, gap = o.gap == null ? 32 : o.gap, stack = !!o.stack, side = !!o.side && !stack, lw = side ? (o.labelW || 170) + gap : 0;
-      var colW = stack ? Math.min(width, 520) : (width - lw - gap * (n - 1)) / n;
-      var big = 0, bigH = 0; sel.forEach(function (c) { var b = planBounds(c.layout); if (b) { big = Math.max(big, b[0], b[1]); bigH = Math.max(bigH, b[1]); } });
-      var k = big ? Math.min((stack ? (Math.min(width, 520) - gap) / 2 - 8 : colW - 8) / big, o.kmax || (n === 2 ? 3 : 2.2)) : 1;
-      var cols = function (fn, cls) { return '<div class="cmp-grid' + (cls ? ' ' + cls : '') + '">' + sel.map(fn).join('') + '</div>'; };
-      var line = function (label, inner, cls) { return '<div class="cmp-row' + (cls ? ' ' + cls : '') + '">' + (label != null ? '<p class="cap">' + label + '</p>' : (side ? '<span></span>' : '')) + inner + '</div>'; };
-      var sn = function (c) { return stack ? '<span class="sn">' + esc(short(c)) + '</span>' : ''; };
-      var h = '', picH = Math.ceil(bigH * k) + 4;
-      // each column opens like a shelf: the package at the shared scale, its size, the name, the maker and year, and Remove
-      h += line(null, cols(function (c) {
-        var svg = planSVG(c, k, { pad: 1, big: k >= 1.4, mid: k < 1.4 });
-        return '<div class="cmp-head"><div class="cmp-pic" style="height:' + picH + 'px">' + (svg || '<p class="none">No drawing. The package’s dimensions are not published.</p>') + '</div>' +
-          '<p class="sz">' + esc(cap1(planSize(c) || '')) + '</p><h3>' + esc(short(c)) + '</h3><p class="meta">' + esc(maker(c)) + ', ' + esc(year(c)) +
-          '<button type="button" class="tbtn" data-remove="' + esc(c.id) + '">Remove<span class="sr-only"> the ' + esc(short(c)) + '</span></button></p></div>';
-      }, 'cmp-heads'), 'bare');
-      if (big) h += line(null, '<p class="cmp-scale">' + scaleBar(k, 100) + '</p>', 'bare');
-      // figures
-      var rowsF = '', dashNp = false, dashNo = false;
-      MEAS.forEach(function (m) {
-        var vals = sel.map(function (c) { return m.get(c); }), have = vals.filter(function (v) { return v != null; });
-        if (!have.length) return;
-        var max = Math.max.apply(null, have);
-        rowsF += line(esc(m.label) + ', ' + esc(unitWords[m.unit]), cols(function (c, i) {
-          var v = vals[i];
-          if (v == null) { var kd = nilKind(c, m); if (kd === 'no') dashNo = true; else dashNp = true; return '<p class="cmp-v nil">' + sn(c) + '<span aria-label="' + (kd === 'no' ? 'Not supported in floating point' : kd === 'sp' ? 'Given only with zeros skipped' : 'Not published') + '">–</span></p>'; }
-          return '<p class="cmp-v' + (have.length > 1 && v === max ? ' top' : '') + '">' + sn(c) + esc(nf(v)) + markOf(c, m.key) + '</p>';
-        }));
-      });
-      var said = [];
-      if (dashNp || dashNo) said.push('A dash marks a figure that is ' + (dashNp && dashNo ? 'not published or not supported.' : dashNp ? 'not published.' : 'not supported.'));
-      said = said.concat(gapSentences(sel, MEAS, false));
-      var both = n === 2 ? 'either chip' : 'any of these ' + WORD[n] + ' chips';
-      // under the figures, what each chip's figures describe where its data says (the Nvidia racks); each figure carries its own source
-      var bases = sel.some(function (c) { return c.basis; });
-      h += '<section class="cmp-sec"><h3>Figures</h3>' + rowsF + (said.length ? line(null, '<p class="said">' + said.join(' ') + '</p>', 'bare') : '') +
-        (bases ? line(null, cols(function (c) { return '<div class="cmp-src">' + basisLine(c, short(c)) + '</div>'; }), 'bare src') : '') + '</section>';
-      // who makes it
-      var P = sel.map(partsData), rowsP = '';
-      [['die', 'Logic dies'], ['hbm', 'Memory'], ['pkg', 'Package']].forEach(function (pair, ri) {
-        rowsP += line(pair[1], cols(function (c, i) { return '<p class="cmp-t">' + sn(c) + partLine(c, P[i].rows[ri]) + '</p>'; }));
-      });
-      // the parts no source names, one sentence for each set of chips that lacks the same parts
-      var npP = [], npAt = {}; P.forEach(function (p, i) { if (!p.np.length) return; var key = npSentence(p.np, ''); if (!npAt[key]) { npAt[key] = { np: p.np, cs: [] }; npP.push(key); } npAt[key].cs.push(sel[i]); });
-      npP = npP.map(function (key) { var g = npAt[key]; return npSentence(g.np, 'For ' + join(g.cs.map(function (c) { return 'the ' + esc(short(c)); })) + ', '); });
-      h += '<section class="cmp-sec"><h3>Who makes it</h3>' + rowsP + (npP.length ? line(null, '<p class="said">' + npP.join(' ') + '</p>', 'bare') : '') + '</section>';
-      // about
-      var rowsA = '', npA = [];
-      ABOUT.forEach(function (r) {
-        var ts = sel.map(function (c) { return r.text(c); });
-        if (ts.every(function (t) { return t == null; })) { npA.push(aboutWords[r.key]); return; }
-        rowsA += line(esc(r.label), cols(function (c, i) { var t = ts[i]; return '<p class="cmp-t' + (t == null ? ' nil' : '') + '">' + sn(c) + (t == null ? '–' : endStop(t, markOf(c, r.key))) + '</p>'; }));
-      });
-      h += '<section class="cmp-sec"><h3>About ' + (n === 2 ? 'both' : 'all ' + WORD[n]) + '</h3>' + rowsA + (npA.length ? line(null, '<p class="said">No source gives ' + join(npA) + ' for ' + both + '.</p>', 'bare') : '') + '</section>';
-      return '<div class="cmp' + (stack ? ' stack' : '') + (side ? ' side' : '') + '" style="--n:' + (stack ? 1 : n) + ';--lw:' + (side ? (o.labelW || 170) + 'px' : '0px') + ';--gap:' + gap + 'px">' + h + '</div>';
-    };
-
-    /* ---- the field chart: every chip by the month it was announced, against one figure ---- */
-    var T0 = 2020 * 12, T1 = 2027 * 12;
-    var niceStep = function (max, n) { var raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
-    var measureCtx = null, LAB = 12.5; // the labels' size, as chips.css sets them
-    var textW = function (t, bold) { if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d'); measureCtx.font = (bold ? '600 ' : '400 ') + LAB + 'px "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif'; return measureCtx.measureText(t).width; };
-    var fieldOf = function (mkey) {
-      var m = meas[mkey], pts = [], none = [];
-      chips.forEach(function (c) { var v = m.get(c), t = tOf(c); if (v == null || t == null) none.push(c); else pts.push({ c: c, v: v, t: t }); });
-      var vs = pts.map(function (p) { return p.v; }).sort(function (a, b) { return b - a; }), off = [];
-      while (vs.length > 2 && vs[0] > 4 * vs[1]) { off.push(vs.shift()); } // a value four times the next sits above the scale, on an arrow
-      var max = pts.length ? Math.max.apply(null, pts.map(function (p) { return p.v; })) : 0;
-      var top = pts.filter(function (p) { return p.v === max; });
-      return { m: m, pts: pts, none: none, off: off, max: max, top: top, inMax: vs.length ? vs[0] : max };
-    };
-    // o: measure, w, h, sel (ids), small. Labeled: the reader's chips and the largest
-    var chartSVG = function (o) {
-      var F = fieldOf(o.measure), m = F.m, w = o.w, h = o.h, small = !!o.small;
-      var step = niceStep(F.inMax || 1, small ? 3 : 5), ymax = Math.ceil((F.inMax || 1) / step) * step;
-      // the left margin fits the widest figure on the axis, so "30,000" keeps its first digit
-      var Lp = Math.max(small ? 38 : 50, Math.ceil(textW(nfAxis(ymax))) + 12), Rp = small ? 10 : 16, Tp = F.off.length ? 40 : 26, Bp = 30;
-      var pw = w - Lp - Rp, ph = h - Tp - Bp;
-      var t0 = F.pts.reduce(function (a, p) { return Math.min(a, Math.floor(p.t / 12) * 12); }, T0); // the Groq LPU is from 2019: a measure it has a figure for starts a year earlier
-      var X = function (t) { return Lp + (t - t0) / (T1 - t0) * pw; }, Y = function (v) { return Tp + ph - v / ymax * ph; };
-      var sel = o.sel || [], g = '';
-      for (var v = 0; v <= ymax + 1e-9; v += step) g += '<line class="' + (v === 0 ? 'base' : 'grid') + '" x1="' + Lp + '" x2="' + (Lp + pw) + '" y1="' + r2(Y(v)) + '" y2="' + r2(Y(v)) + '"/><text class="tick" x="' + (Lp - 8) + '" y="' + r2(Y(v) + 4) + '" text-anchor="end">' + nfAxis(v) + '</text>';
-      for (var yr = t0 / 12; yr <= 2026; yr++) { var xt = X(yr * 12); g += '<line class="grid" x1="' + r2(xt) + '" x2="' + r2(xt) + '" y1="' + r2(Tp + ph) + '" y2="' + r2(Tp + ph + 5) + '"/><text class="tick" x="' + r2(xt + 4) + '" y="' + r2(Tp + ph + 20) + '">' + (small && yr % 2 ? '' : yr) + '</text>'; }
-      g += '<text class="unit" x="0" y="' + (Tp - 12) + '">' + esc(m.unit) + '</text>';
-      var pts = F.pts.map(function (p) {
-        var isOff = F.off.indexOf(p.v) >= 0, x = X(p.t), y = isOff ? Tp - 16 : Y(p.v);
-        return { c: p.c, v: p.v, x: x, y: y, off: isOff, top: p.v === F.max, mine: sel.indexOf(p.c.id) >= 0 };
-      });
-      var r = small ? 3.4 : 4.3, dots = '', rings = '';
-      pts.forEach(function (p) {
-        if (p.off) dots += '<path class="off' + (p.top ? ' top' : '') + '" d="M' + r2(p.x - 5) + ' ' + r2(p.y + 4) + ' L' + r2(p.x) + ' ' + r2(p.y - 5) + ' L' + r2(p.x + 5) + ' ' + r2(p.y + 4) + 'Z"/>';
-        else dots += '<circle class="dot' + (p.top ? ' top' : '') + (p.mine ? ' mine' : '') + '" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="' + (p.top || p.mine ? r + 0.6 : r) + '"/>';
-        if (p.mine) rings += '<circle class="ring" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="' + (r + 5) + '"/>';
-      });
-      // labels: the reader's chips first, then the largest; a label sits nearer its own dot than any other, clear of every box.
-      // Where dots crowd and no place is clear, it takes the place inside the plot, clear of the axes and the other labels, that
-      // covers the fewest dots (its halo keeps it legible), so it never falls on the years or the figures of the axis
-      var boxes = [], labs = '', base = Tp + ph - 3, nDots = pts.length;
-      pts.forEach(function (p) { boxes.push([p.x - r - 2, p.y - r - 2, p.x + r + 2, p.y + r + 2]); });
-      var over = function (b, q) { return b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]; };
-      var outside = function (b) { return b[0] < Lp || b[2] > w - 2 || b[1] < 2 || b[3] > base; };
-      boxes.push([0, Tp - 12 - LAB, textW(m.unit) + 4, Tp - 12 + 3]); nDots++; // the unit over the axis
-      var hit = function (b) { if (outside(b)) return true; for (var j = 0; j < boxes.length; j++) if (over(b, boxes[j])) return true; return false; };
-      var covers = function (b) { for (var j = nDots; j < boxes.length; j++) if (over(b, boxes[j])) return -1; var k = 0; for (j = 0; j < nDots; j++) if (over(b, boxes[j])) k++; return k; };
-      var dist = function (b, x, y) { var dx = Math.max(b[0] - x, 0, x - b[2]), dy = Math.max(b[1] - y, 0, y - b[3]); return Math.sqrt(dx * dx + dy * dy); };
-      var clear = function (b, p) { var d0 = dist(b, p.x, p.y); for (var j = 0; j < pts.length; j++) { var q = pts[j]; if (q !== p && dist(b, q.x, q.y) < d0 + 5) return false; } return true; };
-      pts.slice().sort(function (a, b) { return (b.mine - a.mine) || (b.top - a.top) || (b.v - a.v); }).forEach(function (p) {
-        if (!p.mine && !p.top) return;
-        var txt = short(p.c) + ', ' + nf(p.v), tw = textW(txt, true), rr = r + (p.mine ? 6 : 4), th = LAB;
-        var cand = p.off ? [[p.x + 9, p.y + 4, 'start'], [p.x - 9, p.y + 4, 'end']] :
-          [[p.x + rr, p.y + 4, 'start'], [p.x - rr, p.y + 4, 'end'], [p.x, p.y - rr - 2, 'middle'], [p.x, p.y + rr + th, 'middle'], [p.x + rr - 2, p.y - rr, 'start'], [p.x - rr + 2, p.y - rr, 'end'], [p.x + rr - 2, p.y + rr + th - 2, 'start'], [p.x - rr + 2, p.y + rr + th - 2, 'end']];
-        var place = function (q) { var cx = cand[q][0], cy = cand[q][1], an = cand[q][2], x0 = an === 'start' ? cx : an === 'end' ? cx - tw : cx - tw / 2; return { cx: cx, cy: cy, an: an, bb: [x0 - 2, cy - th + 2, x0 + tw + 2, cy + 3] }; };
-        var got = null, q, best = 1e9;
-        for (q = 0; q < cand.length && !got; q++) { var c1 = place(q); if (!hit(c1.bb) && clear(c1.bb, p)) got = c1; }
-        // farther off, a line at a time: each line away costs as much as a dot covered, so a label stays as near its dot as it can
-        if (!got && !p.off) for (var s = 1; s <= 3; s++) { var dy = (th + 3) * s; cand.push([p.x, p.y - rr - 2 - dy, 'middle', s], [p.x + rr - 2, p.y - rr - dy, 'start', s], [p.x - rr + 2, p.y - rr - dy, 'end', s], [p.x, p.y + rr + th + dy, 'middle', s]); }
-        if (!got) for (q = 0; q < cand.length; q++) { var c2 = place(q), k = outside(c2.bb) ? -1 : covers(c2.bb); if (k >= 0 && k + (cand[q][3] || 0) < best) { best = k + (cand[q][3] || 0); got = c2; } }
-        if (!got) got = place(cand.length > 2 ? 2 : 0); // above its dot (an arrow above the scale: beside it)
-        boxes.push(got.bb);
-        labs += '<text class="lab lab-h' + (p.mine ? ' mine' : ' top') + '" x="' + r2(got.cx) + '" y="' + r2(got.cy) + '" text-anchor="' + got.an + '">' + esc(txt) + '</text>';
-      });
-      var aria = esc(m.label) + ' of each chip by the month it was announced. ' + F.pts.length + ' chips have a figure. The arrow keys move from chip to chip.';
-      return { svg: '<svg class="chart" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" tabindex="0" role="group" aria-roledescription="chart" aria-label="' + aria + '">' + g + dots + rings + labs + '<g class="lit"></g><g class="hov"></g><g class="foc"></g><rect class="hit" x="0" y="0" width="' + w + '" height="' + h + '" fill="transparent"/></svg>', pts: pts, F: F };
-    };
-    // hover shows a chip's name; a click, a tap or the arrow keys pin a tip with its figure, its month and "Open the B300", which
-    // opens that chip on its own. Nothing on the chart adds a chip to a comparison. On the head's chart (o.link) a click or a tap
-    // on a dot goes to that chip's package on its shelf instead (quick win B, 29 Oct 2026, below); the keys still pin the tip
-    var tipClose = null; // the open tip's closer: a press anywhere else puts it away (one listener for every chart, set in init)
-    var interactChart = function (host, res, o) {
-      o = o || {};
-      var svg = $('svg.chart', host); if (!svg) return; var hov = $('.hov', svg), foc = $('.foc', svg), m = res.F.m, W = +svg.getAttribute('width'), Hh = +svg.getAttribute('height');
-      var pts = res.pts.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; }), cur = -1;
-      host.style.position = 'relative';
-      var tip = document.createElement('div'); tip.className = 'ctip'; tip.hidden = true; tip.setAttribute('role', 'status'); host.appendChild(tip);
-      var label = function (p, gEl) {
-        if (!p) { gEl.innerHTML = ''; return; }
-        var txt = short(p.c), tw = textW(txt, true), right = p.x + 12 + tw < W - 4, x = right ? p.x + 12 : p.x - 12;
-        gEl.innerHTML = (p.off ? '' : '<circle cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="5"/>') + '<text class="lab lab-h" x="' + r2(x) + '" y="' + r2(Math.max(14, p.y - 9)) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + esc(txt) + '</text>';
-      };
-      var pin = function (i) {
-        cur = i; var p = pts[i];
-        if (!p) { tip.hidden = true; foc.innerHTML = ''; if (tipClose === close) tipClose = null; return; }
-        hov.innerHTML = '';
-        foc.innerHTML = '<circle class="kf" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="9"/>';
-        var here = o.here && o.here.length === 1 && o.here[0] === p.c.id;
-        tip.innerHTML = '<p class="ct-n">' + esc(short(p.c)) + '<span>' + esc(maker(p.c)) + '</span></p><p class="ct-v">' + esc(nf(p.v)) + ' ' + esc(m.unit) + ', announced ' + esc(when(p.c.announced)) + (shipPhrase(p.c, true) ? ', ' + esc(shipPhrase(p.c, true)) : '') + '</p>' +
-          (here ? '' : '<a class="tbtn" href="#/landscape?pick=' + esc(p.c.id) + '" data-open="' + esc(p.c.id) + '">Open the ' + esc(short(p.c)) + '</a>');
-        tip.hidden = false;
-        var tw = tip.offsetWidth, th = tip.offsetHeight, left = p.x + 16, top = p.y - th / 2;
-        if (left + tw > W) left = p.x - 16 - tw;
-        tip.style.left = Math.round(Math.max(0, left)) + 'px'; tip.style.top = Math.round(Math.max(0, Math.min(top, Hh - th))) + 'px';
-        tipClose = close;
-      };
-      var close = function (e) { if (e && host.contains(e.target)) return; pin(-1); };
-      var nearest = function (e, rad) { var b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, bd = rad * rad; pts.forEach(function (p, i) { var d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = i; } }); return best; };
-      svg.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var i = nearest(e, 18); label(i >= 0 && i !== cur ? pts[i] : null, hov); });
-      svg.addEventListener('pointerleave', function () { label(null, hov); });
-      svg.addEventListener('click', function (e) { var i = nearest(e, e.pointerType === 'mouse' ? 18 : 30); if (i < 0) i = nearest(e, 30); if (o.link && i >= 0) { pin(-1); o.link(pts[i].c.id); return; } pin(i); });
-      if (o.link) svg.addEventListener('mousedown', function (e) { e.preventDefault(); }); // a press goes to the package, so it must not focus the chart, whose focus opens the tip
-      svg.addEventListener('keydown', function (e) {
-        var k = e.key, n = pts.length; if (!n) return;
-        if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); pin(cur < 0 ? 0 : Math.min(n - 1, cur + 1)); }
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); pin(cur < 0 ? n - 1 : Math.max(0, cur - 1)); }
-        else if (k === 'Home') { e.preventDefault(); pin(0); } else if (k === 'End') { e.preventDefault(); pin(n - 1); }
-        else if (k === 'Enter') { var a = $('a', tip); if (a && !tip.hidden) { e.preventDefault(); a.click(); } }
-        else if (k === 'Escape') { pin(-1); }
-      });
-      svg.addEventListener('focus', function () { if (cur >= 0) return; var start = -1; pts.forEach(function (p, i) { if (start < 0 && p.mine) start = i; }); if (start < 0) pts.forEach(function (p, i) { if (start < 0 && p.top) start = i; }); pin(Math.max(0, start)); });
-      host.addEventListener('focusout', function () { setTimeout(function () { if (!host.contains(document.activeElement)) pin(-1); }, 0); });
-    };
-    var chartFinding = function (mkey) {
-      var F = fieldOf(mkey), m = F.m; if (!F.top.length) return '';
-      var t = F.top[0].c, tops = F.top.map(function (p) { return 'the ' + esc(short(p.c)); });
-      return cap1(join(tops)) + (F.top.length > 1 ? ' share' : ' has') + ' the highest published ' + esc(low1(m.label)) + ', ' + esc(nf(F.max)) + ' ' + esc(unitWords[m.unit]) + (F.top.length > 1 ? '.' : '. It was announced in ' + esc(when(t.announced)) + '.');
-    };
-    // any value set above the scale. The chips with no figure are left off without a word (owner, 28 Oct 2026: the list of
-    // them ran to six lines); each chip's own record says whether its figure is unpublished or its format unsupported
-    var chartSaid = function (mkey) {
-      var F = fieldOf(mkey), s = [];
-      var offs = F.pts.filter(function (p) { return F.off.indexOf(p.v) >= 0; });
-      if (offs.length) s.push(cap1(join(offs.map(function (p) { return 'the ' + esc(short(p.c)) + ', at ' + nf(p.v); }))) + ', ' + (offs.length > 1 ? 'sit' : 'sits') + ' above the top of the scale, marked by ' + (offs.length > 1 ? 'arrows' : 'an arrow') + '.');
-      return s;
-    };
-    // for the chips in a card that the chart cannot show
-    var chartMissing = function (sel, mkey) {
-      var m = meas[mkey], no = sel.filter(function (c) { return nilKind(c, m) === 'no'; }), np = sel.filter(function (c) { return nilKind(c, m) === 'np'; }), s = [];
-      var list = function (cs) { return join(cs.map(function (c) { return 'the ' + esc(short(c)); })); };
-      if (np.length) s.push(esc(m.label) + ' is not published for ' + list(np) + '.');
-      if (no.length) s.push('Floating-point ' + m.fmt.toUpperCase() + ' is not supported by ' + list(no) + '.');
-      sel.forEach(function (c) { if (nilKind(c, m) === 'sp') s.push(esc(c.compute.sparseOnly[m.fmt]) + '.'); });
-      return s.join(' ');
-    };
-    var measureSelect = function (cur, id) {
-      return '<select class="mselect" id="' + id + '" aria-label="The figure the chart shows">' + MEAS.map(function (m) { return '<option value="' + m.key + '"' + (m.key === cur ? ' selected' : '') + '>' + esc(m.label) + '</option>'; }).join('') + '</select>';
-    };
-    var firstMeasure = function (sel) { for (var i = 0; i < MEAS.length; i++) { var m = MEAS[i]; if (!sel.length || sel.some(function (c) { return m.get(c) != null; })) return m.key; } return 'fp16'; };
-
-    /* ---- makers, in the site's order (countries as they first appear, China last), each maker's chips oldest first ---- */
-    var ordered = function () {
-      var ccs = [], by = {}, out = [];
-      chips.forEach(function (c) { var cc = c.vendorCountry || '??'; if (!by[cc]) { by[cc] = { vs: [], v: {} }; ccs.push(cc); } if (!by[cc].v[c.vendor]) { by[cc].v[c.vendor] = []; by[cc].vs.push(c.vendor); } by[cc].v[c.vendor].push(c); });
-      ccs.sort(function (a, b) { return (a === 'CN') - (b === 'CN'); });
-      ccs.forEach(function (cc) { by[cc].vs.forEach(function (v) { out.push({ cc: cc, vendor: v, chips: by[cc].v[v].slice().sort(function (a, b) { return (tOf(a) || 0) - (tOf(b) || 0); }) }); }); });
-      return out;
-    };
-
-    /* ---- the selection and the address: #/landscape?pick=a,b&measure=mem ---- */
-    var S = { picked: [], measure: '' };
-    var selection = function () { return S.picked.map(byId).filter(Boolean); };
-    // keep: Back or Forward within AI Chips. The chart's figure is the reader's setting, not part of a step back, so an earlier
-    // entry that names none keeps the figure chosen since, and its address is written with it (28 Oct 2026: Back from four
-    // chips on Memory went back to FP16)
-    var readAddress = function (keep) {
-      var q = /[?&]pick=([^&#]+)/.exec(location.hash), ids = q ? dec(q[1]).split(',').filter(byId) : [];
-      S.picked = ids.filter(function (id, i) { return ids.indexOf(id) === i; }).slice(0, 4);
-      var m = /[?&]measure=(fp16|fp8|fp4|mem|bw|tdp)\b/.exec(location.hash), was = S.measure; S.measure = m ? m[1] : keep ? was : '';
-      if (!m && keep && was) writeAddress(false);
-    };
-    var route = function () { var q = []; if (S.picked.length) q.push('pick=' + S.picked.join(',')); if (S.measure) q.push('measure=' + S.measure); return '#/landscape' + (q.length ? '?' + q.join('&') : ''); };
-    // a choice of chips is a history entry, so Back returns to the one before; a change of the chart's figure is written in place
-    var writeAddress = function (push) {
-      if (Router.current !== 'landscape') return;
-      var url = location.pathname + location.search + route();
-      if (url === location.pathname + location.search + location.hash) return;
-      try { history[push ? 'pushState' : 'replaceState'](push ? null : history.state, '', url); } catch (e) { }
-    };
-    var said = function (msg) { var el = $('#aic-live'); if (el) { el.textContent = ''; setTimeout(function () { el.textContent = msg; }, 40); } };
-    var setPicked = function (ids, how) { how = how || {}; S.picked = ids.filter(byId).filter(function (id, i, a) { return a.indexOf(id) === i; }).slice(0, 4); writeAddress(how.push !== false); render(how); };
-    var add = function (id) {
-      if (S.picked.indexOf(id) >= 0 || !byId(id)) return;
-      if (S.picked.length >= 4) { said('The comparison holds four chips, so the ' + short(byId(id)) + ' was not added.'); return; }
-      setPicked(S.picked.concat(id), { added: id }); said(short(byId(id)) + ' added.');
-    };
-    var remove = function (id) { setPicked(S.picked.filter(function (x) { return x !== id; }), { removed: id }); var c = byId(id); if (c) said(short(c) + ' removed.'); };
-    var setMeasure = function (k) { S.measure = k; writeAddress(false); render({ measure: true }); };
-
-    /* ---- the chip picker: a list by maker with a filter, opened only by a control that says what it does. A bottom sheet on a
-       phone ---- */
-    var P = { el: null, scrim: null, opts: [], active: null, cur: null };
-    var buildPicker = function () {
-      var root = $('#aic'), el = document.createElement('div'), scrim = document.createElement('div');
-      el.className = 'cxp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'aic-cxp-t'); el.hidden = true;
-      el.innerHTML = '<div class="cxp-head"><p class="cxp-t" id="aic-cxp-t">Compare with</p><button type="button" class="cxp-x">Close</button></div>' +
-        '<input class="cxp-in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="aic-cxp-list" aria-labelledby="aic-cxp-t" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a chip or maker">' +
-        '<p class="cxp-sug" hidden></p>' +
-        '<div class="cxp-list" id="aic-cxp-list" role="listbox" aria-labelledby="aic-cxp-t">' + ordered().map(function (g) {
-          return '<div class="cxp-g" role="group" aria-label="' + esc(maker({ vendor: g.vendor })) + '"><div class="cxp-gh" role="presentation">' + esc(maker({ vendor: g.vendor })) + '</div>' + g.chips.map(function (c) {
-            return '<div class="cxp-o" role="option" id="aic-cxp-o-' + esc(c.id) + '" data-id="' + esc(c.id) + '" aria-selected="false"><span class="n">' + esc(short(c)) + '</span><span class="y">' + esc(year(c)) + '</span><span class="s"></span></div>';
-          }).join('') + '</div>';
-        }).join('') + '</div><p class="cxp-none" hidden>No chip matches.</p>';
-      scrim.className = 'cxp-scrim'; scrim.hidden = true;
-      root.appendChild(scrim); root.appendChild(el);
-      P.el = el; P.scrim = scrim; P.input = $('.cxp-in', el); P.list = $('.cxp-list', el);
-      P.opts = $$('.cxp-o', el).map(function (o) { var c = byId(o.getAttribute('data-id')); return { el: o, id: c.id, text: [c.name, c.vendor, c.family || '', year(c)].join(' ').toLowerCase() }; });
-      P.input.addEventListener('input', filter);
-      P.input.addEventListener('keydown', function (e) {
-        var list = navOpts(), i = list.indexOf(P.active), k = e.key;
-        if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!list.length) return; setActive(list[k === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % list.length) : (i < 0 ? list.length - 1 : (i - 1 + list.length) % list.length)]); }
-        else if (k === 'Enter' && P.active) { e.preventDefault(); choose(P.active.getAttribute('data-id')); }
-      });
-      el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closePicker(true); } });
-      P.list.addEventListener('click', function (e) { var o = e.target.closest('.cxp-o'); if (o && o.getAttribute('aria-disabled') !== 'true') choose(o.getAttribute('data-id')); });
-      $('.cxp-sug', el).addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (b) choose(b.getAttribute('data-id')); });
-      $('.cxp-x', el).addEventListener('click', function () { closePicker(true); });
-      scrim.addEventListener('click', function () { closePicker(true); });
-      document.addEventListener('pointerdown', function (e) { if (P.cur && !el.contains(e.target) && !P.cur.trigger.contains(e.target)) closePicker(false); }, true);
-    };
-    var navOpts = function () { return P.opts.filter(function (o) { return !o.el.hidden && o.el.getAttribute('aria-disabled') !== 'true'; }).map(function (o) { return o.el; }); };
-    var setActive = function (o) {
-      if (P.active) { P.active.classList.remove('is-active'); P.active.setAttribute('aria-selected', 'false'); }
-      P.active = o || null; if (!o) { P.input.removeAttribute('aria-activedescendant'); return; }
-      o.classList.add('is-active'); o.setAttribute('aria-selected', 'true'); P.input.setAttribute('aria-activedescendant', o.id);
-      var l = P.list, t = o.offsetTop, b = t + o.offsetHeight; if (t - 30 < l.scrollTop) l.scrollTop = Math.max(0, t - 30); else if (b > l.scrollTop + l.clientHeight) l.scrollTop = b - l.clientHeight;
-    };
-    var filter = function () {
-      var q = P.input.value.trim().toLowerCase(), toks = q ? q.split(/\s+/) : [], any = false;
-      P.opts.forEach(function (o) { var ok = toks.every(function (t) { return o.text.indexOf(t) >= 0; }); o.el.hidden = !ok; if (ok) any = true; });
-      $$('.cxp-g', P.el).forEach(function (g) { g.hidden = !$$('.cxp-o', g).some(function (o) { return !o.hidden; }); });
-      $('.cxp-none', P.el).hidden = any; $('.cxp-sug', P.el).hidden = !!q || !P.sug;
-      setActive(q ? navOpts()[0] || null : null);
-    };
-    var openPicker = function (trigger, title) {
-      if (!P.el) buildPicker(); if (P.cur) closePicker(false);
-      P.cur = { trigger: trigger };
-      $('#aic-cxp-t', P.el).textContent = title || 'Compare with';
-      P.opts.forEach(function (o) { var at = S.picked.indexOf(o.id) >= 0; if (at) o.el.setAttribute('aria-disabled', 'true'); else o.el.removeAttribute('aria-disabled'); $('.s', o.el).textContent = at ? 'Chosen' : ''; });
-      var first = S.picked[0], sug = (CMP.with[first] || []).filter(function (id) { return byId(id) && S.picked.indexOf(id) < 0; }).slice(0, 3);
-      P.sug = sug.length > 0;
-      $('.cxp-sug', P.el).innerHTML = sug.length ? '<span class="sug-k">Often set beside the ' + esc(short(byId(first))) + '</span>' + sug.map(function (id) { return '<button type="button" data-id="' + esc(id) + '">' + esc(short(byId(id))) + '</button>'; }).join('') : '';
-      P.input.value = ''; filter(); P.list.scrollTop = 0;
-      P.el.hidden = false; P.scrim.hidden = !nar();
-      if (!nar()) { // under its control, or above it when the screen has no room below; placed within #aic
-        var r = trigger.getBoundingClientRect(), base = $('#aic').getBoundingClientRect(), w = Math.min(380, window.innerWidth - 32);
-        var left = r.left + w > window.innerWidth - 16 ? Math.max(16, r.right - w) : r.left;
-        P.el.style.width = w + 'px'; P.el.style.left = Math.round(left - base.left) + 'px'; P.el.style.top = Math.round(r.bottom - base.top + 8) + 'px'; P.el.style.maxHeight = '';
-        var hgt = P.el.offsetHeight, below = window.innerHeight - r.bottom - 24;
-        if (r.bottom + hgt + 16 > window.innerHeight && r.top - hgt - 8 > headerH() + 6) P.el.style.top = Math.round(r.top - base.top - hgt - 8) + 'px';
-        else if (hgt > below && below >= 320) P.el.style.maxHeight = Math.round(below) + 'px'; // the list scrolls inside the room under its control
-      }
-      trigger.setAttribute('aria-expanded', 'true');
-      P.input.focus({ preventScroll: true });
-    };
-    var closePicker = function (back) { var c = P.cur; if (!c) return; P.cur = null; P.el.hidden = true; P.scrim.hidden = true; setActive(null); c.trigger.setAttribute('aria-expanded', 'false'); if (back && document.contains(c.trigger)) c.trigger.focus({ preventScroll: true }); };
-    var choose = function (id) { if (!P.cur) return; closePicker(false); add(id); };
-
-    /* ---- the page: the head with the field chart, the shelves, and the card under the chosen chip's shelf ---- */
-    var DEK = '';
-    var mPx = function () { var v = $('.view[data-view="landscape"]'); return v ? parseFloat(getComputedStyle(v).paddingLeft) || 16 : 16; };
-    var innerW = function () { return document.documentElement.clientWidth - 2 * mPx(); };
-    // the shelf scale: about 1.4 times round six's, so the packages read as drawings. The wafer, three times the size of any
-    // package, is drawn on its own smaller scale with its own scale bar, so it never rises out of its row
-    var shelfK = function () { var w = window.innerWidth; return w <= 760 ? 0.62 : w <= 1180 ? 0.95 : 1.15; };
-    var WAFER = 0.4;
-    var chartW = function () { var f = $('#aic .hfig'); return Math.round(Math.min(f && f.clientWidth ? f.clientWidth : innerW(), nar() ? 9999 : 600)); }; // the head's column, 600 px at most beside the title
-    var keyHTML = function (k) {
-      return '<p class="key"><span class="ki"><span class="sw die" aria-hidden="true"></span>Logic die</span><span class="ki"><span class="sw hbm" aria-hidden="true"></span>Memory stack</span><span class="ki"><span class="sw int" aria-hidden="true"></span>Package</span><span class="ki key-b">' + scaleBar(k, 90) + '</span></p>';
-    };
-    var headHTML = function () {
-      var mk = S.measure || 'fp16', cap = chartSaid(mk);
-      return '<header class="head"><div class="head-grid"><div class="head-l"><p class="vt" role="heading" aria-level="1">AI Chips</p><p class="dek">' + DEK + '</p><p class="finding">' + Codes.html(chartFinding(mk), Codes.CHIPS) + '</p>' + keyHTML(shelfK()) + '</div>' +
-        '<figure class="hfig"><p class="fig-h">' + measureSelect(mk, 'aic-m-head') + ' <span>of each chip, by the month it was announced</span></p><div class="chart-host" id="aic-c-head"></div>' +
-        (cap.length ? '<figcaption class="fcap">' + cap.join(' ') + '</figcaption>' : '') + '</figure></div></header>';
-    };
-    var itemK = function (c, k) { return (c.layout || {}).waferScale ? k * WAFER : k; };
-    var itemHTML = function (c, k, h) {
-      var on = S.picked.indexOf(c.id) >= 0, kk = itemK(c, k), wafer = (c.layout || {}).waferScale, svg = planSVG(c, kk, { pad: 1, mid: true, sel: on });
-      var open = S.picked.length === 1 && on;
-      return '<li class="it' + (on ? ' on' : '') + '"><button type="button" class="it-b" id="aic-it-' + esc(c.id) + '" data-open="' + esc(c.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '"' + (on ? ' aria-current="true"' : '') + '>' +
-        '<span class="pic" style="height:' + h + 'px">' + (svg || '<span class="nodraw"></span>') + '</span><span class="nm">' + esc(short(c)) + '</span><span class="yr">' + esc(year(c)) + '</span></button>' +
-        (wafer ? '<p class="own-scale">A whole wafer, drawn smaller than the rest. ' + scaleBar(kk, 60) + '</p>' : '') + '</li>';
-    };
-    var shelvesHTML = function () {
-      var k = shelfK(), sel = selection(), cardMaker = sel.length ? sel[0].vendor : null;
-      return '<section class="shelves" aria-label="The chips, by maker"><ol class="shelf-list">' + ordered().map(function (g) {
-        var h = 0; g.chips.forEach(function (c) { var b = planBounds(c.layout); if (b) h = Math.max(h, b[1] * itemK(c, k)); });
-        h = Math.ceil(Math.max(h, 28)) + 2;
-        var li = '<li class="shelf" id="aic-sh-' + esc(slugV(g.vendor)) + '"><div class="sh-mk"><h2>' + esc(maker({ vendor: g.vendor })) + '</h2></div><ul class="sh-row">' +
-          g.chips.map(function (c) { return itemHTML(c, k, h); }).join('') + '</ul></li>';
-        if (g.vendor === cardMaker) li += '<li class="card-li">' + cardHTML(sel) + '</li>';
-        return li;
-      }).join('') + '</ol><p class="sh-foot note-s">The TPU 8t and the Ascend 950DT have no drawing.</p></section>';
-    };
-    var cardK = function (c) {
-      var w = Math.min(innerW() - (nar() ? 32 : 64), 1312), na = nar();
-      var span = na ? w - 52 : Math.min(w * 0.55, 700) - 160, k = Math.max(1.5, span / FIELD_MM), Lt = c.layout || {};
-      if (Lt.waferScale) { var b = planBounds(Lt); k = Math.min(k, (na ? w - 52 : 520) / (b[0] + 95 + 26)); }
-      return k;
-    };
-    var cardHTML = function (sel) {
-      if (!sel.length) return '';
-      var n = sel.length, c = sel[0], sh = esc(short(c)), mk = S.measure || firstMeasure(sel);
-      var standInner = function () {
-        var miss = chartMissing(sel, mk);
-        return '<p class="fig-h">' + measureSelect(mk, 'aic-m-card') + ' <span>of each chip, by the month it was announced</span></p><div class="chart-host" id="aic-c-card"></div>' +
-          (miss ? '<p class="note-s">' + miss + '</p>' : '') + '<p class="note-s">' + chartFinding(mk) + '</p>';
-      };
-      var close = '<button type="button" class="tbtn" data-home>Close</button>';
-      if (n === 1) {
-        var k = cardK(c), Lt = c.layout, F = figuresHTML(c), Pp = partsHTML(c), AB = aboutHTML(c), N = notesHTML(c), sn = speedNote(c);
-        var svg = planSVG(c, k, { big: true, callouts: true, ref: true, words: !nar() });
-        var size = planSize(c), cap = svg ? (Lt.waferScale ? 'The WSE-3 Turbo is a whole wafer, so it is drawn at a smaller scale than the other chips, beside a B200 package at the same scale. ' : '') + (size ? esc(cap1(size)) + '.' : '') : '';
-        var stats = F.items.map(function (it) { return '<div class="st"><dt>' + STAT[it.m.key] + markOf(c, it.m.key) + '</dt><dd>' + esc(nf(it.v)) + '</dd></div>'; }).join('');
-        var row = function (label, html, cls) { return '<div class="cr' + (cls ? ' ' + cls : '') + '"><dt>' + label + '</dt><dd>' + html + '</dd></div>'; };
-        var rows = row('Who makes it', Pp.list + (Pp.said ? '<p class="said">' + Pp.said + '</p>' : ''), 'parts-r') +
-          row('Where it stands', standInner(), 'stand-r') +
-          AB.items.map(function (it) { return row(esc(it.label), it.html); }).join('') +
-          (sn ? row('How the speed is counted', '<p class="note-s">' + sn + '</p>' + (F.any ? '<p class="note-s">' + esc(L.TFLOPS_SENTENCE) + '</p>' : '')) : '') +
-          row('Notes', N.notes) + row('Sources', N.sources + (AB.said ? '<p class="said">' + AB.said + '</p>' : ''));
-        return '<section class="card" aria-labelledby="aic-card-h" id="aic-card"><div class="card-top"><p class="card-m">' + esc(maker(c)) + (c.family ? ', ' + esc(c.family) : '') + '</p>' + close + '</div>' +
-          '<div class="card-intro"><div class="ci-text"><h2 id="aic-card-h" tabindex="-1">' + sh + '</h2><p class="dek">' + standfirst(c) + '</p><button type="button" class="tact" data-compare data-title="Compare the ' + sh + ' with" aria-haspopup="dialog" aria-expanded="false">Compare with another chip</button></div>' +
-          '<figure class="ci-pic">' + (svg ? svg + '<figcaption>' + scaleBar(k, 120) + (cap ? '<span class="cap-t">' + cap + '</span>' : '') + '</figcaption>' : '<p class="nopic">No drawing. ' + esc(maker(c)) + ' has not published the dimensions of the ' + sh + ' package.</p>') + '</figure></div>' +
-          '<div class="card-stats">' + (stats ? '<dl class="stats">' + stats + '</dl>' : '') + (F.said ? '<p class="said">' + F.said + '</p>' : '') + (F.any ? basisLine(c) : '') + '</div>' +
-          '<dl class="card-rows">' + rows + '</dl></section>';
-      }
-      var w = Math.min(innerW() - (nar() ? 32 : 64), 1312), stack = nar() && n > 2;
-      var notes = sel.map(function (x) { var N = notesHTML(x), s2 = speedNote(x); return '<section class="cnote"><h4 class="cnote-h">' + esc(short(x)) + '<span>' + esc(maker(x)) + '</span></h4>' + (s2 ? '<p class="note-s speed"><span class="cap">How the speed is counted</span>' + s2 + '</p>' : '') + N.notes + '<h5 class="src-h">Sources</h5>' + N.sources + '</section>'; }).join('');
-      return '<section class="card cmpcard" aria-labelledby="aic-card-h" id="aic-card"><h2 id="aic-card-h" class="sr-only" tabindex="-1">' + cap1(join(sel.map(function (x) { return 'the ' + esc(short(x)); }))) + '</h2>' +
-        '<div class="card-top">' + (n < 4 ? '<button type="button" class="tact" data-compare data-title="Add a chip" aria-haspopup="dialog" aria-expanded="false">Add a chip</button>' : '<p class="note-s four">A comparison holds up to four chips.</p>') + close + '</div>' +
-        cmpHTML(sel, { width: w, stack: stack, gap: nar() ? 16 : 32, side: !nar(), labelW: 160 }) +
-        '<div class="card-more"><section class="card-stand"><h3 class="card-h3">Where they stand</h3>' + standInner() + '</section></div>' +
-        '<section class="card-notes"><h3 class="card-h3">Notes and sources</h3>' + notes + '</section></section>';
-    };
-    /* ---- the head's chart and the shelves, linked (quick win B, owner, 29 Oct 2026) ----
-       Hovering or focusing a package lights its dot in ink, with its name and figure; a chip with no figure on the chart says so
-       in the chart's own words. A click or a tap on a dot lights its package and brings it into view, where the tip used to
-       open; a click on the package then opens its card, as before. The keys on the chart keep the tip. Lk holds the head
-       chart's points (chartSVG's, each with its chip), the chip whose dot is lit, which a new drawing of the chart lights again,
-       and the package a dot led to, which keeps its mark until another dot is pressed or the shelves are drawn again. */
-    var Lk = { host: null, res: null, id: null, pkg: null };
-    var litDot = function () {
-      var svg = Lk.host && $('svg.chart', Lk.host), g = svg && $('.lit', svg); if (!g) return;
-      var id = Lk.id, res = Lk.res, m = res.F.m, W = +svg.getAttribute('width'), p = null;
-      if (!id) { g.innerHTML = ''; return; }
-      res.pts.forEach(function (q) { if (q.c.id === id) p = q; });
-      if (!p) { // no figure on this chart: the words the chart's notes use for it
-        var c = byId(id);
-        g.innerHTML = c ? '<text class="lab lab-h lit-none" x="' + (W - 2) + '" y="14" text-anchor="end">' + esc(nilKind(c, m) === 'no' ? 'Floating-point ' + m.fmt.toUpperCase() + ' is not supported by the ' + short(c) : nilKind(c, m) === 'sp' ? m.label + ' is given only with zeros skipped for the ' + short(c) : m.label + ' is not published for the ' + short(c)) + '</text>' : '';
-        return;
-      }
-      var t = short(p.c) + ', ' + nf(p.v), tw = textW(t, true), right = p.x + 14 + tw < W - 4;
-      g.innerHTML = (p.off ? '' : '<circle class="lit-ring" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="9"/><circle class="lit-dot" cx="' + r2(p.x) + '" cy="' + r2(p.y) + '" r="4.6"/>') +
-        '<text class="lab lab-h lit-lab" x="' + r2(right ? p.x + 14 : p.x - 14) + '" y="' + r2(Math.max(14, p.y - 10)) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + esc(t) + '</text>';
-    };
-    var litPkg = function (id) {
-      $$('#aic li.it.is-lit').forEach(function (li) { li.classList.remove('is-lit'); });
-      var b = id ? document.getElementById('aic-it-' + id) : null;
-      if (b) b.parentNode.classList.add('is-lit');
-      return b;
-    };
-    var light = function (id) { Lk.id = id || Lk.pkg || null; litDot(); }; // none: back to the package a dot led to, if any
-    var toPackage = function (id) { // a dot pressed: its package marked, brought to the middle of the window, and flashed once
-      Lk.id = Lk.pkg = id; litDot();
-      var b = litPkg(id); if (!b) return;
-      var br = b.getBoundingClientRect(), top = br.top + window.pageYOffset - Math.max(headerH() + 24, (window.innerHeight - br.height) / 2 - 40);
-      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduced ? 'auto' : 'smooth' });
-      b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
-    };
-    var drawChart = function () {
-      var sel = selection(), mk = S.measure;
-      var head = document.getElementById('aic-c-head');
-      if (head) { var r0 = chartSVG({ measure: mk || 'fp16', w: chartW(), h: nar() ? 260 : 250, sel: S.picked, small: true }); head.innerHTML = r0.svg; interactChart(head, r0, { here: S.picked, link: toPackage }); Lk.host = head; Lk.res = r0; litDot(); }
-      var host = document.getElementById('aic-c-card'); if (!host) return;
-      var w = Math.round(host.clientWidth || 520);
-      var res = chartSVG({ measure: mk || firstMeasure(sel), w: Math.max(280, Math.min(w, 666)), h: nar() ? 250 : 300, sel: S.picked, small: nar() });
-      host.innerHTML = res.svg; interactChart(host, res, { here: S.picked });
-    };
-    // the chosen chip's shelf under the masthead, its card beneath
-    var scrollToCard = function () {
-      var li = $('#aic .card-li'); if (!li) return; var shelf = li.previousElementSibling;
-      var y = shelf.getBoundingClientRect().top + window.pageYOffset - headerH() - 12;
-      window.scrollTo(0, Math.max(0, Math.round(y)));
-    };
-    var lastKey = null;
-    var render = function (how) {
-      how = how || {};
-      var view = $('#aic-view'); if (!view) return;
-      tipClose = null; Lk.id = Lk.pkg = null; // the shelves are drawn afresh; a package that keeps the focus lights its dot again (focusin)
-      var key = S.picked.join(','), focusId = document.activeElement && view.contains(document.activeElement) ? document.activeElement.id : null, y = window.pageYOffset;
-      view.innerHTML = headHTML() + shelvesHTML();
-      if (Router.current === 'landscape') { Router.title(); var sel = selection(); if (sel.length) document.title = sel.map(short).join(', ') + ' · ' + document.title; }
-      drawChart();
-      if (focusId) { var f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); }
-      var changed = key !== lastKey;
-      lastKey = key;
-      if (how.measure || how.resize || how.fonts) window.scrollTo(0, y);
-      else if (how.boot) { if (key) setTimeout(scrollToCard, 0); } // the router puts a newly shown view at the top after this, so the card waits a turn
-      else if (changed) {
-        if (key) scrollToCard();
-        else if (how.closedFrom) { var s = document.getElementById(how.closedFrom); if (s) window.scrollTo(0, Math.max(0, Math.round(s.getBoundingClientRect().top + window.pageYOffset - headerH() - 26))); }
-      }
-    };
-    var closeCard = function () { var li = $('#aic .card-li'), sh = li && li.previousElementSibling; setPicked([], { closedFrom: sh ? sh.id : null }); };
-
-    var wired = false;
-    var wire = function () {
-      if (wired) return; wired = true;
-      defs();
-      var d = $('#aic-view .dek'); DEK = d ? d.innerHTML : '';
-      document.addEventListener('click', function (e) {
-        if (Router.current !== 'landscape' || !e.target.closest) return;
-        var t = e.target, b;
-        if ((b = t.closest('#aic [data-open]'))) { e.preventDefault(); var id = b.getAttribute('data-open'); if (S.picked.length === 1 && S.picked[0] === id) { closeCard(); return; } setPicked([id]); return; }
-        if ((b = t.closest('#aic [data-home]'))) { e.preventDefault(); closeCard(); return; }
-        if ((b = t.closest('#aic [data-compare]'))) { e.preventDefault(); openPicker(b, b.getAttribute('data-title') || 'Compare with'); return; }
-        if ((b = t.closest('#aic [data-remove]'))) { e.preventDefault(); remove(b.getAttribute('data-remove')); return; }
-        // the list mark "all": the chip's sources, in place, so the address keeps the chips it names
-        if ((b = t.closest('#aic [data-srcs]'))) {
-          var to = document.getElementById('aic-srcs-' + b.getAttribute('data-srcs')); if (!to) return; e.preventDefault();
-          window.scrollTo(0, Math.max(0, Math.round(to.getBoundingClientRect().top + window.pageYOffset - headerH() - 16))); to.focus({ preventScroll: true }); return;
-        }
-      });
-      document.addEventListener('change', function (e) { var t = e.target; if (t.classList && t.classList.contains('mselect') && t.closest('#aic')) setMeasure(t.value); });
-      // a package under the pointer, or with the focus, lights its dot on the head's chart (a touch goes straight to the click)
-      var pkgOf = function (t) { return Router.current === 'landscape' && t && t.closest ? t.closest('#aic .shelves .it-b') : null; };
-      document.addEventListener('pointerover', function (e) { var b = pkgOf(e.target); if (b && e.pointerType !== 'touch') light(b.getAttribute('data-open')); });
-      document.addEventListener('pointerout', function (e) { var b = pkgOf(e.target); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return; var f = pkgOf(document.activeElement); light(f ? f.getAttribute('data-open') : null); });
-      document.addEventListener('focusin', function (e) { var b = pkgOf(e.target); if (b) light(b.getAttribute('data-open')); });
-      document.addEventListener('focusout', function (e) { var b = pkgOf(e.target); if (b && !pkgOf(e.relatedTarget)) light(null); });
-      document.addEventListener('pointerdown', function (e) { if (tipClose) tipClose(e); }, true);
-      var rt = null, lastW = window.innerWidth;
-      window.addEventListener('resize', function () {
-        if (window.innerWidth === lastW) return; lastW = window.innerWidth; // a phone's toolbar changes only the height
-        clearTimeout(rt); rt = setTimeout(function () { if (Router.current === 'landscape') { closePicker(false); render({ resize: true }); } }, 150);
-      });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (Router.current === 'landscape') render({ fonts: true }); }); // the chart's labels are placed by their measured width
-      window.addEventListener('hashchange', function () { if (Router.current !== 'landscape') closePicker(false); });
-    };
-
-    L.activate = function () { // each route to AI Chips: the address decides what is open
-      var arriving = !wired || Router.from !== 'landscape';
-      wire(); closePicker(false); readAddress(!arriving);
-      render(arriving ? { boot: true } : { pop: true });
-    };
-    // a chip found elsewhere (search, the Glossary) opens on its own, in place of the address it landed on
-    L.openCard = function (id) { if (Router.current !== 'landscape' || !byId(id) || (S.picked.length === 1 && S.picked[0] === id)) return; setPicked([id], { push: false }); };
-    L.S = S; L.byId = byId; L.short = short; L.MEAS = MEAS; L.nf = nf; L.selection = selection; L.setPicked = setPicked; L.add = add; L.remove = remove; L.setMeasure = setMeasure;
-    L.shipPhrase = shipPhrase; L.fieldOf = fieldOf; L.ordered = ordered; L.planSize = planSize; L.nilKind = nilKind; L.render = render;
-    return L;
-  })();
 
   /* ---------------- suppliers ----------------
      One list of firms, listed three ways: by segment (the ladder, from design to power), by country, or in a table, every
@@ -3218,7 +2384,7 @@
   };
 
   /* ---------------- term help on the codes of the data pages ----------------
-     Export Controls and AI Chips print the rules' own codes (D:5, FDPR, TPP, 3A090, FP16, TFLOPS). Each code's first place in
+     Export Controls prints the rules' own codes (D:5, FDPR, TPP, 3A090, FP16, TFLOPS). Each code's first place in
      a view carries the chapters' term mark, which opens the Glossary's entry in the panel below (Tip), so the code is kept
      and explained where it stands (owner, 30 Nov 2026; the mock and its reviews are in MAIN/qa/builds-nov/round-28nov/mocks/
      8-links/). One mark for each entry in a view. The A groups and the D groups share the entry Country Groups and are
@@ -3351,11 +2517,11 @@
       var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
       /* Above its word, clear of the masthead. Where that would cross the masthead, below its word (design review, 28 Nov
          2026: from the Export Controls strip the panel opened up over the page's title and ran under the masthead). A word in
-         a page's head (that strip, the AI Chips sentence) always opens below, clear of the title. A panel with room on
+         a page's head (that strip) always opens below, clear of the title. A panel with room on
          neither side takes the larger one and scrolls inside it */
       var mast = $('.masthead'), top0 = (mast ? Math.max(0, mast.getBoundingClientRect().bottom) : 0) + 8;
       var above = r.top - hh - 10, roomBelow = window.innerHeight - 8 - (r.bottom + 10), roomAbove = (r.top - 10) - top0, top;
-      var head = !!(btn.closest && btn.closest('.ec-a, .aic .head'));
+      var head = !!(btn.closest && btn.closest('.ec-a'));
       if (!head && above >= top0) top = above;
       else if (hh <= roomBelow) top = r.bottom + 10;
       else if (head || roomBelow >= roomAbove) { top = r.bottom + 10; t.style.maxHeight = Math.max(120, roomBelow) + 'px'; t.style.overflowY = 'auto'; }
@@ -3563,6 +2729,7 @@
   };
 
   var Tools = {
+    /*<find>*/ // from here to the closing mark is the search alone: build/find.js lifts it for the pages that do not load the app (pages/)
     index: null, from: null,
     /* the index: every chapter and its sections, Start here's paragraphs, each glossary term, supplier, chip, export-control
        event and China revenue row, and each flashcard (found by its question or its answer: more, matched, never shown; the
@@ -3655,8 +2822,8 @@
             (hits.map(function (h, k) { return '<li><a href="' + safeUrl(addr(h.href)) + '" data-k="' + k + '"><span class="k">' + esc(h.kind) + '</span><b>' + esc(h.title) + '</b><span class="t">' + esc(clip(h.text, 140)) + '</span></a></li>'; }).join('') || (res.note ? '' : '<li class="none">Nothing matches.</li>'));
           // a result on another page is a link to its address (addr), and what it did after the route there goes with it (go)
           list.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { var h = hits[+a.getAttribute('data-k')];
-            if (away(h.href)) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); self.close(true); go(h.href, { chip: h.chip, q: h.q, card: h.card, land: h.href }); return; }
-            self.close(true); Keys.land(h.href); if (h.href === location.hash) setTimeout(function () { Router.route(); }, 0); /* the address is already this one, so no hashchange will come: go there anyway */ if (h.chip) setTimeout(function () { Landscape.openCard(h.chip, { show: true }); }, 60); /* a chip opens its card on the chart and adds nothing */ if (h.q) setTimeout(function () { Suppliers.show({ q: h.q }); }, 60); /* the whole filter, so a country or stage left from an earlier visit cannot hide the firm */ if (h.el) setTimeout(function () { h.el.scrollIntoView({ block: 'center' }); }, 60); if (h.card && self.openCard) setTimeout(function () { self.openCard(h.card.id, h.card.i); }, 60); }); });
+            if (away(h.href)) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); self.close(true); go(h.href, { q: h.q, card: h.card, land: h.href }); return; }
+            self.close(true); Keys.land(h.href); if (h.href === location.hash) setTimeout(function () { Router.route(); }, 0); /* the address is already this one, so no hashchange will come: go there anyway */ if (h.q) setTimeout(function () { Suppliers.show({ q: h.q }); }, 60); /* the whole filter, so a country or stage left from an earlier visit cannot hide the firm */ if (h.el) setTimeout(function () { h.el.scrollIntoView({ block: 'center' }); }, 60); if (h.card && self.openCard) setTimeout(function () { self.openCard(h.card.id, h.card.i); }, 60); }); });
         });
       }
       if (box.hidden) this.from = document.activeElement; // where the reader was, so closing can put them back
@@ -3699,6 +2866,7 @@
       if (!back || back === document.body || !back.focus || !document.contains(back) || (back.closest && back.closest('[inert]'))) back = $('.search-btn');
       if (back) { try { back.focus({ preventScroll: true }); } catch (e) { try { back.focus(); } catch (e2) { } } }
     },
+    /*</find>*/
     init: function () {
       var self = this;
       // search button in the masthead. Since 26 Nov 2026 it is in the page's markup (src/template.html), out of sight until boot,
@@ -4239,7 +3407,7 @@
 
   window.CP = { Stage: Stage, Router: Router, Sections: Sections, Tools: Tools, Band: Band, DATA: DATA, $: $, $$: $$, esc: esc, narrow: narrow, safeUrl: safeUrl, cname: cname, reduced: reduced,
     scrollToEl: scrollToEl, landAt: landAt, headerH: headerH, page: PAGE, addr: addr, go: go, need: need,
-    Landscape: Landscape, Suppliers: Suppliers, register: function (view, def) { MODULE_VIEWS[view] = def; if (Router.current === view && def.activate) def.activate(); } };
+    Suppliers: Suppliers, register: function (view, def) { MODULE_VIEWS[view] = def; if (Router.current === view && def.activate) def.activate(); } };
   function boot() {
     // QA aid: ?only=<chapter-id> shows just that chapter at the top of the page (screenshots in a hidden pane only paint the first frame)
     try {

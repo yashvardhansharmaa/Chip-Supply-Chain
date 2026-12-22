@@ -103,13 +103,6 @@ SCENARIOS = {
     ("__click('.sa-role[data-cc=\"TW\"]')", 2.2),
     ("__click('.sa-role[data-cc=\"NL\"]')", 2.2),
   ]),
-  # AI Chips: pick three chips and compare them (needs the 3D package drawings, so software WebGL)
-  'chips': dict(url='/?theme=light#/landscape', gl=True, settle=6, steps=[
-    ("__click('button[data-id=\"nvidia-b200\"], [data-id=\"nvidia-b200\"] input, [data-id=\"nvidia-b200\"]')", 1.4),
-    ("__click('button[data-id=\"nvidia-h100\"], [data-id=\"nvidia-h100\"] input, [data-id=\"nvidia-h100\"]')", 1.4),
-    ("__click('button[data-id=\"amd-mi355x\"], [data-id=\"amd-mi355x\"] input, [data-id=\"amd-mi355x\"]')", 1.6),
-    ("__scrollTo(document.querySelector('#cx-table, .cx-table, table').getBoundingClientRect().top + window.scrollY - 100, 900)", 2.4),
-  ]),
   # The Chain: read down a chapter while the specimen turns beside it (software WebGL)
   'chain': dict(url='/lithography/?only=lithography&theme=light', gl=True, settle=7, steps=[
     ("location.hash = '#lithography'; new Promise(function(r){ setTimeout(r, 1500); })", 1.5),
