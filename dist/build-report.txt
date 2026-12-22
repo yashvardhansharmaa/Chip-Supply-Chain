@@ -1,4 +1,4 @@
-built 2026-12-22T23:27:56.364Z
+built 2026-12-22T23:31:55.637Z
 source tiers: A 851 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 44678
@@ -23,4 +23,4 @@ size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 583 KB 
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4201 words, 98 sources (D 0, ? 0), 4 figures
 forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-22 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
-  data/export-controls-timeline.json:1229: "21 December 2026" ended 2026-12-21: Shipments that were on a carrier on 19 November 2026 could proceed under the earlier terms if completed by 21 December 2026.
+  data/export-controls-timeline.json:1232: "21 December 2026" ended 2026-12-21: Shipments that were on a carrier on 19 November 2026 could proceed under the earlier terms if completed by 21 December 2026.

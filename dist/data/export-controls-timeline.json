@@ -149,12 +149,12 @@
     "effectiveDate": "2020-12-01",
     "actor": "China (NPC Standing Committee)",
     "title": "China's Export Control Law",
-    "summary": "The Standing Committee of the National People's Congress adopted a single statute for export control, in force from 1 December 2020. It authorizes control lists, licenses, and end-user and end-use certificates. It also authorizes a list of foreign parties that may be barred from buying, controls over reexports of Chinese-origin items, and countermeasures against states that use export controls against China. Every Chinese export control since, from the gallium licensing of 2023 to the rare earth rules of 2025, has been issued under it.",
+    "summary": "The Standing Committee of the National People's Congress adopted a single statute for export control, in force from 1 December 2020. It authorizes control lists, licenses, and end-user and end-use certificates. It also authorizes a list of foreign parties that may be barred from buying, controls over reexports of Chinese-origin items, and countermeasures against states that use export controls against China. China issued its gallium licensing of 2023 and its rare earth rules of 2025 under it. The helium export ban of July 2026 cites the Foreign Trade Law instead.",
     "category": "China",
     "instrument": "rule",
     "frCitation": "Export Control Law of the People’s Republic of China, article 49",
     "source": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html",
-    "gist": "The law behind every Chinese export control since 2020, from gallium licensing in 2023 to rare earth rules in 2025.",
+    "gist": "The law behind China's gallium licensing of 2023 and its rare earth rules of 2025.",
     "id": "2020-12-01-china-export-control-law",
     "flows": [
       "minerals",
@@ -583,7 +583,7 @@
     "date": "2025-01-13",
     "actor": "US (BIS)",
     "title": "AI Diffusion Rule announced",
-    "summary": "The Framework for Artificial Intelligence Diffusion put a license requirement on the top band of AI chips, ECCNs 3A090.a and 4A090.a, for exports to or within any destination worldwide. It then eased that requirement through exceptions that differed by country. License Exception AIA allowed shipments to eighteen allies and the United States, the nineteen destinations listed in supplement no. 5 to part 740. License Exception LPP let each recipient almost everywhere else receive chips totaling up to 26.9 million TPP a year, about 1,700 H100-class GPUs. A license could take a country to a cumulative 790 million TPP through 2027, about 50,000 such GPUs. China, Russia and the rest of Country Group D:5 received neither exception. The rule also created Universal and National Validated End User authorizations for trusted data-center operators. Under ECCN 4E091, it controlled for the first time the model weights of closed frontier AI models, the trained numbers that make up each model. The rule took effect on 13 January 2025 and was published on 15 January, with a compliance date of 15 May. Nvidia and allied governments objected immediately.",
+    "summary": "The Framework for Artificial Intelligence Diffusion put a license requirement on the top band of AI chips, ECCNs 3A090.a and 4A090.a, for exports to or within any destination worldwide. It then eased that requirement through exceptions that differed by country. License Exception AIA allowed shipments to eighteen allies and the United States, the nineteen destinations listed in supplement no. 5 to part 740. License Exception LPP let each recipient almost everywhere else receive chips totaling up to 26.9 million TPP a year, roughly 1,700 advanced GPUs by the White House's count. A license could take a country to a cumulative 790 million TPP through 2027, about 50,000 such GPUs by the same count. China, Russia and the rest of Country Group D:5 received neither exception. The rule also created Universal and National Validated End User authorizations for trusted data-center operators. Under ECCN 4E091, it controlled for the first time the model weights of closed frontier AI models, the trained numbers that make up each model. The rule took effect on 13 January 2025 and was published on 15 January, with a compliance date of 15 May. Nvidia and allied governments objected immediately.",
     "category": "US export control",
     "instrument": "rule",
     "frCitation": "90 FR 4544",
@@ -685,12 +685,12 @@
     "effectiveDate": "2025-05-28",
     "actor": "Japan (METI)",
     "title": "Japan adds advanced chips and more chipmaking tools to its export controls",
-    "summary": "Japan's Ministry of Economy, Trade and Industry (METI) added what it calls important and emerging technologies to its export license list, to prevent their diversion to military use. It also revised technical specifications, including some agreed in the Wassenaar Arrangement. The cabinet order was promulgated on 28 March 2025 and METI's ordinance on 3 April, and both took effect on 28 May. The list added chips with total processing performance (TPP), a measure of computing power, of 6,000 or more and at least 600 GB/s of data transfer to other chips. It also added computers that contain such chips. New chipmaking tools on the list include plasma doping ion implanters, imprint lithography tools and equipment for upgrading deep ultraviolet (DUV) immersion scanners. Annealing, deposition, etch and supercritical carbon dioxide cleaning tools, wafer defect inspection and overlay metrology tools, and extreme ultraviolet (EUV) masks were added as well. Exports of listed goods and technology need a license from Japan's minister of economy, trade and industry.",
+    "summary": "Japan's Ministry of Economy, Trade and Industry (METI) added what it calls important and emerging technologies to its export license list, to prevent their diversion to military use. It also revised technical specifications, including some agreed in the Wassenaar Arrangement. The cabinet order was promulgated on 28 March 2025 and METI's ordinance on 3 April, and both took effect on 28 May. The list added chips with total processing performance (TPP), a measure of computing power, of 6,000 or more and at least 600 GB/s of data transfer to other chips. METI Ordinance No. 72 of 2025 dropped the transfer condition from 14 February 2026, so 6,000 TPP alone is now enough. The list also added computers that contain such chips. New chipmaking tools on the list include plasma doping ion implanters, imprint lithography tools and equipment for upgrading deep ultraviolet (DUV) immersion scanners. Annealing, deposition, etch and supercritical carbon dioxide cleaning tools, wafer defect inspection and overlay metrology tools, and extreme ultraviolet (EUV) masks were added as well. Exports of listed goods and technology need a license from Japan's minister of economy, trade and industry.",
     "category": "Other governments",
     "instrument": "rule",
     "frCitation": "Cabinet Order No. 102 of 2025 and METI Ordinance No. 34 of 2025",
     "source": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf",
-    "gist": "Japan's license list grew to cover chips such as GPUs with 6,000 TPP or more and at least 600 GB/s of chip-to-chip transfer, and more kinds of chipmaking tools.",
+    "gist": "Japan's license list grew to cover AI chips with 6,000 TPP or more, and more kinds of chipmaking tools.",
     "id": "2025-03-28-japan-advanced-chips",
     "flows": [
       "allies"
@@ -792,7 +792,7 @@
   {
     "date": "2025-07-14",
     "actor": "US (Commerce) and Nvidia",
-    "title": "H20 sales to China permitted again",
+    "title": "US promises licenses for H20 sales to China",
     "summary": "Nvidia said it was filing applications to sell the H20 in China again, that the US government had assured it that licenses would be granted, and that it hoped to start deliveries soon. Nvidia also announced a new RTX PRO GPU for China that it called fully compliant.",
     "category": "US export control",
     "instrument": "licence-policy",
@@ -988,12 +988,15 @@
     "date": "2025-11-15",
     "actor": "EU (European Commission)",
     "title": "EU adds Dutch chip-tool controls to its own control list",
-    "summary": "The European Union added certain Dutch national controls to the EU Control List in November 2025, extending a license requirement for specific semiconductor manufacturing equipment to all member states. ASML said in its 2025 annual report that the requirement covers its DUV immersion lithography systems when they are exported outside the EU. It said the change made no difference to the company, because those products already required an export license from the Netherlands.",
+    "summary": "The European Union added certain Dutch national controls to the EU Control List, extending a license requirement for specific chipmaking equipment to all member states. The regulation is dated 8 September 2025, was published on 14 November and took effect the next day. Among immersion scanners it covers those with an overlay of 1.50 nm or less. Scanners above that and up to 2.40 nm stayed under the Dutch order. The list also took in chips of 6,000 TPP or more. ASML said in its 2025 annual report that the change made no difference to the company, because its immersion systems already required an export license from the Netherlands.",
     "category": "Other governments",
     "instrument": "rule",
     "frCitation": "Commission Delegated Regulation (EU) 2025/2003",
+    "cite": {
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2025/2003/oj/eng"
+    },
     "source": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011377/asml-2025xannualxreportx.htm",
-    "gist": "Dutch national controls became EU-wide, with no change for ASML's own shipments.",
+    "gist": "Dutch controls on the more precise immersion scanners became EU-wide, with no change for ASML's own shipments.",
     "id": "2025-11-22-eu-control-list",
     "flows": [
       "allies"
@@ -1068,8 +1071,8 @@
   {
     "date": "2026-02-12",
     "actor": "US (BIS)",
-    "title": "Applied Materials pays about $252 million for shipments to SMIC",
-    "summary": "BIS announced a settlement of about $252 million with Applied Materials and its Korean subsidiary. The case concerned unlicensed reexports of ion implanters, chipmaking tools classified under ECCN 3B991, to SMIC after SMIC was added to the Entity List. The equipment was built in Massachusetts and routed through Korea. The shipments were worth about $126 million, so the penalty is twice the transaction value. That is the most the law allows, and BIS called it \"the second-highest penalty ever imposed by BIS\". Applied Materials agreed to multiple compliance audits and annual certifications, and the employees responsible no longer work for the company.",
+    "title": "Applied Materials pays about $252 million over shipments to a listed Chinese firm",
+    "summary": "BIS announced a settlement of about $252 million with Applied Materials and its Korean subsidiary. The case concerned unlicensed reexports of ion implanters, chipmaking tools classified under ECCN 3B991, to a Chinese company added to the Entity List in 2020. BIS did not name it. The equipment was built in Massachusetts and routed through Korea. The shipments were worth about $126 million, so the penalty is twice the transaction value. That is the most the law allows, and BIS called it \"the second-highest penalty ever imposed by BIS\". Applied Materials agreed to multiple compliance audits and annual certifications, and the employees responsible no longer work for the company.",
     "category": "US export control",
     "instrument": "enforcement",
     "cfr": "15 CFR part 764",
@@ -1298,7 +1301,7 @@
     "instrument": "pending",
     "frCitation": "S. 6088, 119th Congress",
     "cite": {
-      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm"
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
     },
     "source": "https://clerk.house.gov/evs/2026/roll382.xml",
     "gist": "Congress passed a bill, awaiting the president's signature, that would bar the top AI chips from China, tighten limits on chipmaking tools sold there and press allies to match them.",

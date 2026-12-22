@@ -8618,5 +8618,19 @@
     "date": "2026",
     "type": "report",
     "accessed": "2026-12-22"
+  },
+  "https://eur-lex.europa.eu/eli/reg_del/2025/2003/oj/eng": {
+    "title": "Commission Delegated Regulation (EU) 2025/2003 of 8 September 2025, the EU list of dual-use items",
+    "publisher": "Official Journal of the European Union",
+    "date": "2025-11-14",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm": {
+    "title": "S. 6088, Export Controls Modernization Act of 2026, enrolled text",
+    "publisher": "US Government Publishing Office",
+    "date": "2026-12",
+    "type": "page",
+    "accessed": "2026-12-22"
   }
 }
