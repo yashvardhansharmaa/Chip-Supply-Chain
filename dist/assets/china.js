@@ -260,9 +260,17 @@
 
   /* ---------- 1. the gap: the handle stays under the hand, and the red length springs from one US model to the next ---------- */
   (function () {
-    var f = $('.gap'); if (!f) return; var S = X.gap, w = $('.gap-w', f), h = $('.gap-h', f), i = $('.gap-i', f), num = $('.gap-m', f), say = $('.gap-s', f), far = $('.gap-f', f), line = $('.gap-b', f), v = $('.gap-v', f), c = $('.gap-c', f), K = ['x', 'e', 'y', 'h'], nm = $('.gap-n.cn', f), nx = 0, nw = 0, size = function () { var b = $('.gap-p', f).clientWidth; nx = nm.offsetLeft / b * 1000; nw = nm.offsetWidth / b * 1000; }; size(); W.addEventListener('resize', size); if (D.fonts && D.fonts.ready) D.fonts.ready.then(size);
+    var f = $('.gap'); if (!f) return; var S = X.gap, w = $('.gap-w', f), h = $('.gap-h', f), i = $('.gap-i', f), num = $('.gap-m', f), say = $('.gap-s', f), far = $('.gap-f', f), line = $('.gap-b', f), v = $('.gap-v', f), c = $('.gap-c', f), v1 = $('.gap-w1', f), d0 = $('.gap-d0', f), d1 = $('.gap-d1', f), names = $$('.gap-y span', f), pw = 0, K = ['x', 'e', 'y', 'h'], nm = $('.gap-n.cn', f), nx = 0, nw = 0, size = function () { var b = $('.gap-p', f).clientWidth; nx = nm.offsetLeft / b * 1000; nw = nm.offsetWidth / b * 1000; pw = b; names.forEach(function (q) { q.classList.remove('offp'); q._w = q.offsetWidth; q._x = q.classList.contains('first') ? q.offsetLeft + q._w / 2 : parseFloat(q.style.left) / 100 * b; }); wide(); if (at) dates(); }; W.addEventListener('resize', size); if (D.fonts && D.fonts.ready) D.fonts.ready.then(size);
     var now = +i.value, at = { x: S[now].x, e: S[now].e, y: S[now].y, h: S[now].x }, vel = { x: 0, e: 0, y: 0, h: 0 }, to = { x: at.x, e: at.e, y: at.y, h: at.h }, raf = 0, drag = false, last = 0;
-    function draw() { line.setAttribute('d', 'M' + at.x + ' ' + at.y + 'H' + at.e); v.setAttribute('d', 'M' + at.x + ' ' + at.y + 'V1000'); c.setAttribute('x', at.x); c.setAttribute('width', Math.max(0, at.e - at.x)); c.setAttribute('y', at.y); c.setAttribute('height', 1000 - at.y); h.style.left = at.h / 10 + '%'; nm.classList.toggle('off', at.x > nx - 8 && at.x < nx + nw + 8); }
+    // the two dates of the pair stand under the ends of the bar, side by side where the bar is short, and the scale makes room for them
+    function wide() { d0._w = d0.offsetWidth; d1._w = d1.offsetWidth; }
+    function dates() {
+      var a = at.x / 1000 * pw, b = at.e / 1000 * pw, p = (d0._w + d1._w) / 2 + 12, s = Math.max(0, p - (b - a)) / 2, m = pw < 700 ? 10 : 0; a -= s; b += s;
+      var l = m + d0._w / 2 - a, r = b - (pw - m - d1._w / 2); if (l > 0) { a += l; b = Math.max(b, a + p); } if (r > 0) { b -= r; a = Math.min(a, b - p); }
+      d0.style.left = a + 'px'; d1.style.left = b + 'px'; names.forEach(function (q) { var h = q._w / 2 + 9; q.classList.toggle('off', Math.abs(q._x - a) < h + d0._w / 2 || Math.abs(q._x - b) < h + d1._w / 2); });
+    }
+    size();
+    function draw() { v1.setAttribute('d', 'M' + at.e + ' ' + at.y + 'V1000'); dates(); line.setAttribute('d', 'M' + at.x + ' ' + at.y + 'H' + at.e); v.setAttribute('d', 'M' + at.x + ' ' + at.y + 'V1000'); c.setAttribute('x', at.x); c.setAttribute('width', Math.max(0, at.e - at.x)); c.setAttribute('y', at.y); c.setAttribute('height', 1000 - at.y); h.style.left = at.h / 10 + '%'; nm.classList.toggle('off', at.x > nx - 8 && at.x < nx + nw + 8); }
     function step(t) { // a spring, a little under its critical damping. The handle under a finger has none
       raf = 0; var dt = Math.min(0.032, (t - (last || t - 16)) / 1000), rest = true; last = t;
       K.forEach(function (k) { if (k === 'h' && drag) { at.h = to.h; vel.h = 0; return; } var n = 3, s = dt / n; while (n--) { vel[k] += (420 * (to[k] - at[k]) - 36 * vel[k]) * s; at[k] += vel[k] * s; } if (Math.abs(to[k] - at[k]) > 0.15 || Math.abs(vel[k]) > 2) rest = false; else { at[k] = to[k]; vel[k] = 0; } });
@@ -275,7 +283,7 @@
       n.animate([{ transform: 'translateY(' + (up ? 70 : -70) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 230, easing: 'cubic-bezier(.22,1,.36,1)' }); o.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + (up ? -70 : 70) + '%)', opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { o.remove(); };
     }
     function pick(k) {
-      if (k !== now) { digit(S[k].m, S[k].m > S[now].m); now = k; say.textContent = S[k].say; far.hidden = !!S[k].z; i.value = k; i.setAttribute('aria-valuetext', 'About ' + S[k].m + ' months' + (S[k].z ? '. ' : ' so far. ') + S[k].say); if (drag && navigator.vibrate) navigator.vibrate(6); }
+      if (k !== now) { digit(S[k].m, S[k].m > S[now].m); now = k; say.textContent = S[k].say; d0.textContent = S[k].a; d1.textContent = S[k].b; wide(); far.hidden = !!S[k].z; i.value = k; i.setAttribute('aria-valuetext', 'About ' + S[k].m + ' months' + (S[k].z ? '. ' : ' so far. ') + S[k].say + ' ' + S[k].a + ' to ' + S[k].b + '.'); if (drag && navigator.vibrate) navigator.vibrate(6); }
       to.x = S[k].x; to.e = S[k].e; to.y = S[k].y; if (!drag) to.h = S[k].x; go();
     }
     function near(x) { var k = 0, d = 1e9; S.forEach(function (s, j) { var q = Math.abs(s.x - x); if (q < d) { d = q; k = j; } }); return k; }

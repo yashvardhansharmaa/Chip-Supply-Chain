@@ -24,26 +24,32 @@ const NAMES = { 'Qwen3-235B-A22B-Thinking (Jul 2025)': 'Qwen3-235B-Thinking', 'G
 const short = (s) => NAMES[s] || s.replace(/\s*\([^)]*20\d\d\)$/, '');
 // the expert's table (rulings-v2.md, 2). The build stops if the series ever says otherwise
 const TABLE = [['GPT-4 Turbo of January 2024', 8], ['Claude 3 Opus', 7], ['GPT-4 Turbo of April 2024', 5], ['GPT-4o', 7], ['Claude 3.5 Sonnet', 6], ['o1-mini', 4], ['o1', 7], ['Claude 3.7 Sonnet', 5], ['Gemini 2.5 Pro', 6], ['o3', 9], ['o3-pro', 8], ['GPT-5', 8], ['Gemini 3 Pro', 6], ['GPT-5.2 Pro', 7], ['GPT-5.4 Pro', 8], ['GPT-5.5 Pro', 8]];
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), dmy = (s) => `${+s.slice(8)} ${MON[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
 function gap() {
   const US = SER['index-us'].points, CNP = SER['index-china'].points;
   const steps = (l) => { let first = null, d = ''; l.forEach((p) => { if (p.x <= I0) { first = p; return; } if (!d) d = `M0 ${f1(iy(first.y))}`; d += `H${f1(ix(p.x))}V${f1(iy(p.y))}`; }); return d + `H${f1(ix(END))}`; };
   const stops = TABLE.map(([n, months]) => {
     const u = US.find((q) => short(q.label) === n), z = CNP.find((q) => q.y >= u.y), end = z ? z.x : END, m = Math.round((ms(end) - ms(u.x)) / 864e5 / 30.4375);
     if (m !== months) throw new Error(`${n}: ${m} months, and the expert has ${months}`);
-    return { u: n, d: u.x, z: z ? short(z.label) : null, m: m, x: f1(ix(u.x)), e: f1(ix(end)), y: f1(iy(u.y)), say: z ? `${short(z.label)} matched ${n}.` : null };
+    return { u: n, d: u.x, z: z ? short(z.label) : null, m: m, x: f1(ix(u.x)), e: f1(ix(end)), y: f1(iy(u.y)), a: dmy(u.x), b: dmy(end), say: z ? `${short(z.label)} matched ${n}.` : null };
   });
   // it rests on the newest pair, and moves only under a hand. Where no Chinese model has matched yet, the number is time so far
   T('"About 8 months so far."', 'so far."'); if (stops.filter((s) => !s.z).length !== 1 || stops[stops.length - 1].z) throw new Error('more than one US model is unmatched');
   stops[stops.length - 1].say = plain(T('GPT-5.5 Pro, of 23 April 2026', 'by 21 December.')); const at0 = stops.length - 2, rest = stops[at0]; T('At rest: "About 8 months."', 'months.'); if (rest.m !== 8 || rest.say !== plain(T('Kimi K3.1 Pro matched GPT-5.4 Pro.', 'GPT-5.4 Pro.'))) throw new Error('figure 1 at rest: ' + rest.say);
-  const years = [2024, 2025, 2026].map((y) => `<span style="left:${pc(ix(y + '-01-01') / 10)}">${y}</span>`).join('');
+  // the scale: a tick for every month, a name for every third, the year in January's place. A name gives way to the two dates of the pair,
+  // which the script also sees to (wide: 1 percent is about 9.5 px, on a phone about 3.9 px)
+  const months = [2024, 2025, 2026].flatMap((y) => MON.map((n, i) => ({ y, n, i, x: ix(`${y}-${String(i + 1).padStart(2, '0')}-01`) })));
+  const ticks = `<svg viewBox="0 0 1000 10" preserveAspectRatio="none"><path d="${months.map((q) => `M${f1(q.x)} 0V${q.i ? (q.i % 3 ? 4 : 7) : 10}`).join('')}"/></svg>`;
+  const hid = (x, half) => [rest.x, rest.e].some((q) => Math.abs(q - x) < half);
+  const scale = ticks + months.filter((q) => q.i % 3 === 0).map((q) => { const c = [q.i ? 'mo' : 'yr', q.i === 3 || q.i === 9 ? 'q' : '', !q.i && q.y === 2024 ? 'first' : '', hid(q.x, 72) ? 'off' : '', hid(q.x, 150) ? 'offp' : ''].filter(Boolean).join(' '); return `<span class="${c}" style="left:${pc(q.x / 10)}">${q.i ? q.n : q.y}</span>`; }).join('') + `<b class="gap-d0" style="left:${pc(rest.x / 10)}">${rest.a}</b><b class="gap-d1" style="left:${pc(rest.e / 10)}">${rest.b}</b>`;
   const html = `<figure class="gap" id="figure-1" aria-labelledby="fig-n-1">${name(1, inline(T('The gap, model by model.', 'model.')).replace(/\.$/, ''), plain(T('The best Chinese AI models trail the best US ones', 'seven months.')) + ' ' + plain(T("Epoch AI's average from 2023 to January 2026.", '2026.')), 'capabilities-01')}
 <div class="gap-t"><p class="gap-b1">${L('About')} <b class="gap-m"><span>${rest.m}</span></b> ${L('months')}<span class="gap-f" hidden> ${L('so far')}</span></p><p class="gap-s" aria-live="polite">${rest.say.replace(/-(?=\d)/g, '-\u2060')}</p><p class="gap-a">${inline(T("Epoch AI's average, 2023 to January 2026: seven months.", 'seven months.'))}</p></div>
 <div class="gap-w"><div class="gap-p">
 <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gap-g" x1="0" y1="0" x2="0" y2="1"><stop class="ga" offset="0"/><stop class="gb" offset="1"/></linearGradient></defs>
-<rect class="gap-c" x="${rest.x}" y="${rest.y}" width="${f1(rest.e - rest.x)}" height="${f1(1000 - rest.y)}" fill="url(#gap-g)"/><path class="gap-l" d="${steps(US)}"/><path class="gap-l" d="${steps(CNP)}"/><path class="gap-v" d="M${rest.x} ${rest.y}V1000"/><path class="gap-b" d="M${rest.x} ${rest.y}H${rest.e}"/></svg>
+<rect class="gap-c" x="${rest.x}" y="${rest.y}" width="${f1(rest.e - rest.x)}" height="${f1(1000 - rest.y)}" fill="url(#gap-g)"/><path class="gap-w1" d="M${rest.e} ${rest.y}V1000"/><path class="gap-l" d="${steps(US)}"/><path class="gap-l" d="${steps(CNP)}"/><path class="gap-v" d="M${rest.x} ${rest.y}V1000"/><path class="gap-b" d="M${rest.x} ${rest.y}H${rest.e}"/></svg>
 <p class="gap-n us" style="top:${pc(iy(US[US.length - 1].y) / 10)}">${L('Best US model')}</p><p class="gap-n cn" style="left:${pc(ix('2024-06-05') / 10)};top:${pc(iy(122.8) / 10)}">${L('Best Chinese model')}</p></div>
-<p class="gap-y" aria-hidden="true">${years}</p><span class="gap-h" style="left:${pc(rest.x / 10)}" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></span>
-<input class="gap-i" type="range" min="0" max="${stops.length - 1}" step="1" value="${at0}" aria-label="US model" aria-valuetext="${esc('About ' + rest.m + ' months. ' + rest.say)}"></div>
+<p class="gap-y" aria-hidden="true">${scale}</p><span class="gap-h" style="left:${pc(rest.x / 10)}" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></span>
+<input class="gap-i" type="range" min="0" max="${stops.length - 1}" step="1" value="${at0}" aria-label="US model" aria-valuetext="${esc('About ' + rest.m + ' months. ' + rest.say + ' ' + rest.a + ' to ' + rest.b + '.')}"></div>
 <p class="under">${inline(T("Counted from Epoch AI's scores", 'scored as high.'))}</p></figure>`;
   return { html, stops };
 }
