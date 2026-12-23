@@ -8660,5 +8660,199 @@
     "date": "2026-06-18",
     "type": "press release",
     "accessed": "2026-12-23"
+  },
+  "https://engineering-technologies.airliquide.com/sites/engineering/files/2026-09/electronics-carrier-gas-yard-brochure.pdf": {
+    "title": "Carrier Gas Yard, electronics brochure",
+    "publisher": "Air Liquide Engineering & Technologies",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://engineering-technologies.airliquide.com/fabstream-gas-delivery-systems": {
+    "title": "FabStream Line",
+    "publisher": "Air Liquide Engineering & Technologies",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://assets.linde.com/-/media/celum-connect/2023/12/21/15/11/linde20electronics20brochure185963.pdf": {
+    "title": "Linde Electronics brochure: Leading in electronic gases",
+    "publisher": "Linde",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://nsc.jp.nipponsanso.com/en/business/electronics/": {
+    "title": "Electronics, Our Business",
+    "publisher": "Nippon Sanso",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://nsc.jp.nipponsanso.com/denzaigas/electronics/": {
+    "title": "Semiconductor material gases (半導体材料ガス)",
+    "publisher": "Nippon Sanso",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://nsc.jp.nipponsanso.com/denzaigas/specialtygases/cylinder/": {
+    "title": "Containers and container valves (容器と容器弁)",
+    "publisher": "Nippon Sanso",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html": {
+    "title": "Hardware, NVIDIA DGX GB Rack Scale Systems User Guide",
+    "publisher": "Nvidia",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.vertiv.com/4a861a/globalassets/shared/vertiv-powerdirect-3000-33kw-nvidia-gb200-gb300-nvl72_datasheet_global_english.pdf": {
+    "title": "Vertiv PowerDirect 3000, 33kW, 50 VDC power system for NVIDIA GB200 and NVIDIA GB300 NVL72 platforms, data sheet",
+    "publisher": "Vertiv",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.deltaww.com/en-GB/landing/Power-and-Cooling-Solutions-for-Data-Center": {
+    "title": "Power and Cooling Solutions for AI Computing",
+    "publisher": "Delta Electronics",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.globenewswire.com/news-release/2026/11/12/3402149/0/en/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results.html": {
+    "title": "Applied Materials Announces Fourth Quarter and Fiscal Year 2026 Results",
+    "publisher": "GlobeNewswire (release by Applied Materials)",
+    "date": "2026-11-12",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://ir.ichorsystems.com/media/document/e96a8c45-93c9-4c66-980c-f86282ec146f/assets/1e506abf-840f-4cf1-8035-fd55d44df749.pdf?disposition=inline": {
+    "title": "Ichor, quarterly report on Form 10-Q for the quarter ended 26 September 2025",
+    "publisher": "Ichor Systems",
+    "type": "filing",
+    "accessed": "2026-12-23"
+  },
+  "https://www.horiba.com/int/semiconductor/products/mass-flow-controller-and-module/": {
+    "title": "Mass Flow Controller & Module",
+    "publisher": "HORIBA",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.horiba.com/int/company/news/detail/news/1/2025/20250114dz/": {
+    "title": "Release of the DZ-107 Ultra-thin Mass Flow Controller",
+    "publisher": "HORIBA",
+    "date": "2025-01-14",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://www.mks.com/n/thin-film-deposition-overview": {
+    "title": "Thin Film Deposition",
+    "publisher": "MKS Instruments",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.mks.com/s/semiconductor-etching-solutions/": {
+    "title": "Semiconductor Etching Solutions",
+    "publisher": "MKS Instruments",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.mks.com/n/pulsed-radio-frequency-rf-solution-for-critical-processes": {
+    "title": "Pulsed Radio Frequency (RF) Solution for Critical Processes",
+    "publisher": "MKS Instruments",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.advancedenergy.com/en-us/about/news/press/advanced-energy-at-semicon-west-2026/": {
+    "title": "Advanced Energy Showcases Power Delivery with Unmatched Control for Advanced IC Manufacturing at SEMICON West",
+    "publisher": "Advanced Energy",
+    "date": "2026-10-09",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://www.shinko.co.jp/english/product/equipment/esc.php": {
+    "title": "Ceramic Electrostatic Chuck",
+    "publisher": "Shinko Electric Industries",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffer-vacuum.com/ie/en/knowledge/vacuum-technology/knowledge-book/4-vacuum-generation/4_9_turbomolecular_pumps/": {
+    "title": "Vacuum Technology Know-How, 4.9 Turbomolecular pumps",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.edwardsvacuum.com/en-us/semiconductor/our-products/turbomolecular-pumps": {
+    "title": "STP Maglev Turbomolecular Pumps",
+    "publisher": "Edwards Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffer-vacuum.com/global/en/product/hipace-700.html": {
+    "title": "HiPace 700",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://chipexplorer.eto.tech/?parentNode=N35&selectedNode=N45": {
+    "title": "Supply Chain Explorer: Advanced Chips",
+    "publisher": "Emerging Technology Observatory (ETO)",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.hc2024.hotchips.org/assets/program/conference/day1/64_HC2024.NVIDIA.TirumalaWong.pdf": {
+    "title": "NVIDIA Blackwell Platform: Advancing Generative AI and Accelerated Computing",
+    "publisher": "Hot Chips",
+    "date": "2024-08-26",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23": {
+    "title": "15 CFR 744.23, “Supercomputer,” “advanced-node integrated circuits,” and semiconductor manufacturing equipment end use controls",
+    "publisher": "Electronic Code of Federal Regulations",
+    "type": "regulation",
+    "accessed": "2026-12-23"
+  },
+  "https://www.asml.com/en/en/technology/how-we-innovate/fellows/weiming-ren": {
+    "title": "Weiming Ren, ASML Fellows",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://ir.kla.com/news-events/press-releases/detail/14/kla-introduces-breakthrough-electron-beam-defect-inspection": {
+    "title": "KLA Introduces Breakthrough Electron-Beam Defect Inspection System",
+    "publisher": "KLA Corporation",
+    "date": "2020-07-20",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://ir.kla.com/sec-filings/all-sec-filings/content/0000319201-26-000027/0000319201-26-000027.pdf": {
+    "title": "KLA, annual report on Form 10-K for the fiscal year ended 30 June 2026",
+    "publisher": "KLA Corporation",
+    "date": "2026-08-06",
+    "type": "filing",
+    "accessed": "2026-12-23"
+  },
+  "https://www.ibiden.com/ir/items/en_QA_FY2026Q2.pdf": {
+    "title": "Ibiden, questions and answers, financial presentation for the second quarter of the year ending 31 March 2027",
+    "publisher": "Ibiden",
+    "date": "2026-10-30",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.ibiden.com/ir/items/en_kessannsetsumei2026Q2.pdf": {
+    "title": "Ibiden, Financial Results of the 1st Half of FY2026",
+    "publisher": "Ibiden",
+    "date": "2026-10-30",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.technoprobe.com/wp-content/uploads/2024/07/Technoprobe-Company-Presentation-June-2024.pdf": {
+    "title": "Technoprobe, Company Presentation, June 2024",
+    "publisher": "Technoprobe",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.mpi-corporation.com/wp-content/uploads/2026/03/MPI_2026_Mar-12_-Fubon-Tech-Trip_EN_2pages.pdf": {
+    "title": "MPI Corporation, investor presentation, March 2026",
+    "publisher": "MPI Corporation",
+    "type": "pdf",
+    "accessed": "2026-12-23"
   }
 }

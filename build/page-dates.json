@@ -11,18 +11,18 @@
   },
   "/chemicals-gases-and-photoresist/": {
     "published": "2026-09-09",
-    "modified": "2026-12-21",
-    "content": "89f130613c05e34a"
+    "modified": "2026-12-23",
+    "content": "e0e1474bfa03aaeb"
   },
   "/china/": {
     "published": "2026-12-22",
     "modified": "2026-12-23",
-    "content": "8fea09749628f364"
+    "content": "fafbdd2655d7950e"
   },
   "/chips/": {
     "published": "2026-10-21",
     "modified": "2026-12-23",
-    "content": "6978291604d764c9"
+    "content": "b9bd005b3f0c1524"
   },
   "/component-costs/": {
     "published": "2026-09-09",
@@ -31,18 +31,18 @@
   },
   "/data-centers-and-power/": {
     "published": "2026-09-09",
-    "modified": "2026-12-05",
-    "content": "5a8de63a218155be"
+    "modified": "2026-12-23",
+    "content": "b935b1efa0c7188c"
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "aea7d03828156880"
+    "modified": "2026-12-23",
+    "content": "746e43c962a8f6b1"
   },
   "/design-and-eda/": {
     "published": "2026-09-09",
-    "modified": "2026-12-21",
-    "content": "96fb60f2d6f708bf"
+    "modified": "2026-12-23",
+    "content": "7a87c1cfea6d233b"
   },
   "/export-controls/": {
     "published": "2026-10-21",
@@ -57,7 +57,7 @@
   "/geopolitics/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "af92c815943c37c8"
+    "content": "6a9cba8db43ad308"
   },
   "/glossary/": {
     "published": "2026-10-21",
@@ -81,8 +81,8 @@
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
-    "modified": "2026-12-21",
-    "content": "4917beafb0416528"
+    "modified": "2026-12-23",
+    "content": "fae1b4504854abe5"
   },
   "/pdf/advanced-packaging.pdf": {
     "published": "2026-10-20",
@@ -96,8 +96,8 @@
   },
   "/pdf/component-costs.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "74f9eadcfe3ab159"
+    "modified": "2026-12-23",
+    "content": "20696ce8510ed776"
   },
   "/pdf/data-centers-and-power.pdf": {
     "published": "2026-10-20",
@@ -121,8 +121,8 @@
   },
   "/pdf/geopolitics.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "6fa11cf35cb1f173"
+    "modified": "2026-12-23",
+    "content": "71477d2e1d7c7631"
   },
   "/pdf/how-ai-chips-are-made.pdf": {
     "published": "2026-10-26",
@@ -186,8 +186,8 @@
   },
   "/substrates-and-pcbs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-01",
-    "content": "f0fd86d9b3e2831c"
+    "modified": "2026-12-23",
+    "content": "653abbf64e6b6a7f"
   },
   "/summary/": {
     "published": "2026-10-21",
@@ -206,12 +206,12 @@
   },
   "/systems-and-networking/": {
     "published": "2026-09-09",
-    "modified": "2026-12-21",
-    "content": "c88ad3f531a27686"
+    "modified": "2026-12-23",
+    "content": "0b8e47338674150e"
   },
   "/test-and-assembly/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "046aaff6c54276c4"
+    "content": "930dae0638a98a94"
   }
 }
