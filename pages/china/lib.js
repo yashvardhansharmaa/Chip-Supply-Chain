@@ -34,7 +34,7 @@ const ZH = {
   'revenue-chinese-46': ['CXMT third-quarter report, 2026', 'CXMT'], 'tools-materials-16': ['AMEC annual report, 2025', 'AMEC'], 'tools-materials-21': ['SSX600 series scanners, product page', 'Shanghai Micro Electronics Equipment'], 'tools-materials-x04': ['Tuolunsi’s reply to the Shenzhen Stock Exchange’s inquiry on its listing', 'Tuolunsi Precision Manufacturing'],
   'revenue-chinese-30': ['Cambricon annual report, 2025', 'Cambricon'], 'revenue-chinese-20': ['Naura annual report, 2025', 'Naura Technology Group'], 'revenue-chinese-x16': ['Enflame listing prospectus', 'Enflame Technology']
 };
-const PAGES = { 'tools-materials-x02': 'pages 29 and 30' }; // the makers' names stand on both
+const PAGES = { 'tools-materials-x02': 'pages 29 and 30', 'out-02': 'pages 18 and 19', 'v2-18': 'section 2', 'v2-20': 'section 3' }; // the makers' names stand on both
 const NOTES = { 'ascend-29': 'Epoch AI calls the photograph of the 950PR “purported”.' }; // a word of the source on what it rests on
 const docs = [], byKey = {}, SRC = [], srcOf = {};
 function src(id) {
@@ -95,7 +95,7 @@ function name(n, title, say, id, from) { // from: the sources in words, for a fi
 const next = (to, label) => `<a class="on" href="#${to}">${L('Next: ' + label)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9l4.5 4.5L12.5 9"/></svg></a>`;
 
 /* ---------- glossary words: marked once on the page, where a reader first meets them ---------- */
-const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-'), TERMS = [['FLOPS', /TFLOPS/], ['FP16, FP8 and FP4', /FP(?:8|16)/], ['benchmark', /\bbenchmarks\b/], ['model weights', /open-weight/], ['sparse attention', /Sparse Attention/], ['foundry', /\bfoundry\b/], ['nm-class', /7 nm-class/], ['EUV', /\bEUV\b/], ['transistor density', /transistor density/], ['die', /\bdies?\b/], ['scale-up network', /scale-up/], ['H100 equivalent', /H100 equivalents/], ['Entity List', /Entity List/], ['foreign direct product rule', /foreign direct product rule/], ['HBM', /\bHBM\b/], ['wafer', /\bwafers\b/], ['lithography', /[Ll]ithography/], ['immersion lithography', /immersion scanners?/], ['yield', /\byield\b/], ['advanced packaging', /\bpackaging\b/]];
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-'), TERMS = [['FLOPS', /TFLOPS/], ['FP16, FP8 and FP4', /FP(?:8|16)/], ['benchmark', /\bbenchmarks\b/], ['model weights', /open-weight/], ['sparse attention', /Sparse Attention/], ['foundry', /\bfoundry\b/], ['nm-class', /7 nm-class/], ['EUV', /\bEUV\b/], ['transistor density', /transistor density/], ['die', /\bdies?\b/], ['scale-up network', /scale-up/], ['H100 equivalent', /H100 equivalents/], ['Entity List', /Entity List/], ['foreign direct product rule', /foreign direct product rule/], ['HBM', /\bHBM(?:3E)?\b/], ['wafer', /\bwafers\b/], ['lithography', /[Ll]ithography/], ['immersion lithography', /immersion scanners?/], ['yield', /\byield\b/], ['advanced packaging', /\bpackaging\b/]];
 // words marked by hand, because they first stand in a heading or a figure
 const HAND = ['AI model', 'accelerator', 'compute', 'algorithmic efficiency', 'distillation', 'logic chip', 'token', 'etch', 'deposition'];
 const GL = {}; TERMS.concat(HAND.map((t) => [t])).forEach(([t]) => { const e = GLO.find((g) => g.term === t); if (!e) throw new Error('glossary ' + t); GL[slug(t)] = [e.term, smart(e.plain).split(/(?<=\.)\s+/).filter((_, i) => (t === 'immersion lithography' ? i === 0 || i === 2 : i < 2)).join(' '), '../glossary/#gl-' + slug(t)]; });

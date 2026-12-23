@@ -808,7 +808,7 @@
   "id": "v2-18",
   "source": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
   "publisher": "US Congress (govinfo)",
-  "title": "S. 6088, Export Controls Modernization Act of 2026, section 2",
+  "title": "S. 6088, Export Controls Modernization Act of 2026",
   "date": "2026-12-20"
  },
  {
@@ -885,7 +885,7 @@
   "id": "v2-20",
   "source": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
   "publisher": "US Congress (govinfo)",
-  "title": "S. 6088, Export Controls Modernization Act of 2026, section 3",
+  "title": "S. 6088, Export Controls Modernization Act of 2026",
   "date": "2026-12-20"
  },
  {
@@ -943,5 +943,26 @@
   "publisher": "Epoch AI",
   "title": "Will Huawei catch up to Nvidia by 2030? (Venkat Somala)",
   "date": "2026-09-04"
+ },
+ {
+  "id": "out-05",
+  "source": "https://www.aei.org/wp-content/uploads/2026/07/Voltcraft-Industrial-Competition-in-the-Age-of-AI-Working-Paper.pdf#page=4",
+  "publisher": "American Enterprise Institute",
+  "title": "Voltcraft: Industrial Competition in the Age of AI",
+  "date": "2026-07-29"
+ },
+ {
+  "id": "out-06",
+  "source": "https://techstatecraft.org/duv/",
+  "publisher": "Center for Technology & Statecraft (CTS)",
+  "title": "DUV Immersion Lithography: The Foundation of the US AI Advantage",
+  "date": "2026-09-26"
+ },
+ {
+  "id": "out-07",
+  "source": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp",
+  "publisher": "SemiAnalysis",
+  "title": "Huawei Ascend Production Ramp: Die Banks, TSMC Continued Production, HBM is The Bottleneck",
+  "date": "2025-09-08"
  }
 ]
