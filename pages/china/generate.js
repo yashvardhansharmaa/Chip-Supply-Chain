@@ -85,8 +85,8 @@ ${folds(more('ranges-by-year', 'the ranges for each year', G.ranges()))}
 <h3 class="sub two-l">${lines(inline(T('**Memory, wafers and machines set the limit.', 'all three.')))}</h3>
 ${tx(P('In May 2019 the United States put', 'with US equipment.') + P('A US rule of 17 October 2023 says', 'abuses export controls.'), 'duo')}
 <ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'that use it.'))}
-${lim('wafers', 'Wafers', P('CTS says output of Huawei', 'in December 2020.'))}
-${lim('machines', 'Machines', P('In 2019, after pressure from the United States', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'AI chips in 2027.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', 'establish their capacity.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
+${lim('wafers', 'Wafers', P('For the cheaper 950PR the limit', 'in December 2020.'))}
+${lim('machines', 'Machines', P('In 2019, after pressure from the United States', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'class it as HBM.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', 'establish their capacity.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
 
 /* ---------- 7. suppliers ---------- */
 S.push(sec('suppliers', `${ask('suppliers', 'What do suppliers outside China sell there?', 'Five big toolmakers sell more there', 'since fiscal 2024.')}
