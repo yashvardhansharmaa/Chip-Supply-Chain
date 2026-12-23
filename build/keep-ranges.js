@@ -4,7 +4,7 @@
    The same pass sets typographer's quotes in the reading text (design10 chapter P1.3, 29 Oct 2026): the build's own strings were
    curly and the chapters' straight, so both shared a page. An apostrophe inside or after a word is ’, a quote that opens after a
    space or bracket is ‘ or “, and any other is ’ or ”. The last character carries across tags, so "TSMC</button>'s" reads ’s. */
-const SKIP = /(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<title\b[\s\S]*?<\/title>|<svg\b[\s\S]*?<\/svg>|<option\b[\s\S]*?<\/option>|<textarea\b[\s\S]*?<\/textarea>|<code\b[\s\S]*?<\/code>|<pre\b[\s\S]*?<\/pre>|<[^>]+>)/i;
+const SKIP = /(<span class="law-n">[^<]*<\/span>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<title\b[\s\S]*?<\/title>|<svg\b[\s\S]*?<\/svg>|<option\b[\s\S]*?<\/option>|<textarea\b[\s\S]*?<\/textarea>|<code\b[\s\S]*?<\/code>|<pre\b[\s\S]*?<\/pre>|<[^>]+>)/i;
 const RANGE = /(?<![\w$.,-])\$?\d+(?:[.,]\d+)*-\$?\d+(?:[.,]\d+)*[A-Za-z%]{0,2}(?![\w-])/g; // not part of a date or code such as 2025-12-31 or GAO-26-107882
 const quotes = (t, prev) => {
   if (!/['"]|&quot;|&#0?39;|&#x27;/i.test(t)) return t;

@@ -4,7 +4,8 @@
 'use strict';
 module.exports = (details, timeline) => {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const tie = (s) => esc(String(s).replace(/(\d) (nm|GB\/s|TB\/s|TPP|percent|mm|kg)\b/g, '$1\u00a0$2').replace(/(§§?) /g, '$1\u00a0').replace(/'/g, '\u2019'));
+  const tie = (s) => esc(String(s).replace(/(\d) (nm|GB\/s|TB\/s|TPP|percent|mm|kg)\b/g, '$1\u00a0$2').replace(/(§§?) /g, '$1\u00a0').replace(/'/g, '\u2019'))
+    .replace(/((?:\bitems? |\bTables? (?:\d+ and )?|\())(\d+-\d+)/g, '$1<span class="law-n">$2</span>'); // "item 17-2" is one item's number: build/keep-ranges.js leaves its hyphen
   const known = new Set(timeline.map((e) => e.id)), bad = [];
   Object.keys(details).forEach((id) => {
     if (!known.has(id)) bad.push(`${id}: no such entry in the timeline`);
@@ -21,7 +22,10 @@ module.exports = (details, timeline) => {
   });
   if (bad.length) throw new Error('data/rule-details.json\n  ' + bad.join('\n  '));
   const line = (p, to) => {
-    const cites = (p.c || []).map((c) => (c.url ? `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>` : `<span class="law-s">${tie(c.label)}</span>`)) /* a source whose site is not on the list yet is named and not linked */.join(', ');
+    // pages and parts of one source are joined by commas, one source and the next by a semicolon, and "p." is written once
+    const part = (l) => /^(\d+$|p\. ?\d|(art|arts|item|items|Table|Tables|para|paras|annex|part)\b)/.test(l), page = (l) => /(^|, )p\. ?\d+$|^\d+$/.test(l);
+    const L = (p.c || []).map((c, i, all) => ({ url: c.url, sep: !i ? '' : part(c.label) ? ', ' : '; ', label: i && page(all[i - 1].label) ? c.label.replace(/^p\. ?(?=\d+$)/, '') : c.label }));
+    const cites = L.map((c) => c.sep + (c.url ? `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>` : `<span class="law-s">${tie(c.label)}</span>`)) /* a source whose site is not on the list yet is named and not linked */.join('');
     const sec = p.s ? p.s.split(/(?<=,) /).map((x) => ` <span class="law-s">${tie(x)}</span>`).join('') : '';
     const other = p.e ? ` <a class="law-e" href="${esc(to(p.e))}">Entry</a>` : '';
     return `<p${p.d ? ' class="law-a"' : ''}>${p.d ? `<b class="law-day">${tie(p.d)}</b>` : ''}<span>${tie(p.t)}${sec} ${cites}${other}</span></p>`;

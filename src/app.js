@@ -1809,7 +1809,7 @@
         var y = (e.date || '').slice(0, 4);
         if (y !== year) {
           year = y;
-          html += '<li class="tl-year"><div class="year-label">' + esc(y) + '</div><span class="tl-n">' + counts[y] + (counts[y] === 1 ? ' move' : ' moves') + '</span>' + self.yearSum(y) + '</li>';
+          html += '<li class="tl-year"><div class="year-label">' + esc(y) + '</div><span class="tl-n">' + counts[y] + (counts[y] === 1 ? ' move' : ' moves') + '</span>' + '</li>';
         }
         var ds = esc(self.fmtDate(e.date, true)); // "15 Apr": day first, as the board and the static page print dates
         var host = e.source ? e.source.replace(/^https?:\/\//, '').split('/')[0] : '';
@@ -1836,25 +1836,6 @@
       this.pad();
       this.at = -1; this.spy();
       list.dispatchEvent(new CustomEvent('cp:rows'));
-    },
-    /* under each year on a phone: where the flows stood when the year ended, counted by outcome. A stay
-       counts under the outcome it holds up, and is named again on its own. */
-    yearSum: function (y) {
-      var self = this, last = this.years[this.years.length - 1];
-      if (!this.flows) return '';
-      var end = parseInt(y, 10) >= last ? this.now : y + '-12-31';
-      var counts = {}, order = this.SEVERITY, parts = [], susp = 0;
-      this.flows.forEach(function (f) {
-        var s = self.stateAt(f, end);
-        var strict = order.filter(function (k) { return s.status === k || (s.also || []).some(function (a) { return a.status === k; }); })[0]; // the strictest of the row's policies
-        if (strict) counts[strict] = (counts[strict] || 0) + 1;
-        if (s.suspended) susp++;
-      });
-      order.forEach(function (k) { if (counts[k]) parts.push(counts[k] + ' ' + esc(String(self.STATE[k]).toLowerCase())); });
-      if (susp) parts.push(susp + ' suspended');
-      if (!parts.length) return '';
-      var n = this.flows.length; // counted, never assumed: the board's row count changes with the data
-      return '<p class="cf-sum">' + (parseInt(y, 10) >= last ? 'Now' : 'End of ' + esc(y)) + ' · ' + parts.join(' · ') + ' · of the ' + n + (n === 1 ? ' row' : ' rows') + ' on the board</p>';
     },
     setOpen: function (btn, open) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -2067,7 +2048,10 @@
           self.setMode('subject', false);
           if (keep && keep !== self.now) self.setAsOf(keep, [keep, keep]);
           self.toggleRow(row, true);
-          row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); // its name under the masthead (scroll-margin-top in controls.css), however long the history
+          // its name under the masthead (scroll-margin-top in controls.css), however long the history. The history is still opening (230 ms, toggleRow),
+          // and the page is not yet long enough for the last row, so the page moves when it is
+          var land = function () { row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); };
+          if (reduced) land(); else setTimeout(land, 260);
           return;
         }
         self.toggleRow(row, row.getAttribute('data-open') !== '1');

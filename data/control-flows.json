@@ -262,7 +262,7 @@
           "announced": "2022-10-07",
           "status": "denial",
           "for": "advanced fabs in China, and the new deposition tools at any fab there",
-          "forShort": "advanced fabs in China",
+          "forShort": "advanced fabs, and new deposition tools",
           "also": [
             {
               "status": "case",
@@ -272,7 +272,7 @@
             {
               "status": "approval",
               "for": "earlier listed tools, for civil fabs known to make only older chips",
-              "forShort": "older listed tools, civil fabs"
+              "forShort": "tools listed earlier, older-chip fabs"
             }
           ],
           "label": "License required for every item under US rules to advanced logic, DRAM and NAND fabs in China, and for some deposition tools to any fab",
@@ -288,7 +288,7 @@
           "announced": "2022-08-15",
           "status": "denial",
           "for": "advanced fabs in China, and the new deposition tools at any fab there",
-          "forShort": "advanced fabs in China",
+          "forShort": "advanced fabs, and new deposition tools",
           "also": [
             {
               "status": "case",
@@ -298,7 +298,7 @@
             {
               "status": "approval",
               "for": "earlier listed tools, for civil fabs known to make only older chips",
-              "forShort": "older listed tools, civil fabs"
+              "forShort": "tools listed earlier, older-chip fabs"
             }
           ],
           "label": "License required for software specially designed to develop chips with gate-all-around transistors",
@@ -609,7 +609,7 @@
           "announced": "2024-12-02",
           "status": "denial",
           "for": "buyers headquartered in D:5 or Macau",
-          "forShort": "D:5 or Macau buyers",
+          "forShort": "D:5 or Macau firms",
           "also": {
             "status": "approval",
             "for": "buyers in China or Macau headquartered elsewhere",
@@ -1263,12 +1263,12 @@
           "announced": "2023-10-17",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "forShort": "D:1 and D:4 countries",
+          "forShort": "D:1, D:4 outside A:5, A:6",
           "also": [
             {
               "status": "denial",
               "for": "China and other D:5 countries, Macau, and their firms in D:1 and D:4 countries",
-              "forShort": "D:5, Macau and their firms"
+              "forShort": "D:5, Macau, and their firms in D:1, D:4"
             },
             {
               "status": "case",
@@ -1287,7 +1287,7 @@
           "date": "2024-04-04",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "forShort": "D:1 and D:4 countries",
+          "forShort": "D:1, D:4 outside A:5, A:6",
           "also": {
             "status": "denial",
             "for": "China and other D:5 countries, Macau, and their firms in any country",
@@ -1305,7 +1305,7 @@
           "published": "2025-01-15",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "forShort": "D:1 and D:4 countries",
+          "forShort": "D:1, D:4 outside A:5, A:6",
           "also": {
             "status": "denial",
             "for": "China and other D:5 countries, Macau, and their firms in any country",
@@ -1324,7 +1324,7 @@
           "date": "2025-05-13",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "forShort": "D:1 and D:4 countries",
+          "forShort": "D:1, D:4 outside A:5, A:6",
           "also": {
             "status": "denial",
             "for": "China and other D:5 countries, Macau, and their firms in any country",
@@ -1343,11 +1343,11 @@
           "announced": "2026-01-13",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "forShort": "D:1 and D:4 countries",
+          "forShort": "D:1, D:4 outside A:5, A:6",
           "also": {
             "status": "denial",
-            "for": "D:5 countries other than China, and D:5 or Macau firms in any country outside China and Macau",
-            "forShort": "other D:5 countries, and D:5 or Macau firms elsewhere"
+            "for": "D:5 countries, Macau and their firms in any country, apart from the chips reviewed case by case for China and Macau",
+            "forShort": "D:5, Macau and their firms, with one exception"
           },
           "label": "Case-by-case review begins for some exports to China and Macau. Their firms in other countries still meet a presumption of denial",
           "event": "2026-01-15-h200-case-by-case",
@@ -1362,11 +1362,11 @@
           "published": "2026-07-14",
           "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6, and the UAE",
-          "forShort": "D:1, D:4 and the UAE",
+          "forShort": "D:1, D:4 outside A:5, A:6, and the UAE",
           "also": {
             "status": "denial",
-            "for": "D:5 countries other than China, and D:5 or Macau firms in any country outside China and Macau",
-            "forShort": "other D:5 countries, and D:5 or Macau firms elsewhere"
+            "for": "D:5 countries, Macau and their firms in any country, apart from the chips reviewed case by case for China and Macau",
+            "forShort": "D:5, Macau and their firms, with one exception"
           },
           "label": "UAE joins Country Group A:5. Its government and approved companies need no license, and other buyers there still do",
           "event": "2026-07-10-uae-group-a5",
@@ -1380,17 +1380,17 @@
           "date": "2026-11-19",
           "status": "case",
           "for": "Indonesia, Malaysia, Singapore, Brazil and Thailand, and data centers that give D:5 or Macau firms access above the limit",
-          "forShort": "five countries, and data centers serving D:5 or Macau firms",
+          "forShort": "five countries, and data centers above the limit for D:5 or Macau firms",
           "also": [
             {
               "status": "approval",
-              "for": "other D:1 and D:4 countries and the UAE",
-              "forShort": "other D:1, D:4 and the UAE"
+              "for": "other D:1 and D:4 countries outside A:5 and A:6, and the UAE",
+              "forShort": "other D:1, D:4 outside A:5, A:6, and the UAE"
             },
             {
               "status": "denial",
-              "for": "D:5 countries other than China, and D:5 or Macau firms in any country outside China and Macau",
-              "forShort": "other D:5 countries, and D:5 or Macau firms elsewhere"
+              "for": "D:5 countries, Macau and their firms in any country, apart from the chips reviewed case by case for China and Macau",
+              "forShort": "D:5, Macau and their firms, with one exception"
             }
           ],
           "label": "License required for five more countries and for data centers that give D:5 or Macau firms over 12,000,000 aggregate TPP. The AI Diffusion Rule is removed",
