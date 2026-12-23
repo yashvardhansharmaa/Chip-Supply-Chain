@@ -528,3 +528,37 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
     right: calc(clamp(16px, 4vw, 56px) + 0.42 * (100vw - clamp(16px, 4vw, 56px) - clamp(16px, 3vw, 44px)) + 12px);
   }
 }
+/* the rule in detail (build/rule-detail.js): a label and its lines, each with the printed page it rests on */
+.law { margin: 12px 0 10px; }
+.law-r { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 14px; }
+.law dt { font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 22px; font-weight: 500; color: var(--ink); margin: 0; padding: 9px 0 0; }
+.law dd { margin: 0; padding: 9px 0 4px; border-top: 1px solid var(--line); }
+.law dd > p, .timeline .tl-panel .law dd > p, .cf-hist .tl-panel .law dd > p { font-size: calc(var(--fs-small, 15.5px) * .97); line-height: 1.47; color: var(--ink-2); margin: 0 0 5px; max-width: none; }
+.law-c, .law-e, .law-s { font-family: var(--font-ui, var(--font-label)); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0 3px 0 0; }
+.law-s { white-space: nowrap; }
+.law-c, .law-e { white-space: nowrap; text-decoration-line: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
+.law-e { color: var(--ink-2); }
+.law-c:hover, .law-c:focus-visible, .law-e:hover, .law-e:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+.law dd > p.law-a { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 10px; }
+.law-day { font-family: var(--font-ui, var(--font-label)); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.law-t { border-collapse: collapse; margin: 1px 0 9px; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; width: 100%; max-width: 480px; }
+.law-t th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 2px 12px 5px 0; border-bottom: 1px solid var(--line-2); }
+.law-t td { padding: 4px 12px 4px 0; color: var(--ink); vertical-align: baseline; }
+.law-t tr.law-g:not(:first-child) td { border-top: 1px solid var(--line); }
+.law-t td:first-child { font-weight: 500; }
+.law-d { margin: 10px 0 12px; }
+.law-d > summary { cursor: pointer; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 20px; color: var(--ink-2); width: max-content; padding: 5px 0; }
+.law-d > summary:hover { color: var(--ink); }
+.timeline .law-d, .cf-hist .law-d { margin: 2px 0 8px; }
+/* on a laptop the labels stand in the entry's own date column, so the lines keep the full measure */
+@media (min-width: 900px) { .timeline .law { margin-left: -140px; } .timeline .law-r { grid-template-columns: 110px minmax(0, 1fr); gap: 0 30px; } }
+.cf-hist .law-r { display: block; }
+.cf-hist .law dt { border-top: 1px solid var(--line); }
+.cf-hist .law dd { border-top: 0; padding-top: 1px; }
+@media (max-width: 640px) {
+  .law-r { display: block; }
+  .law dt { border-top: 1px solid var(--line); }
+  .law dd { border-top: 0; padding-top: 1px; }
+  .law dd > p.law-a { display: block; }
+  .law-day { display: block; }
+}

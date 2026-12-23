@@ -1772,7 +1772,7 @@
       if (!view || view.hidden || !this.built) return;
       if (part && part.nodeType) { // an opened entry
         if (Codes.held(part)) { Codes.later(part.id, function () { self.terms(part); }); return; }
-        Codes.clear(part); Codes.mark($$(':scope > p', part), Codes.RULES);
+        Codes.clear(part); Codes.mark($$(':scope > p, .law-d[open] .law dd > p', part), Codes.RULES);
         return;
       }
       if ((!part || part === 'list') && list) {
@@ -1823,7 +1823,7 @@
           '<button type="button" class="tl-more" aria-expanded="false" aria-controls="tl-p' + i + '">More</button>' +
           // the entry's own address (#/controls/<event-id>, stable as entries are added); a click copies it
           (e.id ? '<a class="tl-more tl-link" href="' + esc('#/controls/' + encodeURIComponent(e.id)) + '" style="margin-left:14px;text-decoration:none" aria-label="Copy a link to this entry" title="Copy a link to this entry">Link</a>' : '') +
-          '<div class="tl-panel" id="tl-p' + i + '" hidden><p>' + esc(e.summary || '') + '</p>' +
+          '<div class="tl-panel" id="tl-p' + i + '" hidden><p>' + esc(e.summary || '') + '</p>' + (e.detail || '') +
           (host ? '<a class="src" href="' + safeUrl(e.source) + '" target="_blank" rel="noopener">' + esc(host) + '</a>' : '') +
           '</div></div></li>';
       });
@@ -1859,6 +1859,9 @@
       btn.textContent = open ? 'Less' : 'More';
       var p = document.getElementById(btn.getAttribute('aria-controls'));
       if (p) p.hidden = !open;
+      // the rule in detail starts shut each time. Opening it marks its codes and measures the page again
+      var fold = p && $('.law-d', p), me = this;
+      if (fold) { fold.open = false; fold.ontoggle = function () { if (fold.closest('#timeline')) { me.terms(p); me.pad(); } }; }
       if (p && open && p.closest && p.closest('#timeline')) this.terms(p); // an opened entry is a view of its own: its codes are marked in it
       if (btn.closest && btn.closest('#timeline') && !this.padQ) { var self = this; this.padQ = true; setTimeout(function () { self.padQ = false; self.pad(); }, 0); }
     },
@@ -1987,13 +1990,13 @@
       this.GLOSS.forEach(function (g) { out = out.replace(g[0], '<span class="gl-term gl-term--inline" data-term="' + g[1] + '">' + g[2] + '</span>'); });
       return out;
     },
-    /* a state's dates: "from 13 Jan 2025 · published 15 Jan 2025 · compliance 15 May 2025", or, for a state dated by the day
+    /* a state's dates: "last change 13 Jan 2025 · published 15 Jan 2025 · compliance 15 May 2025", or, for a state dated by the day
        compliance began, "compliance from 31 Dec 2024 · effective 2 Dec 2024" (expert review F10, 24 Nov 2026). The static
        /export-controls/ page prints the same (build/modules/reference-pages.js) */
     datesText: function (st) {
       if (!st.date) return 'open since 2018';
       if (st.effective && st.effective !== st.date) return 'compliance from ' + this.fmtDate(st.date) + ' · effective ' + this.fmtDate(st.effective);
-      var dates = 'from ' + this.fmtDate(st.date);
+      var dates = 'last change ' + this.fmtDate(st.date); // the day of the latest change to the row, which is seldom the day its policy began
       if (st.published && st.published !== st.date) dates += ' · published ' + this.fmtDate(st.published); // the Federal Register's day
       else if (st.announced && st.announced !== st.date) dates += ' · announced ' + this.fmtDate(st.announced);
       if (st.compliance && st.compliance > st.date) dates += ' · compliance ' + this.fmtDate(st.compliance);
@@ -2132,7 +2135,7 @@
           '<h5 class="cf-ev-t">' + esc(e.title) + '</h5><p class="cf-ev-g">' + esc(self.gistOf(e)) + '</p>' +
           (eCite ? self.citeHTML({ fr: e.frCitation, cfr: e.cfr, url: (e.cite && e.cite.url) || e.source }, 'cf-ev-cite') : '') +
           '<button type="button" class="tl-more" aria-expanded="false" aria-controls="' + id + '">More</button>' +
-          '<div class="tl-panel" id="' + id + '" hidden><p>' + esc(e.summary || '') + '</p>' +
+          '<div class="tl-panel" id="' + id + '" hidden><p>' + esc(e.summary || '') + '</p>' + (e.detail || '') +
           (host ? '<a class="src" href="' + safeUrl(e.source) + '" target="_blank" rel="noopener">' + esc(host) + '</a>' : '') +
           '</div></div></li>';
       }).join('') + '</ol>' : '<p class="cf-none">No event has changed this flow yet.</p>';
@@ -2149,7 +2152,7 @@
     renderScrub: function () {
       var self = this, host = $('#cf-scrub');
       if (!host || !this.flows) return;
-      host.innerHTML = '<div class="cf-scrub-h"><p class="cf-asof">Board as of <b id="cf-asof">' + esc(this.fmtDate(this.asOf)) + '</b>' +
+      host.innerHTML = '<div class="cf-scrub-h"><p class="cf-asof">What can be sold, as of <b id="cf-asof">' + esc(this.fmtDate(this.asOf)) + '</b>' +
         '<span class="cf-past" id="cf-past"' + (this.isPast(this.asOf) ? '' : ' hidden') + '>Past state</span>' +
         '<span class="cf-checked" id="cf-checked"' + (this.asOf > this.checked ? '' : ' hidden') + '>· data checked ' + esc(this.fmtDate(this.checked)) + '</span></p>' +
         '<button type="button" class="cf-now" id="cf-now">Now</button></div>' +
@@ -2550,8 +2553,8 @@
     },
     after: function (b) { // the next stop in the page's own order after the term, outside the panel
       var scope = (b.closest && b.closest('.view')) || document.body;
-      var all = $$('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]', scope), i = all.indexOf(b);
-      for (var k = i + 1; k < all.length; k++) { var x = all[k]; if (x.tabIndex < 0 || x.closest('[hidden], [inert]') || !x.getClientRects().length) continue; return x; }
+      var all = $$('a[href], summary, button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]', scope), i = all.indexOf(b);
+      for (var k = i + 1; k < all.length; k++) { var x = all[k]; if (x.tabIndex < 0 || x.closest('[hidden], [inert], details:not([open]) > :not(summary)') || !x.getClientRects().length) continue; return x; }
       return null;
     },
     init: function () {

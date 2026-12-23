@@ -1759,6 +1759,9 @@ const landscapeLayouts = readJSONSafe(path.join(root, 'data', 'landscape-layouts
 landscape.forEach((c) => { if (landscapeLayouts[c.id]) c.layout = landscapeLayouts[c.id]; }); // the researched layouts file wins over the inline field
 const suppliers = readJSON(path.join(root, 'data', 'suppliers.json'), []);
 const timeline = readJSON(path.join(root, 'data', 'export-controls-timeline.json'), []);
+// the closed line "The rule in detail" under the main rules (data/rule-details.json), drawn once for the interactive page and once for the plain one
+const ruleDetail = require('./rule-detail.js')(readJSON(path.join(root, 'data', 'rule-details.json'), {}), timeline);
+timeline.forEach((e) => { if (ruleDetail.has(e.id)) e.detail = ruleDetail.html(e.id, (id) => '#/controls/' + encodeURIComponent(id)); });
 const matrix = readJSON(path.join(root, 'data', 'chokepoint-matrix.json'), []);
 const matrixNotes = unmarked(read(path.join(root, 'data', 'chokepoint-matrix-notes.md')));
 const controls = readJSON(path.join(root, 'data', 'control-thresholds.json'), []);
@@ -1966,7 +1969,7 @@ const suppliersPositionOptions = `<option value="">All market positions</option>
 const suppliersKey = `<p class="sup-key" id="sup-key" aria-hidden="true"><b class="k-crit">${esc(POSITION.Critical)}</b><b>${esc(POSITION.Important)} or ${esc(POSITION.Contested.toLowerCase())}</b><b class="k-div">${esc(POSITION.Diversified)}</b></p>`;
 // the Export Controls dek and the note under the China revenue charts, printed by the main page and by /export-controls/ (build/modules/reference-pages.js)
 const exposureFirms = new Set(exposure.map((r) => r.firm)).size;
-const controlsDek = `The main rules since 2018, what can still be sold to China, and China's share of revenue at ${exposureFirms} firms, from their filings.`;
+const controlsDek = `The main rules since 2018, what can still be sold to and from China, and China's share of revenue at ${exposureFirms} firms, from their filings.`;
 const exposureNote = exposure.length ? `The charts cover ${exposureFirms} firms, each of which gives a figure for China in its own filings. Other firms are not shown, and some, such as Lasertec, AGC and Axcelis, give no China figure. Each share is computed from the revenue amounts the firm filed, except Nova's, which its filings give only as a rounded percentage. Firms count China differently, for example by where the goods ship, where they are billed, or where the customer is based. Fiscal years are labeled by the calendar year in which they end.` : '';
 
 const specNames = new Set(platesKit.names);
@@ -2075,7 +2078,7 @@ const modDir = (d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => !f.sta
 const moduleCSS = modDir(path.join(root, 'src', 'modules')).filter((f) => f.endsWith('.css')).map((f) => `\n/* module: ${f} */\n` + read(path.join(root, 'src', 'modules', f))).join('\n');
 const siteCSS = read(path.join(root, 'src', 'styles.css')) + moduleCSS; // dist/assets/site.css (the shared files, below)
 // build modules: build/modules/*.js each export a function (ctx) returning { PLACEHOLDER: html, ... }
-const ctx = { root, fs, path, all, chapters, geo, stages, data, esc, pad, word, cap, read, readJSON, markdown, inline, tierOf, wordCount, warn, glossaryWrap, BAND_NOTE, SUB_NOTE, isChoke, chokeMark, CHOKE_NOTE,
+const ctx = { ruleDetail, root, fs, path, all, chapters, geo, stages, data, esc, pad, word, cap, read, readJSON, markdown, inline, tierOf, wordCount, warn, glossaryWrap, BAND_NOTE, SUB_NOTE, isChoke, chokeMark, CHOKE_NOTE,
   // the footer and the dates as the main page prints them, for the reference pages and the summary
   slug, footerKey, builtOn, builtStr, flashcards, pageDate, dayStr,
   // the flashcard deck, for the one that ends Start here (build/modules/walk.js), and the glossary (the home search field that showed its count went on 27 Oct 2026)

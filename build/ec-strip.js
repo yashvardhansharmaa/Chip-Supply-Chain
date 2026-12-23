@@ -12,7 +12,7 @@
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// The main rules: each changed what can be sold on the board (data/control-flows.json) and each was the first of its kind.
+// The main rules: each changed what can be sold on the board (data/control-flows.json) and each was the first of its kind or set a limit still in force.
 // [entry id, the opening words of its title that label its mark]
 const MAIN = [
   ['2018-04-15-zte-denial', 'ZTE denial order activated'],
@@ -20,6 +20,7 @@ const MAIN = [
   ['2020-08-17-fdpr-broadened', 'Huawei FDPR broadened'],
   ['2022-10-07-october-rules', 'October 2022 rules'],
   ['2023-07-03-gallium-germanium', 'Gallium and germanium export licensing'],
+  ['2023-10-17-density-test', 'October 2023 update'], // it set the limit still in force and reached firms based in China wherever they are (review of 23 Dec 2026)
   ['2024-12-02-hbm-package', 'December 2024 equipment and HBM package'],
   ['2025-01-13-diffusion-rule', 'AI Diffusion Rule announced'],
   ['2026-01-15-h200-case-by-case', 'H200-class chips move to case-by-case licensing for China'],
@@ -29,7 +30,7 @@ const MAIN = [
 // and netherlands on the strip"). This line is the switch: false takes both marks off the strip on both pages.
 const NON_US_2023 = true;
 const NON_US = [
-  ['2023-07-23-japan-tools', 'Japanese controls on 23 categories'],
+  ['2023-07-23-japan-tools', 'Japanese controls on 23 categories of chipmaking equipment'],
   ['2023-09-01-dutch-licence', 'Dutch license requirement'],
 ];
 // later Dutch and Japanese tightenings, drawn only while their labels still fit the strip (see src/modules/ec-strip.js).

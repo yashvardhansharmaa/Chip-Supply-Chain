@@ -319,7 +319,7 @@ ${S.shareTags(p, versions)}
       const st = stateAt(f, today), word = STATE[st.status];
       // the dates as the interactive board prints them (Geo.datesText in src/app.js): a state dated by the day compliance began
       // names the day the rule took effect, and a later compliance day follows the effective one (expert review F10)
-      let when = st.date ? 'from ' + shortDate(st.date) : `open since ${first}`;
+      let when = st.date ? 'last change ' + shortDate(st.date) : `open since ${first}`;
       if (st.date && st.effective && st.effective !== st.date) when = 'compliance from ' + shortDate(st.date) + ' · effective ' + shortDate(st.effective);
       else {
         if (st.published && st.date && st.published !== st.date) when += ' · published ' + shortDate(st.published); // the Federal Register's day
@@ -337,7 +337,7 @@ ${S.shareTags(p, versions)}
         + (f.what ? `<p class="row-fine">${esc(f.what)}</p>` : '') + '</div></li>';
     };
     const key = LEGEND.length ? `<ul class="key" aria-label="What each state means">${LEGEND.map((l) => `<li>${l.status === 'suspended' ? `<span class="susp">${esc(l.word)}</span>` : `<span class="pill is-${esc(l.status)}">${esc(l.word)}</span>`}<span>${esc(l.text)}</span></li>`).join('')}</ul>` : '';
-    const board = flows.length ? `<section class="ref-sec" aria-labelledby="board"><h2 class="ref-h2" id="board">What can be sold <small>On ${ASOF}${today > checked ? ` · data checked ${esc(ctx.dayStr ? ctx.dayStr(checked) : checked)}` : ''}</small></h2><ol class="ledger">${flows.map(flowHTML).join('')}</ol>${key}</section>` : '';
+    const board = flows.length ? `<section class="ref-sec" aria-labelledby="board"><h2 class="ref-h2" id="board">What can be sold <small>On ${ASOF}${today > checked ? ` · data checked ${esc(ctx.dayStr ? ctx.dayStr(checked) : checked)}` : ''}</small></h2>${key}<ol class="ledger">${flows.map(flowHTML).join('')}</ol></section>` : '';
 
     // the timeline, oldest first, by year (Geo.renderTimeline): each entry with its date, actor, kind, title, summary and source
     const instWord = (v) => { const k = String(v || ''); if (!k) return ''; if (INSTRUMENT[k]) return INSTRUMENT[k]; const w = k.replace(/-/g, ' '); return w.charAt(0).toUpperCase() + w.slice(1); };
@@ -360,7 +360,7 @@ ${S.shareTags(p, versions)}
       const src = e.source ? (ct ? `${ext(cu, esc(ct))}${cu !== e.source ? ` · ${ext(e.source, esc(host))}` : `<span class="host">${esc(host)}</span>`}` : ext(e.source, esc(host))) : esc(ct);
       return `<li class="row ev" id="${evIds.get(e)}"><p class="row-meta"><b>${esc(shortDate(e.date))}</b>${eff ? `<span class="eff">${esc(eff)}</span>` : ''}${esc(e.actor || '')}</p>`
         + `<div class="row-body"><p class="ev-tags">${[e.category, instWord(e.instrument)].filter(Boolean).map(esc).join(' · ')}</p><h4>${esc(e.title)}</h4>`
-        + (e.gist ? `<p class="gist">${esc(e.gist)}</p>` : '') + (e.summary ? `<p class="sum">${esc(e.summary)}</p>` : '')
+        + (e.gist ? `<p class="gist">${esc(e.gist)}</p>` : '') + (e.summary ? `<p class="sum">${esc(e.summary)}</p>` : '') + (ctx.ruleDetail ? ctx.ruleDetail.html(e.id, (id) => '#' + evIds.get(timeline.find((x) => x.id === id))) : '')
         + (src ? `<p class="row-src">${src}</p>` : '') + '</div></li>';
     };
     const last = timeline.length ? String(timeline[timeline.length - 1].date).slice(0, 4) : first;

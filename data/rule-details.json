@@ -1,0 +1,323 @@
+{
+ "2023-10-17-density-test": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections” (chip rule) and “Export Controls on Semiconductor Manufacturing Items” (tool rule).",
+     "c": [
+      {
+       "label": "88 FR 73458",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=1"
+      },
+      {
+       "label": "88 FR 73424",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "Interim final rules, effective 17 November 2023. The detail is as issued on 25 October 2023. Later changes are under Amended."
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "3A090 covered chips of 4,800 or more, measured as bit length times TOPS, with a transfer rate of 600 GB/s or more. A license was needed for China, and from January 2023 for Macau. Nvidia set the A800 and H800 at 400 GB/s.",
+     "c": [
+      {
+       "label": "87 FR 62211",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=26"
+      },
+      {
+       "label": "88 FR 2821",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-01-18/pdf/2023-00888.pdf#page=1"
+      },
+      {
+       "label": "Congressional Research Service",
+       "url": "https://www.congress.gov/crs_external_products/R/PDF/R48642/R48642.4.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "p": [
+    {
+     "t": "Performance density is total processing performance (TPP) per square millimeter of logic die made with non-planar transistors. Chips under 4,800 TPP neither designed nor marketed for data centers were outside 3A090.",
+     "c": [
+      {
+       "label": "88 FR 73503",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=46"
+      }
+     ]
+    }
+   ],
+   "table": {
+    "head": [
+     "3A090",
+     "TPP",
+     "Performance density"
+    ],
+    "rows": [
+     [
+      ".a",
+      "4,800 or more",
+      "Any"
+     ],
+     [
+      "",
+      "1,600 or more",
+      "5.92 or more"
+     ],
+     [
+      ".b",
+      "2,400 to under 4,800",
+      "1.6 to under 5.92"
+     ],
+     [
+      "",
+      "1,600 or more",
+      "3.2 to under 5.92"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Country Groups D:1, D:4 and D:5, except countries also in A:5 or A:6, for the chips, items that contain or match them (ECCN 4A090 and nine .z paragraphs), and related software and technology.",
+     "s": "§ 742.6(a)(6)(iii)",
+     "c": [
+      {
+       "label": "88 FR 73493",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "t": "Any other country, if the exporter, reexporter or transferor had “knowledge” (§ 772.1) that the item was for a company with its headquarters or ultimate parent in Macau or D:5 (a “covered company”).",
+     "s": "§ 744.23(a)(3)(i)",
+     "c": [
+      {
+       "label": "88 FR 73495",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "t": "The foreign direct product rule of October 2022, widened to the same countries and companies, reached chips made abroad with listed US technology or software, or in a plant built with it.",
+     "s": "§ 734.9(h)",
+     "c": [
+      {
+       "label": "88 FR 73489",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=32"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Presumption of denial for Macau, D:5, and covered companies in D:1 or D:4. Presumption of approval for other buyers in D:1 or D:4.",
+     "s": "§ 742.6(b)(10)(ii)",
+     "c": [
+      {
+       "label": "88 FR 73494",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=37"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "License Exception NAC covered 3A090.b chips, and 3A090.a chips neither designed nor marketed for data centers, on 25 calendar days’ notice for Macau and D:5. It was closed to military end uses and end users, and where part 744 or 746 required another license.",
+     "s": "§ 740.8",
+     "c": [
+      {
+       "label": "88 FR 73491",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=34"
+      },
+      {
+       "label": "73492",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=35"
+      }
+     ]
+    },
+    {
+     "t": "TMP, RPL, GOV and TSU were also open, within limits. Listed tools had GOV alone.",
+     "s": "§ 740.2(a)(9)",
+     "c": [
+      {
+       "label": "88 FR 73447",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "The tool rule replaced ECCN 3B090 with a longer list in 3B001 and 3B002, for epitaxy, etching, deposition, lithography, annealing, cleaning and EUV masks. It extended the license requirement from China and Macau to Macau and all of D:5.",
+     "c": [
+      {
+       "label": "88 FR 73437",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=14"
+      },
+      {
+       "label": "73451",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=28"
+      }
+     ]
+    },
+    {
+     "t": "Any item subject to the Export Administration Regulations (EAR) needed a license if known to be for a plant there making advanced-node chips: logic at 16/14 nm or less or non-planar, NAND of 128 layers or more, or DRAM at 18 nm half-pitch or less.",
+     "s": "§ 744.23(a)(2), § 772.1",
+     "c": [
+      {
+       "label": "88 FR 73495",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=38"
+      },
+      {
+       "label": "73450",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=27"
+      }
+     ]
+    },
+    {
+     "t": "US persons needed one to ship or service items outside the EAR for such plants, except individuals working for companies headquartered in the US, A:5 or A:6 and not majority-owned from Macau or D:5.",
+     "s": "§ 744.6(c)(2), (d)(4)",
+     "c": [
+      {
+       "label": "88 FR 73494",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=37"
+      },
+      {
+       "label": "73449",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=26"
+      }
+     ]
+    },
+    {
+     "t": "Review: presumption of denial for Macau and D:5. Presumption of approval for end users so headquartered and owned, and where a foreign-made item outside the EAR did the same job. Case by case for the rest, and for listed tools needing no license under part 744, as for a plant known to make only older chips.",
+     "s": "§ 744.23(d), § 742.4(b)(2)",
+     "c": [
+      {
+       "label": "88 FR 73450",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=27"
+      },
+      {
+       "label": "73448",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=25"
+      }
+     ]
+    },
+    {
+     "t": "Immersion scanners were listed at a resolution of 45 nm or less and overlay of 2.4 nm or less. Above 1.50 nm no de minimis level applied: any US content made a foreign scanner subject to the EAR if bound for advanced-node logic, unless first exported from a country that controlled it.",
+     "s": "§ 734.4(a)(3)",
+     "c": [
+      {
+       "label": "88 FR 73446",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=23"
+      },
+      {
+       "label": "73452",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "NAC notice and the presumption of denial in § 744.23(d) were amended to name covered companies anywhere. ACA took over sales needing no notice. Tools with a foreign-made equivalent moved from presumption of approval to case by case.",
+     "d": "4 Apr 2024",
+     "c": [
+      {
+       "label": "89 FR 23877",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=2"
+      },
+      {
+       "label": "23878",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Scanners with overlay above 1.50 nm moved to ECCN 3B993, where a license depends on the use (§ 744.23) or on a footnote 5 mark on the Entity List, no longer on the country alone.",
+     "d": "2 Dec 2024",
+     "e": "2024-12-02-hbm-package",
+     "c": [
+      {
+       "label": "89 FR 96806",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=17"
+      }
+     ]
+    },
+    {
+     "t": "The AI Diffusion Rule required a license for 3A090.a chips worldwide, with exceptions. It was never enforced and was removed on 19 November 2026, but § 734.9(h) still reaches chips bound for any country.",
+     "d": "13 Jan 2025",
+     "e": "2025-01-13-diffusion-rule",
+     "c": [
+      {
+       "label": "90 FR 4557",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=14"
+      },
+      {
+       "label": "91 FR 74970",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "Exports from the United States to China and Macau of chips under 21,000 TPP and 6,500 GB/s of total DRAM bandwidth moved to case by case, on conditions. Reexports, transfers and sales to covered companies elsewhere did not.",
+     "d": "15 Jan 2026",
+     "e": "2026-01-15-h200-case-by-case",
+     "c": [
+      {
+       "label": "91 FR 1685",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "A license is also needed for Brazil, Indonesia, Malaysia, Singapore and Thailand, and for data centers anywhere that give covered companies more than 12,000,000 aggregate TPP. It is still needed for the United Arab Emirates, in A:5 since July 2026. Each has exceptions.",
+     "d": "19 Nov 2026",
+     "e": "2026-11-19-remote-access-rule",
+     "c": [
+      {
+       "label": "91 FR 74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      },
+      {
+       "label": "74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "The chip limits were unchanged on 21 December 2026.",
+     "c": [
+      {
+       "label": "15 CFR part 774, supplement no. 1",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
