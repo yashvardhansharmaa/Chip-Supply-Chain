@@ -41,7 +41,7 @@ function writing() {
 }
 
 /* ---------- the four main makers, one for each step, with no figure number (23 December 2026) ---------- */
-const MAKERS = [['Huawei', '华为', 'pic/as/bl/13.webp', 'pic/as/bd/13.webp', 'Designs chips.', 'AI chips too.', 'as'], ['SMIC', '中芯国际', 'img/wafer.webp', 'img/wafer-d.webp', 'Makes logic.', "logic of Huawei's 950PR.", 'wa'], ['CXMT', '长鑫存储', 'img/memory.webp', 'img/memory-d.webp', 'Makes memory.', 'in its 950PR.', 'me'], ['SJ Semiconductor', '盛合晶微', 'img/m-pack.webp', 'img/m-pack-d.webp', 'Does 2.5D packaging.', 'count in its prospectus.', 'pk']];
+const MAKERS = [['Huawei', '华为', 'pic/as/bl/13.webp', 'pic/as/bd/13.webp', 'Designs chips.', 'AI chips too.', 'as'], ['SMIC', '中芯国际', 'img/wafer.webp', 'img/wafer-d.webp', 'Makes logic.', "logic of Huawei's 950PR.", 'wa'], ['CXMT', '长鑫存储', 'img/memory.webp', 'img/memory-d.webp', 'Makes memory.', 'in its 950PR.', 'me'], ['SJ Semiconductor', '盛合晶微', 'img/m-pack.webp', 'img/m-pack-d.webp', 'Does 2.5D packaging.', "cited in the company's prospectus.", 'pk']];
 function makers() {
   T('A row of four makers,', 'no figure number:');
   return `<h3 class="sub mk-h">${R('Leading Chinese firms at four steps')}</h3><ol class="mk">${MAKERS.map(([n, zh, l, d, a, b, k]) => { T(`**${n}.**`, `${n}.**`); const [job, ...rest] = T(a, b).split(/(?<=\.) (?=[A-Z])/); return `<li class="mk-${k}"><span class="mk-p" aria-hidden="true"><img class="lt" src="${l}" alt="" loading="lazy" decoding="async"><img class="dk" src="${d}" alt="" loading="lazy" decoding="async"></span><p class="mk-j">${inline(job).replace(/\.$/, '')}</p><h3>${n} <span class="zh" lang="zh-Hans">${zh}</span></h3><p class="mk-t">${inline(rest.join(' '))}</p></li>`; }).join('')}</ol>`;
@@ -66,7 +66,7 @@ function compared() {
 }
 function ranges() {
   T('A table of the values above', 'their ranges.'); const c = (v, r) => `<td>${v}</td><td>${r || '–'}</td>`;
-  return `<p class="under tb-h">${inline(T('8-bit compute sold each year,', '80 percent range.'))}</p><div class="tb"><table><thead><tr><th></th><th>${L('Logic made in China')}</th><th>${L('Range')}</th><th>${L('US-designed')}</th><th>${L('Range')}</th></tr></thead><tbody>${RANGE.map(([y, a, b, d, e]) => `<tr><th>${y}</th>${c(a, b)}${c(d, e)}</tr>`).join('')}</tbody></table></div>${P('By memory bandwidth the gap is narrower,', 'about 2.5 H100s.')}${P('CTS has chips without HBM at 25 percent', 'reported production target.')}`;
+  return `<p class="under tb-h">${inline(T('8-bit compute sold each year,', '80 percent range.'))}</p><div class="tb"><table><thead><tr><th></th><th>${L('Logic made in China')}</th><th>${L('Range')}</th><th>${L('US-designed')}</th><th>${L('Range')}</th></tr></thead><tbody>${RANGE.map(([y, a, b, d, e]) => `<tr><th>${y}</th>${c(a, b)}${c(d, e)}</tr>`).join('')}</tbody></table></div>${P('By memory bandwidth the gap is narrower,', 'about 2.5 H100s.')}${P('By compute, CTS has chips without HBM', 'has observed so far.')}`;
 }
 
 /* ---------- 9. five makers of tools, and the 24 firms (data/exposure.json; how a firm counts China, its peak and its address: build/exposure.js) ---------- */
