@@ -73,7 +73,7 @@ More (the limits of less compute): DeepSeek said in December 2025 that its V3.2 
 
 Of the AI compute installed in China at the end of 2026, the Center for Technology & Statecraft (CTS) estimates that about 2 percent has both logic and memory made there. [frames-16]
 
-By number of chips, Chinese designers supplied nearly 41 percent of the AI chips shipped in China in 2025, by IDC's count, Reuters reported. [d6-08] About four-fifths of the compute in Chinese-designed chips that year used logic made abroad, CTS estimates. [out-03]
+By number of chips, Chinese designers supplied nearly 41 percent of the AI chips shipped in China in 2025, by IDC's count, Reuters reported. [d6-08] About four-fifths of the compute in Chinese-designed chips that year used logic made abroad, CTS estimates. It says 2026 will be the first year in which most of it uses logic made in China. [out-03]
 
 A row of four makers, with no figure number:
 
@@ -81,7 +81,7 @@ Leading Chinese firms at four steps
 
 **Huawei.** Designs chips. Its Ascends were 28 percent of the AI chips shipped in China in the first half of 2026, by IDC's count. [d6-09] Alibaba's T-Head, Baidu's Kunlunxin, Cambricon and Hygon design AI chips too. [d6-09]
 
-**SMIC.** Makes logic. China's largest foundry makes 7 nm-class chips without EUV machines, which China has never been able to import. [smic-process-02, smic-process-x04, smic-process-41, tools-materials-33, memory-packaging-x01] Epoch AI says it makes the logic of Huawei's 950PR. [ascend-29]
+**SMIC.** Makes logic. China's largest foundry makes 7 nm-class chips without EUV machines, which China has never been able to import. [smic-process-02, smic-process-x04, smic-process-41, tools-materials-33, memory-packaging-x01] Epoch AI says SMIC makes the logic of Huawei's 950PR. [out-04]
 
 **CXMT.** Makes memory. Morgan Stanley says China's largest memory maker began mass production of HBM3E in November 2026, Reuters reported. [memory-packaging-06] Huawei has not said who makes the memory in its 950PR. [ascend-04]
 
@@ -91,7 +91,7 @@ Leading Chinese firms at four steps
 
 Under the 910C: Huawei's leading chip of 2025. A teardown found logic from TSMC, of Taiwan, and HBM from South Korean firms, Epoch AI says. [memory-packaging-39] Across all of Huawei's chips of that year, SemiAnalysis counts logic from SMIC too. [ascend-45] One of its charts names SMIC for the 910C's packaging. [ascend-pack-01]
 
-Under the 950PR: The cheaper of Huawei's two Ascend 950 chips. It has not been taken apart in public. Huawei calls the memory its own and has not said who makes it. [ascend-29, ascend-04]
+Under the 950PR: The cheaper of Huawei's two Ascend 950 chips. It has not been taken apart in public. Huawei calls the memory its own. [ascend-29, ascend-04]
 
 More (what TSMC and Huawei say): Since 2020 TSMC has needed a US license to supply Huawei. In October 2024 Reuters' sources linked a TSMC chip found in an Ascend 910B to an order by Sophgo, another Chinese company. TSMC had said days before that it had not supplied Huawei since mid-September 2020. [ascend-31] SemiAnalysis estimated in April 2025 that TSMC had made 2.9 million dies for Ascend chips. [ascend-35] Huawei said that month that it had not used the chips TSMC made for Sophgo. [ascend-69]
 
@@ -129,7 +129,7 @@ Beside it: Two researchers at the American Enterprise Institute (AEI), a Washing
 
 *Figure 8. Compute sold worldwide each year, in millions of Nvidia B300 equivalents.* "Compute in US-designed chips" 2026: 17. 2027: 47. 2028: 76. 2029: 108. 2030: 150. "Compute in chips with logic made in China" 2026: 0.3. 2027: 1.1. 2028: 1.6. 2029: 5.4. 2030: 19.
 
-Beside it: CTS's forecast assumes that export controls stay as they were in November 2026. It also assumes that Chinese chips without HBM still ship, with lower-bandwidth memory. They are 25 percent of China's output in 2027 and 80 percent in 2030. Most of the rest in 2027 would use imported HBM, more than CTS has observed so far. [out-03]
+Beside it: CTS's forecast assumes that export controls stay as they were in November 2026. It also assumes that Chinese chips without HBM still ship, with lower-bandwidth memory. They are 25 percent of China's output in 2027 and 80 percent in 2030. Most of the rest in 2027 would use imported HBM, more in that year alone than CTS has observed so far. [out-03]
 
 More (the ranges for each year): "8-bit compute sold each year, in millions of B300 equivalents, with CTS's 80 percent range." [out-03] A table of the values above with their ranges.
 
@@ -143,7 +143,7 @@ A US rule of 17 October 2023 says it limits China's access to technology that co
 
 **Memory.** The most capable Ascends need HBM. The United States has restricted its sale to China since December 2024. [memory-packaging-29] CTS judges that HBM was probably the main limit in 2026 on the Chinese AI chips that use it. [memory-packaging-x01]
 
-**Wafers.** Huawei calls the memory of its cheaper 950PR a low-cost HBM. [ascend-04] CTS does not class it as HBM, and says the chip's limit is China's capacity for 7 nm wafers. [memory-packaging-x01] The United States put SMIC on the Entity List in December 2020. [smic-process-27]
+**Wafers.** CTS says output of Huawei's cheaper 950PR is limited by China's capacity for 7 nm wafers. It does not class the chip's memory as HBM. [memory-packaging-x01] Huawei calls it a low-cost HBM. [ascend-04] The United States put SMIC on the Entity List in December 2020. [smic-process-27]
 
 **Machines.** In 2019, after pressure from the United States, the Dutch government did not renew ASML's license to ship an EUV lithography machine to China. [smic-process-41, d6-07] ASML is the only maker of them. [out-06] Chinese-owned fabs use an earlier type, immersion scanners, which ASML also makes. [tools-materials-33] The most advanced of those are banned from China. The NXT:1980i needs a Dutch license, and many have been granted, CTS says. [out-06] Under the bill that Congress passed on 21 December, licenses to send immersion scanners to Chinese-owned fabs would normally be refused. [v2-20]
 
