@@ -51,7 +51,7 @@ const LINKS = [
   ['geopolitics', '3 December 2024. MOFCOM said it would in principle not license exports of gallium', '3 December 2024', '#/controls/2024-12-03-minerals-ban'],
   ['geopolitics', '4 April 2025. It required dual-use export licenses for seven medium and heavy rare earths.', '4 April 2025', '#/controls/2025-04-04-rare-earths'],
   ['geopolitics', '9 October 2025. It announced that from 1 December 2025', '9 October 2025', '#/controls/2025-10-09-rare-earth-reach'],
-  ['geopolitics', '9 November 2025. MOFCOM suspended its ban', '9 November 2025', '#/controls/2025-11-09-us-ban-suspended'],
+  ['geopolitics', '9 November 2025. MOFCOM suspended that policy', '9 November 2025', '#/controls/2025-11-09-us-ban-suspended'],
   ['geopolitics', 'enough for about 1.6 million Ascend 910C packages.', 'Ascend 910C', 'chips/#all/910c'],
   ['geopolitics', 'Against total net sales, the measure in the chart, it fell from 36.1 percent to 29.1 percent.', 'total net sales', '#/exposure/asml'],
 ];
