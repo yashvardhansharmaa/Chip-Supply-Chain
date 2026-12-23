@@ -91,8 +91,8 @@
   },
   "/pdf/chemicals-gases-and-photoresist.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "239c766e79714196"
+    "modified": "2026-12-23",
+    "content": "db7c2c4d44b0ebc7"
   },
   "/pdf/component-costs.pdf": {
     "published": "2026-10-20",
@@ -111,13 +111,13 @@
   },
   "/pdf/design-and-eda.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "d0ae6a5479608df7"
+    "modified": "2026-12-23",
+    "content": "c1e10269e084c90c"
   },
   "/pdf/foundries-and-fabs.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "70f104f0a7c1b072"
+    "modified": "2026-12-23",
+    "content": "2e262bd165831468"
   },
   "/pdf/geopolitics.pdf": {
     "published": "2026-10-20",
@@ -131,8 +131,8 @@
   },
   "/pdf/lithography.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "775ad068ecb41c8a"
+    "modified": "2026-12-23",
+    "content": "0843f9dc48d1e09f"
   },
   "/pdf/memory-and-hbm.pdf": {
     "published": "2026-10-20",
@@ -141,18 +141,18 @@
   },
   "/pdf/metrology-and-inspection.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "becb00aefe8d5a84"
+    "modified": "2026-12-23",
+    "content": "2beec227507c50c4"
   },
   "/pdf/photomasks-and-pellicles.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "a8bebf368627aa4a"
+    "modified": "2026-12-23",
+    "content": "f8be01aa4e399185"
   },
   "/pdf/silicon-and-wafers.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "59fab6eeaece7c5d"
+    "modified": "2026-12-23",
+    "content": "fad6ea73a068042d"
   },
   "/pdf/substrates-and-pcbs.pdf": {
     "published": "2026-10-20",
@@ -161,8 +161,8 @@
   },
   "/pdf/summary.pdf": {
     "published": "2026-10-26",
-    "modified": "2026-12-15",
-    "content": "92a2d0fababc0743"
+    "modified": "2026-12-23",
+    "content": "5487f310b267506c"
   },
   "/pdf/systems-and-networking.pdf": {
     "published": "2026-10-20",
