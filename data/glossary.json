@@ -9,16 +9,18 @@
   {
     "term": "accelerator",
     "aka": "AI accelerator, XPU, accelerators",
-    "plain": "A chip built to do the one kind of arithmetic machine learning needs, multiplying large grids of numbers, far faster than a general-purpose processor can. Nvidia's graphics processors, Google's Tensor Processing Units and Amazon's Trainium are all accelerators.",
-    "why": "The whole supply chain exists to make accelerators, and export licenses are granted or refused for them.",
-    "chapter": "introduction-and-goals"
+    "plain": "An accelerator, or AI chip, is a chip built to do the one kind of arithmetic machine learning needs, multiplying large grids of numbers, far faster than a general-purpose processor can. Nvidia's graphics processors, Google's Tensor Processing Units and Amazon's Trainium are all accelerators.",
+    "why": "The finished part is usually a package of several pieces of silicon. Nvidia's B200 holds two compute dies and eight stacks of HBM. US export rules require a license to sell the more powerful accelerators to China.",
+    "chapter": "systems-and-networking",
+    "find": "AI chip, AI chips, AI processor, AI processors, artificial intelligence chip"
   },
   {
     "term": "advanced packaging",
     "aka": "2.5D packaging, 3D packaging, 2.5D, 2.5D work, advanced packaging plants",
     "plain": "The steps that assemble several finished chips into one component, sitting side by side or stacked, wired together closely enough to behave like a single larger chip. Ordinary packaging only puts one chip into a protective case with contacts on the bottom.",
     "why": "A modern AI accelerator needs more circuitry than a lithography machine can print in one exposure, and its memory must sit beside the logic, so it is assembled this way. Epoch AI found that TSMC's CoWoS packaging and the memory itself were the main limits on AI chip production in 2025.",
-    "chapter": "advanced-packaging"
+    "chapter": "advanced-packaging",
+    "find": "chip stacking, 3D stacking"
   },
   {
     "term": "ALD",
@@ -30,7 +32,7 @@
   {
     "term": "ASIC",
     "aka": "application-specific integrated circuit, custom silicon, ASICs, custom accelerator, custom accelerators, custom chip, custom AI silicon, custom AI ASICs",
-    "plain": "A chip designed for one company's own workload and not sold on the open market. Google's Tensor Processing Unit and Amazon's Trainium are chips of this kind. An Nvidia part sold to any customer is not.",
+    "plain": "A chip designed for one particular job. In AI the word usually means an accelerator designed for one company's own workload, such as Google's Tensor Processing Unit or Amazon's Trainium. An Nvidia GPU is designed for any buyer.",
     "why": "A custom chip is tuned to one company's workload, but a chip sold to everyone comes with mature software and a resale market. Design houses such as Broadcom and Marvell turn the buyer's design into silicon and sell the finished chips to the buyer.",
     "chapter": "design-and-eda"
   },
@@ -60,14 +62,9 @@
     "aka": "Bureau of Industry and Security, part of the US Department of Commerce",
     "plain": "The US government office that decides which technologies may be exported, to whom, and on what conditions. It writes the rules, issues the licenses and brings the enforcement cases.",
     "why": "BIS wrote the US restrictions on selling AI chips and chipmaking tools to China in a series of rules. It can change a threshold by publishing a notice in the Federal Register, with no act of Congress needed.",
-    "chapter": "geopolitics"
-  },
-  {
-    "term": "capex",
-    "aka": "capital expenditure, capital spending",
-    "plain": "Money a company spends on long-lived physical assets such as buildings, machines and servers, as distinct from salaries and other running costs.",
-    "why": "The hyperscalers' capex pays for the chips, racks and buildings of their AI data centers. Amazon spent $77,259 million on property and equipment in the three months to September 2026, the most of the five hyperscalers.",
-    "chapter": "data-centers-and-power"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "Commerce Department, Department of Commerce"
   },
   {
     "term": "chiplet",
@@ -81,35 +78,39 @@
     "aka": "chokepoints",
     "plain": "A step in the supply chain where so few firms can do the work that the whole industry depends on them. A stage counts as a chokepoint when three or fewer firms can supply it, or one firm holds more than 65 percent of it. Each stage is judged on the whole market for its main tools or products, and on any one tool that only the most advanced chips need, such as ASML's EUV scanners.",
     "why": "One sanction or one factory fire at a chokepoint reaches the whole industry, and so does a government policy aimed at one.",
-    "chapter": "introduction-and-goals"
+    "chapter": "introduction-and-goals",
+    "find": "choke point, choke points, bottleneck, bottlenecks"
   },
   {
     "term": "CMOS",
     "aka": "complementary metal-oxide-semiconductor, complementary MOS",
     "plain": "CMOS, short for complementary metal-oxide-semiconductor, is the standard way of building digital circuits from pairs of transistors. Each n-type transistor, which switches on when the voltage on its gate is high, is matched with a p-type transistor, which switches on when that voltage is low. In either logic state one side of the circuit is off, so little current flows except while it switches.",
     "why": "CMOS became the dominant technology for making chips because its circuits drew close to zero power while idle, which kept heat in check as chips packed in more transistors. FinFET and gate-all-around transistors are newer shapes for the same n-type and p-type pairs.",
-    "chapter": "foundries-and-fabs"
+    "chapter": null
   },
   {
     "term": "compute threshold",
     "aka": "training compute threshold",
     "plain": "A limit set on the amount of arithmetic used to train an AI model. It counts operations, whichever chips run them. The AI Diffusion rule of January 2025 made one an export control. Its ECCN 4E091 covered \"'Parameters' for an artificial intelligence model trained utilizing 10^26 or more 'operations'\". The rule required a license to send such parameters to every destination worldwide. Article 51(2) of the EU AI Act sets Europe's line ten times lower. It presumes a model has high-impact capabilities when the cumulative computation used for training is \"greater than 10^25\" floating point operations.",
-    "why": "Every other control threshold measures a chip, but this one measures the model the chips train. Article 51(3) of the AI Act lets the European Commission change the EU figure by delegated act. Such an act takes effect unless the European Parliament or the Council objects within three months (Article 97(6)). BIS said in May 2025 that it would not enforce the AI Diffusion rule, and it removed 4E091 from the regulations on 19 November 2026 (91 FR 74970).",
-    "chapter": "geopolitics"
+    "why": "Most other export control thresholds measure hardware, such as chips, memory or chipmaking tools. This one measures the model the chips train. Article 51(3) of the AI Act lets the European Commission change the EU figure by delegated act. Such an act takes effect unless the European Parliament or the Council objects within three months (Article 97(6)). BIS said in May 2025 that it would not enforce the AI Diffusion rule, and it removed 4E091 from the regulations on 19 November 2026 (91 FR 74970).",
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "Country Groups",
     "aka": "Country Group, Country Group D:5, D:5, A:5, D:1, D:3, D:4, arms-embargoed countries",
-    "plain": "The groups that US export rules sort the world's countries into, published as supplement no. 1 to 15 CFR part 740. A:5 and A:6 list close partners. D:1, D:4 and D:5 are the national security, missile technology and arms-embargoed groups. China is in D:1, D:3, D:4 and D:5. D:3 is the chemical and biological group. Macau is in D:1, D:3 and D:4, so rules that reach D:5 name Macau as well. E:1 and E:2 are the most restricted. A country can be in several groups at once, and the license requirement usually depends on which.",
+    "plain": "The groups that US export rules sort the world's countries into, published as supplement no. 1 to 15 CFR part 740. A:5 and A:6 list close partners. D:1 covers national security, D:3 chemical and biological items, D:4 missile technology and D:5 the countries under a US arms embargo. China is in all four. Macau is in D:1, D:3 and D:4, so rules that reach D:5 name Macau as well. E:1 and E:2 are the most restricted. A country can be in several groups at once, and the license requirement usually depends on which.",
     "why": "US license rules for AI chips are written in terms of these groups. Advanced AI chips need a license for D:1, D:4 and D:5 destinations not also in A:5 or A:6 (15 CFR 742.6(a)(6)(iii)(A)(2)). The UAE moved from D:3 and D:4 into A:5 in July 2026. But the rule names the UAE, so these chips still need a license there, except for approved Emirati entities (15 CFR 742.6(a)(6)(iii)(A)(2)). Since 19 November 2026 the rule also names Indonesia, Malaysia, Singapore, Brazil and Thailand, whatever group they are in (15 CFR 742.6(a)(6)(iii)(A)(1)).",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "CoWoS",
     "aka": "chip on wafer on substrate",
-    "plain": "TSMC's method for mounting logic chips and memory stacks side by side on a shared interposer, a layer of fine wiring, then mounting that interposer on a rigid base board. In CoWoS-S the interposer is one piece of silicon. In CoWoS-L, used for Nvidia's Blackwell, it is layers of fine copper wiring with small embedded silicon bridges. Nearly every high-end AI accelerator is built this way.",
+    "plain": "TSMC's packaging method that puts logic chips and memory stacks side by side on one shared layer of fine wiring. That layer, the interposer, is then mounted on a rigid base board. In CoWoS-S the interposer is one piece of silicon. In CoWoS-L, used for Nvidia's Blackwell, it is layers of fine copper wiring with small embedded silicon bridges. Nearly every high-end AI accelerator is built this way.",
     "why": "Epoch AI found that TSMC's CoWoS packaging and memory were the main limits on AI chip production in 2025. It estimates that Nvidia used 60.3 percent of all CoWoS that year. SemiAnalysis judged in March 2026 that CoWoS supply was easing, but in July 2026 TSMC said its packaging capacity was so tight that it limited customers' growth.",
-    "chapter": "advanced-packaging"
+    "chapter": "advanced-packaging",
+    "find": "co-wos, cowos-s, cowos-l, cowos-r, chip-on-wafer-on-substrate, 2.5D CoWoS"
   },
   {
     "term": "CSIS",
@@ -123,7 +124,9 @@
     "aka": "",
     "plain": "The share of controlled American content a foreign-made item may contain before US export rules, the EAR, apply to it. Under 15 CFR 734.4 the general threshold is 25 percent of the item's value, and 10 percent for the most restricted destinations. Above the threshold the item falls under the EAR, and below it the item does not.",
     "why": "It decides whether foreign-made goods with some US content fall under American rules. The foreign direct product rules work differently and catch an item whatever its share of US content. Under 15 CFR 734.4(a)(3), equipment in ECCN 3B993.f.1 has no de minimis level when it is bound for advanced-node chip production. The exception is equipment first exported from a country that also controls it.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "find": "de minimis rule"
   },
   {
     "term": "defect density",
@@ -135,9 +138,11 @@
   {
     "term": "denial order",
     "aka": "",
-    "plain": "An order from BIS that shuts a named party out of trade in US-controlled items, as a sanction or a protective measure, with no license policy involved. Under 15 CFR 764.3 it restricts the party's exports, reexports and in-country transfers of items subject to the EAR, and its access to them. It can also suspend or revoke the party's outstanding licenses. There is no application to file. Orders can be issued outright or suspended and later activated.",
+    "plain": "An order from BIS that shuts a named party out of trade in US-controlled items, as a sanction or a protective measure, with no license policy involved. Under 15 CFR 764.3 it restricts the party's exports, reexports and in-country transfers of items subject to the EAR, and its access to them. It can also suspend or revoke the party's outstanding licenses. A named party can ask BIS in writing to authorize an exception. Orders can be issued outright or suspended and later activated.",
     "why": "It can cut a named party off from every item subject to the EAR. The order activated against ZTE in April 2018 stayed in force until BIS terminated it 89 days later as part of a settlement (83 FR 17644; 83 FR 34825).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "deposition",
@@ -149,7 +154,7 @@
   {
     "term": "die",
     "aka": "singular of dice, dies",
-    "plain": "One rectangular chip cut out of a wafer. Hundreds are printed side by side on the same disc and then sliced apart, and each separated rectangle is a die.",
+    "plain": "One rectangular chip cut out of a wafer. Dozens to thousands are printed side by side on the same disc and then sliced apart, and each separated rectangle is a die.",
     "why": "Cost and yield are counted per die. A GPU die that fills the largest area one exposure can print loses far more silicon to one fatal defect than a small chip does.",
     "chapter": "silicon-and-wafers"
   },
@@ -158,41 +163,48 @@
     "aka": "dynamic random-access memory",
     "plain": "A computer's main working memory. Each bit is a charge held in a microscopic capacitor that leaks, so the chip has to refresh its contents constantly. It forgets everything when the power goes off.",
     "why": "HBM is a stack of DRAM chips, and the three leading DRAM makers, SK hynix, Samsung and Micron, make nearly all of it. SK hynix says the shift of production capacity to HBM left ordinary DRAM, the kind in PCs and phones, undersupplied. The company says the shortage helped drive a significant price recovery from the third quarter of 2025.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "find": "RAM, DDR5, working memory, memory chip, memory chips"
   },
   {
     "term": "DUV",
     "aka": "deep ultraviolet, deep-ultraviolet, DUV scanner, DUV scanners, DUV tools",
-    "plain": "Chipmaking light from gas lasers, at 248 or 193 nanometers, and the machines that print with it, which still make up most lithography tools. Filling the gap between lens and wafer with water sharpens the image, a method called immersion.",
-    "why": "A fab without extreme ultraviolet machines can reach leading-edge logic only with immersion deep ultraviolet and several passes per layer, as SMIC does. So Dutch export licensing covers the most advanced immersion tools.",
-    "chapter": "lithography"
+    "plain": "Chipmaking light from gas lasers, at 248 or 193 nanometers, and the machines that print with it, which still make up most lithography tools. EUV light has a far shorter wavelength, 13.5 nanometers, and draws finer lines. Filling the gap between lens and wafer with water sharpens the DUV image, a method called immersion.",
+    "why": "China's SMIC cannot buy EUV machines, so it makes its 7 nm-class chips with immersion deep ultraviolet and prints the tightest layers in several passes. Dutch export licensing covers the most advanced immersion tools.",
+    "chapter": "lithography",
+    "find": "DUV light, DUV machine, DUV machines, DUV lithography, UV"
   },
   {
     "term": "EAR",
     "aka": "Export Administration Regulations",
     "plain": "The body of US rules that governs the export of commercial goods, software and technology, including items with both civilian and military uses. The Bureau of Industry and Security writes and enforces them. They run from 15 CFR part 730 to part 774. Part 734 sets what they cover, part 742 the license requirements, part 744 the end-use and end-user controls, part 740 the exceptions and part 764 the penalties.",
     "why": "American export rules on chips and chipmaking tools are amendments to these regulations, made by notice in the Federal Register with no act of Congress.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "EAR99",
     "aka": "",
     "plain": "The label for an item that falls under US export rules but is not named on the Commerce Control List, the catalog of controlled items. The label is defined at 15 CFR 734.3(c). It is a catch-all category, but an EAR99 item still needs a license if it is going to a listed party or a controlled end use.",
     "why": "An EAR99 item can usually ship without a license, but a listed buyer, a controlled end use or an embargoed destination can still require one. So exporters of unlisted items have to follow the end-user controls in part 744 of the EAR too.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "ECCN",
     "aka": "Export Control Classification Number",
     "plain": "The catalog number that US export rules assign to a controlled item, similar to a customs tariff code but for security-sensitive technology. Number 3A090 covers advanced computing chips and 3B001 covers chipmaking equipment.",
     "why": "Whether an item needs a license depends on its classification number together with its destination, its end user and its end use. The technical thresholds written into each number set which products are controlled.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "EDA",
     "aka": "electronic design automation, chip design software",
     "plain": "The software that turns a description of what a chip should do into the exact pattern of shapes to be printed on silicon. It also proves the design will work before anyone commits money to masks and wafers.",
-    "why": "Three vendors sell the only software that covers every step of designing a leading-edge chip. Since October 2022 software made for designing chips with gate-all-around transistors has needed a US export license. In May 2025 the US government sent letters to the three vendors requiring a license for all their sales to China, and it lifted the requirement on 2 July.",
+    "why": "Three vendors, Synopsys, Cadence and Siemens EDA, sell the only software that covers every step of designing a leading-edge chip. Since October 2022 software made for designing chips with gate-all-around transistors has needed a US export license, and since December 2026 software for backside power delivery has needed one too. In May 2025 the US government sent letters to the three vendors requiring a license for all their sales to China, and it lifted the requirement on 2 July.",
     "chapter": "design-and-eda"
   },
   {
@@ -207,14 +219,18 @@
     "aka": "end user, end users, end-user, end use, military end user",
     "plain": "Export rules that depend on who the buyer is and what they will do with the item, whatever the item is. The same tool can ship freely to one customer and need a license that will be refused for another.",
     "why": "A company can lose access to US-controlled items because of who owns it or what its site produces. In September 2025 US rules were extended to firms at least 50 percent owned by listed entities, though that extension was suspended in November 2025 and the suspension now runs to 10 January 2027.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "end-use controls, 744.23"
   },
   {
     "term": "Entity List",
     "aka": "entity-list, Entity-Listed, Entity List additions, listed entity, listed entities, listed firm, listed firms",
     "plain": "A published list of foreign companies, institutes and individuals. Anyone anywhere, American or foreign, needs a license to send them an item subject to the EAR. Each entry states its own license review policy. Most carry a presumption of denial, meaning the license will normally be refused. SMIC's entry, as amended in December 2024, is a presumption of denial for all items. The exception is tools designed for 200 mm wafer production and bound for a 200 mm plant, which are reviewed case by case. The list is supplement no. 4 to 15 CFR part 744, and the license requirement is in 15 CFR 744.11.",
     "why": "It names an organization, so it is one of the simplest tools the US government has. In September 2025 the US extended each listing to companies at least 50 percent owned by listed firms, but that extension was suspended in November 2025 (90 FR 50857). On 9 November 2026 BIS extended the suspension to 10 January 2027.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "blacklist, trade blacklist, blacklisted"
   },
   {
     "term": "etch",
@@ -228,19 +244,21 @@
     "aka": "extreme ultraviolet, extreme-ultraviolet, EUV scanner, EUV scanners, extreme ultraviolet lithography",
     "plain": "The light that prints the finest layers of every leading-edge chip, and the machines that print with it. Its wavelength is 13.5 nanometers, and shorter light draws finer lines. Air and glass both absorb it, so the machine works in a vacuum and carries the light on mirrors. The light comes from droplets of molten tin, 50,000 a second, each hit twice by a laser.",
     "why": "The finest layers set how densely transistors and wires pack, so the most advanced AI chips depend on EUV. Only ASML makes the machines, and export controls block it from shipping them to Chinese chipmakers.",
-    "chapter": "lithography"
+    "chapter": "lithography",
+    "find": "13.5 nm, EUV light, EUV machine, EUV machines, EUV lithography"
   },
   {
     "term": "fab",
     "aka": "fabrication plant, wafer fab, fabs, chip factory, chip factories",
-    "plain": "The factory where wafers are processed into chips. It is a cleanroom where each wafer moves from machine to machine in a sealed pod for months. The building costs tens of billions of dollars.",
+    "plain": "The factory where wafers are processed into chips. It is a cleanroom where each wafer moves from machine to machine in a sealed pod for months. A fab for the newest chips costs tens of billions of dollars.",
     "why": "In 2023 BCG estimated that a new 2 nm-class fab finished in 2026 would cost $35 to $43 billion to own over ten years. SemiAnalysis judged in December 2025 that finding enough workers remained a major challenge for TSMC in Arizona. TSMC has yet to build one of its largest fabs outside Taiwan.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "cleanroom, chip plant, chip plants, semiconductor plant, semiconductor factory"
   },
   {
     "term": "fabless",
     "aka": "",
-    "plain": "A chip company that designs and sells chips but owns no factory, paying a contract manufacturer, a foundry, to make them. Nvidia, AMD, Apple, Qualcomm and Broadcom all work this way.",
+    "plain": "A chip company that designs and sells chips but owns no factory, paying a contract manufacturer, a foundry, to make them. Nvidia and AMD work this way.",
     "why": "The fabless model concentrates manufacturing in a handful of foundries. So a designer's supply, its costs and where its chips are made all depend on a company it does not control.",
     "chapter": "foundries-and-fabs"
   },
@@ -256,26 +274,30 @@
     "aka": "floating point operations per second, TFLOPS, PFLOPS, FLOP, teraflops",
     "plain": "A count of how many arithmetic operations on floating-point numbers, numbers with a fractional part, a chip can perform each second, the way horsepower counts an engine's output. One TFLOPS, or teraflops, is a trillion of these operations a second.",
     "why": "It is the standard unit of AI compute, but two chips' figures can be compared only when the number format behind each, such as 8-bit or 16-bit, is stated. US export rules use their own score, TPP, which weights each operation by its bit length.",
-    "chapter": "introduction-and-goals"
+    "chapter": "introduction-and-goals",
+    "find": "TOPS, PFLOP, petaflops, exaflops, FLOP/s"
   },
   {
     "term": "foreign direct product rule",
     "aka": "FDPR, FDP rule, foreign-produced direct product rule, direct product rule, foreign-produced item rules, foreign-produced item rule, foreign-produced item",
     "plain": "A US rule that puts a foreign-made item under American control when two tests are both met. The first is about the product: the item was made directly from specified US technology or software, or in a plant that was. The second is about the destination: the item is going somewhere, or to someone, the rule names. The mechanics are in 15 CFR 734.9.",
     "why": "The rule lets US controls reach goods made outside the United States. Without it, a buyer on the Entity List could escape US controls by ordering chips from a supplier outside the United States. With it, a chip made in Taiwan on American tools for Huawei needs a US license. For listed firms the rule reaches only those whose entry carries a footnote naming it, such as Huawei's (15 CFR 734.9(e)).",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "FDPR rule, extraterritorial"
   },
   {
     "term": "foundry",
     "aka": "pure-play foundry, contract chipmaker, foundries, pure-play, pure play, pure-play model, contract chipmaking",
     "plain": "A company, or a division of one, that manufactures chips designed by other companies. A pure-play foundry, the model TSMC pioneered after its founding in 1987, makes no products of its own. The model works because no chip company sells enough of one product to fill a modern fab on its own.",
     "why": "All six of TSMC's largest plants are in Taiwan. Taiwan held 69 percent of the world's logic capacity below 10 nm in 2022, so political events there affect the whole chip supply.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "contract foundry, chip manufacturer"
   },
   {
     "term": "FP16, FP8 and FP4",
     "aka": "8-bit and 4-bit floating point, FP8, FP4, FP16, BF16, INT8, number formats",
-    "plain": "Ways of writing a number using only 16, 8 or 4 binary digits, or bits, fewer than standard formats use. Each number is less precise, but the chip can perform and store far more of them. That trade-off suits machine learning, which can work with less exact numbers. BF16 is a second 16-bit format. INT8 holds whole numbers only, so its speed is given in TOPS, trillions of operations a second.",
+    "plain": "Ways of writing a number using only 16, 8 or 4 binary digits, or bits, fewer than standard formats use. Each number is less precise, but the chip can calculate with and store far more of them. That trade-off suits machine learning, which can work with less exact numbers. BF16 is a second 16-bit format. INT8 holds whole numbers only, so its speed is given in TOPS, trillions of operations a second.",
     "why": "Lower precision raises a chip's headline speed, so a performance figure quoted without its number format cannot be compared. US export rules allow for this by weighting each operation by its bit length.",
     "chapter": "introduction-and-goals"
   },
@@ -284,14 +306,16 @@
     "aka": "GAA, nanosheet transistor, RibbonFET at Intel, nanosheet, nanosheets, RibbonFET, GAA transistor, gate-all-around transistors",
     "plain": "A transistor in which the gate, the electrode that switches the current, wraps all the way around the channel that current flows through. In a FinFET, the design it replaces, the gate touches three sides. Surrounding the channel gives the gate firmer control than a fin allows, so less current leaks when the switch is off.",
     "why": "Only TSMC, Intel and Samsung make it in volume. It needs etch that cuts sideways, which US export rules control. Customers building 2 nm gate-all-around capacity lifted ASM International, the leader in atomic layer deposition, to record revenue in 2025.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "gate all around, GAAFET, gate-all-around FET"
   },
   {
     "term": "GPU",
     "aka": "graphics processing unit, GPUs",
     "plain": "A processor originally built to draw video game images by doing thousands of simple calculations at once. Neural networks turned out to need the same kind of arithmetic, so the GPU became the default AI processor.",
-    "why": "Nvidia used 60.3 percent of all CoWoS packaging in 2025, on Epoch AI's estimate. The US required a license for Nvidia's H20 in April 2025. Since January 2026 it has reviewed applications to sell the H200 to buyers in China case by case.",
-    "chapter": "introduction-and-goals"
+    "why": "In data centers, GPUs train AI models and run them to answer requests. Nvidia chips supplied over 66 percent of the AI computing capacity in use at the end of 2025, Epoch AI estimates. The US required a license for Nvidia's H20 in April 2025. Since January 2026 it has reviewed applications to sell the H200 to buyers in China case by case.",
+    "chapter": "systems-and-networking",
+    "find": "graphics card, graphics cards, graphics chip, GPU chip"
   },
   {
     "term": "gross margin",
@@ -303,9 +327,10 @@
   {
     "term": "HBM",
     "aka": "high bandwidth memory, high-bandwidth memory, HBM3E, HBM4, HBM4E, HBM stack, HBM stacks, memory stacks, stacked memory",
-    "plain": "Stacked memory built for AI chips. Up to sixteen memory chips are stacked into a cube and wired together through copper-filled holes made in each chip before stacking. The cube sits a few millimeters from the processor. It holds the model the chip is running, the numbers called weights, and hands them to the processor over 1,024 or more wires at once.",
+    "plain": "Stacked memory built for AI chips. Up to sixteen memory chips are stacked into a cube and wired together through copper-filled holes made in each chip before stacking. The cube sits a few millimeters from the processor and holds the weights, the numbers that make up the AI model the chip is running. An HBM3E cube, the kind in Nvidia's Blackwell chips, hands them over on 1,024 wires at once. An HBM4 cube, the kind in Nvidia's Rubin, uses 2,048.",
     "why": "As the chip writes an answer, the model's weights and the record of the conversation so far must move out of this memory fast enough to keep its arithmetic units busy, Nvidia says. More capacity lets a chip take in more text at once and serve more users at a time. HBM is the largest line in the bill of materials of an Nvidia B200. SK hynix, Samsung and Micron make nearly all of it.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "find": "HBM3, HBM2, hbm4e, stacked DRAM, AI memory"
   },
   {
     "term": "High-NA EUV",
@@ -326,7 +351,8 @@
     "aka": "hyperscalers",
     "plain": "One of the companies that run data centers on the largest scale. Among US firms, Epoch AI counts Amazon, Google, Meta, Microsoft and Oracle.",
     "why": "Together they owned 71 percent of the world's AI computing power at the end of 2025, by Epoch AI's estimate. All but Meta are cloud companies, which rent part of that computing power to other firms.",
-    "chapter": "data-centers-and-power"
+    "chapter": "data-centers-and-power",
+    "find": "cloud company, cloud companies, cloud provider, big tech"
   },
   {
     "term": "IDM",
@@ -340,7 +366,8 @@
     "aka": "transfer (in-country)",
     "plain": "A change in the end use or the end user of an item inside one foreign country, defined at 15 CFR 734.16. Nothing crosses a border. A server legally imported into a country for one customer is transferred when it is resold, or repurposed, for another.",
     "why": "Controls on in-country transfers catch hardware diverted after it has arrived. So a license granted for a named Chinese customer does not cover the hardware if it passes to someone else. Reexports and in-country transfers of advanced chips to Macau or Country Group D:5 keep a presumption of denial, meaning a license will normally be refused (91 FR 1684). That holds even where an export from the United States would be reviewed case by case (91 FR 1684).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "interposer",
@@ -354,7 +381,9 @@
     "aka": "is informed letter, is-informed letters, by letter",
     "plain": "A letter from BIS to one named company imposing a license requirement on a specific export, without any rule being published. BIS's power to send one is written into the regulations themselves, for example 15 CFR 744.23(b), which lets BIS inform a person individually, with no amendment to the EAR.",
     "why": "It imposes a control at once, with no published rule. BIS imposed the April 2025 license requirement for Nvidia's H20 this way, and the public learned of it from Nvidia's own filing.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "known-good die",
@@ -365,50 +394,58 @@
   },
   {
     "term": "license exception",
-    "aka": "license exception",
+    "aka": "license exceptions",
     "plain": "A written carve-out in export rules that lets a shipment go without an individual license, if it meets stated conditions. The ones that matter for AI chips and chipmaking tools are NAC and ACA (15 CFR 740.8), HBM (740.25), ACM (740.28), IEC (740.24) and RPL (740.10). ACM covers controlled AI chips going to firms that develop, make or store them. IEC covers countries that adopt matching controls, and RPL covers servicing and spare parts.",
     "why": "Exceptions let the US government adjust its controls without rewriting them and ease the rules for allies. License Exception IEC, added in September 2024, covers exports to and by countries that have put equivalent controls in place (89 FR 72926). BIS can also remove an exception. On 19 November 2026 it removed AIA and LPP, two of the three exceptions the AI Diffusion rule had created, and kept the third, ACM (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "License Exception ACA",
     "aka": "ACA, Advanced Computing Authorized",
     "plain": "An export rule that lets AI chips other than top-band data center chips ship to most of the world with no license and no advance notice. It covers the same chips as its companion exception NAC, and every destination except Macau, Country Group D:5 and firms headquartered in either. The top-band data center chips in ECCN 3A090.a are excluded. BIS split it from NAC at 15 CFR 740.8 in April 2024. The AI Diffusion rule widened it in January 2025 to the whole world outside Macau and D:5.",
-    "why": "It lets these chips reach most of the world with no license or advance notice. NAC keeps a notice requirement for Macau and D:5. Before April 2024 NAC did both jobs, so an older table that shows one exception describes what is now two.",
-    "chapter": "geopolitics"
+    "why": "NAC keeps a notice requirement for Macau and D:5. Before April 2024 NAC did both jobs, so an older table that shows one exception describes what is now two.",
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "License Exception HBM",
     "aka": "",
     "plain": "An export rule that lets high bandwidth memory go to a packaging site with no license, to be packaged beside a chip. It applies if the memory's bandwidth density is below 3.3 GB/s per square millimeter, measured over the area of the package or stack. The exporter must be headquartered in the United States or Country Group A:5. If the memory is bound for Macau or Country Group D:5, the chip's designer must buy it. The stacks must go straight to the packaging site. The finished chip must stay below the thresholds of ECCN 3A090, with a narrow exception for some packaging sites. It does not cover packaging at a facility in Macau or D:5 that also makes advanced-node chips. It sits at 15 CFR 740.25.",
     "why": "It lets Chinese packaging houses stay in the supply chain of American and allied chip designers. But a sale of the same stacks to a Chinese buyer still needs a license. HBM needs a license for Macau and Country Group D:5, and for firms headquartered there wherever the stacks go. The exception was written into the December 2024 rule that first controlled HBM (89 FR 96790).",
-    "chapter": "geopolitics"
+    "chapter": "memory-and-hbm",
+    "label": "Export control"
   },
   {
     "term": "License Exception LPP",
     "aka": "LPP, Low Processing Performance",
     "plain": "An export rule, in the regulations from January 2025 to 19 November 2026, that let a buyer almost anywhere receive a capped amount of top-band AI chips each year without a license. The cap was 26,900,000 TPP, the export rules' measure of computing power, per ultimate consignee per calendar year. Macau, Country Group D:5 and firms headquartered in either were excluded, and it did not cover transfers within a country. The AI Diffusion rule created it at 15 CFR 740.29.",
     "why": "It let buyers outside the nineteen destinations in supplement no. 5 to part 740 take top AI chips in small amounts with no license application. BIS said in May 2025 that it would not enforce the AI Diffusion rule. On 19 November 2026 it removed LPP, License Exception AIA and the nineteen-destination list from the regulations, and kept License Exception ACM (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "License Exception NAC",
     "aka": "NAC, Notified Advanced Computing",
     "plain": "An export rule that lets AI chips other than top-band data center chips ship to Macau and Country Group D:5, and to firms headquartered there, with no license. The exporter must notify BIS at least 25 calendar days ahead, and the shipment can go if BIS does not say a license is needed. The top-band data center chips in ECCN 3A090.a and the memory in 3A090.c are excluded. It sits at 15 CFR 740.8.",
-    "why": "It lets these chips reach the restricted destinations without a license application. Since April 2024 section 740.8 has held two exceptions, NAC for the restricted destinations and ACA for everywhere else.",
-    "chapter": "geopolitics"
+    "why": "Since April 2024 section 740.8 has held two exceptions, NAC for the restricted destinations and ACA for everywhere else.",
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "liquid cooling",
     "aka": "direct-to-chip cooling, cold plate cooling, cold plate, cold plates, liquid-cooled, direct-to-chip liquid, direct liquid cooling",
     "plain": "Taking heat out of a processor by pumping liquid through a cold plate on the chip package, instead of blowing air across a finned heatsink. A building loop then carries the heat outdoors.",
     "why": "Nvidia's GB300 NVL72 rack is liquid cooled, and its Rubin platform is entirely liquid cooled. Nvidia says every cloud provider and data center operator building for Rubin is moving to liquid cooling.",
-    "chapter": "data-centers-and-power"
+    "chapter": "data-centers-and-power",
+    "find": "cooling, water cooling"
   },
   {
     "term": "lithography",
     "aka": "photolithography",
-    "plain": "Printing a circuit pattern onto a wafer by shining light through a patterned plate and projecting a shrunken image of it onto a light-sensitive coating. It works like photography at the scale of nanometers, repeated once for every layer of the chip.",
+    "plain": "Printing a circuit pattern onto a wafer by shining light through a patterned plate and projecting a shrunken image of it onto a light-sensitive coating. It works like photography at the scale of nanometers, repeated at least once for every layer of the chip.",
     "why": "Only one company, ASML, makes the machines for its finest layers, and those layers set how densely transistors and wires pack.",
     "chapter": "lithography"
   },
@@ -416,8 +453,9 @@
     "term": "logic chip",
     "aka": "logic chips, logic die, logic dies",
     "plain": "A logic chip is one that computes, such as a processor, a graphics processor or an AI accelerator. Memory chips, such as DRAM and NAND flash, store data instead.",
-    "why": "US export rules set separate lines for logic and memory. The October 2022 rule covered equipment for fabs in China making logic chips at 16/14 nm or below. It also covered fabs making DRAM at 18 nm half-pitch or below, or NAND with 128 or more layers. ASML's 2025 system sales were €16,054.1 million to logic chipmakers and €8,420.2 million to memory makers.",
-    "chapter": "foundries-and-fabs"
+    "why": "US export rules require a license to supply an advanced fab in China, and they draw separate lines for logic and memory. A fab counts as advanced if it makes logic chips at 16/14 nm or below, or with FinFET or gate-all-around transistors. It also counts if it makes NAND with 128 or more layers, or DRAM past set limits on cell size, density or through-silicon vias (15 CFR 744.23 and 772.1). ASML's 2025 system sales were €16,054.1 million to logic chipmakers and €8,420.2 million to memory makers.",
+    "chapter": "foundries-and-fabs",
+    "find": "logic"
   },
   {
     "term": "memory wall",
@@ -445,14 +483,16 @@
     "aka": "neoclouds",
     "plain": "A smaller, newer cloud company that generally focuses on AI. It fills data centers with AI chips and rents their computing time to other firms. CoreWeave and Nebius are examples.",
     "why": "Epoch AI judges that neoclouds are probably the most important owners of AI chips after the hyperscalers. Their customers include AI labs such as OpenAI and hyperscalers such as Microsoft and Meta. Microsoft supplied about 67 percent of CoreWeave's revenue in 2025.",
-    "chapter": "data-centers-and-power"
+    "chapter": "data-centers-and-power",
+    "find": "GPU cloud, cloud GPU"
   },
   {
     "term": "node",
     "aka": "process node, technology node, for example N2 or 18A, nodes",
-    "plain": "The name a foundry gives one generation of its manufacturing process. The number in the name no longer measures anything on the chip. SMIC's N+3, a 7 nm-class process, spaces its narrowest wires closer together than Intel's Panther Lake chips on 18A do.",
+    "plain": "The name a foundry gives one generation of its manufacturing process, such as TSMC's 3 nm or 2 nm. A smaller number generally means a newer, denser process, but the number no longer measures anything on the chip. SMIC's N+3, a 7 nm-class process, spaces its narrowest wires closer together than Intel's Panther Lake chips on 18A do.",
     "why": "Comparing two foundries by node name says little. Each foundry also picks its own baseline for the density gains it claims.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "3 nm, 2 nm, 1.8 nm, 1.6 nm, 1.4 nm, 4 nm, 5 nm, 6 nm, 7 nm, 10 nm, 14 nm, 16 nm, nm process, N2, N3, 18A, A16"
   },
   {
     "term": "NVL72",
@@ -501,7 +541,8 @@
     "aka": "",
     "plain": "An export control test of how densely a chip packs its computing power. It divides the chip's TPP, the export rules' measure of computing power, by its applicable die area in square millimeters. That area counts all logic dies made on a process with non-planar transistors, such as FinFETs. The test applies only to a chip that reaches 1,600 TPP. It came in with the October 2023 rule, which also dropped the 2022 test of interconnect bandwidth, the speed at which a chip exchanges data with its neighbors.",
     "why": "It reaches chips below 4,800 TPP that pack their computing power densely. The other change in the same rule caught Nvidia's China-specific A800 and H800. With the interconnect test gone, their TPP of more than 4,800 controlled them on its own. The top band, ECCN 3A090.a, now starts at 4,800 TPP, or at 1,600 TPP with a performance density of 5.92 (88 FR 73458).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control"
   },
   {
     "term": "photomask",
@@ -513,7 +554,7 @@
   {
     "term": "photoresist",
     "aka": "resist, resists, EUV resist, EUV resists, resist makers",
-    "plain": "The light-sensitive coating that records a chip's pattern during lithography. A machine spins a thin film of it across the wafer. Light shone through a stencil changes the film where it lands, and a wash removes those parts. What remains shows the next machine where to etch.",
+    "plain": "The light-sensitive coating that records a chip's pattern during lithography. A machine spins a thin film of it across the wafer. Light shone through a stencil changes the film where it lands, and a wash removes those parts, or in some resists the parts around them. What remains shows the next machine where to etch.",
     "why": "Every printed layer of a chip uses it. Each resist is tuned to the layers it prints, and even one that passes the first time takes seven to 17 months to approve in a fab. Japanese companies held 78 percent of world sales in 2023. In 2024 an investment vehicle of a Japanese state-backed fund bought 84.36 percent of the resist maker JSR. In November 2026 the fund's subsidiary agreed to transfer JSR to Mitsui Chemicals and the Development Bank of Japan.",
     "chapter": "chemicals-gases-and-photoresist"
   },
@@ -521,8 +562,10 @@
     "term": "presumption of denial",
     "aka": "",
     "plain": "A license review policy in which the reviewing agencies start from the position that an application should be refused. An application can still be filed and will be considered, but the exporter has to overcome that starting position. It is the general policy for advanced computing chips going to China and Macau under 15 CFR 742.6(b)(10), and for most Entity List entries. Since January 2026 export applications for some less powerful chips, such as the H200, are reviewed case by case instead.",
-    "why": "The difference between a presumption of denial and a prohibition decides whether a company files at all. Under a presumption of denial an application can still be made, but under a prohibition it cannot.",
-    "chapter": "geopolitics"
+    "why": "The review policy decides what can be sold in practice. BIS took Nvidia's H200 out of this policy for China in January 2026, and the US government began to license it in February.",
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "license denial"
   },
   {
     "term": "probe card",
@@ -543,7 +586,9 @@
     "aka": "",
     "plain": "Shipping an item that falls under US export rules, the EAR, from one foreign country to another. The term is defined at 15 CFR 734.14. A memory stack subject to the EAR moving from Korea to China is a reexport, and it needs the same US license a shipment from Texas would.",
     "why": "The reexport rule lets US controls follow an item after it leaves the United States, so they reach trade between two foreign countries.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "reticle",
@@ -564,14 +609,16 @@
     "aka": "back-end network, cluster fabric, scale-out, scale out",
     "plain": "The network that joins thousands of accelerator groups into one cluster, running at hundreds of gigabits per second over Ethernet or InfiniBand. Its Ethernet versions use the same standard as ordinary data center networks.",
     "why": "It lets thousands of accelerators train one model together. InfiniBand was the main scale-out network when AI clusters were small. But Ethernet capacity has since grown quickly, as Broadcom doubled the bandwidth of its switch chips every generation.",
-    "chapter": "systems-and-networking"
+    "chapter": "systems-and-networking",
+    "find": "scale out network, AI networking"
   },
   {
     "term": "scale-up network",
     "aka": "scale-up fabric, coherent domain, scale-up, scale up, scale-up domain, scale-up switch",
     "plain": "The network that joins a group of accelerators, from a few dozen in one rack to thousands, so a model too large for a single chip can be spread across them. It runs at terabytes per second. In Nvidia's GB300 NVL72 each GPU has nine times as much bandwidth on it as on the scale-out network.",
     "why": "The bandwidth of this network limits how efficiently a large model trains. Nvidia sells its own NVLink for it, and UALink is a published open standard that competes with NVLink.",
-    "chapter": "systems-and-networking"
+    "chapter": "systems-and-networking",
+    "find": "UALink, scale up network, NVLink vs UALink"
   },
   {
     "term": "silicon shield",
@@ -583,9 +630,10 @@
   {
     "term": "small yard, high fence",
     "aka": "small yard with a high fence, small yard",
-    "plain": "The stated design of US technology controls: tightly restrict a narrow set of items that genuinely matter to national security, and leave the rest of trade alone.",
-    "why": "It gives critics and defenders a test for whether export controls remain targeted security policy or have become general industrial policy.",
-    "chapter": "geopolitics"
+    "plain": "A policy of strict controls on a narrow set of technologies, with the rest of trade left alone. It was the doctrine of Jake Sullivan, US National Security Advisor under President Biden.",
+    "why": "The export rules of October 2022 were the first to apply it. The phrase gives critics and defenders a test for whether export controls remain targeted security policy or have become general industrial policy.",
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "SoC",
@@ -599,7 +647,9 @@
     "aka": "",
     "plain": "The test for whether an item falls under US export rules at all. Under 15 CFR 734.3 it covers anything in the United States and anything of US origin wherever it is. It also covers foreign-made goods that contain more than a permitted share of controlled US content, and foreign-made goods caught by a foreign direct product rule. The test applies to the item, whatever the seller's nationality.",
     "why": "The rules follow the item, so a Dutch or Korean firm shipping between two foreign countries can still need a US license.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "Substitutability",
@@ -620,20 +670,23 @@
     "aka": "tape out, taped out, tapes out, tape-outs, tapeout",
     "plain": "The moment a chip design is declared finished and the pattern files are sent to the factory to be written into masks. The name survives from when the data physically left on a reel of magnetic tape.",
     "why": "Each revision after tape-out, called a respin, needs at least some new masks. In May 2026 SemiAnalysis put a single respin at leading-edge nodes at $50 million to $100 million, so designers check everything they can before tape-out.",
-    "chapter": "design-and-eda"
+    "chapter": "design-and-eda",
+    "find": "respin, respins"
   },
   {
     "term": "TPP",
     "aka": "total processing performance, aggregate TPP",
     "plain": "Total processing performance, the measure US export rules use for a chip's computing power. It starts from the number of multiply-accumulate operations, a multiply followed by an add, that the chip does each second, counted in trillions. That number is doubled, multiplied by the number of bits in each operation, and added up across every processing unit on the chip. The definition is in ECCN 3A090, in supplement no. 1 to 15 CFR part 774. Aggregate TPP is the sum of the TPP of all the controlled chips in a group, such as one data center.",
-    "why": "The export rules for chip sales to China draw their lines in TPP. The top band, 3A090.a, starts at 4,800 TPP, or at 1,600 TPP with a performance density of 5.92. Since 15 January 2026, export applications for chips below 21,000 TPP and 6,500 GB/s of total DRAM bandwidth, such as the H200, are reviewed case by case for end users in China and Macau (91 FR 1684). Since 19 November 2026 a control on data centers counts aggregate TPP, the sum of the TPP of all the controlled chips in a group, and applies above 12,000,000 (91 FR 74970).",
-    "chapter": "geopolitics"
+    "why": "The export rules for chip sales to China draw their lines in TPP. Nvidia's H200 scores 15,832 and its B200 36,000. The top band, 3A090.a, starts at 4,800 TPP, or at 1,600 TPP with a performance density of 5.92. Since 15 January 2026, export applications for chips below 21,000 TPP and 6,500 GB/s of total DRAM bandwidth, such as the H200, are reviewed case by case for end users in China and Macau (91 FR 1684). Since 19 November 2026 a control on data centers counts aggregate TPP and applies above 12,000,000 (91 FR 74970).",
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "TPP score, processing score, total processing power"
   },
   {
     "term": "TPU",
     "aka": "Tensor Processing Unit, TPUs",
-    "plain": "Google's own AI chip, designed in-house for its data centers and cloud service. Its eighth generation, announced in April 2026, is split into two chips, the TPU 8t for training and the TPU 8i for inference.",
-    "why": "It shows that a large buyer can design its own alternative to chips sold on the open market. Ironwood, the seventh generation, carries 192 GB of memory per chip, six times its predecessor's. Google says the TPU 8t and TPU 8i deliver up to twice Ironwood's performance per watt.",
+    "plain": "Google's own AI chip. Google runs it in its data centers and rents it out through its cloud service, and in 2026 it began delivering TPU systems to customers' data centers. The eighth generation, announced in April 2026, is split into two chips, the TPU 8t for training and the TPU 8i for inference.",
+    "why": "It shows that a large buyer can design its own alternative to Nvidia's GPUs. Ironwood, the seventh generation, carries 192 GB of memory per chip, six times its predecessor's. Google says the TPU 8t and TPU 8i deliver up to twice Ironwood's performance per watt.",
     "chapter": "design-and-eda"
   },
   {
@@ -641,7 +694,8 @@
     "aka": "transistors",
     "plain": "The switch every chip is built from. Current runs through a channel between two terminals. A voltage on a third terminal, the gate, opens or closes that path, much as a tap opens or closes a pipe. One Nvidia Blackwell part contains 208 billion of them.",
     "why": "The whole chip supply chain exists to make transistors smaller, faster and less leaky. Only three companies, TSMC, Intel and Samsung, make the newest kind in volume.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "planar transistor, transistor count"
   },
   {
     "term": "TSV",
@@ -655,14 +709,16 @@
     "aka": "Validated End-User, Validated End User, Validated End-User status, VEU status, VEU cover, validated end users",
     "plain": "An authorization that BIS, the US Commerce Department office that licenses exports, grants to a named foreign facility, so approved items can ship to it without an individual license each time. The approved facilities are listed in supplement no. 7 to 15 CFR part 748, and the procedure is set out in 15 CFR 748.15.",
     "why": "It let the China subsidiaries of Samsung and SK hynix, and the Dalian NAND flash memory fab that SK hynix bought from Intel, receive US equipment without individual licenses. BIS revoked that status effective 31 December 2025 (90 FR 42321). In a press release of 29 August 2025, BIS said it intended to license those fabs to keep running, but not to expand capacity or upgrade technology. In December 2025 BIS granted SK hynix an annual license to ship approved US equipment to its China fabs during 2026.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "wafer",
     "aka": "silicon wafer, 300 mm wafer, wafers, silicon wafers, 300 mm wafers",
     "plain": "The polished disc of ultrapure silicon that chips are built on, 300 millimeters across for advanced chips. Dozens to thousands of chips, depending on how large each is, are printed on one wafer and cut apart at the end.",
     "why": "A flaw wastes more silicon on a large AI chip than on a small one, so AI chips need wafers that are nearly flawless and flat to the edge. Siltronic estimates that the top five wafer makers served around 75 percent of the world market in the first three quarters of 2025, a market worth $11.4 billion that year.",
-    "chapter": "silicon-and-wafers"
+    "chapter": "silicon-and-wafers",
+    "find": "silicon disc, wafer size"
   },
   {
     "term": "wafer fab equipment",
@@ -676,7 +732,7 @@
     "aka": "die yield, yields, packaging yield, package yield, stack yield",
     "plain": "The percentage of chips on a wafer that work. Flaws land at random, so the larger the chip the more likely it is to catch one, and yield falls steeply as chips get bigger.",
     "why": "Yield sets the cost of a working AI chip. Epoch AI models the Blackwell compute die at 40 to 70 percent good, with 60 percent as its central estimate. In the same model, the cost of packages that fail testing, spread across the ones that pass, adds about $1,000 to each B200.",
-    "chapter": "component-costs"
+    "chapter": "metrology-and-inspection"
   },
   {
     "term": "CMP",
@@ -690,7 +746,8 @@
     "aka": "ion implanter, ion implanters, implant, implant layers, implantation",
     "plain": "A way of changing how silicon conducts by firing atoms into it. An ion implanter shoots charged atoms of boron, phosphorus or arsenic into the wafer, where they lodge just under the surface. The patches they land in then conduct the way the design needs.",
     "why": "Every modern chip process relies on it. Implanters are export-controlled. In February 2026 Applied Materials agreed to pay a penalty of about $252 million over implanters shipped to a Chinese customer on the Entity List.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "doping, dopant, doped"
   },
   {
     "term": "epitaxy",
@@ -737,13 +794,13 @@
   {
     "term": "KrF",
     "aka": "krypton fluoride, krypton fluoride laser, 248 nm, 248-nanometer",
-    "plain": "KrF is krypton fluoride, the gas in an older lithography laser that shines at 248 nanometers. KrF scanners print the coarser layers of a chip, where lines are far apart.",
-    "why": "KrF tools print coarser layers such as implant layers. ASML sold 78 of them in 2025, and Canon also makes them.",
+    "plain": "KrF is krypton fluoride, the gas in an older lithography laser that shines at 248 nanometers. KrF scanners print the coarser layers of a chip, where lines are far apart, such as implant layers.",
+    "why": "ASML sold 78 KrF scanners in 2025, and Canon also makes them.",
     "chapter": "lithography"
   },
   {
     "term": "i-line",
-    "aka": "g-line, i-line steppers, i-line scanners",
+    "aka": "i-line steppers, i-line scanners",
     "plain": "i-line is the coarsest of the main lithography lights, 365 nanometers from a mercury lamp, named for one line in the lamp's spectrum. It prints the widest features on a chip and much of a package.",
     "why": "SMEE, the established Chinese scanner maker, is strongest in i-line, and even there it holds about 4 percent of the world market.",
     "chapter": "lithography"
@@ -753,13 +810,14 @@
     "aka": "scanners, stepper, steppers, lithography scanner, lithography scanners, lithography machine, lithography system, lithography systems",
     "plain": "A scanner is the lithography machine itself. It holds the photomask up to a light source and projects a shrunken image of one layer onto the wafer. Mask and wafer sweep past each other in a narrow slit of light. An older stepper exposes the whole mask image at once instead of scanning. A standard EUV scanner sells for around $200 million.",
     "why": "ASML makes every EUV scanner in the world, so a rule aimed at its scanners reaches all advanced chipmaking.",
-    "chapter": "lithography"
+    "chapter": "lithography",
+    "find": "ASML machine, chip printer, chip printing machine"
   },
   {
     "term": "plasma",
     "aka": "plasmas, plasma etch, plasma-enhanced, plasma source",
     "plain": "A plasma is a gas energized until some of its atoms or molecules break into charged particles. Most etch steps and many deposition steps happen in a plasma that an electric field makes inside a vacuum chamber, though batch furnaces mostly work without one. In the chamber, neutral fragments called radicals do most of the chemistry, and charged ions give etch its direction. In an extreme ultraviolet machine, a laser vaporizes droplets of molten tin into a plasma that gives off the 13.5-nanometer light.",
-    "why": "Export controls describe each tool by the process it is designed to run. An extreme ultraviolet source has to make its tin plasma 50,000 times a second to give enough light for production.",
+    "why": "Depending on the gas and the recipe, a plasma adds material to a wafer or removes it. US export controls describe each tool by the process it is designed to run, such as an etch that cuts sideways. An extreme ultraviolet source makes its tin plasma 50,000 times a second.",
     "chapter": "deposition-and-etch"
   },
   {
@@ -815,7 +873,7 @@
     "term": "backside power delivery",
     "aka": "backside power, backside vias, PowerVia, Super Power Rail, backside power network",
     "plain": "Backside power delivery moves a chip's power wiring to the underside of the wafer, so the wiring above the transistors carries only signals. After the transistors and signal wiring are built, the wafer is bonded face down to a second wafer and ground thin, and the power wires are built on its back. Power arrives through tiny holes etched up from below, clear of the crowded top.",
-    "why": "It is one of the few remaining ways to make a chip faster without shrinking the transistor. Intel ships it on its 18A process. TSMC says A16, its first process with it, will be production-ready in the second half of 2026.",
+    "why": "It can make a chip faster or cut its power use without shrinking the transistors. Intel ships it on its 18A process, and TSMC's first process with it is A16. Since 15 December 2026 the design software and manufacturing technology for it have needed a US license for every destination, with an exception for close partners.",
     "chapter": "foundries-and-fabs"
   },
   {
@@ -828,16 +886,16 @@
   {
     "term": "coater/developer",
     "aka": "coater-developer, coater and developer, coater/developer track, track tool, track tools, tracks",
-    "plain": "A coater/developer, or track, is the machine that spins a thin coat of photoresist onto the wafer before it enters the scanner. After the wafer comes out, the same machine washes away the exposed parts, so every printed layer passes through it twice.",
+    "plain": "A coater/developer, or track, is the machine that spins a thin coat of photoresist onto the wafer before it enters the scanner. After the wafer comes out, the same machine washes part of the film away, which leaves the printed pattern. So every printed layer passes through it twice.",
     "why": "No pattern can be printed without it. Tokyo Electron held 92.6 percent of the market in 2025, by CSET's count from TechInsights data.",
-    "chapter": "deposition-and-etch"
+    "chapter": "lithography"
   },
   {
     "term": "lot",
     "aka": "lots, wafer lot, wafer lots, per lot",
     "plain": "A lot is the batch of wafers a fab moves through its machines together, usually 25 in one sealed carrier. Recipes, inspections and yield are tracked lot by lot.",
     "why": "A fab decides how many wafers in each lot it can afford to inspect. That choice sets how much it spends on process control, the measuring that keeps each step on target.",
-    "chapter": "metrology-and-inspection"
+    "chapter": "foundries-and-fabs"
   },
   {
     "term": "front end",
@@ -850,7 +908,7 @@
     "term": "back end",
     "aka": "back end of line, BEOL, back-end, back-end fabs, back-end tools",
     "plain": "Inside a fab, the back end of line is the second half of making a chip, the dozen or more layers of copper wiring stacked above the transistors. In the industry at large, the back end means everything after the wafer leaves the fab: grinding, dicing, packaging and test.",
-    "why": "Wiring is now as hard to make as the transistor. Among the firms that package and test chips after they leave the fab, four of the ten largest by 2024 revenue are headquartered in China, in a TrendForce ranking cited by CSET.",
+    "why": "Among the firms that package and test chips after they leave the fab, four of the ten largest by 2024 revenue are headquartered in China, in a TrendForce ranking cited by CSET.",
     "chapter": "foundries-and-fabs"
   },
   {
@@ -858,7 +916,8 @@
     "aka": "static random-access memory, cache, on-chip memory, on-die SRAM, on-die memory, L2 cache",
     "plain": "SRAM is the fast memory built from transistors on the logic chip itself, used as a cache that holds the numbers a processor is about to need. It is far faster than the memory stacks beside the chip and holds far less.",
     "why": "The cell that holds one bit has barely shrunk since the 5 nm node, which limits how much cache a designer can afford to put on an accelerator.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "cache, L1 cache, L3 cache"
   },
   {
     "term": "high-volume manufacturing",
@@ -871,13 +930,13 @@
     "term": "ramp",
     "aka": "ramps, ramp-up, ramping, yield at ramp",
     "plain": "A ramp is the months in which a new process or product climbs from a few wafers a week to full output while the share of working chips rises. Yield is lowest at the start of the ramp and improves as engineers find which steps lose dies.",
-    "why": "Whether a new process makes a profit or needs a subsidy depends on its yield in the first year.",
-    "chapter": "foundries-and-fabs"
+    "why": "Yield sets the cost of each working chip, so a chip costs most to make at the start of a ramp.",
+    "chapter": null
   },
   {
     "term": "thermocompression bonding",
     "aka": "thermocompression, thermo-compression bonding, thermocompression bonder, thermocompression bonders, TCB, die bonder, die bonders, bonder, bonders",
-    "plain": "Thermocompression bonding presses one die onto another, or onto a substrate, under heat and force until the tiny solder bumps between them melt and join. It is how memory dies are stacked to make high bandwidth memory (HBM) and a growing way to place chiplets on a package.",
+    "plain": "Thermocompression bonding presses one die onto another, or onto a substrate, under heat and force until the tiny solder bumps between them melt and join. It is one way memory dies are stacked to make high bandwidth memory (HBM), and a growing way to place chiplets on a package.",
     "why": "ASMPT says it remained the leader in these bonders in 2025, when its revenue from them rose about 146 percent. It aims for 35 to 40 percent of a market it puts at $1.6 billion in 2028.",
     "chapter": "advanced-packaging"
   },
@@ -956,13 +1015,13 @@
     "aka": "process design kit, process design kits",
     "plain": "A process design kit, or PDK, is the set of files a foundry gives designers to describe exactly what its factory can print on one process, or node. It gives the sizes, spacings and electrical behavior of every feature. Design software is checked against it before a chip is accepted.",
     "why": "Foundries develop each kit with the design-software vendors about two years before production starts and specify which tools customers must use for tape-out.",
-    "chapter": "design-and-eda"
+    "chapter": null
   },
   {
     "term": "RISC-V",
     "aka": "RISC-V cores, RISC-V processor",
     "plain": "RISC-V is an open instruction set, the list of basic commands a processor understands, that anyone may use without a license. Companies build their own processor cores on it, and Nvidia now uses such cores for small control tasks inside every GPU.",
-    "why": "It is the license-free alternative to Arm's processor designs.",
+    "why": "It gives chip designers an alternative to Arm, which charges companies to license its instruction set and processor designs.",
     "chapter": "design-and-eda"
   },
   {
@@ -970,7 +1029,8 @@
     "aka": "PCI Express, PCIe 6, PCIe 7",
     "plain": "PCIe is the standard connector and link that joins a processor to the cards inside a computer, an accelerator included. In an AI server it carries data between the host processor and the GPUs, while faster private links join the GPUs to each other.",
     "why": "The PCIe block is licensed IP that has to be proven on each new node before a chip can use it.",
-    "chapter": "design-and-eda"
+    "chapter": null,
+    "page": "suppliers"
   },
   {
     "term": "UCIe",
@@ -984,7 +1044,8 @@
     "aka": "serializer-deserializer, high-speed serial links, serial links, serial link",
     "plain": "A SerDes, for serializer-deserializer, is the circuit at the edge of a chip that turns many slow parallel signals into one very fast stream over a single pair of wires. A SerDes at the other end turns the stream back into parallel signals. Every link out of an accelerator, to another chip, a switch or an optical module, runs through one.",
     "why": "SerDes speed sets how much data a chip can move. Many chip designers license the blocks as IP, and each design has to be proven in silicon on every new process.",
-    "chapter": "systems-and-networking"
+    "chapter": null,
+    "page": "suppliers"
   },
   {
     "term": "microbump",
@@ -1047,7 +1108,8 @@
     "aka": "3D NAND, NAND flash, flash memory, 128-layer NAND",
     "plain": "NAND is the memory that keeps data when the power is off. It is the storage inside a phone, a laptop drive or a data center disk. 3D NAND stacks its cells in many layers, made by etching holes far deeper than they are wide. It is slow next to DRAM and is not used inside an AI accelerator.",
     "why": "Under the October 2022 US rules, items subject to US export rules bound for a fab in China that makes NAND with 128 or more layers need a license.",
-    "chapter": "memory-and-hbm"
+    "chapter": "deposition-and-etch",
+    "find": "SSD, storage, flash"
   },
   {
     "term": "JEDEC",
@@ -1061,7 +1123,8 @@
     "aka": "bandwidth density, bandwidth-density",
     "plain": "Memory bandwidth density is how much data a memory stack can move each second divided by the area of its package or stack, in gigabytes per second per square millimeter. The December 2024 rule controls any stack above 2, and BIS said every HBM stack then in production exceeded that.",
     "why": "One threshold catches every HBM stack in production, including stacks made outside the United States, so the control reaches all three makers, SK hynix, Samsung and Micron. A license exception still lets stacks below 3.3 go straight to a chip designer's packaging site. HBM already packaged with a processor falls under the chip rules instead.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "label": "Export control"
   },
   {
     "term": "baseboard",
@@ -1108,30 +1171,32 @@
   {
     "term": "power shelf",
     "aka": "power shelves, rack power shelf",
-    "plain": "A power shelf is a slide-in unit in a rack that converts the incoming supply to the voltage the boards use and feeds it to the busbar. A GB300 NVL72 rack draws its 142 kilowatts through eight of them at 33 kilowatts each.",
+    "plain": "A power shelf is a slide-in unit in a rack that converts the incoming supply to the voltage the boards use and feeds it to the busbar. A GB300 NVL72 rack draws up to 142 kilowatts and has eight shelves of 33 kilowatts each. That is more than it needs, so the rack can keep running when some of them fail.",
     "why": "Many firms supply the shelves and the boards behind them. The large transformers upstream commonly took three years to arrive in 2024.",
     "chapter": "data-centers-and-power"
   },
   {
     "term": "large power transformer",
     "aka": "large power transformers, transformer, transformers, switchgear, substation",
-    "plain": "A large power transformer is a machine that changes grid electricity from one voltage to another, for example from transmission voltage down to a level a data center can use. Switchgear is the heavy switching and protection equipment around it. Together they make up the substation at the gate of the campus.",
+    "plain": "A large power transformer is a machine that changes grid electricity from one voltage to another, for example from transmission voltage down to a level a data center can use. Switchgear is the heavy switching and protection equipment around it. Together they make up the substation at the entrance to the campus.",
     "why": "In 2024 lead times of 36 months were commonly quoted, against under a year before the pandemic. Of the units put into US service in 2019, 82 percent were imported.",
-    "chapter": "data-centers-and-power"
+    "chapter": "data-centers-and-power",
+    "find": "grid transformer, power transformer"
   },
   {
     "term": "mm²",
     "aka": "mm2, square millimeters, square millimeter",
     "plain": "mm² means square millimeters, the unit chip areas are given in. A lithography scanner prints at most 858 mm² in one shot, and each compute die in an Nvidia B200 is about 800 mm². In 2028 TSMC plans to start making chip packages whose base layer, the wiring that links the chips, covers 14 scanner shots.",
     "why": "Yield, the share of dies that work, falls as die area grows, so the cost of each working chip rises faster than its area.",
-    "chapter": "component-costs"
+    "chapter": "advanced-packaging"
   },
   {
     "term": "kilowatt",
     "aka": "kW, kilowatts, megawatt, MW, megawatts, gigawatt, GW, gigawatts",
     "plain": "A kilowatt is a thousand watts. A megawatt is a thousand kilowatts, and a gigawatt a thousand megawatts, about the output of one large power station. A GB300 NVL72 rack draws up to 142 kilowatts. The largest data center campuses are planned in gigawatts.",
     "why": "AI deals are now counted in gigawatts too, as when OpenAI and Broadcom announced 10 gigawatts of accelerators. Power equipment now arrives more slowly than the chips.",
-    "chapter": "data-centers-and-power"
+    "chapter": "data-centers-and-power",
+    "find": "watts, gigawatts of compute, 1 GW"
   },
   {
     "term": "TWh",
@@ -1171,7 +1236,7 @@
   {
     "term": "pitch",
     "aka": "pitches, half-pitch, gate pitch, metal pitch, wire pitch, line pitch",
-    "plain": "Pitch is the distance from one line on a chip to the next, center to center, so it counts the line and the gap together. Half-pitch is half that. A 16 nm pitch means the centers of neighboring lines are 16 nanometers apart. The 2022 US rules set a DRAM threshold at 18 nm half-pitch.",
+    "plain": "Pitch is the distance from one line on a chip to the next, center to center, so it counts the line and the gap together. Half-pitch is half that. A 16 nm pitch means the centers of neighboring lines are 16 nanometers apart. The 2022 US rules set a DRAM threshold at 18 nm half-pitch, which BIS replaced in December 2024 with limits on cell size and memory density.",
     "why": "Unlike a node name, pitch measures something physical on the chip. But SemiAnalysis calls a single pitch an incomplete metric for comparing processes.",
     "chapter": "foundries-and-fabs"
   },
@@ -1222,42 +1287,48 @@
     "aka": "oligopolies, duopoly, three-firm oligopoly",
     "plain": "An oligopoly is a market with only a few sellers, so each one's decisions move the price. A duopoly has two. DRAM, industrial gases, substrates and chip testers are all oligopolies.",
     "why": "The fewer the sellers, the more one accident or one license decision moves the market. With a single seller, losing that seller stops the buyer's production line.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "find": "monopoly, monopolies"
   },
   {
     "term": "leading edge",
-    "aka": "leading-edge, at the leading edge, advanced node, advanced nodes, advanced-node",
+    "aka": "leading-edge, at the leading edge",
     "plain": "The leading edge is the newest generation of chipmaking process in volume production. In 2026 that means the 3 nm and 2 nm nodes, made only by TSMC, Samsung and Intel. A leading-edge chip is one built on it.",
     "why": "Gate-all-around transistors are the design used at 2 nm, and only TSMC, Intel and Samsung make them in volume. In 2024 the United States put a worldwide license requirement on the technology for building them.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "cutting edge, cutting-edge chips, most advanced chips, latest node"
   },
   {
     "term": "mature node",
     "aka": "mature nodes, mature-node, mature logic, older nodes, older lines, trailing edge",
     "plain": "A mature node is an older chipmaking process, 28 nm and above, that has run for years and competes on price. Most of the world's wafers come off these lines, making power chips, analog parts and microcontrollers.",
     "why": "China held 33 percent of the world's logic capacity at 28 nm and above in 2022. In the five years before May 2024, Chinese companies invested $63 billion in 73 fabs, mostly for chips above 28 nm, SIA and BCG reported.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "foundries-and-fabs",
+    "find": "28 nm, 22 nm, 40 nm, 65 nm, 90 nm, legacy chip, legacy chips, legacy node, older chips"
   },
   {
     "term": "ODM",
     "aka": "original design manufacturer, ODMs, contract manufacturer, contract manufacturers, contract manufacturing, EMS, server ODM",
     "plain": "An ODM, for original design manufacturer, is a firm such as Foxconn, Quanta or Wistron that designs and builds servers and racks to a customer's specification. The customer's name goes on the box. A contract manufacturer does the assembly only.",
     "why": "More than 50 makers of systems and components were gearing up for Nvidia's Vera Rubin NVL72 rack in October 2025, Nvidia said. In its filing for the quarter to July 2026, Nvidia said the complexity of producing its data center systems had caused production delays.",
-    "chapter": "systems-and-networking"
+    "chapter": "systems-and-networking",
+    "find": "server maker, server makers"
   },
   {
     "term": "AI model",
     "aka": "AI models",
     "plain": "The trained program behind a chatbot. It is a file of billions of numbers, called weights, and chips do arithmetic with those numbers to write each word of an answer.",
     "why": "Training builds a model once, in a run of weeks on many AI chips. After that it takes chips every time someone asks it a question.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "find": "LLM, LLMs, large language model, large language models, chatbot, frontier model, neural network"
   },
   {
     "term": "inference",
     "aka": "inference chip, inference chips, inference accelerator, inference accelerators, training and inference",
     "plain": "Inference is running a finished AI model to answer requests, such as a prompt. Training, a run of weeks on a cluster of accelerators, builds the model first. As the chip writes an answer, the model's weights and the record of the conversation so far must move out of memory fast enough to keep its arithmetic units busy, Nvidia says. The Institute for Progress calls memory bandwidth the main determinant of inference speed, and processing power the main determinant of training performance.",
     "why": "Nvidia says more memory capacity lets a chip take in more text at once and serve more users at a time.",
-    "chapter": "memory-and-hbm"
+    "chapter": "memory-and-hbm",
+    "find": "KV cache, context window"
   },
   {
     "term": "token",
@@ -1271,126 +1342,152 @@
     "aka": "weights, frontier model weights, trained weights",
     "plain": "Model weights are the billions of numbers that make up a trained AI model. They are the file that runs on the chips, so copying the weights copies the model.",
     "why": "A chip reads the model's weights from memory for each word it writes, so bigger models need more HBM. The AI Diffusion rule also made frontier model weights a controlled item, ECCN 4E091. BIS removed that control on 19 November 2026 (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": "memory-and-hbm"
   },
   {
     "term": "distillation",
     "aka": "distilling, model distillation",
-    "plain": "Training one AI model on another model's answers. Developers in many countries do it.",
-    "why": "In 2026 three US security agencies, OpenAI and Anthropic accused Chinese companies of distilling US models without permission. China's commerce ministry said the agencies' accusation had no basis in fact or law, and that US companies use distillation too.",
-    "chapter": "geopolitics"
+    "plain": "Training one AI model on the answers of another, usually a stronger one.",
+    "why": "Developers use it to make smaller, cheaper versions of their own models. In 2026 three US security agencies, OpenAI and Anthropic accused Chinese companies of distilling US models without permission. China's commerce ministry said the agencies' accusation had no basis in fact or law, and that US companies use distillation too.",
+    "chapter": null,
+    "page": "china",
+    "find": "distillation attack, distill"
   },
   {
     "term": "export control",
     "aka": "export controls, export licensing, export license, export licenses, export licence, export licences, export-control",
     "plain": "An export control is a rule that requires a government's permission to send an item abroad, or to pass it on once it is there. A government names an item, or the technology to make it, and a country or a buyer. From then on anyone who sends that item to that country or buyer, or passes it on to them, must hold a license. The United States extends some of these rules to American items already abroad and to goods made abroad with American technology.",
     "why": "It works only when the controlling country's firms make something the buyer cannot get elsewhere.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "export ban, chip ban, chip export controls, sanctions, trade restrictions, export rules, chip war"
   },
   {
     "term": "3A090",
     "aka": "3A090.a, 3A090.b, 3A090.c, 4A090, 4A090.a, ECCN 3A090, ECCN 4A090",
     "plain": "3A090 is the entry in the US export control list that covers advanced AI chips, defined by their total processing performance and performance density. Its part c, added in December 2024, covers high bandwidth memory. 4A090 covers the computers built from the chips. A chip that falls under 3A090.a needs a license for China. The AI Diffusion rule of January 2025 extended that requirement to every destination, and BIS removed the worldwide requirement on 19 November 2026 (91 FR 74970). The chips now need a license for destinations in Country Groups D:1, D:4 and D:5 that are not also in A:5 or A:6, for the United Arab Emirates, and for Indonesia, Malaysia, Singapore, Brazil and Thailand (91 FR 74970). They also need one anywhere when they are for firms headquartered in D:5 or Macau (91 FR 74970).",
     "why": "It decides which AI chips need a license for China, so designers now build chips around its thresholds.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "3B001",
     "aka": "3B090, 3B001.c.1, 3B001.d.9, 3B001.d.10, 3B001.d.5",
     "plain": "3B001 is the main entry in the US export control list for chipmaking equipment. It is written as process specifications, such as an etch tool that cuts sideways or a deposition tool that coats holes more than 200 times deeper than they are wide. BIS created 3B090 in October 2022 and folded it into 3B001 and 3B002 in October 2023 (88 FR 73424). The related 3D and 3E entries cover the software and know-how that go with the tools.",
     "why": "It decides which chipmaking tools need an export license. It defines a tool by the process it can run, because the same chamber can add or remove material depending on its recipe.",
-    "chapter": "geopolitics"
+    "chapter": "deposition-and-etch",
+    "label": "Export control"
   },
   {
     "term": "Affiliates Rule",
-    "aka": "affiliates rule, 50 percent rule, affiliates of listed entities",
+    "aka": "50 percent rule, affiliates of listed entities",
     "plain": "The Affiliates Rule extended the Entity List to any company anywhere in the world that is at least half owned by a listed firm. The aim was to stop a listed company from buying through a subsidiary. It took effect on 29 September 2025 and was suspended for a year six weeks later.",
     "why": "On 9 November 2026 BIS extended the suspension to 10 January 2027. If the rule returns, subsidiaries at least half owned by listed firms will again need licenses.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "US person",
     "aka": "US persons, U.S. person, U.S. persons",
-    "plain": "In export law a US person is any American citizen, permanent resident or company, wherever in the world they are, and anyone in the United States. Since October 2022 a US person may not service or support an advanced chip fab in China without a license.",
-    "why": "The rule reaches people as well as goods, so American citizens, residents and companies need a license to support advanced chipmaking in China.",
-    "chapter": "geopolitics"
+    "plain": "In export law a US person is any American citizen, permanent resident or company, wherever in the world they are, and anyone in the United States. Since October 2022 a US person, with some exceptions, may not service or support an advanced chip fab in China without a license.",
+    "why": "The rule follows the person as well as the goods. An American engineer employed by a Chinese firm needs a license to service a tool at a Chinese company's advanced fab, even when the tool itself falls outside US export rules (15 CFR 744.6(c)(2)). Americans who work for firms based in the United States or a close partner country are exempt (15 CFR 744.6(d)(4)).",
+    "chapter": "deposition-and-etch",
+    "label": "Export control"
   },
   {
     "term": "consignee",
     "aka": "consignees, named consignee, named consignees, ultimate consignee",
     "plain": "The consignee is the party a shipment is sent to, the name on the export license. A named consignee, such as G42 in the United Arab Emirates, can receive controlled chips on the terms attached to its own name.",
     "why": "The July 2026 UAE rule names the Emirati government, G42 and eight US-headquartered AI companies as consignees who can take controlled AI chips without a license. The license-free treatment is tied to those named buyers.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "presumption of approval",
     "aka": "approval is presumed, presumed approval",
     "plain": "A presumption of approval means a license is still required but will normally be granted. It is the opposite of a presumption of denial, and one rule can contain both. HBM license applications for Macau and Country Group D:5 are presumed approved when neither the buyer nor its ultimate parent is headquartered in either place, and presumed denied otherwise (15 CFR 742.6(b)(10)(ii)).",
     "why": "The split lets HBM reach plants in China owned by firms headquartered elsewhere while holding it back from Chinese-owned buyers.",
-    "chapter": "memory-and-hbm"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "case-by-case review",
     "aka": "case by case, case-by-case, reviewed case by case",
     "plain": "Case-by-case review means a license is required and each application is judged on its own, with no presumption either way. Since January 2026 Nvidia's H200 and AMD's MI325X have been reviewed this way for China, with conditions attached to each approval.",
     "why": "It is the middle ground between an open market and a presumption of denial. In early 2026 the United States settled on it for chips such as the H200 bound for China.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "License Exception AIA",
     "aka": "AIA, Artificial Intelligence Authorization",
     "plain": "License Exception AIA, for Artificial Intelligence Authorization, let the top band of AI chips ship without a license to nineteen destinations. They were listed in supplement no. 5 to part 740, and the United States was among them. The AI Diffusion rule created it in January 2025 as the exception inside a worldwide license requirement.",
     "why": "BIS said in May 2025 that it would not enforce the AI Diffusion rule. On 19 November 2026 it removed AIA, supplement no. 5 and the worldwide license requirement from the regulations (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "License Exception ACM",
     "aka": "ACM, Advanced Compute Manufacturing",
     "plain": "License Exception ACM, for Advanced Compute Manufacturing, lets controlled AI chips and related items go without a license to private-sector firms that develop, make or store them. The items must be bound for customers outside Macau and Country Group D:5. It was created alongside License Exceptions AIA and LPP.",
     "why": "It keeps license requirements from catching chips that are only passing through factories and warehouses on their way to an eligible customer. BIS kept it when it removed License Exceptions AIA and LPP on 19 November 2026 (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "AI Diffusion rule",
     "aka": "AI Diffusion, diffusion rule, Framework for Artificial Intelligence Diffusion, AI Diffusion framework",
     "plain": "The AI Diffusion rule, published on 15 January 2025, required a license to ship the most capable AI chips anywhere in the world. Its exceptions allowed unlimited shipments to nineteen destinations, capped volumes elsewhere and none to China. It also controlled the weights of frontier AI models.",
     "why": "Four months later BIS said it would not enforce the rule. The text stayed in the regulations until 19 November 2026, when BIS removed the worldwide license requirement, License Exceptions AIA and LPP, the country tiers and the control on model weights (91 FR 74970). The rule that removed them says the AI Diffusion rule was never enforced (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "country tiers, tier 1, tier 2, tier 3"
   },
   {
     "term": "Federal Register",
     "aka": "FR, 89 FR, 91 FR, 88 FR, Federal Register notice",
     "plain": "The Federal Register is the US government's daily journal, where every new rule is published. An export rule can take effect a few days before it is printed there, as the UAE rule did in July 2026. A citation such as 89 FR 96790 means volume 89, page 96790, and is the usual way to cite a rule.",
     "why": "US export rules change by notices published there, with no act of Congress needed.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "15 CFR",
     "aka": "CFR, Code of Federal Regulations, 15 CFR 742.6, part 742, part 740, part 734, supplement no. 5 to part 740, supplement no. 5",
     "plain": "The Code of Federal Regulations is the standing text of US rules, sorted into titles and parts. Title 15 holds the Export Administration Regulations. Part 734 says what is subject to them. Part 740 lists the license exceptions. Until 19 November 2026 its supplement no. 5 listed the nineteen destinations eligible for License Exception AIA. Part 742 sets the licensing policy for each control.",
     "why": "A rule announced in the Federal Register stays in the CFR until it is removed. BIS said in May 2025 that it would not enforce the AI Diffusion rule, and its text stayed in the CFR until a rule of 19 November 2026 removed it (91 FR 74970).",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "label": "Export control",
+    "page": "export-controls"
   },
   {
     "term": "METI",
     "aka": "Ministry of Economy, Trade and Industry, Japan's Ministry of Economy, Trade and Industry",
     "plain": "METI is Japan's Ministry of Economy, Trade and Industry, the ministry that writes Japan's export controls and funds its chip industry. It put advanced chipmaking equipment under export license from July 2023. It also supports the chipmaker Rapidus and new capacity for mask blanks, the glass plates that photomasks are made from.",
     "why": "Japan's controls apply to every destination and name no country, and METI decides them.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control"
   },
   {
     "term": "MOFCOM",
     "aka": "Ministry of Commerce, China's Ministry of Commerce",
-    "plain": "MOFCOM is China's Ministry of Commerce, the ministry that writes and administers China's own export controls. Its notices put gallium, germanium and seven rare earths under license. In December 2024 it banned exports of gallium, germanium, antimony and superhard materials to the United States.",
+    "plain": "MOFCOM is China's Ministry of Commerce, the ministry that writes and administers China's own export controls. Its notices put gallium, germanium and seven rare earths under license. In December 2024 it banned exports of gallium, germanium, antimony and superhard materials to the United States, a ban it has suspended until 27 January 2027.",
     "why": "China's retaliation targets inputs such as these minerals, and MOFCOM signs each notice.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "mineral ban, China export ban"
   },
   {
     "term": "CHIPS Act",
     "aka": "CHIPS and Science Act, CHIPS incentives, CHIPS money, CHIPS Act grants, CHIPS authorization, CHIPS Act support, CHIPS award",
-    "plain": "The CHIPS and Science Act authorized about $52.7 billion of US federal money for the chip industry. By July 2025 the Commerce Department had awarded $30.9 billion of direct funding to 19 companies for 40 projects.",
+    "plain": "The CHIPS and Science Act provided about $52.7 billion of US federal money for the chip industry. By July 2025 the Commerce Department had awarded $30.9 billion of direct funding to 19 companies for 40 projects.",
     "why": "Its grants paid a median 14.2 percent of each funded project's capital cost. In August 2025, $5.7 billion of grants awarded to Intel but not yet paid went into the government's $8.9 billion purchase of a 9.9 percent stake in Intel.",
-    "chapter": "geopolitics"
+    "chapter": "geopolitics",
+    "find": "subsidy, subsidies, chip subsidies, chips and science"
   },
   {
     "term": "Big Fund",
@@ -1446,14 +1543,16 @@
     "aka": "gallium, germanium, antimony",
     "plain": "Gallium and germanium are metals used in electronics. Gallium goes into compound chips such as radio parts, LEDs and lasers, and germanium into fiber optics, infrared optics, semiconductors and solar cells. Both are recovered as byproducts, gallium from processing bauxite and germanium from certain zinc ores and coal.",
     "why": "The US Geological Survey put China's share of world production of primary low-purity gallium at 99 percent in February 2026. China has required licenses to export both metals since August 2023. Its December 2024 ban on exports of both to the United States is suspended until 27 January 2027.",
-    "chapter": "chemicals-gases-and-photoresist"
+    "chapter": "chemicals-gases-and-photoresist",
+    "find": "critical minerals"
   },
   {
     "term": "rare earths",
     "aka": "rare earth, rare-earth, rare earth elements, medium and heavy rare earths",
     "plain": "The rare earths are a group of 17 metals. Neodymium goes into the strong magnets in motors, disk drives and wind turbines, samarium into some heat-resistant magnets, and yttrium into ceramics, phosphors and some lasers. In chipmaking, cerium oxide is the grit in some polishing slurries, and yttrium coatings protect parts inside some etch and deposition chambers from plasma. SEMI, the chip-equipment industry association, said in 2021 that neodymium magnets are in almost every chipmaking tool.",
     "why": "China put seven of them under export license in April 2025. In October 2025 it announced that from 1 December 2025 it would require licenses for magnets, sputtering targets and parts made abroad that contain Chinese rare earths worth 0.1 percent or more of their value. That rule was suspended in November 2025, before it took effect, and on 9 November 2026 the suspension was extended to 10 January 2027.",
-    "chapter": "chemicals-gases-and-photoresist"
+    "chapter": "chemicals-gases-and-photoresist",
+    "find": "rare earth metals, rare earth minerals"
   },
   {
     "term": "metal-oxide resist",
@@ -1467,14 +1566,15 @@
     "aka": "HPC, HPC platform, high-performance computers",
     "plain": "High-performance computing is the industry's name for the heavy end of the market: supercomputers, AI accelerators and the server processors beside them. A foundry's HPC platform is the version of a node tuned for those chips.",
     "why": "AI accelerators are part of this segment and need package substrates with more layers than earlier HPC chips. Ajinomoto, which makes the insulating film between those layers, counts 11 layers of it on each side of the core in a 2026 AI package substrate, against nine on each side of an HPC substrate around 2023.",
-    "chapter": "foundries-and-fabs"
+    "chapter": "substrates-and-pcbs"
   },
   {
     "term": "chip",
     "aka": "chips, microchip, microchips, semiconductor chip",
     "plain": "A chip is a small rectangle of silicon, usually smaller than a fingernail, that carries a complete electronic circuit, often made of billions of transistors. It is cut from a wafer after the circuit has been built up on it layer by layer.",
-    "why": "The supply chain is every firm and country that takes part in making chips, and some of them can stop production.",
-    "chapter": "silicon-and-wafers"
+    "why": "Logic chips do the computing and memory chips store the data. A high-end AI chip joins both kinds in one package.",
+    "chapter": "silicon-and-wafers",
+    "find": "microprocessor, processor, integrated circuit, integrated circuits, IC, computer chip"
   },
   {
     "term": "TC-NCF",
@@ -1501,8 +1601,9 @@
     "term": "capital spending",
     "aka": "capex, capital expenditure, capital expenditures",
     "plain": "Money a company spends on assets that last for years, such as servers, chips and buildings. It is recorded as an asset, and its cost reaches profit gradually through depreciation.",
-    "why": "Capital spending by the largest cloud companies pays for most AI data centers. Amazon's purchases of property and equipment came to $77,259 million in the three months to September 2026.",
-    "chapter": "component-costs"
+    "why": "The hyperscalers, the companies that run data centers on the largest scale, pay for their AI chips and buildings this way. Amazon's purchases of property and equipment came to $77,259 million in the three months to September 2026, the most of the five US hyperscalers.",
+    "chapter": "component-costs",
+    "find": "capex, AI capex, AI spending"
   },
   {
     "term": "depreciation",
@@ -1544,28 +1645,32 @@
     "aka": "H100 equivalents, H100e, B300 equivalents, B300-equivalents",
     "plain": "A way to add up chips of different kinds. Each is counted as the number of one known chip, such as Nvidia's H100 or B300, that would give the same compute.",
     "why": "Epoch AI forecasts that the Ascend chips Huawei makes in 2026 add up to 880,000 H100 equivalents, and Nvidia's chips to 23 million.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "page": "china"
   },
   {
     "term": "algorithmic efficiency",
-    "aka": "compute efficiency, algorithmic progress",
+    "aka": "algorithmic progress",
     "plain": "How little compute an AI model needs to reach a given level of ability. Better training methods and model designs raise it.",
     "why": "DeepSeek's V3 took about ten times less training compute than Meta's Llama 3.1 405B, which performed about as well, an Epoch AI researcher calculated in January 2025.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "page": "china"
   },
   {
     "term": "sparse attention",
     "aka": "DeepSeek Sparse Attention",
     "plain": "A model design in which each new word is compared with only some of the words before it, where a standard model compares it with all of them. It cuts the compute and memory that long texts need.",
     "why": "DeepSeek published its version, DeepSeek Sparse Attention, and other Chinese labs have adopted it, a Brookings researcher told the US Congress in April 2026.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "page": "china"
   },
   {
     "term": "benchmark",
     "aka": "benchmarks, AI benchmark, AI benchmarks",
     "plain": "A fixed set of questions or tasks given to different AI models, so that their scores can be compared.",
     "why": "Epoch AI combines more than 50 of them into one index. On it, the best Chinese models trailed the best US ones by seven months on average from 2023 to January 2026.",
-    "chapter": "geopolitics"
+    "chapter": null,
+    "page": "china"
   },
   {
     "term": "memory bandwidth",
@@ -1585,7 +1690,7 @@
     "term": "interconnect",
     "aka": "interconnects, interconnect bandwidth",
     "plain": "The connections that carry data from chip to chip, so that many chips can work on one model. Nvidia's is NVLink. The speed is given in gigabytes or terabytes per second.",
-    "why": "Large models are split across many chips, which pass results to each other as they work. The October 2022 US rule covered chips with a processing score of 4,800 or more and an input and output rate of 600 GB/s or more (87 FR 62186). For China Nvidia then made the H800, with 400 GB/s of NVLink bandwidth against the H100's 900.",
+    "why": "Large models are split across many chips, which pass results to each other as they work. The October 2022 US rule covered chips with a processing score of 4,800 or more and an input and output rate of 600 GB/s or more (87 FR 62186). For China Nvidia then made the H800, with 400 GB/s of NVLink bandwidth against the H100's 900. In October 2023 BIS dropped the input and output test, so the H800 needed a license too (88 FR 73458).",
     "chapter": "systems-and-networking"
   },
   {
@@ -1614,6 +1719,88 @@
     "aka": "I/O dies, input-output die, input-output dies, input/output die",
     "plain": "A separate piece of silicon in a chip's package that carries data in and out. It leaves the compute dies free for arithmetic.",
     "why": "It can be made on an older process than the compute dies. TSMC makes the compute dies of AMD's MI455X on N2 and its I/O dies on N3P.",
-    "chapter": "advanced-packaging"
+    "chapter": null,
+    "page": "chips"
+  },
+  {
+    "term": "semiconductor",
+    "aka": "semiconductors",
+    "plain": "A material, such as silicon, that conducts electricity better than glass and worse than copper. A voltage can switch the current through it on and off. People also use the word for a chip made from it.",
+    "why": "A transistor is a switch made in it, and an advanced chip holds billions of them. Most chips are made of silicon. Some power and radio chips use other semiconductors, such as silicon carbide or compounds of gallium.",
+    "chapter": "silicon-and-wafers",
+    "find": "silicon, semis",
+    "mark": false
+  },
+  {
+    "term": "data center",
+    "aka": "data centers, AI data center, AI data centers",
+    "plain": "A building full of computers, with the power supply and cooling that keep them running. An AI data center holds racks of AI chips.",
+    "why": "US data centers used 4.7 percent of the country's electricity in 2024. The largest new campuses are planned in gigawatts, and one gigawatt is about the output of a large power station.",
+    "chapter": "data-centers-and-power",
+    "find": "datacenter, datacenters, data centre, data centres, server farm",
+    "mark": false
+  },
+  {
+    "term": "package",
+    "aka": "chip package, chip packages, packages",
+    "plain": "The finished part a chip comes in. One or more dies sit on a small board, the substrate, whose contacts underneath join the part to a circuit board. The package of a high-end AI chip holds its memory too.",
+    "why": "A package lets a chipmaker join several dies into one part. Nvidia's B200 puts two compute dies and eight stacks of HBM in one package.",
+    "chapter": "advanced-packaging",
+    "find": "packaging, chip packaging, semiconductor packaging"
+  },
+  {
+    "term": "gate",
+    "aka": "transistor gate",
+    "plain": "The part of a transistor that turns it on and off. A small voltage on the gate opens or shuts the flow of current through the channel, the strip of silicon it covers.",
+    "why": "The more of the channel the gate covers, the less current leaks when the transistor is off. It covers one side in a planar transistor, three in a FinFET and all of them in a gate-all-around transistor.",
+    "chapter": "foundries-and-fabs"
+  },
+  {
+    "term": "channel",
+    "aka": "transistor channel",
+    "plain": "The strip of silicon in a transistor that current flows through. The gate, which covers it, lets the current pass or stops it.",
+    "why": "Chipmakers shortened the channel for decades to make transistors faster and fit more of them on a chip. Once it is short enough, current leaks through even when the gate is off, so newer transistors wrap the gate around it.",
+    "chapter": "foundries-and-fabs",
+    "mark": false
+  },
+  {
+    "term": "AI cluster",
+    "aka": "AI clusters",
+    "plain": "Many racks of AI chips joined by a network, so that they can train one model together.",
+    "why": "A large model trains for weeks on a cluster. Colossus 1, an AI data center in Memphis, Tennessee, held over 220,000 Nvidia GPUs in May 2026, Anthropic said.",
+    "chapter": "systems-and-networking",
+    "find": "cluster, clusters, GPU cluster, supercluster, AI supercomputer"
+  },
+  {
+    "term": "advanced node",
+    "aka": "advanced nodes, advanced-node, advanced-node integrated circuits",
+    "plain": "A newer chipmaking process whose transistors are small and densely packed. Where the line falls depends on who draws it. The research firm SemiAnalysis counts 7 nm and below. US export rules count logic chips at 16/14 nm or below, and any with FinFET or gate-all-around transistors (15 CFR 772.1).",
+    "why": "US export rules require a license to supply a fab in China that makes chips past the US line (15 CFR 744.23). SMIC's 7 nm-class processes are past it, although they are behind the leading edge.",
+    "chapter": "foundries-and-fabs",
+    "find": "advanced chip, advanced chips, advanced process, 16/14 nm"
+  },
+  {
+    "term": "CUDA",
+    "aka": "",
+    "plain": "Nvidia's software for programming its GPUs. Developers use it to run AI models and other heavy calculations on them.",
+    "why": "Programs written for CUDA usually have to be converted before they run on another maker's chips. Rivals offer software for that, such as AMD's HIP and the MUSA software of Moore Threads.",
+    "chapter": null
+  },
+  {
+    "term": "chip smuggling",
+    "aka": "diversion, smuggled chips",
+    "plain": "Getting chips to a buyer that export rules bar from having them, for example with false papers or by way of a third country. Officials call it diversion when goods shipped to an approved buyer end up with one who is not approved.",
+    "why": "Epoch AI estimates that about 280,000 AI chips were smuggled to China in 2025, within a range of 110,000 to 751,000. In November 2026 BIS put seven companies in Malaysia, Singapore and Thailand on the Entity List over the risk that they would divert advanced AI chips.",
+    "chapter": "geopolitics",
+    "label": "Export control",
+    "find": "smuggling, smuggled, smuggler, smugglers, divert, diverted, transshipment"
+  },
+  {
+    "term": "Wassenaar Arrangement",
+    "aka": "Wassenaar",
+    "plain": "A group of countries that coordinate their export controls on weapons and on dual-use goods, which have both civilian and military uses. The group agrees common lists of the items to control.",
+    "why": "Governments write its lists into their own rules. The US license requirement of October 2022 on software for designing chips with gate-all-around transistors carried out a decision the group made in December 2021.",
+    "chapter": "design-and-eda",
+    "label": "Export control"
   }
 ]

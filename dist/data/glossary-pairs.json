@@ -1,0 +1,14 @@
+[
+  ["EUV", "DUV", "Both are chipmaking light, and EUV’s wavelength of 13.5 nanometers draws finer lines than DUV’s 193 or 248."],
+  ["GPU", "HBM", "A GPU does the calculating, and HBM is the stacked memory beside it that feeds it numbers."],
+  ["GPU", "CPU", "A CPU is the general-purpose processor that runs a server, and a GPU does the thousands of simple calculations at once that AI needs."],
+  ["GPU", "ASIC|TPU", "A GPU is designed for any buyer, and an AI ASIC, such as Google’s TPU, is designed around one company’s own work."],
+  ["training", "inference", "Training builds an AI model over weeks on many chips, and inference runs the finished model each time someone asks it something."],
+  ["fab", "foundry", "A fab is the factory, and a foundry is a company that runs fabs to make chips other companies designed."],
+  ["FLOPS", "TPP", "TFLOPS counts the calculations a chip does each second, in trillions, and TPP, the score in US export rules, multiplies them by the bits in each one."],
+  ["HBM", "DRAM", "HBM is made of DRAM chips, stacked into a cube and placed beside the processor so that data moves faster."],
+  ["wafer", "die", "A wafer is the disc of silicon that chips are printed on, and a die is one chip cut from it."],
+  ["interposer", "substrate", "The interposer is the fine wiring that joins the chips in a package to each other, and the substrate under it joins the package to the circuit board."],
+  ["scale-up network", "scale-out network", "The scale-up network joins a group of accelerators so that they work as one, and the scale-out network joins many such groups into a cluster."],
+  ["FinFET", "gate-all-around", "In a FinFET the gate touches the channel on three sides, and in a gate-all-around transistor it wraps all the way around."]
+]
