@@ -73,7 +73,17 @@ More (the limits of less compute): DeepSeek said in December 2025 that its V3.2 
 
 Of the AI compute installed in China at the end of 2026, CTS estimates that about 2 percent has both logic and memory made there. [frames-16]
 
-SMIC, China's largest foundry, makes 7 nm-class chips without EUV machines, which China has never been able to import. [smic-process-02, smic-process-x04, smic-process-41, tools-materials-33, memory-packaging-x01]
+A row of four makers, with no figure number:
+
+Leading Chinese firms at four steps
+
+**Huawei.** Designs chips. Its Ascends were about half of the AI chips that Chinese makers shipped in China in 2025, by IDC's count. [ascend-66] Alibaba's T-Head, Baidu's Kunlunxin, Cambricon and Hygon design AI chips too. [d6-09]
+
+**SMIC.** Makes logic. China's largest foundry makes 7 nm-class chips without EUV machines, which China has never been able to import. [smic-process-02, smic-process-x04, smic-process-41, tools-materials-33, memory-packaging-x01]
+
+**CXMT.** Makes memory. China's largest memory maker began mass production of HBM3E, memory stacked for AI chips, in November 2026, Morgan Stanley said. [memory-packaging-06]
+
+**SJ Semiconductor.** Does 2.5D packaging. It took about 85 percent of mainland Chinese firms' revenue from 2.5D packaging in 2024, by a count in its prospectus, which does not name its customers. [out-01]
 
 *Figure 5. Two Ascends.* "One 910C, taken apart. The 950PR, from Huawei's diagram and a photograph." No line under it. On the 910C: "Logic and memory. Made outside mainland China, Epoch AI says." and "Base and packaging. Maker not confirmed." On the 950PR: "Logic. SMIC, Epoch AI says." and "Memory and other parts. Maker not stated by Huawei." [memory-packaging-39, ascend-29, ascend-04]
 
@@ -85,7 +95,7 @@ More (what TSMC and Huawei say): Since 2020 TSMC has needed a US license to supp
 
 More (SMIC's leading process): SMIC's leading process, N+3, has about the transistor density of N6, a later version of TSMC's 7 nm process, SemiAnalysis calculated from a phone chip in June 2026. [smic-process-02, x04] In December 2025 TechInsights had taken a chip apart and found the process well short of TSMC's 5 nm, Reuters reported. [smic-process-36]
 
-More (chips shipped in China): By number of chips, Chinese makers supplied nearly 41 percent of the AI chips shipped in China in 2025 and Nvidia 55 percent, by IDC's count, Reuters reported. About half of the Chinese makers' chips were Huawei's. In the first half of 2026 Nvidia's share fell to 34 percent and Huawei's reached 28 percent. T-Head had 7 percent, Cambricon 5, Kunlunxin 4 and Hygon 3. [d6-08, ascend-66, d6-09]
+More (chips shipped in China): By number of chips, Chinese makers supplied nearly 41 percent of the AI chips shipped in China in 2025 and Nvidia 55 percent, by IDC's count, Reuters reported. In the first half of 2026 Nvidia's share fell to 34 percent and Huawei's reached 28 percent. T-Head had 7 percent, Cambricon 5, Kunlunxin 4 and Hygon 3. [d6-08, d6-09]
 
 ## How well do Huawei's chips work?
 
@@ -103,13 +113,27 @@ More (Huawei's large systems): SemiAnalysis put CloudMatrix at almost twice the 
 
 More (the 950DT and the H100 on paper): The 950DT has about half the H100's dense FP8 TFLOPS. It has more memory and interconnect bandwidth, and it supports FP4, which the H100 does not. [ascend-x17, d6-15, d6-16]
 
-## How many can Huawei make?
+## How many AI chips can Huawei ship?
 
-**About 1.5 million chips in 2026, Epoch AI forecasts, with less than 4 percent of the compute in Nvidia's 2026 chips, on paper.** [ascend-51, frames-41]
+**About 1.5 million in 2026, Epoch AI forecasts. AEI projects 3.3 to 10 million in 2028, depending on memory and packaging.** [ascend-51, out-02]
 
-That is 880,000 H100 equivalents, against 23 million from Nvidia's 5.9 million chips. [ascend-51, frames-41]
+Huawei says its shipments passed one million in 2026, without saying what it counts as a unit. It told suppliers to plan for more than two million in 2027, Reuters reported. [ascend-59, ascend-60]
 
-Huawei says its Ascend shipments passed one million in 2026, Reuters reported. It has not said what it counts as a unit. [ascend-59]
+Of the 1.5 million, Epoch AI estimates that 430,000 are the older 910C, made with foreign HBM: the rest of a stockpile from 2024, and some smuggled in 2025. It expects the stockpile to be spent in 2026. [ascend-51]
+
+*Figure 7. Huawei's AI chips a year, in millions.* "Epoch AI", 2025: 0.8. 2026: 1.5. "AEI", 2026: 1.35. 2027: 1.1, 2.1 and 3.2. 2028: 3.3, 6.7 and 10. Under each bar of 2027 and 2028 stands "25%", "50%" or "75%".
+
+Beside it: The American Enterprise Institute (AEI) gives three forecasts each for 2027 and 2028. In them China gets 25, 50 or 75 percent of the memory and packaging it needs. For 2026 AEI assumes that Huawei gets all the memory it needs. [out-02]
+
+*Figure 8. Compute sold worldwide each year, counted in millions of Nvidia B300 chips.* "US-designed chips" 2026: 17. 2027: 47. 2028: 76. 2029: 108. 2030: 150. "Chips with logic made in China" 2026: 0.3. 2027: 1.1. 2028: 1.6. 2029: 5.4. 2030: 19.
+
+Beside it: CTS forecasts these if export controls stay as they were in November 2026, and if chips that cannot get HBM ship with slower memory. [out-03]
+
+More (the ranges for each year): "8-bit compute sold each year, in millions of B300 equivalents, with CTS's 80 percent range." [out-03] A table of the values above with their ranges.
+
+By memory bandwidth the gap is narrower. In 2026 US-designed chips add up to 56 times those with logic made in China by compute and 29 times by memory bandwidth, CTS says. It counts one B300 as about 2.5 H100s. [out-03]
+
+On paper, the chips Huawei makes in 2026 add up to 880,000 H100 equivalents. Nvidia's 5.9 million chips of that year add up to 23 million, Epoch AI says. [ascend-51, frames-41]
 
 **Memory, wafers and machines set the limit. US rules touch all three.** [memory-packaging-29, smic-process-27, d6-07]
 
@@ -117,13 +141,15 @@ In May 2019 the United States put Huawei on the Entity List. In 2020 it widened 
 
 A US rule of 17 October 2023 says it limits China's access to technology that could modernize its military and threaten US security. [v2-01] China's commerce ministry said the next day that the United States stretches the idea of national security and abuses export controls. [v2-02]
 
-**Memory.** The most capable Ascends need HBM. The United States has restricted its sale to China since December 2024. [memory-packaging-29] CTS judges that HBM was probably the main limit in 2026 on the Chinese AI chips that use it. [memory-packaging-x01] According to Reuters, Morgan Stanley said CXMT, China's largest memory maker, began mass production of HBM3E, a recent generation, in November 2026. [memory-packaging-06]
+**Memory.** The most capable Ascends need HBM. The United States has restricted its sale to China since December 2024. [memory-packaging-29] CTS judges that HBM was probably the main limit in 2026 on the Chinese AI chips that use it. [memory-packaging-x01]
 
 **Wafers.** For the cheaper 950PR the limit is China's capacity for 7 nm wafers, CTS says. [memory-packaging-x01] The United States put SMIC on the Entity List in December 2020. [smic-process-27]
 
 **Machines.** In 2019 the Dutch government did not renew the export license of ASML, the only maker of EUV lithography machines, after the United States pressed it to block a sale to China. [smic-process-41, d6-07] Chinese-owned fabs use an earlier type, immersion scanners, which ASML also makes. [tools-materials-33] Under the bill that Congress passed on 21 December, licenses to send immersion scanners to Chinese-owned fabs would normally be refused. [v2-20]
 
-More (the memory CXMT makes): CXMT gave HBM about 5,000 of its roughly 265,000 wafers a month at the end of 2025, SemiAnalysis estimated in June 2026. SemiAnalysis forecast about 30,000 by the end of 2026. [memory-packaging-20]
+More (the memory CXMT makes): CXMT gave HBM about 5,000 of its roughly 265,000 wafers a month at the end of 2025, SemiAnalysis estimated in June 2026. SemiAnalysis forecasts 30,000 at the end of 2026, 55,000 at the end of 2027 and 100,000 at the end of 2028, Epoch AI says. [memory-packaging-20, out-04] Morgan Stanley put CXMT's yield on HBM3E at about 40 percent in November 2026, Reuters reported. [memory-packaging-06]
+
+More (SMIC's capacity): SMIC had capacity for 26,000 wafers a month at 7 nm and below at the end of 2025, UBS estimated. UBS forecasts 98,000 at the end of 2028 and 166,000 in 2030, CTS says. [smic-process-32] About 10 percent of the advanced capacity in China's fabs goes to AI chips in 2026, CTS estimates. It assumes 38 percent in 2030. [smic-process-x09, out-03]
 
 More (yields): In early 2025 SMIC's yield on the large Ascend 910B die was about 20 percent, reported CSIS, a Washington research group, disputing a Financial Times report of about 40 percent. [ascend-x02] When Nvidia moved to TSMC's 7 nm process in 2020, its defect-free yield was about 41.5 percent, CSIS says. [d6-23] In December 2026 Morgan Stanley put SMIC's yield on smaller AI dies above 40 percent, Reuters reported. [smic-process-58]
 
@@ -131,7 +157,7 @@ More (yields): In early 2025 SMIC's yield on the large Ascend 910B die was about
 
 **Five big toolmakers sell more there than in fiscal 2023, though China's share of their revenue has fallen since fiscal 2024.** [revenue-foreign-lead]
 
-*Figure 7. Five makers of chipmaking tools: sales in China, and China's share of revenue.* For each: name, country, what it makes, sales in China in its latest year, and bars for China's share of its revenue in fiscal 2023, 2024, 2025 and 2026, each number with a percent sign, with the month each year ended (ASML's latest is 2025). The amounts for all four years behind one plus sign. [revenue-foreign-lead]
+*Figure 9. Five makers of chipmaking tools: sales in China, and China's share of revenue.* For each: name, country, what it makes, sales in China in its latest year, and bars for China's share of its revenue in fiscal 2023, 2024, 2025 and 2026, each number with a percent sign, with the month each year ended (ASML's latest is 2025). The amounts for all four years behind one plus sign. [revenue-foreign-lead]
 
 Nvidia sold $4.6 billion of its H20 chip, made for China, in the quarter to April 2025, before a US license rule took effect. It could not ship a further $2.5 billion. [revenue-foreign-15] In the quarter to October 2026 it shipped $2.4 billion of licensed data center chips to China. [revenue-foreign-29]
 
@@ -143,7 +169,7 @@ More (24 firms that report how much of their revenue comes from China): the grid
 
 TechInsights put it at 11.3 percent, Reuters reported. The brokerage China Securities put it at 18 percent, a filing by a Chinese parts maker says. [tools-materials-68, x04] By the end of September 2025 it was about 22 percent, Huatai Securities estimates in another filing. [tools-materials-x02]
 
-*Figure 8. Chinese-made share of the tools sold in China, 2024.* Ten small machines of each kind: "Etching, 30 to 40 percent. Chinese makers include AMEC and Naura." "Deposition, 25 to 30 percent. Chinese makers include Naura and Piotech." "Lithography, less than 1 percent. Chinese makers include Shanghai Micro Electronics." "Frost & Sullivan's estimate, in a filing by another Chinese parts maker." [tools-materials-x02]
+*Figure 10. Chinese-made share of the tools sold in China, 2024.* Ten small machines of each kind: "Etching, 30 to 40 percent. Chinese makers include AMEC and Naura." "Deposition, 25 to 30 percent. Chinese makers include Naura and Piotech." "Lithography, less than 1 percent. Chinese makers include Shanghai Micro Electronics." "Frost & Sullivan's estimate, in a filing by another Chinese parts maker." [tools-materials-x02]
 
 **What China's own firms earn.** Naura, which makes chip tools, other equipment and electronic parts, had revenue of 39.353 billion yuan in 2025, up 30.85 percent. [revenue-chinese-20] SMIC had $9.3 billion in 2025, up 16.2 percent. [revenue-chinese-01] CXMT's revenue jumped to 269.0 billion yuan in the first nine months of 2026, from 32.1 billion a year earlier. It credits a worldwide shortage that raised prices sharply, and higher volume. [revenue-chinese-46] Huawei does not publish what it earns from its Ascend chips. [revenue-chinese-58]
 

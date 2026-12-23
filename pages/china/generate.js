@@ -10,7 +10,7 @@ const dot1 = (h, ts) => (ts || []).reduce((t, w) => { const [g, s] = [].concat(w
 const ask = (id, qs, a1, a2, ts, tq) => { T('## ' + qs, qs); return `<h2 class="two-l"><span class="q">${dot1(smart(qs), tq)}</span> ${dot1(lines(inline(T('**' + a1, a2))), ts)}</h2>`; };
 const tx = (html, c) => `<div class="tx${c ? ' ' + c : ''}">${html}</div>`, folds = (html) => `<div class="tx folds">${html}</div>`;
 const reason = (t, body, pic) => `<li><h3>${inline(T('**' + t + '**', t + '**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div>${body}${pic || ''}</div></li>`;
-const NAV = [['models', 'Models', 'models'], ['computing-power', 'Compute', 'compute'], ['why-so-close', 'Why so close', 'why so close'], ['made-in-china', 'Made in China?', 'made in China?'], ['how-they-perform', 'How they perform', 'how they perform'], ['how-many', 'How many Huawei can make', 'how many Huawei can make'], ['suppliers', 'Suppliers outside China', 'suppliers outside China'], ['own-equipment', "China's own equipment", "China's own equipment"], ['next', 'What comes next', 'what comes next']];
+const NAV = [['models', 'Models', 'models'], ['computing-power', 'Compute', 'compute'], ['why-so-close', 'Why so close', 'why so close'], ['made-in-china', 'Made in China?', 'made in China?'], ['how-they-perform', 'How they perform', 'how they perform'], ['how-many', 'How many Huawei can ship', 'how many Huawei can ship'], ['suppliers', 'Suppliers outside China', 'suppliers outside China'], ['own-equipment', "China's own equipment", "China's own equipment"], ['next', 'What comes next', 'what comes next']];
 NAV.forEach((n) => { n[1] = L(n[1]); });
 const list = (c, id) => `<ol class="${c}" id="${id}" hidden>${NAV.map((n) => `<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}</ol>`;
 const sec = (id, body, foot) => { const i = NAV.findIndex((n) => n[0] === id); return `<section class="s" id="${id}" data-name="${NAV[i][1]}">${body}<div class="foot">${foot ? `<div class="folds">${foot}</div>` : ''}</div></section>`; };
@@ -65,7 +65,8 @@ ${reason('Distillation.', P('Developers in many countries use distillation', 'us
 /* ---------- 4. made in China. Figure 5 comes from the designer of the light ---------- */
 T('Under the 910C:', 'Under the 910C:'); T('Under the 950PR:', 'Under the 950PR:');
 S.push(sec('made-in-china', `${ask('made-in-china', 'Can China make an AI chip by itself?', 'Only in part:', 'with imported machines.')}
-${tx(P('Of the AI compute installed in China', 'memory made there.') + P("SMIC, China's largest foundry,", 'able to import.'), 'duo')}
+${tx(P('Of the AI compute installed in China', 'memory made there.'))}
+${G.makers()}
 ${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'who makes it.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('By number of chips', 'Hygon 3.'))));
 
 /* ---------- 5. how they perform ---------- */
@@ -76,13 +77,16 @@ ${tx(P('DeepSeek ran one model on both kinds of chip', 'kinds of chip.') + P('Se
 /* ---------- 6. how many ---------- */
 { const m = K.SER['compute-made-2026'].points.map((p) => p.y); if (m.join() !== '880000,23000000') throw new Error('made in 2026: ' + m); }
 const lim = (id, n, body) => { T(`**${n}.**`, `${n}.**`); return `<li id="${id}"><div class="lim">${G.limit(id)}</div><div><h3>${n}</h3>${body}</div></li>`; };
-S.push(sec('how-many', `${ask('how-many', 'How many can Huawei make?', 'About 1.5 million chips in 2026,', 'on paper.')}
-${tx(P('That is 880,000 H100 equivalents,', '5.9 million chips.') + P('Huawei says its Ascend shipments passed one million', 'counts as a unit.'), 'duo')}
+S.push(sec('how-many', `${ask('how-many', 'How many AI chips can Huawei ship?', 'About 1.5 million in 2026,', 'memory and packaging.')}
+${tx(P('Huawei says its shipments passed', 'Reuters reported.') + P('Of the 1.5 million, Epoch AI estimates', 'spent in 2026.'), 'duo')}
+${G.huawei()}
+${G.compared()}
+${folds(more('ranges-by-year', 'the ranges for each year', G.ranges()))}
 <h3 class="sub two-l">${lines(inline(T('**Memory, wafers and machines set the limit.', 'all three.')))}</h3>
 ${tx(P('In May 2019 the United States put', 'with US equipment.') + P('A US rule of 17 October 2023 says', 'abuses export controls.'), 'duo')}
-<ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'in November 2026.'))}
+<ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'that use it.'))}
 ${lim('wafers', 'Wafers', P('For the cheaper 950PR the limit', 'in December 2020.'))}
-${lim('machines', 'Machines', P('In 2019 the Dutch government did not', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'by the end of 2026.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
+${lim('machines', 'Machines', P('In 2019 the Dutch government did not', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'Reuters reported.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', '38 percent in 2030.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
 
 /* ---------- 7. suppliers ---------- */
 S.push(sec('suppliers', `${ask('suppliers', 'What do suppliers outside China sell there?', 'Five big toolmakers sell more there', 'since fiscal 2024.')}

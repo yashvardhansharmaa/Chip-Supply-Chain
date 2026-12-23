@@ -901,5 +901,47 @@
   "publisher": "NIST Center for AI Standards and Innovation (CAISI)",
   "title": "CAISI's assessment of Z.ai's GLM-5.3 cyber capabilities",
   "date": "2026-09-17"
+ },
+ {
+  "id": "smic-process-32",
+  "source": "https://techstatecraft.org/compute/",
+  "publisher": "Center for Technology & Statecraft",
+  "title": "A US-China Net Assessment in AI Compute",
+  "date": "2026-12-03"
+ },
+ {
+  "id": "smic-process-x09",
+  "source": "https://techstatecraft.org/duv/",
+  "publisher": "Center for Technology & Statecraft",
+  "title": "DUV Immersion Lithography: The Foundation of the US AI Advantage",
+  "date": "2026-09-26"
+ },
+ {
+  "id": "out-01",
+  "source": "https://static.cninfo.com.cn/finalpage/2026-04-15/1225102846.PDF#page=43",
+  "publisher": "SJ Semiconductor (cninfo, SSE STAR filing)",
+  "title": "盛合晶微半导体有限公司首次公开发行股票并在科创板上市招股说明书",
+  "date": "2026-04-15"
+ },
+ {
+  "id": "out-02",
+  "source": "https://www.aei.org/wp-content/uploads/2026/07/Voltcraft-Industrial-Competition-in-the-Age-of-AI-Working-Paper.pdf#page=18",
+  "publisher": "American Enterprise Institute",
+  "title": "Voltcraft: Industrial Competition in the Age of AI",
+  "date": "2026-07-29"
+ },
+ {
+  "id": "out-03",
+  "source": "https://techstatecraft.org/compute/",
+  "publisher": "Center for Technology & Statecraft",
+  "title": "A US-China Net Assessment in AI Compute",
+  "date": "2026-12-03"
+ },
+ {
+  "id": "out-04",
+  "source": "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+  "publisher": "Epoch AI",
+  "title": "Will Huawei catch up to Nvidia by 2030? (Venkat Somala)",
+  "date": "2026-09-04"
  }
 ]

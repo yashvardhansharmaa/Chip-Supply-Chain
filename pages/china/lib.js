@@ -30,6 +30,7 @@ const ZH = {
   'revenue-chinese-x47': ['CXMT half-year report, 2026', 'CXMT'],
   'v2-02': ['Ministry spokesperson on the final US rules on chip exports to China', 'China’s Ministry of Commerce'],
   'tools-materials-x02': ['Chaochun’s reply to the Shenzhen Stock Exchange’s inquiry on its listing', 'Chengdu Chaochun Applied Materials'],
+  'out-01': ['SJ Semiconductor listing prospectus', 'SJ Semiconductor'],
   'revenue-chinese-46': ['CXMT third-quarter report, 2026', 'CXMT'], 'tools-materials-16': ['AMEC annual report, 2025', 'AMEC'], 'tools-materials-21': ['SSX600 series scanners, product page', 'Shanghai Micro Electronics Equipment'], 'tools-materials-x04': ['Tuolunsi’s reply to the Shenzhen Stock Exchange’s inquiry on its listing', 'Tuolunsi Precision Manufacturing'],
   'revenue-chinese-30': ['Cambricon annual report, 2025', 'Cambricon'], 'revenue-chinese-20': ['Naura annual report, 2025', 'Naura Technology Group'], 'revenue-chinese-x16': ['Enflame listing prospectus', 'Enflame Technology']
 };
@@ -120,4 +121,4 @@ function check(html) {
   const seen = {}; (html.match(/ id="[^"]+"/g) || []).forEach((s) => { if (seen[s]) throw new Error('twice:' + s); seen[s] = 1; });
   (html.match(/href="#([^"]+)"/g) || []).forEach((h) => { const id = h.slice(7, -1); if (!html.includes(` id="${id}"`)) throw new Error('no place for ' + h); });
 }
-module.exports = { tie, tieHtml, fs, path, SITE, DATA, json, LED, SER, f1, f2, f3, pc, esc, smart, day, MONTH, docs, SRC, src, marks, whenOf, inline, T, P, R, L, leave, plain, noMarks, fold, more, name, next, copies, gloss, gw, GL, check, used, words };
+module.exports = { MD, tie, tieHtml, fs, path, SITE, DATA, json, LED, SER, f1, f2, f3, pc, esc, smart, day, MONTH, docs, SRC, src, marks, whenOf, inline, T, P, R, L, leave, plain, noMarks, fold, more, name, next, copies, gloss, gw, GL, check, used, words };
