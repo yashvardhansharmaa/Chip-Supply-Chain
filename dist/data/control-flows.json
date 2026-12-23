@@ -1,11 +1,11 @@
 {
-  "checked": "2026-11-28",
+  "checked": "2026-12-23",
   "flows": [
     {
       "id": "ai-chips",
-      "name": "AI chips up to the H200",
+      "name": "US AI chips to China, up to the H200",
       "route": "US → China",
-      "what": "Data center accelerators up to the H200's level that were on sale in the United States when the January 2026 rule was published, such as the H100, the H200 and AMD's MI325X. Since 15 January 2026, license applications to export chips below 21,000 TPP and 6,500 GB/s of memory bandwidth from the United States to China or Macau are reviewed case by case. The exporter must certify, among other things, that US supply is sufficient and that a third party in the United States has tested the chips. BIS's summary of the rule limits it to chips on sale in the United States when it was published. The exporter must also certify that the chips sent to China and Macau add up to no more than half the computing power of the same chip shipped to US customers. A chip sold only in China, such as Nvidia's A800 or H800, cannot qualify, so applications for it still meet a presumption of denial. The H20 falls below the thresholds of ECCN 3A090, the US export category for advanced chips. It has needed a license for China since April 2025 because the US government told Nvidia so in a letter, under 15 CFR 744.23. The review policy that rule sets for buyers in China is a presumption of denial (744.23(d)).",
+      "what": "Data center accelerators up to the H200's level, such as Nvidia's H100 and H200 and AMD's MI325X. ECCN 3A090.a, the US export category for these chips, starts at a total processing performance (TPP) of 4,800, or at 1,600 with a performance density of 5.92. Since 15 January 2026, applications to export chips below 21,000 TPP and 6,500 GB/s of memory bandwidth from the United States to China or Macau have been reviewed case by case. BIS's summary of that rule limits it to chips on sale in the United States when it was published. The exporter must certify, among other things, that US supply is sufficient, that a testing lab in the United States will review every shipment, and that the computing power sent to China and Macau is no more than half of what US customers have received of the same chip. Chips shipped to China from another country, and applications without the certifications, still meet a presumption of denial. A chip sold only in China, such as Nvidia's A800 or H800, cannot qualify. The H20 falls below the limits of ECCN 3A090. It has needed a license for China since April 2025 because the US government told Nvidia so in an unpublished notice. Nvidia said the concern was use in a supercomputer in China. The rule on that use, 15 CFR 744.23, presumes denial for most buyers in China. The US granted licenses for some H20 sales in August 2025.",
       "order": 1,
       "chapter": "geopolitics",
       "initial": "open",
@@ -14,11 +14,10 @@
           "date": "2022-08-26",
           "announced": "2022-08-31",
           "status": "letter",
-          "label": "License required for A100 and H100 by letter to Nvidia, under the military end-use rule (15 CFR 744.21), which presumes denial",
+          "label": "License required for Nvidia's A100, its coming H100 and systems built on them, by unpublished notice, over the risk of military end use",
           "event": "2022-08-31-a100-h100-licence",
           "cite": {
             "fr": "NVIDIA Form 8-K, 31 August 2022",
-            "cfr": "15 CFR 744.21(b), (e)",
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm"
           }
         },
@@ -26,7 +25,7 @@
           "date": "2022-10-21",
           "announced": "2022-10-07",
           "status": "denial",
-          "label": "Denial at 4,800 TPP or more with 600 GB/s or more of chip-to-chip bandwidth, which the A100 and H100 meet",
+          "label": "Presumption of denial where computing speed (TOPS) times bit length reaches 4,800 and chip-to-chip bandwidth reaches 600 GB/s, as in the A100 and H100",
           "event": "2022-10-07-october-rules",
           "cite": {
             "fr": "87 FR 62186",
@@ -38,7 +37,7 @@
           "date": "2023-11-17",
           "announced": "2023-10-17",
           "status": "denial",
-          "label": "Chip-to-chip bandwidth test dropped, so 4,800 TPP or more alone brings in the A800 and H800",
+          "label": "Chip-to-chip test dropped. A total processing performance (TPP) of 4,800, or 1,600 with a performance density of 5.92, brings in the A800 and H800",
           "event": "2023-10-17-density-test",
           "cite": {
             "fr": "88 FR 73458",
@@ -50,11 +49,11 @@
           "date": "2025-01-16",
           "announced": "2025-01-15",
           "status": "denial",
-          "label": "Foundries must vet the designers whose chips they make",
+          "label": "Foundries and packagers must presume an advanced chip is above the US limits unless its designer or its transistor count shows otherwise",
           "event": "2025-01-16-foundry-diligence",
           "cite": {
             "fr": "90 FR 5298",
-            "cfr": "15 CFR 744.23",
+            "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.a, Note 1",
             "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00711.htm"
           },
           "compliance": "2025-01-31"
@@ -63,75 +62,88 @@
           "date": "2025-04-09",
           "announced": "2025-04-15",
           "status": "denial",
-          "label": "H20, built to stay within the 2023 limits, needs a license by letter to Nvidia, under the supercomputer end-use rule (15 CFR 744.23), which presumes denial for China",
-          "event": "2025-04-09-h20-licence",
-          "cite": {
-            "fr": "NVIDIA Form 8-K, 15 April 2025",
-            "cfr": "15 CFR 744.23(b), (d)",
-            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm"
-          },
           "also": {
             "status": "letter",
             "for": "H20"
+          },
+          "label": "The H20, built for the 2023 limits, needs a license by unpublished notice to Nvidia, over the risk of supercomputer use in China",
+          "event": "2025-04-09-h20-licence",
+          "cite": {
+            "fr": "NVIDIA Form 8-K, 15 April 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm"
           }
         },
         {
           "date": "2025-07-14",
           "status": "denial",
-          "label": "H20 licenses promised",
+          "also": {
+            "status": "letter",
+            "for": "H20"
+          },
+          "label": "Nvidia says the US government has assured it that H20 licenses will be granted. The license requirement stays",
           "event": "2025-07-14-h20-restored",
           "cite": {
             "url": "https://blogs.nvidia.com/blog/nvidia-ceo-promotes-ai-in-dc-and-china/",
             "fr": "NVIDIA statement, 14 July 2025"
-          },
-          "also": {
-            "status": "letter",
-            "for": "H20"
           }
         },
         {
           "date": "2025-08-11",
           "status": "denial",
-          "label": "US officials expect 15 percent or more of revenue from licensed China sales",
+          "also": {
+            "status": "letter",
+            "for": "H20"
+          },
+          "label": "The US licenses some H20 sales. Officials expect 15 percent or more of the revenue, and no regulation requires it",
           "event": "2025-08-11-fifteen-percent",
           "cite": {
             "fr": "NVIDIA Form 10-K, FY2026",
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
-          },
-          "also": {
-            "status": "letter",
-            "for": "H20"
           }
         },
         {
           "date": "2026-01-15",
+          "announced": "2026-01-13",
           "status": "case",
-          "label": "Case by case below 21,000 TPP and 6,500 GB/s of memory bandwidth, with conditions",
+          "for": "exports from the United States with the required certifications",
+          "also": [
+            {
+              "status": "letter",
+              "for": "H20"
+            },
+            {
+              "status": "denial",
+              "for": "chips sent from other countries, or without the certifications"
+            }
+          ],
+          "label": "Case-by-case review for exports from the United States below 21,000 TPP and 6,500 GB/s of memory bandwidth, if the exporter certifies US supply and testing",
           "event": "2026-01-15-h200-case-by-case",
           "cite": {
             "fr": "91 FR 1684",
             "cfr": "15 CFR 742.6(b)(10)(iii)",
             "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
-          },
-          "announced": "2026-01-13",
-          "also": {
-            "status": "letter",
-            "for": "H20"
           }
         },
         {
           "date": "2026-11-19",
           "status": "case",
-          "label": "Transistor-count route closed for chip designers in or owned from Country Groups D:1, D:4 and D:5 and five more countries",
+          "for": "exports from the United States with the required certifications",
+          "also": [
+            {
+              "status": "letter",
+              "for": "H20"
+            },
+            {
+              "status": "denial",
+              "for": "chips sent from other countries, or without the certifications"
+            }
+          ],
+          "label": "Case-by-case review stays. A transistor count no longer clears a chip whose designer or its ultimate parent is in China or certain other countries",
           "event": "2026-11-19-remote-access-rule",
           "cite": {
             "fr": "91 FR 74970",
             "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.a, Note 1",
             "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
-          },
-          "also": {
-            "status": "letter",
-            "for": "H20"
           }
         }
       ],
@@ -139,9 +151,9 @@
     },
     {
       "id": "ai-chips-top",
-      "name": "AI chips above the H200 band",
+      "name": "US AI chips to China, above the H200",
       "route": "US → China",
-      "what": "Data center accelerators at 21,000 TPP or more, or with 6,500 GB/s or more of memory bandwidth, such as Nvidia's Blackwell B200. License applications to export them to China or Macau are reviewed with a presumption of denial.",
+      "what": "Data center accelerators with a total processing performance (TPP) of 21,000 or more, or 6,500 GB/s or more of memory bandwidth, such as Nvidia's Blackwell B200. License applications to export them to China or Macau are reviewed with a presumption of denial.",
       "order": 2,
       "chapter": "geopolitics",
       "initial": "open",
@@ -150,11 +162,10 @@
           "date": "2022-08-26",
           "announced": "2022-08-31",
           "status": "letter",
-          "label": "License required for any future Nvidia chip at or above the A100's level by letter to Nvidia, under the military end-use rule (15 CFR 744.21), which presumes denial",
+          "label": "License required, by unpublished notice to Nvidia, for any future Nvidia chip that matches or exceeds the A100 in both peak performance and chip-to-chip speed",
           "event": "2022-08-31-a100-h100-licence",
           "cite": {
             "fr": "NVIDIA Form 8-K, 31 August 2022",
-            "cfr": "15 CFR 744.21(b), (e)",
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm"
           }
         },
@@ -162,7 +173,7 @@
           "date": "2022-10-21",
           "announced": "2022-10-07",
           "status": "denial",
-          "label": "Denial at 4,800 TPP or more with 600 GB/s or more of chip-to-chip bandwidth",
+          "label": "Presumption of denial where computing speed (TOPS) times bit length reaches 4,800 and chip-to-chip bandwidth reaches 600 GB/s",
           "event": "2022-10-07-october-rules",
           "cite": {
             "fr": "87 FR 62186",
@@ -174,7 +185,7 @@
           "date": "2023-11-17",
           "announced": "2023-10-17",
           "status": "denial",
-          "label": "Chip-to-chip bandwidth test dropped, so denial covers every data center chip at 4,800 TPP or more",
+          "label": "Chip-to-chip test dropped. Presumption of denial from a total processing performance (TPP) of 4,800, or 1,600 with a performance density of 5.92",
           "event": "2023-10-17-density-test",
           "cite": {
             "fr": "88 FR 73458",
@@ -186,31 +197,31 @@
           "date": "2025-01-16",
           "announced": "2025-01-15",
           "status": "denial",
-          "label": "Foundries must vet the designers whose chips they make",
+          "label": "Foundries and packagers must presume an advanced chip is above the US limits unless its designer or its transistor count shows otherwise",
           "event": "2025-01-16-foundry-diligence",
           "cite": {
             "fr": "90 FR 5298",
-            "cfr": "15 CFR 744.23",
+            "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.a, Note 1",
             "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00711.htm"
           },
           "compliance": "2025-01-31"
         },
         {
           "date": "2026-01-15",
+          "announced": "2026-01-13",
           "status": "denial",
-          "label": "Denial stays for chips at or above 21,000 TPP or 6,500 GB/s of memory bandwidth",
+          "label": "Presumption of denial stays at or above 21,000 TPP or 6,500 GB/s of memory bandwidth",
           "event": "2026-01-15-h200-case-by-case",
           "cite": {
             "fr": "91 FR 1684",
             "cfr": "15 CFR 742.6(b)(10)(iii)",
             "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
-          },
-          "announced": "2026-01-13"
+          }
         },
         {
           "date": "2026-11-19",
           "status": "denial",
-          "label": "Transistor-count route closed for chip designers in or owned from Country Groups D:1, D:4 and D:5 and five more countries",
+          "label": "Presumption of denial stays. A transistor count no longer clears a chip whose designer or its ultimate parent is in China or certain other countries",
           "event": "2026-11-19-remote-access-rule",
           "cite": {
             "fr": "91 FR 74970",
@@ -223,28 +234,69 @@
     },
     {
       "id": "us-tools",
-      "name": "Chipmaking tools",
+      "name": "US chipmaking tools to China",
       "route": "US → China",
-      "what": "Semiconductor manufacturing equipment and the software that runs it. A license is needed. Applications for tools bound for advanced fabs in China meet a presumption of denial. Since 17 November 2023, applications for the fabs of firms headquartered in the United States or in Country Groups A:5 and A:6, the US lists of close partners, meet a presumption of approval, unless a firm headquartered in China, Macau or another US arms-embargoed country owns most of the firm. Applications for other fabs, and for tools that a foreign maker sells free of US rules, are reviewed case by case.",
+      "what": "Semiconductor manufacturing equipment, the software that runs it, and the software and technology to design or make the most advanced chips. The tools in ECCNs 3B001 and 3B002, the main equipment entries of the US control list, need a license for any fab in China. A fab there that makes advanced chips needs one for every item under US rules. Older tools, such as immersion scanners with an overlay above 1.50 nm, need none for an unlisted civilian fab known to make only older chips. Applications for advanced fabs in China meet a presumption of denial, and so do those for gate-all-around technology, EUV masks and two kinds of dry etch tool for any buyer there. Since 17 November 2023, applications for the fabs of firms headquartered in the United States or in Country Groups A:5 and A:6, the US lists of close partners, have met a presumption of approval, unless the firm is majority-owned by one headquartered in China, Macau or another US arms-embargoed country. BIS said in August 2025 that it does not intend to grant licenses to expand capacity or upgrade technology at fabs in China. Applications for most listed tools for other fabs are reviewed case by case, and so are those for items with a foreign-made equivalent outside the license requirement. Applications for backside power software and technology, controlled for every destination since 15 December 2026, are reviewed case by case unless they are for advanced fabs.",
       "order": 3,
       "chapter": "deposition-and-etch",
-      "initial": "open",
+      "initial": {
+        "status": "open",
+        "for": "most chipmaking tools, for civil buyers",
+        "also": {
+          "status": "approval",
+          "for": "listed tools for civil use"
+        },
+        "label": "EUV scanners and most other listed tools (ECCN 3B001) need a license for China, with a general policy of approval for civil use",
+        "cite": {
+          "cfr": "15 CFR 742.4(b)(7); part 774, supplement no. 1, ECCN 3B001",
+          "url": "https://www.ecfr.gov/on/2018-04-16/title-15/subtitle-B/chapter-VII/subchapter-C/part-742/section-742.4"
+        }
+      },
       "states": [
         {
           "date": "2022-10-07",
           "announced": "2022-10-07",
           "status": "denial",
-          "for": "most fabs in China",
-          "also": {
-            "status": "case",
-            "for": "fabs of US, A:5 and A:6 firms"
-          },
-          "label": "License required for tools that make advanced logic, DRAM and NAND chips",
+          "for": "advanced fabs in China, and the new deposition tools at any fab there",
+          "also": [
+            {
+              "status": "case",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "approval",
+              "for": "earlier listed tools, for civil fabs known to make only older chips"
+            }
+          ],
+          "label": "License required for every item under US rules to advanced logic, DRAM and NAND fabs in China, and for some deposition tools to any fab",
           "event": "2022-10-07-october-rules",
           "cite": {
             "fr": "87 FR 62186",
-            "cfr": "15 CFR 742.6(a)(6)",
+            "cfr": "15 CFR 742.6(a)(6); 744.23",
             "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm"
+          }
+        },
+        {
+          "date": "2022-10-14",
+          "announced": "2022-08-15",
+          "status": "denial",
+          "for": "advanced fabs in China, and the new deposition tools at any fab there",
+          "also": [
+            {
+              "status": "case",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "approval",
+              "for": "earlier listed tools, for civil fabs known to make only older chips"
+            }
+          ],
+          "label": "License required for software specially designed to develop chips with gate-all-around transistors",
+          "event": "2022-08-15-gaafet-ecad",
+          "cite": {
+            "fr": "87 FR 49979",
+            "cfr": "15 CFR part 774, supplement no. 1, ECCN 3D006",
+            "url": "https://www.federalregister.gov/documents/2022/08/15/2022-17125/implementation-of-certain-2021-wassenaar-arrangement-decisions-on-four-section-1758-technologies"
           }
         },
         {
@@ -255,14 +307,14 @@
           "also": [
             {
               "status": "approval",
-              "for": "fabs of US, A:5 and A:6 firms"
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
             },
             {
               "status": "case",
-              "for": "other fabs"
+              "for": "most listed tools for other fabs"
             }
           ],
-          "label": "License required, with tighter equipment thresholds",
+          "label": "Immersion scanners with an overlay of 2.4 nm or less need a license, and the rule widens to every US arms-embargoed country (D:5)",
           "event": "2023-10-17-density-test",
           "cite": {
             "fr": "88 FR 73424",
@@ -277,14 +329,14 @@
           "also": [
             {
               "status": "approval",
-              "for": "fabs of US, A:5 and A:6 firms"
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
             },
             {
               "status": "case",
-              "for": "other fabs"
+              "for": "most listed tools for other fabs"
             }
           ],
-          "label": "Gate-all-around transistor technology and quantum computing items controlled worldwide",
+          "label": "License required worldwide for gate-all-around technology, two kinds of dry etch tool, EUV masks and quantum items, with denial presumed for any buyer in China",
           "event": "2024-09-06-gaafet-quantum",
           "cite": {
             "fr": "89 FR 72926",
@@ -300,14 +352,14 @@
           "also": [
             {
               "status": "approval",
-              "for": "fabs of US, A:5 and A:6 firms"
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
             },
             {
               "status": "case",
-              "for": "other fabs"
+              "for": "most listed tools for other fabs"
             }
           ],
-          "label": "License required for more deposition, etch and inspection tools",
+          "label": "More deposition, etch and inspection tools need a license, some foreign-made. Immersion scanners above 1.50 nm overlay need none for unlisted fabs making only older chips",
           "event": "2024-12-02-hbm-package",
           "cite": {
             "fr": "89 FR 96790",
@@ -317,6 +369,51 @@
           "effective": "2024-12-02"
         },
         {
+          "date": "2025-05-23",
+          "status": "denial",
+          "for": "advanced fabs in China",
+          "also": [
+            {
+              "status": "approval",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "case",
+              "for": "most listed tools for other fabs"
+            },
+            {
+              "status": "letter",
+              "for": "chip-design software"
+            }
+          ],
+          "label": "License required for chip-design software sent to China, by letters to Cadence on 23 May, Synopsys on 29 May, and Siemens",
+          "event": "2025-05-23-eda-letters",
+          "cite": {
+            "fr": "Cadence Form 8-K, 2 July 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367225000093/cdns-20250702.htm"
+          }
+        },
+        {
+          "date": "2025-07-02",
+          "status": "denial",
+          "for": "advanced fabs in China",
+          "also": [
+            {
+              "status": "approval",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "case",
+              "for": "most listed tools for other fabs"
+            }
+          ],
+          "label": "BIS rescinds the letters to Cadence, Synopsys and Siemens on chip-design software",
+          "cite": {
+            "fr": "Cadence Form 8-K, 2 July 2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367225000093/cdns-20250702.htm"
+          }
+        },
+        {
           "date": "2025-12-31",
           "announced": "2025-08-29",
           "status": "denial",
@@ -324,19 +421,70 @@
           "also": [
             {
               "status": "approval",
-              "for": "fabs of US, A:5 and A:6 firms"
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
             },
             {
               "status": "case",
-              "for": "other fabs"
+              "for": "most listed tools for other fabs"
             }
           ],
-          "label": "Foreign-owned fabs in China lose their blanket approval for US tools (VEU)",
+          "label": "Samsung, SK hynix and the former Intel plant in Dalian lose the general authorization (VEU) to receive US tools without separate licenses",
           "event": "2025-08-29-veu-revoked",
           "cite": {
             "fr": "90 FR 42321",
             "cfr": "15 CFR part 748, supplement no. 7",
             "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-02/html/2025-16735.htm"
+          }
+        },
+        {
+          "date": "2026-04-28",
+          "status": "denial",
+          "for": "advanced fabs in China",
+          "also": [
+            {
+              "status": "approval",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "case",
+              "for": "most listed tools for other fabs"
+            },
+            {
+              "status": "letter",
+              "for": "two Hua Hong plants, as Reuters reported"
+            }
+          ],
+          "label": "Letters sent the week before stop some shipments of tools to two Hua Hong plants, two people told Reuters. No document is public",
+          "event": "2026-04-28-hua-hong-letters",
+          "cite": {
+            "fr": "Reuters, 28 April 2026",
+            "url": "https://www.reuters.com/world/china/us-orders-chip-equipment-companies-halt-some-shipments-hua-hong-chinas-second-2026-04-28/"
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "status": "denial",
+          "for": "advanced fabs in China",
+          "also": [
+            {
+              "status": "approval",
+              "for": "fabs of US and partner-country firms (A:5, A:6)"
+            },
+            {
+              "status": "case",
+              "for": "most listed tools for other fabs"
+            },
+            {
+              "status": "letter",
+              "for": "two Hua Hong plants, as Reuters reported"
+            }
+          ],
+          "label": "License required for every destination for design software and technology for backside power delivery, with an exception for close partners (Country Group A:5)",
+          "event": "2026-12-15-backside-power",
+          "cite": {
+            "fr": "91 FR 82664",
+            "cfr": "15 CFR 742.6(a)(15), (b)(16)",
+            "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
           }
         }
       ],
@@ -344,12 +492,19 @@
     },
     {
       "id": "allies",
-      "name": "Dutch and Japanese controls",
-      "route": "Netherlands → outside the EU, and Japan → all destinations, China included",
-      "what": "Advanced immersion DUV scanners (machines that print chip patterns) and some measuring and inspection tools from the Netherlands, and the chipmaking equipment Japan added to its license list in 2023 and 2025. The Dutch controls cover exports to every destination outside the EU, and the Japanese controls cover every destination.",
+      "name": "Dutch and Japanese chipmaking tools",
+      "route": "Netherlands and Japan → China and other destinations",
+      "what": "Advanced immersion DUV scanners (machines that print chip patterns) and some deposition, cleaning, measuring and inspection tools from the Netherlands, and the chipmaking equipment Japan added to its license list in 2023 and 2025. The Dutch controls cover exports to every destination outside the EU, and the Japanese controls cover every destination. EUV scanners needed a license in both countries before 2023. Since 8 September 2024 Japan's control on immersion scanners has covered only those with an overlay of 2.4 nm or less. Since 15 November 2025 the EU's own control list has covered the immersion scanners with an overlay of 1.50 nm or less, and the Dutch order covers those above 1.50 and up to 2.40 nm.",
       "order": 4,
       "chapter": "lithography",
-      "initial": "open",
+      "initial": {
+        "status": "open",
+        "for": "the tools listed since 2023",
+        "also": {
+          "status": "case",
+          "for": "EUV scanners"
+        }
+      },
       "states": [
         {
           "date": "2023-07-23",
@@ -358,26 +513,26 @@
           "label": "Japan requires licenses for 23 categories of chipmaking equipment",
           "event": "2023-07-23-japan-tools",
           "cite": {
-            "fr": "METI, amended export trade control order",
+            "fr": "METI Ordinance No. 25 of 2023",
             "url": "https://www.csis.org/analysis/csis-translation-updated-japanese-export-controls-high-performance-semiconductor"
           }
         },
         {
           "date": "2023-09-01",
+          "announced": "2023-06-30",
           "status": "case",
-          "label": "Dutch license required for advanced immersion DUV scanners",
+          "label": "Dutch license required for immersion DUV scanners with an overlay of 1.50 nm or less, which ASML says are the NXT:2000i and later",
           "event": "2023-09-01-dutch-licence",
           "cite": {
             "fr": "Staatscourant 2023, 18212",
             "url": "https://web.archive.org/web/20240615150738/https://www.government.nl/latest/news/2023/06/30/government-publishes-additional-export-measures-for-advanced-semiconductor-manufacturing-equipment"
-          },
-          "announced": "2023-06-30"
+          }
         },
         {
           "date": "2024-09-07",
           "announced": "2024-09-06",
           "status": "case",
-          "label": "Dutch license requirement extended to more DUV lithography tools",
+          "label": "Dutch license requirement extended to scanners with an overlay up to 2.40 nm, the NXT:1970i and NXT:1980i, some exports of which had needed a US license",
           "event": "2024-09-06-dutch-extension",
           "cite": {
             "fr": "Staatscourant 2024, 29008",
@@ -388,10 +543,10 @@
           "date": "2025-04-01",
           "announced": "2025-01-15",
           "status": "case",
-          "label": "Dutch license requirement extended to measuring and inspection tools",
+          "label": "Dutch license requirement extended to measuring, inspection, cleaning and more deposition tools",
           "event": "2025-04-01-dutch-metrology",
           "cite": {
-            "fr": "Staatscourant, 15 January 2025",
+            "fr": "Staatscourant 2025, 1894",
             "url": "https://www.government.nl/latest/news/2025/01/15/klever-export-controls-on-advanced-semiconductor-manufacturing-equipment-to-be-tightened"
           }
         },
@@ -405,15 +560,26 @@
             "fr": "Cabinet Order No. 102 of 2025 and METI Ordinance No. 34 of 2025",
             "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf"
           }
+        },
+        {
+          "date": "2025-11-15",
+          "published": "2025-11-14",
+          "status": "case",
+          "label": "EU list takes over scanners with an overlay of 1.50 nm or less in all member states. Dutch law keeps those above that, up to 2.40 nm",
+          "event": "2025-11-22-eu-control-list",
+          "cite": {
+            "fr": "Commission Delegated Regulation (EU) 2025/2003",
+            "url": "https://eur-lex.europa.eu/eli/reg_del/2025/2003/oj/eng"
+          }
         }
       ],
       "short": "Dutch and Japanese tools"
     },
     {
       "id": "hbm",
-      "name": "High-bandwidth memory",
+      "name": "High-bandwidth memory to China",
       "route": "US → China, including HBM made abroad",
-      "what": "Memory stacks with more than 2 GB per second of bandwidth per square millimeter, wherever they are made, including foreign stacks that the direct product rule brings under US control. A license is required to send them to Macau or Country Group D:5, the US list of arms-embargoed countries that includes China, and to send them anywhere for a firm headquartered there. Approval is presumed for buyers in China or Macau headquartered elsewhere, and denial for firms headquartered in D:5 or Macau, wherever the stacks go. License Exception HBM still lets an exporter in the US or in Country Group A:5, a group of close US partners, ship stacks below 3.3 GB per second per square millimeter without a license. The stacks must go directly to a packaging site for the designer that bought them, and the finished chip must stay below the limits of ECCN 3A090, with a narrow exception for some packaging sites.",
+      "what": "Memory stacks with more than 2 GB per second of bandwidth per square millimeter, wherever they are made, including foreign stacks that the direct product rule brings under US control. A license is required to send them to Macau or Country Group D:5, the US list of arms-embargoed countries that includes China, and to send them anywhere for a firm headquartered there. For stacks sent to D:5 or Macau, denial is presumed for buyers headquartered in either, and approval for buyers headquartered elsewhere. For stacks sent to D:5 or Macau firms in other countries, BIS's introduction to the rule says that denial is presumed, and the wording of 15 CFR 744.23(d)(3)(i) points to case-by-case review. License Exception HBM lets an exporter headquartered in the United States or in Country Group A:5, a group of close US partners, ship stacks below 3.3 GB per second per square millimeter without a license, unless its ultimate parent is headquartered in Macau or D:5. The stacks must go directly to a packaging site for the designer that bought them, and the finished chip must stay below the limits of ECCN 3A090, with a narrow exception for some packaging sites.",
       "order": 5,
       "chapter": "memory-and-hbm",
       "initial": "open",
@@ -422,17 +588,17 @@
           "date": "2024-12-31",
           "announced": "2024-12-02",
           "status": "denial",
-          "label": "Denial for buyers headquartered in Macau or a D:5 country such as China, wherever they are, and approval for other buyers in China or Macau",
+          "for": "buyers headquartered in D:5 or Macau",
+          "also": {
+            "status": "approval",
+            "for": "buyers in China or Macau headquartered elsewhere"
+          },
+          "label": "In China and Macau, presumption of denial for buyers headquartered there or in another arms-embargoed country (D:5), and of approval for other buyers",
           "event": "2024-12-02-hbm-package",
           "cite": {
             "fr": "89 FR 96790",
             "cfr": "15 CFR 742.6(a)(6)(i)(B), (b)(10)(ii); 744.23(a)(3)(i)(B); 740.25",
             "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/html/2024-28270.htm"
-          },
-          "for": "buyers headquartered in D:5 or Macau",
-          "also": {
-            "status": "approval",
-            "for": "buyers in China or Macau headquartered elsewhere"
           },
           "effective": "2024-12-02"
         }
@@ -441,15 +607,15 @@
     },
     {
       "id": "entity",
-      "name": "US goods and technology",
-      "route": "US → Chinese firms on US lists",
-      "what": "Anything subject to the US Export Administration Regulations (EAR), from processors to design software, when a firm on the Entity List is a party to the transaction, or when a denial order bars the firm. Each Entity List listing sets how license applications are reviewed. A denial order, as BIS activated against ZTE in 2018, puts the firm on the Denied Persons List and bars US exports to it outright.",
+      "name": "US goods to firms on US lists",
+      "route": "US → listed firms, in China and elsewhere",
+      "what": "Anything subject to the US Export Administration Regulations (EAR), from processors to design software, when a firm on the Entity List is a party to the transaction, or when a denial order bars the firm. Each listing sets how license applications are reviewed. Three footnotes carry the license requirement to certain items made abroad with US technology: footnote 1 for Huawei, footnote 4 for entities such as supercomputing centers and AI firms, and footnote 5 for entities linked to advanced chipmaking. A denial order, like the one BIS activated against ZTE in 2018, puts the firm on the Denied Persons List and bars US exports to it outright.",
       "order": 6,
       "chapter": "geopolitics",
       "initial": {
         "date": "2015-07-28",
         "status": "denial",
-        "label": "Chinese entities already on the Entity List need a license, such as the 11th Research Institute of China Electronics Technology Group, listed in 2015 with a presumption of denial",
+        "label": "US items need a license to reach Chinese entities already on the Entity List, such as China Electronics Technology Group's 11th Research Institute, listed in 2015",
         "cite": {
           "fr": "80 FR 44846",
           "cfr": "15 CFR 744.11",
@@ -461,11 +627,16 @@
           "date": "2018-04-15",
           "published": "2018-04-23",
           "status": "prohibited",
-          "label": "Denial order bars all US exports to ZTE",
+          "for": "ZTE",
+          "also": {
+            "status": "denial",
+            "for": "firms on the Entity List"
+          },
+          "label": "Denial order bars exports and reexports to ZTE of every item under US rules",
           "event": "2018-04-15-zte-denial",
           "cite": {
             "fr": "83 FR 17644",
-            "cfr": "15 CFR part 766",
+            "cfr": "15 CFR 766.17(c)",
             "url": "https://www.govinfo.gov/content/pkg/FR-2018-04-23/html/2018-08354.htm"
           }
         },
@@ -473,7 +644,8 @@
           "date": "2018-07-13",
           "published": "2018-07-23",
           "status": "denial",
-          "label": "After a settlement, the order ends and ZTE comes off the Denied Persons List",
+          "for": "firms on the Entity List",
+          "label": "Denial order ends after a settlement, and ZTE leaves the Denied Persons List. It had left the Entity List in March 2017",
           "event": "2018-07-13-zte-order-terminated",
           "cite": {
             "fr": "83 FR 34825",
@@ -496,7 +668,7 @@
           "date": "2019-05-16",
           "published": "2019-05-21",
           "status": "denial",
-          "label": "Huawei and 68 affiliates listed",
+          "label": "Huawei and 68 of its non-US affiliates listed",
           "event": "2019-05-16-huawei-listed",
           "cite": {
             "fr": "84 FR 22961",
@@ -508,7 +680,7 @@
           "date": "2020-05-15",
           "published": "2020-05-19",
           "status": "denial",
-          "label": "US extends the foreign direct product rule to foreign fabs making Huawei's designs",
+          "label": "Foreign direct product rule extended to chips that plants abroad make to Huawei's designs with US-derived equipment",
           "event": "2020-05-15-huawei-fdpr",
           "cite": {
             "fr": "85 FR 29849",
@@ -520,7 +692,7 @@
           "date": "2020-08-17",
           "published": "2020-08-20",
           "status": "denial",
-          "label": "Rule widened to any chip made with US tools, whoever designed it",
+          "label": "Rule widened to foreign-made chips for Huawei that rest on certain US technology or software, whoever designed them",
           "event": "2020-08-17-fdpr-broadened",
           "cite": {
             "fr": "85 FR 51596",
@@ -532,12 +704,24 @@
           "date": "2020-12-18",
           "published": "2020-12-22",
           "status": "denial",
-          "label": "SMIC listed, with denial at 10 nanometers and below",
+          "label": "SMIC listed. Presumption of denial for items uniquely required at 10 nanometers and below, case by case for everything else",
           "event": "2020-12-18-smic-listed",
           "cite": {
             "fr": "85 FR 83416",
             "cfr": "15 CFR 744.11",
             "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/html/2020-28031.htm"
+          }
+        },
+        {
+          "date": "2022-10-21",
+          "announced": "2022-10-07",
+          "status": "denial",
+          "label": "For 28 Chinese entities already listed, the license requirement also reaches foreign-made items that rest on certain US technology or software (footnote 4)",
+          "event": "2022-10-07-october-rules",
+          "cite": {
+            "fr": "87 FR 62186",
+            "cfr": "15 CFR 734.9(e)(2); 744.11(a)(2)(ii)",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm"
           }
         },
         {
@@ -553,10 +737,22 @@
           }
         },
         {
+          "date": "2024-12-02",
+          "published": "2024-12-05",
+          "status": "denial",
+          "label": "140 entities listed. Presumption of denial covers all items for SMIC except 200 mm production. From 31 December the license for 16 entities reaches foreign-made tools (footnote 5)",
+          "event": "2024-12-02-hbm-package",
+          "cite": {
+            "fr": "89 FR 96830",
+            "cfr": "15 CFR 744.11; part 744, supplement no. 4",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/html/2024-28267.htm"
+          }
+        },
+        {
           "date": "2025-03-25",
           "published": "2025-03-28",
           "status": "denial",
-          "label": "Twelve more entities listed for AI and supercomputer work",
+          "label": "Twelve more entities listed for AI and supercomputer work, ten of them under a policy of denial",
           "event": "2025-03-25-entity-additions",
           "cite": {
             "fr": "90 FR 14046",
@@ -568,7 +764,7 @@
           "date": "2025-09-29",
           "published": "2025-09-30",
           "status": "denial",
-          "label": "Affiliates rule covers subsidiaries of listed firms worldwide",
+          "label": "Affiliates rule extends the listings to every firm outside the United States owned 50 percent or more by listed firms",
           "event": "2025-09-29-affiliates-rule",
           "cite": {
             "fr": "90 FR 47201",
@@ -582,7 +778,7 @@
           "status": "denial",
           "suspendedUntil": "2026-11-09",
           "suspends": "Affiliates rule",
-          "label": "Unlisted subsidiaries of listed firms are again outside the Entity List's license requirements",
+          "label": "Unlisted firms owned 50 percent or more by listed firms are again outside the Entity List's license requirements",
           "event": "2025-11-10-one-year-truce",
           "cite": {
             "fr": "90 FR 50857",
@@ -595,12 +791,39 @@
           "status": "denial",
           "suspendedUntil": "2027-01-10",
           "suspends": "Affiliates rule",
-          "label": "Unlisted subsidiaries of listed firms stay outside the Entity List's license requirements",
+          "label": "Unlisted firms owned 50 percent or more by listed firms stay outside the Entity List's license requirements",
           "event": "2026-11-09-affiliates-suspension-extended",
           "cite": {
             "fr": "91 FR 70789",
             "cfr": "15 CFR 744.11(a)(1)",
             "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22793/extension-of-the-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "published": "2026-11-25",
+          "status": "denial",
+          "suspendedUntil": "2027-01-10",
+          "suspends": "Affiliates rule",
+          "label": "Seven firms in Malaysia, Singapore and Thailand listed over the risk of AI chip diversion",
+          "event": "2026-11-23-entity-additions",
+          "cite": {
+            "fr": "91 FR 76148",
+            "cfr": "15 CFR 744.11",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/html/2026-23999.htm"
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "published": "2026-12-22",
+          "status": "denial",
+          "suspendedUntil": "2027-01-10",
+          "suspends": "Affiliates rule",
+          "label": "47 entities in 12 destinations listed, most of them over the diversion, or the risk of diversion, of advanced AI chips",
+          "cite": {
+            "fr": "91 FR 84485",
+            "cfr": "15 CFR 744.11; part 744, supplement no. 4",
+            "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
           }
         }
       ],
@@ -608,50 +831,91 @@
     },
     {
       "id": "minerals",
-      "name": "Critical minerals to America",
+      "name": "Chinese critical minerals to the US",
       "route": "China → United States",
-      "what": "Gallium, germanium, antimony, superhard materials and graphite sold to American buyers.",
+      "what": "Gallium, germanium, antimony, superhard materials, graphite, seven medium and heavy rare earths and items related to tungsten, tellurium, bismuth, molybdenum and indium, sold to the United States. A license is required for each, as for every other destination. Announcement 2024 No. 46 adds rules for the United States alone. Its paragraph 1 bans exports of every dual-use item to US military users and for military uses, and it is in force. Its paragraph 2 says that gallium, germanium, antimony and superhard materials will in principle not be licensed, and sets stricter checks for graphite. That paragraph is suspended until 27 January 2027.",
       "order": 7,
       "chapter": "chemicals-gases-and-photoresist",
-      "initial": "open",
+      "initial": {
+        "status": "open",
+        "for": "most of these materials, under dual-use rules",
+        "also": {
+          "status": "case",
+          "for": "graphite, under a temporary control of 2006"
+        },
+        "label": "Graphite products need a license under a temporary control in force since September 2006",
+        "cite": {
+          "fr": "MOFCOM, COSTIND and GAC Announcement 2006 No. 50, repealed by 2023 No. 39",
+          "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2023/art_f6b1bc49e2c8482f8eb749012bc66dec.html"
+        }
+      },
       "states": [
         {
           "date": "2020-12-01",
           "announced": "2020-10-17",
           "status": "open",
-          "label": "China's Export Control Law creates the licensing system",
+          "label": "China's Export Control Law takes effect, the legal basis of its later export licenses",
           "event": "2020-12-01-china-export-control-law",
           "cite": {
             "fr": "Export Control Law of the People's Republic of China",
             "url": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html"
+          },
+          "for": "most of these materials, under dual-use rules",
+          "also": {
+            "status": "case",
+            "for": "graphite, under a temporary control of 2006"
           }
         },
         {
           "date": "2023-08-01",
           "announced": "2023-07-03",
           "status": "case",
-          "label": "License required for gallium and germanium items",
+          "label": "Dual-use export license required for gallium and germanium items",
           "event": "2023-07-03-gallium-germanium",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2023 No. 23",
             "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
-          }
+          },
+          "for": "gallium, germanium and graphite"
         },
         {
           "date": "2023-12-01",
           "announced": "2023-10-20",
           "status": "case",
-          "label": "License required for high-purity synthetic graphite and natural flake graphite",
+          "label": "Regular dual-use license required for high-purity synthetic graphite and natural flake graphite, in place of the temporary control of 2006",
           "event": "2023-10-20-graphite-licensing",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2023 No. 39",
             "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2023/art_f6b1bc49e2c8482f8eb749012bc66dec.html"
-          }
+          },
+          "for": "gallium, germanium and graphite"
+        },
+        {
+          "date": "2024-09-15",
+          "announced": "2024-08-15",
+          "status": "case",
+          "label": "License required for antimony and superhard material items",
+          "cite": {
+            "fr": "MOFCOM and GAC Announcement 2024 No. 33",
+            "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_a4711acb06364199a3c5a06d7f2be6d8.html"
+          },
+          "for": "gallium, germanium, graphite, antimony and superhard materials"
         },
         {
           "date": "2024-12-03",
           "status": "prohibited",
-          "label": "Exports to America not permitted, in principle",
+          "for": "gallium, germanium, antimony and superhard materials",
+          "also": [
+            {
+              "status": "case",
+              "for": "graphite"
+            },
+            {
+              "status": "prohibited",
+              "for": "US military users and uses"
+            }
+          ],
+          "label": "Four materials will in principle not be licensed for the US, graphite faces stricter checks, and no dual-use item may go to its military",
           "event": "2024-12-03-minerals-ban",
           "cite": {
             "fr": "MOFCOM Announcement 2024 No. 46",
@@ -659,12 +923,59 @@
           }
         },
         {
+          "date": "2025-02-04",
+          "status": "prohibited",
+          "for": "gallium, germanium, antimony and superhard materials",
+          "also": [
+            {
+              "status": "case",
+              "for": "graphite and items of five more metals"
+            },
+            {
+              "status": "prohibited",
+              "for": "US military users and uses"
+            }
+          ],
+          "label": "License required for items related to tungsten, tellurium, bismuth, molybdenum and indium, as for every destination",
+          "event": "2025-02-04-tungsten-indium-licensing",
+          "cite": {
+            "fr": "MOFCOM and GAC Announcement 2025 No. 10",
+            "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_084ded0609404b2d81c746b31c9a03a6.html"
+          }
+        },
+        {
+          "date": "2025-04-04",
+          "status": "prohibited",
+          "for": "gallium, germanium, antimony and superhard materials",
+          "also": [
+            {
+              "status": "case",
+              "for": "graphite, items of five more metals and seven rare earths"
+            },
+            {
+              "status": "prohibited",
+              "for": "US military users and uses"
+            }
+          ],
+          "label": "License required for seven medium and heavy rare earths, as for every destination",
+          "event": "2025-04-04-rare-earths",
+          "cite": {
+            "fr": "MOFCOM and GAC Announcement 2025 No. 18",
+            "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+          }
+        },
+        {
           "date": "2025-11-09",
           "status": "case",
           "suspendedUntil": "2026-11-27",
-          "suspends": "Ban",
+          "suspends": "Ban on four materials",
           "resumes": "prohibited",
-          "label": "Licensing continues, and the stricter checks on graphite for American buyers are suspended too",
+          "for": "civil buyers",
+          "also": {
+            "status": "prohibited",
+            "for": "US military users and uses"
+          },
+          "label": "Paragraph 2 of the 2024 ban is suspended, so civil buyers are again licensed case by case. The ban on military users and uses stays",
           "event": "2025-11-09-us-ban-suspended",
           "cite": {
             "fr": "MOFCOM Announcement 2025 No. 72",
@@ -676,9 +987,14 @@
           "announced": "2026-11-24",
           "status": "case",
           "suspendedUntil": "2027-01-27",
-          "suspends": "Ban",
+          "suspends": "Ban on four materials",
           "resumes": "prohibited",
-          "label": "Licensing continues, and the stricter checks on graphite for American buyers stay suspended",
+          "for": "civil buyers",
+          "also": {
+            "status": "prohibited",
+            "for": "US military users and uses"
+          },
+          "label": "Paragraph 2 of the 2024 ban stays suspended, so civil buyers are still licensed case by case. The ban on military users and uses stays",
           "event": "2026-11-24-us-ban-suspension-extended",
           "cite": {
             "fr": "MOFCOM Announcement 2026 No. 59",
@@ -690,45 +1006,75 @@
     },
     {
       "id": "minerals-world",
-      "name": "Critical minerals to everyone else",
+      "name": "Chinese critical minerals to other countries",
       "route": "China → the rest of the world",
-      "what": "The same gallium, germanium and antimony, plus graphite, seven medium and heavy rare earths and items related to tungsten, tellurium, bismuth, molybdenum and indium, sold anywhere but America. A license is required.",
+      "what": "The same materials sold anywhere but the United States: gallium, germanium, antimony, superhard materials, graphite, seven medium and heavy rare earths and items related to tungsten, tellurium, bismuth, molybdenum and indium. A license is required. The Export Control Law lists what the ministry weighs, such as the end user and the end use, and states no presumption for or against approval. The rules of October 2025, among them the one for certain foreign goods with 0.1 percent or more Chinese rare earths by value, are suspended until 10 January 2027. Since 6 January 2026 Announcement 2026 No. 1 has banned exports of every dual-use item to Japanese military users, for military uses in Japan and for anything that adds to its military strength.",
       "order": 8,
       "chapter": "chemicals-gases-and-photoresist",
-      "initial": "open",
+      "initial": {
+        "status": "open",
+        "for": "most of these materials, under dual-use rules",
+        "also": {
+          "status": "case",
+          "for": "graphite, under a temporary control of 2006"
+        },
+        "label": "Graphite products need a license under a temporary control in force since September 2006",
+        "cite": {
+          "fr": "MOFCOM, COSTIND and GAC Announcement 2006 No. 50, repealed by 2023 No. 39",
+          "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2023/art_f6b1bc49e2c8482f8eb749012bc66dec.html"
+        }
+      },
       "states": [
         {
           "date": "2020-12-01",
           "announced": "2020-10-17",
           "status": "open",
-          "label": "China's Export Control Law creates the licensing system",
+          "label": "China's Export Control Law takes effect, the legal basis of its later export licenses",
           "event": "2020-12-01-china-export-control-law",
           "cite": {
             "fr": "Export Control Law of the People's Republic of China",
             "url": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html"
+          },
+          "for": "most of these materials, under dual-use rules",
+          "also": {
+            "status": "case",
+            "for": "graphite, under a temporary control of 2006"
           }
         },
         {
           "date": "2023-08-01",
           "announced": "2023-07-03",
           "status": "case",
-          "label": "License required for gallium and germanium items",
+          "label": "Dual-use export license required for gallium and germanium items",
           "event": "2023-07-03-gallium-germanium",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2023 No. 23",
             "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
-          }
+          },
+          "for": "gallium, germanium and graphite"
         },
         {
           "date": "2023-12-01",
           "announced": "2023-10-20",
           "status": "case",
-          "label": "License required for high-purity synthetic graphite and natural flake graphite",
+          "label": "Regular dual-use license required for high-purity synthetic graphite and natural flake graphite, in place of the temporary control of 2006",
           "event": "2023-10-20-graphite-licensing",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2023 No. 39",
             "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2023/art_f6b1bc49e2c8482f8eb749012bc66dec.html"
-          }
+          },
+          "for": "gallium, germanium and graphite"
+        },
+        {
+          "date": "2024-09-15",
+          "announced": "2024-08-15",
+          "status": "case",
+          "label": "License required for antimony and superhard material items",
+          "cite": {
+            "fr": "MOFCOM and GAC Announcement 2024 No. 33",
+            "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_a4711acb06364199a3c5a06d7f2be6d8.html"
+          },
+          "for": "gallium, germanium, graphite, antimony and superhard materials"
         },
         {
           "date": "2025-02-04",
@@ -753,11 +1099,11 @@
         {
           "date": "2025-10-09",
           "status": "case",
-          "label": "China claims jurisdiction over foreign goods with 0.1 percent or more Chinese rare earths by value",
+          "label": "Exports of listed Chinese rare earths from other countries need a license. Some foreign goods with 0.1 percent or more are to follow on 1 December",
           "event": "2025-10-09-rare-earth-reach",
           "cite": {
             "fr": "MOFCOM Announcement 2025 No. 61",
-            "url": "https://cset.georgetown.edu/publication/mofcom-notice-2025-61/"
+            "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
           }
         },
         {
@@ -765,11 +1111,27 @@
           "status": "case",
           "suspendedUntil": "2026-11-10",
           "suspends": "October 2025 rules",
-          "label": "Licensing from 2023 to April 2025 stays in force, and the 0.1 percent rule has not taken effect",
+          "label": "The licenses China began to require between August 2023 and April 2025 stay in force. The 0.1 percent rule has not taken effect",
           "event": "2025-11-07-october-controls-suspended",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2025 No. 70",
             "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html"
+          }
+        },
+        {
+          "date": "2026-01-06",
+          "status": "case",
+          "suspendedUntil": "2026-11-10",
+          "suspends": "October 2025 rules",
+          "for": "civil buyers",
+          "also": {
+            "status": "prohibited",
+            "for": "Japanese military users and uses"
+          },
+          "label": "China bans exports of every dual-use item to Japanese military users, for military uses in Japan and for anything that adds to its military strength",
+          "cite": {
+            "fr": "MOFCOM Announcement 2026 No. 1",
+            "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_5acdf51490094b39b7ffb381280b2a3b.html"
           }
         },
         {
@@ -778,7 +1140,12 @@
           "status": "case",
           "suspendedUntil": "2027-01-10",
           "suspends": "October 2025 rules",
-          "label": "Licensing from 2023 to April 2025 stays in force, and the 0.1 percent rule has still not taken effect",
+          "for": "civil buyers",
+          "also": {
+            "status": "prohibited",
+            "for": "Japanese military users and uses"
+          },
+          "label": "The licenses China began to require between August 2023 and April 2025 stay in force. The 0.1 percent rule has still not taken effect",
           "event": "2026-11-09-october-controls-suspension-extended",
           "cite": {
             "fr": "MOFCOM and GAC Announcement 2026 No. 58",
@@ -791,8 +1158,8 @@
     {
       "id": "china-market",
       "name": "Foreign chips inside China",
-      "route": "China → buyers in China",
-      "what": "American memory and Nvidia accelerators sold inside China, plus a Japanese deposition gas. These are Chinese measures on Chinese buyers. No export is involved.",
+      "route": "Foreign chipmakers → buyers in China",
+      "what": "Limits that China sets on its own buyers. No export license is involved. Operators of critical information infrastructure have been barred from buying Micron products since 21 May 2023. Nvidia said in August 2026 that China's government had restricted sales of the H200, and no published Chinese measure is known. Nvidia sold $2.4 billion of licensed Hopper data center products to China in the quarter to 25 October 2026 and said on 17 November that it was no longer shipping them. Since 8 September 2026 importers of Japanese dichlorosilane, a gas used to lay down thin films, have had to post deposits of 80.8 to 99.2 percent.",
       "order": 9,
       "chapter": "geopolitics",
       "initial": "open",
@@ -800,6 +1167,7 @@
         {
           "date": "2023-05-21",
           "status": "restricted",
+          "for": "Micron products",
           "label": "Cybersecurity review bars operators of critical information infrastructure from buying Micron products",
           "event": "2023-05-21-micron-barred",
           "cite": {
@@ -810,120 +1178,156 @@
         {
           "date": "2026-08-26",
           "status": "restricted",
-          "label": "Chinese restrictions leave most H200 licenses unused through July 2026",
+          "for": "Micron products and Nvidia's H200",
+          "label": "Nvidia reports that China's government restricted H200 sales and that it could not sell all it had licenses for by 26 July 2026",
           "event": "2026-08-26-h200-unused",
           "cite": {
             "fr": "NVIDIA Form 10-Q, Q2 FY2027",
             "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
           },
           "forwardChecked": "2026-12-21"
+        },
+        {
+          "date": "2026-09-08",
+          "announced": "2026-09-07",
+          "status": "restricted",
+          "for": "Micron products and Nvidia's H200",
+          "also": {
+            "status": "policy",
+            "for": "Japanese dichlorosilane"
+          },
+          "label": "Importers must post deposits of 80.8 to 99.2 percent on dichlorosilane from Japan, after a preliminary anti-dumping ruling",
+          "event": "2026-09-07-dichlorosilane-duties",
+          "cite": {
+            "fr": "MOFCOM Announcement 2026 No. 37",
+            "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_01c15948864a45d186abb146fe30a42b.html"
+          }
         }
       ],
       "short": "China's market"
     },
     {
       "id": "diffusion",
-      "name": "AI chips to the rest of the world",
-      "route": "US → D:1, D:4 and D:5, the UAE, five more countries, and D:5 or Macau firms",
-      "what": "Advanced AI chips, ECCN 3A090 except its memory entry 3A090.c, and the computers built from them, ECCN 4A090. Since 19 November 2026 a license is required to or within Indonesia, Malaysia, Singapore, Brazil and Thailand, under 15 CFR 742.6(a)(6)(iii)(A)(1). Shipments there to a consignee or end user headquartered in the United States, or whose ultimate parent is, need no license if the exporter reports them to BIS each month. Under 742.6(a)(6)(iii)(A)(2), a license is also required for destinations in Country Groups D:1, D:4 and D:5 that are not also in A:5 or A:6, and for the United Arab Emirates. Shipments to the approved entities in the UAE listed in supplement no. 8 to part 740 need no license. Under 15 CFR 744.23(a)(3), a license is required in any other destination when the items are for an entity headquartered in Country Group D:5 or Macau, or whose ultimate parent is. Under 15 CFR 744.24, a license is required in any destination when the shipper knows the items are bound for a data center that gives such entities access to more than 12,000,000 aggregate TPP, the sum of the TPP of the chips. Applications for the five countries, and for such data centers, are reviewed case by case. Applications for the other destinations in D:1 and D:4 and for the UAE meet a presumption of approval, and those for D:5, Macau and their firms a presumption of denial. The rule of 19 November 2026 also removed the AI Diffusion Rule of January 2025 from the regulations. That rule had required a license for the top band of these chips to or within any destination, and the Commerce Department said on 13 May 2025 it would rescind it. Compliance had been due on 15 May 2025, and the rule of 19 November 2026 says the AI Diffusion Rule was never enforced. BIS went on enforcing the license requirement for D:1, D:4 and D:5 destinations outside A:5 and A:6, and for firms headquartered in D:5 or Macau. The AI Diffusion Rule let exporters ship without a license to nineteen destinations, the United States and eighteen allies listed in supplement no. 5 to part 740, under License Exception AIA. License Exception LPP allowed up to 26,900,000 TPP a year per recipient elsewhere. The rule reviewed license applications for the nineteen with a presumption of approval, and those for other destinations the same way up to a cap of 790,000,000 TPP per country through 2027. Applications for D:5, Macau and their firms met a presumption of denial.",
+      "name": "US AI chips to the rest of the world",
+      "route": "US → other countries, and Chinese firms abroad",
+      "what": "Advanced AI chips, ECCN 3A090 except its memory entry 3A090.c, and the computers built from them, ECCN 4A090. The requirement follows US country groups: D:1 for national security, D:4 for missile technology and D:5 for arms embargoes, with China in all three, and A:5 and A:6 for close partners. Since 19 November 2026 a license is required to or within Indonesia, Malaysia, Singapore, Brazil and Thailand (15 CFR 742.6(a)(6)(iii)(A)(1)), except for a buyer headquartered in the United States, or whose ultimate parent is, if the exporter reports the shipments to BIS each month. One is also required for destinations in D:1, D:4 and D:5 outside A:5 and A:6 and for the United Arab Emirates (742.6(a)(6)(iii)(A)(2)), except for the approved entities in the UAE listed in supplement no. 8 to part 740. A buyer headquartered in D:5 or Macau, or whose ultimate parent is, needs one in every other destination, the five countries included (744.23(a)(3)). One is required in any destination when the shipper knows the items are bound for a data center that gives such firms access to more than 12,000,000 aggregate TPP, the sum of the TPP of the chips (744.24). Buyers headquartered in D:5 or Macau, or whose ultimate parent is, meet a presumption of denial in any country. BIS says 744.23 also covers a data center where such a firm uses more than half of the computing. Applications for D:5 and Macau meet a presumption of denial too, apart from the chips below 21,000 TPP and 6,500 GB/s of memory bandwidth that are reviewed case by case for China and Macau. Applications for the five countries, and for data centers above the limit, are reviewed case by case. Those for the other destinations in D:1 and D:4 and for the UAE meet a presumption of approval. An application that meets more than one policy is reviewed under the one for the D groups, Macau and their firms. The rule of 19 November 2026 also removed the AI Diffusion Rule of January 2025, which had required a license for the top band of these chips to or within any destination, with compliance due on 15 May 2025. BIS said on 13 May 2025 it would rescind the Diffusion Rule, and the rule of 19 November 2026 says it was never enforced. The requirement for the D groups, and for firms headquartered in D:5 or Macau, stayed in force throughout.",
       "order": 10,
       "chapter": "geopolitics",
-      "initial": "open",
+      "initial": {
+        "status": "open",
+        "for": "most destinations"
+      },
       "states": [
         {
           "date": "2023-11-17",
           "announced": "2023-10-17",
           "status": "approval",
-          "label": "License required for D:1, D:4 and D:5 countries outside A:5 and A:6, and for firms headquartered in D:5 or Macau anywhere",
+          "for": "D:1 and D:4 countries outside A:5 and A:6",
+          "also": [
+            {
+              "status": "denial",
+              "for": "China and other D:5 countries, Macau, and their firms in D:1 and D:4 countries"
+            },
+            {
+              "status": "case",
+              "for": "D:5 and Macau firms in other countries"
+            }
+          ],
+          "label": "License required for Country Groups D:1, D:4 and D:5, China included, except partners in A:5 and A:6, and for D:5 or Macau firms anywhere",
           "event": "2023-10-17-density-test",
           "cite": {
             "fr": "88 FR 73458",
-            "cfr": "15 CFR 742.6(a)(6)(iii), (b)(10)(ii); 744.23(a)(3)",
+            "cfr": "15 CFR 742.6(a)(6)(iii), (b)(10)(ii); 744.23(a)(3), (d)",
             "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/html/2023-23055.htm"
-          },
+          }
+        },
+        {
+          "date": "2024-04-04",
+          "status": "approval",
           "for": "D:1 and D:4 countries outside A:5 and A:6",
           "also": {
             "status": "denial",
-            "for": "D:5, Macau and their firms"
+            "for": "China and other D:5 countries, Macau, and their firms in any country"
+          },
+          "label": "Denial is presumed for data center chips in ECCN 3A090.a sent to D:5 or Macau firms in every country. Outside the D groups review had been case by case",
+          "cite": {
+            "fr": "89 FR 23876",
+            "cfr": "15 CFR 744.23(d)(1), (d)(3)(i)",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=11"
           }
         },
         {
           "date": "2025-01-13",
           "published": "2025-01-15",
           "status": "approval",
-          "label": "AI Diffusion Rule published, with compliance due on 15 May 2025",
+          "for": "D:1 and D:4 countries outside A:5 and A:6",
+          "also": {
+            "status": "denial",
+            "for": "China and other D:5 countries, Macau, and their firms in any country"
+          },
+          "label": "AI Diffusion Rule takes effect, with compliance due on 15 May 2025. It requires a license worldwide, with exceptions for allies and small orders",
           "event": "2025-01-13-diffusion-rule",
           "cite": {
             "fr": "90 FR 4544",
             "cfr": "15 CFR 742.6(a)(6)(iii)(A); 740.27; 740.29",
             "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/html/2025-00636.htm"
           },
-          "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "also": {
-            "status": "denial",
-            "for": "D:5, Macau and their firms"
-          },
           "compliance": "2025-05-15"
         },
         {
           "date": "2025-05-13",
           "status": "approval",
-          "label": "Commerce Department says it will not enforce the AI Diffusion Rule, two days before compliance was due. Licenses stay required for D:1, D:4 and D:5 countries and for D:5 or Macau firms",
+          "for": "D:1 and D:4 countries outside A:5 and A:6",
+          "also": {
+            "status": "denial",
+            "for": "China and other D:5 countries, Macau, and their firms in any country"
+          },
+          "label": "BIS says it will rescind the AI Diffusion Rule and not enforce it. The license requirements of 2023 stay",
           "event": "2025-05-13-diffusion-rescinded",
           "cite": {
             "url": "https://www.bis.gov/press-release/department-commerce-rescinds-biden-era-artificial-intelligence-diffusion-rule-strengthens-chip-related",
             "fr": "BIS press release, 13 May 2025",
             "cfr": "15 CFR 742.6(a)(6)(iii)(A)"
-          },
-          "for": "D:1 and D:4 countries outside A:5 and A:6",
-          "also": {
-            "status": "denial",
-            "for": "D:5, Macau and their firms"
           }
         },
         {
-          "date": "2025-05-15",
+          "date": "2026-01-15",
+          "announced": "2026-01-13",
           "status": "approval",
-          "label": "UAE signs an AI agreement pledging to prevent diversion of US technology",
-          "event": "2025-05-15-gulf-deals",
-          "cite": {
-            "url": "https://www.whitehouse.gov/fact-sheets/2025/05/fact-sheet-president-donald-j-trump-secures-200-billion-in-new-u-s-uae-deals-and-accelerates-previously-committed-1-4-trillion-uae-investment/",
-            "fr": "White House fact sheet, 15 May 2025"
-          },
           "for": "D:1 and D:4 countries outside A:5 and A:6",
           "also": {
             "status": "denial",
-            "for": "D:5, Macau and their firms"
+            "for": "China, other D:5 countries and Macau, except chips under case-by-case review since January 2026, and their firms in any country"
+          },
+          "label": "Case-by-case review begins for some exports to China and Macau. Their firms in other countries still meet a presumption of denial",
+          "event": "2026-01-15-h200-case-by-case",
+          "cite": {
+            "fr": "91 FR 1684",
+            "cfr": "15 CFR 742.6(b)(10)(iii)",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
           }
         },
         {
           "date": "2026-07-10",
           "published": "2026-07-14",
           "status": "approval",
-          "label": "UAE joins Country Group A:5, and shipments to named recipients need no license",
+          "for": "D:1 and D:4 countries outside A:5 and A:6, and the UAE",
+          "also": {
+            "status": "denial",
+            "for": "China, other D:5 countries and Macau, except chips under case-by-case review since January 2026, and their firms in any country"
+          },
+          "label": "UAE joins Country Group A:5. Its government and approved companies need no license, and other buyers there still do",
           "event": "2026-07-10-uae-group-a5",
           "cite": {
             "fr": "91 FR 43034",
             "cfr": "15 CFR 742.6(a)(6)(iii)(A) and (B); supplement no. 8 to part 740",
             "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/html/2026-14132.htm"
-          },
-          "for": "D:1 and D:4 countries outside A:5 and A:6, and the UAE",
-          "also": {
-            "status": "denial",
-            "for": "D:5, Macau and their firms"
           }
         },
         {
           "date": "2026-11-19",
           "status": "case",
-          "label": "License required for five more countries and for data centers serving D:5 or Macau firms, and the AI Diffusion Rule is removed",
-          "event": "2026-11-19-remote-access-rule",
-          "cite": {
-            "fr": "91 FR 74970",
-            "cfr": "15 CFR 742.6(a)(6)(iii)(A); 744.24",
-            "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
-          },
-          "for": "the five countries and data centers serving D:5 or Macau firms",
+          "for": "Indonesia, Malaysia, Singapore, Brazil and Thailand, and data centers that give D:5 or Macau firms access above the limit",
           "also": [
             {
               "status": "approval",
@@ -931,9 +1335,16 @@
             },
             {
               "status": "denial",
-              "for": "D:5, Macau and their firms"
+              "for": "China, other D:5 countries and Macau, except chips under case-by-case review since January 2026, and their firms in any country"
             }
-          ]
+          ],
+          "label": "License required for five more countries and for data centers that give D:5 or Macau firms over 12,000,000 aggregate TPP. The AI Diffusion Rule is removed",
+          "event": "2026-11-19-remote-access-rule",
+          "cite": {
+            "fr": "91 FR 74970",
+            "cfr": "15 CFR 742.6(a)(6)(iii)(A); 744.24",
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
+          }
         }
       ],
       "short": "Rest of world"
@@ -945,12 +1356,12 @@
       "what": "Subsidies, state investment funds, government stakes in companies, procurement bars and tariffs. None of these is a license requirement.",
       "order": 11,
       "chapter": "geopolitics",
-      "initial": "open",
+      "initial": "policy",
       "states": [
         {
           "date": "2022-08-09",
           "status": "policy",
-          "label": "CHIPS Act: $52.7 billion, with a bar on expanding in China",
+          "label": "CHIPS Act provides $52.7 billion and bars recipients from materially expanding chip capacity in China for ten years, with exceptions for legacy chips",
           "event": "2022-08-09-chips-act",
           "cite": {
             "fr": "Public Law 117-167",
@@ -960,7 +1371,7 @@
         {
           "date": "2022-12-23",
           "status": "policy",
-          "label": "Federal procurement bar on SMIC, CXMT and YMTC from 2027",
+          "label": "Law bars federal agencies from buying products with SMIC, CXMT or YMTC chips from 23 December 2027",
           "event": "2022-12-23-ndaa-5949",
           "cite": {
             "fr": "Public Law 117-263, section 5949",
@@ -968,9 +1379,19 @@
           }
         },
         {
+          "date": "2023-09-21",
+          "status": "policy",
+          "label": "European Chips Act enters into force, with €3.3 billion of EU funds and a goal of 20 percent of the global chip market in 2030",
+          "event": "2023-09-21-eu-chips-act",
+          "cite": {
+            "fr": "Regulation (EU) 2023/1781",
+            "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_23_4518"
+          }
+        },
+        {
           "date": "2024-05-24",
           "status": "policy",
-          "label": "China's third chip fund: 344 billion yuan",
+          "label": "China's third chip fund is registered with 344 billion yuan of capital",
           "event": "2024-05-24-big-fund-three",
           "cite": {
             "url": "https://english.www.gov.cn/news/202405/29/content_WS66569746c6d0868f4e8e7987.html"
@@ -979,7 +1400,7 @@
         {
           "date": "2025-03-03",
           "status": "policy",
-          "label": "TSMC raises US investment to $165 billion",
+          "label": "TSMC raises its planned US investment to $165 billion",
           "event": "2025-03-03-tsmc-investment",
           "cite": {
             "url": "https://pr.tsmc.com/english/news/3210"
@@ -988,7 +1409,7 @@
         {
           "date": "2025-08-22",
           "status": "policy",
-          "label": "US government takes a 9.9 percent stake in Intel",
+          "label": "US government agrees to take a 9.9 percent stake in Intel",
           "event": "2025-08-22-intel-stake",
           "cite": {
             "fr": "Intel Form 8-K, 22 August 2025",
@@ -999,7 +1420,7 @@
           "date": "2026-01-15",
           "announced": "2026-01-14",
           "status": "policy",
-          "label": "25 percent tariff on advanced AI chips passing through America",
+          "label": "25 percent US tariff on certain advanced AI chips, with exemptions for uses such as large US data centers",
           "event": "2026-01-14-section-232",
           "cite": {
             "fr": "91 FR 2443",
@@ -1009,10 +1430,40 @@
         {
           "date": "2026-01-15",
           "status": "policy",
-          "label": "Taiwan wins tariff relief and pledges $250 billion of investment",
+          "label": "The United States agrees to limit some tariffs on Taiwanese goods, and Taiwanese firms are to invest $250 billion in the United States",
           "event": "2026-01-15-us-taiwan-mou",
           "cite": {
+            "fr": "91 FR 31818",
             "url": "https://www.federalregister.gov/documents/2026/05/28/2026-10571/implementing-certain-tariff-related-elements-of-a-trade-and-security-agreement-between-the-american"
+          }
+        },
+        {
+          "date": "2026-07-15",
+          "status": "policy",
+          "label": "India approves a second chip program, Semicon 2.0, with a budget of ₹1,27,500 crore",
+          "event": "2026-07-15-india-semicon-2",
+          "cite": {
+            "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284784"
+          }
+        },
+        {
+          "date": "2026-07-16",
+          "status": "policy",
+          "label": "TSMC adds four fabs and $100 billion to its US plan, for $265 billion in all",
+          "cite": {
+            "fr": "US Department of Commerce release, 16 July 2026",
+            "url": "https://www.nist.gov/system/files/documents/2026/07/16/FINAL%20TSMC%20PR.pdf"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "announced": "2026-08-06",
+          "status": "policy",
+          "label": "US minimum import prices apply to polysilicon, ingots, wafers, solar cells and modules, with an extra 15 percent duty on ingots and derivative products",
+          "event": "2026-08-06-polysilicon-proclamation",
+          "cite": {
+            "fr": "91 FR 51975",
+            "url": "https://www.federalregister.gov/documents/2026/08/11/2026-16400/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states"
           }
         }
       ],
@@ -1022,13 +1473,25 @@
   "upcoming": [
     {
       "date": "2026-12-31",
-      "label": "Last day for chip designers to apply for approved IC designer status under the US foundry rule",
+      "label": "BIS's deadline for chip designers to apply for approved status, which lets foundries accept the designer's statement that a chip is below the US limits",
       "event": "2025-01-16-foundry-diligence",
       "source": "https://www.federalregister.gov/documents/2026/04/09/2026-06851/extension-of-authorized-integrated-circuit-ic-designer-status-and-application-deadline-to-become-an"
     },
     {
+      "date": "2026-12-31",
+      "label": "Last day to begin building a US chip plant, or a plant that makes chipmaking tools, that can claim the CHIPS Act tax credit",
+      "event": "2022-08-09-chips-act",
+      "source": "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "The transistor limit that clears a chip without high-bandwidth memory under the US foundry rule rises from 30 billion to 35 billion",
+      "event": "2025-01-16-foundry-diligence",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
+    },
+    {
       "date": "2027-01-10",
-      "label": "The US suspension of the affiliates rule ends unless extended again",
+      "label": "The US suspension of the affiliates rule ends unless extended again. The rule covers every firm outside the United States owned 50 percent or more by listed firms",
       "event": "2026-11-09-affiliates-suspension-extended",
       "source": "https://www.federalregister.gov/documents/2026/11/09/2026-22793/extension-of-the-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed"
     },
@@ -1039,10 +1502,21 @@
       "source": "http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html"
     },
     {
+      "date": "2027-01-14",
+      "label": "Last day to complete shipments already under way on 15 December 2026, when the US rule on backside power delivery and quantum items took effect",
+      "event": "2026-12-15-backside-power",
+      "source": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
+    },
+    {
       "date": "2027-01-19",
       "label": "Comments on the US remote access rule are due at BIS",
       "event": "2026-11-19-remote-access-rule",
       "source": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
+    },
+    {
+      "date": "2027-01-19",
+      "label": "Last day to complete shipments already under way on 18 December 2026 to the 47 entities the United States listed that day",
+      "source": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
     },
     {
       "date": "2027-01-27",
@@ -1058,9 +1532,20 @@
     },
     {
       "date": "2027-02-17",
-      "label": "Data centers that were already giving firms from China and other listed countries remote access above the US limit need BIS's authorization to continue",
+      "label": "Last day for data centers already giving D:5 or Macau firms, such as those of China, over 12,000,000 aggregate TPP to get BIS authorization to continue",
       "event": "2026-11-19-remote-access-rule",
       "source": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+    },
+    {
+      "date": "2027-02-18",
+      "label": "Japan begins to require a license for data center chips of 1,600 up to 6,000 TPP with a performance density of 5.92 or more",
+      "source": "https://www.meti.go.jp/policy/anpo/law_document/seirei/20261218_gaiyo01.pdf"
+    },
+    {
+      "date": "2027-04-06",
+      "label": "The US authorization for G42 and Core42 of the United Arab Emirates to receive advanced AI chips without a license expires unless BIS says otherwise",
+      "event": "2026-07-10-uae-group-a5",
+      "source": "https://www.federalregister.gov/documents/2026/07/14/2026-14132/enhanced-favorable-treatment-for-the-united-arab-emirates-under-the-export-administration"
     },
     {
       "date": "2027-12-23",

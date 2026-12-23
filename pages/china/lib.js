@@ -58,7 +58,7 @@ function marks(list, exact) {
 const CONTROLS = [
   ['A US rule of 17 October 2023 says', 'US rule of 17 October 2023', '2023-10-17-density-test'], ['The United States licenses sales of Nvidia’s H200 to China case by case', 'licenses sales of Nvidia’s H200', '2026-01-15-h200-case-by-case'],
   ['Nvidia says China’s government has restricted them', 'China’s government has restricted them', '2026-08-26-h200-unused'], ['A bill that Congress passed on 21 December', 'bill that Congress passed', '2026-12-21-export-controls-act-passed'],
-  ['before a US license rule took effect', 'US license rule', '2025-04-09-h20-licence'], ['In May 2019 the United States put Huawei on the', 'put Huawei on', '2019-05-16-huawei-listed'],
+  ['before a US license requirement took effect', 'US license requirement', '2025-04-09-h20-licence'], ['In May 2019 the United States put Huawei on the', 'put Huawei on', '2019-05-16-huawei-listed'],
   ['In 2020 it widened its foreign', 'cover chips made for Huawei abroad', '2020-08-17-fdpr-broadened'], ['The United States has restricted its sale to China since December 2024', 'restricted its sale to China', '2024-12-02-hbm-package'],
   ['The United States put SMIC on the', 'put SMIC on', '2020-12-18-smic-listed']
 ];

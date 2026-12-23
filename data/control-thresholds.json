@@ -8,17 +8,17 @@
     "operator": ">=",
     "value": 4800,
     "unit": "TPP, defined as 2 × MacTOPS × bit length of the operation, aggregated over all processing units on the integrated circuit",
-    "alternative": "or TPP >= 1600 together with performance density >= 5.92, where performance density is TPP divided by the die area in square millimeters of the logic dies",
+    "alternative": "or TPP >= 1600 together with performance density >= 5.92, where performance density is TPP divided by the area in square millimeters of the logic dies made on a node with non-planar transistors",
     "destinations": "License required to or within Indonesia, Malaysia, Singapore, Brazil and Thailand, the United Arab Emirates, and Country Groups D:1, D:4 and D:5 not also specified in A:5 or A:6, under 742.6(a)(6)(iii)(A) as revised on 19 November 2026. Under 744.23(a)(3), a license is also required in any other destination for entities headquartered in Macau or Country Group D:5 or with an ultimate parent there.",
     "licensePolicy": "Presumption of denial for China and Macau. Since 15 January 2026 applications for parts below TPP 21,000 and total DRAM bandwidth 6,500 GB/s (H200 and MI325X class) are reviewed case by case. Applications for Indonesia, Malaysia, Singapore, Brazil and Thailand are reviewed case by case. Other applications for Country Groups D:1 and D:4 and the United Arab Emirates are reviewed with a presumption of approval.",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
-      "2022-10-21",
-      "2023-11-17",
       "2024-12-02",
+      "2025-01-13",
       "2025-01-16",
       "2026-01-15",
+      "2026-07-10",
       "2026-11-19"
     ],
     "chapter": "geopolitics",
@@ -43,22 +43,27 @@
     "parameter": "Performance density (TPP per square millimeter of logic die area)",
     "operator": ">=",
     "value": 5.92,
-    "unit": "TPP per mm² of applicable die area",
+    "unit": "TPP per mm² of applicable die area, which counts only logic dies made on a node with non-planar transistors",
     "alternative": "applies only in combination with TPP >= 1600; caches count toward die area, separate memory stacks such as HBM do not",
-    "destinations": "Same as 3A090.a: Country Groups D:1, D:4, D:5 not also in A:5 or A:6",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "destinations": "Same as 3A090.a: Indonesia, Malaysia, Singapore, Brazil and Thailand, the United Arab Emirates, Country Groups D:1, D:4 and D:5 not also in A:5 or A:6, and firms headquartered in Macau or Country Group D:5, or with an ultimate parent there, in any country",
+    "licensePolicy": "Same as 3A090.a: presumption of denial for China and Macau, with case-by-case review since 15 January 2026 for exports from the United States below TPP 21,000 and total DRAM bandwidth of 6,500 GB/s",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
-      "2023-11-17"
+      "2024-12-02",
+      "2025-01-13",
+      "2025-01-16",
+      "2026-01-15",
+      "2026-07-10",
+      "2026-11-19"
     ],
     "chapter": "geopolitics",
     "frCitation": "88 FR 73458",
     "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.a",
-    "source": "https://cset.georgetown.edu/article/bis-2023-update-explainer/",
+    "source": "https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
     "sourceTier": "A",
     "alsoSee": [
-      "https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and"
+      "https://cset.georgetown.edu/article/bis-2023-update-explainer/"
     ],
     "note": "Added on 17 November 2023 to stop the obvious workaround to a pure throughput cap: build a smaller, cheaper die and ship more of them. It catches efficient small accelerators that a raw TPP line would let through. It is also the parameter most sensitive to packaging choices, because what counts as die area for a chiplet part is a judgment call.",
     "kind": "chips",
@@ -107,6 +112,7 @@
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
+      "2024-04-04",
       "2024-12-02",
       "2025-01-13",
       "2026-07-10",
@@ -122,7 +128,7 @@
       "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-742/section-742.6",
       "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
     ],
-    "note": "The gray band. It exists so that BIS learns about chips just under the main line while they keep shipping, and it is what turns the control from a ban into a notification regime for workstation and mid-range parts. It catches gaming and professional cards with real AI throughput; it misses anything a designer can push below TPP 1600. Until December 2024 one exception, NAC, did both jobs; the December 2024 rule split off ACA for the unrestricted destinations.",
+    "note": "The gray band. It exists so that BIS learns about chips just under the main line while they keep shipping, and it is what turns the control from a ban into a notification regime for workstation and mid-range parts. It catches gaming and professional cards with real AI throughput; it misses anything a designer can push below TPP 1600. Until 4 April 2024 one exception, NAC, did both jobs. A rule of that day split off ACA for the unrestricted destinations.",
     "kind": "chips",
     "paramShort": "TPP",
     "unitShort": ""
@@ -141,9 +147,7 @@
     "licensePolicy": "Presumption of approval for buyers in Macau and Country Group D:5 that are neither headquartered there nor have an ultimate parent there; presumption of denial for all other applications",
     "effectiveDate": "2024-12-02",
     "status": "In force",
-    "amendedBy": [
-      "2024-12-31"
-    ],
+    "amendedBy": [],
     "chapter": "memory-and-hbm",
     "frCitation": "89 FR 96790",
     "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.c",
@@ -152,7 +156,7 @@
     "alsoSee": [
       "https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military"
     ],
-    "note": "Set deliberately low: BIS said every HBM stack in production exceeded 2 GB/s/mm² when it wrote the rule. Density is measured over the area of the package or stack. The review splits by headquarters, so HBM for a Chinese-headquartered buyer meets a presumption of denial while other buyers in China meet a presumption of approval.",
+    "note": "Set deliberately low: BIS said every HBM stack in production exceeded 2 GB/s/mm² when it wrote the rule. Density is measured over the area of the package or stack. The review splits by headquarters, so HBM for a Chinese-headquartered buyer meets a presumption of denial while other buyers in China meet a presumption of approval. Compliance was due from 31 December 2024.",
     "kind": "memory",
     "paramShort": "Memory bandwidth density",
     "unitShort": "GB/s per mm²"
@@ -193,7 +197,7 @@
     "unit": "same TPP thresholds as 3A090.a (4800, or 1600 with performance density 5.92); 4A090.b mirrors 3A090.b",
     "alternative": "4A090.a tracks 3A090.a; 4A090.b tracks 3A090.b and inherits its NAC and ACA treatment",
     "destinations": "4A090: license required to or within Indonesia, Malaysia, Singapore, Brazil and Thailand, the United Arab Emirates, and Country Groups D:1, D:4 and D:5 not also specified in A:5 or A:6, under 742.6(a)(6)(iii)(A) as revised on 19 November 2026. Under 744.23(a)(3), a license is also required in any other destination for entities headquartered in Macau or Country Group D:5 or with an ultimate parent there.",
-    "licensePolicy": "Presumption of denial for China and Macau; follows the 3A090 policy of the chip inside",
+    "licensePolicy": "Presumption of denial for China and Macau, with case-by-case review since 15 January 2026 for exports from the United States below TPP 21,000 and total DRAM bandwidth of 6,500 GB/s; follows the 3A090 policy of the chip inside",
     "effectiveDate": "2022-10-21",
     "status": "In force",
     "amendedBy": [
@@ -235,7 +239,7 @@
     "cfr": "15 CFR 742.6(b)(10)(iii)",
     "source": "https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities",
     "sourceTier": "A",
-    "note": "A threshold that permits instead of denying: it draws a second line above 3A090.a and says everything between them may be sold to China if the conditions hold. It catches the H200 and MI325X; it deliberately excludes Blackwell-class parts, which sit far above TPP 21,000.",
+    "note": "A threshold that permits instead of denying: it draws a second line above 3A090.a and has license applications for chips between the two reviewed case by case if the conditions hold. It catches the H200 and MI325X; it deliberately excludes Blackwell-class parts, which sit far above TPP 21,000.",
     "kind": "chips",
     "paramShort": "TPP",
     "unitShort": ""
@@ -273,7 +277,7 @@
     "parameter": "China and Macau shipments as a share of US end-use shipments of the same product",
     "operator": "<=",
     "value": 50,
-    "unit": "% of the total of that product shipped to customers for end use in the United States",
+    "unit": "% of the aggregate TPP of that product shipped to customers in the United States for end use there",
     "alternative": "Applicant must also show that no domestic order was delayed or deprioritized to fill a China-bound order",
     "destinations": "China and Macau",
     "licensePolicy": "Condition of license approval; breach of the certification is a license violation",
@@ -293,7 +297,7 @@
   {
     "id": "aicd-transistor-count",
     "regime": "US EAR",
-    "instrument": "15 CFR 744.23(a)(1)(iii) and Part 743 due-diligence rule of 16 January 2025",
+    "instrument": "ECCN 3A090.a, Note 1, and 15 CFR 743.9, due-diligence rule of 16 January 2025",
     "scope": "Advanced logic dies at foundries and OSATs, where the rule sets a presumption that an unidentified advanced die is a 3A090 chip",
     "parameter": "Approximated transistor count (transistor density × die area in mm²)",
     "operator": ">=",
@@ -305,16 +309,15 @@
     "effectiveDate": "2025-01-16",
     "status": "In force",
     "amendedBy": [
-      "2025-01-31",
       "2026-04-07",
       "2026-11-19"
     ],
     "chapter": "foundries-and-fabs",
     "frCitation": "90 FR 5298",
-    "cfr": "15 CFR 744.23(a)(1)(iii)",
+    "cfr": "15 CFR part 774, supplement no. 1, ECCN 3A090.a, Note 1; 743.9; 744.23(a)(3)(i)(C)",
     "source": "https://www.federalregister.gov/documents/2025/01/16/2025-00711/implementation-of-additional-due-diligence-measures-for-advanced-computing-integrated-circuits",
     "sourceTier": "A",
-    "note": "The rule that pushed the control back one stage, from the chip designer to the foundry that prints the wafer. Instead of asking what a die does, it asks how many transistors it has, which a foundry always knows. It is the answer to shell-company design houses ordering Nvidia-class dies at TSMC; it misses dies below the transistor line and anything made on mature nodes.",
+    "note": "The rule that pushed the control back one stage, from the chip designer to the foundry that prints the wafer. Instead of asking what a die does, it asks how many transistors it has, which a foundry always knows. It is the answer to shell-company design houses ordering Nvidia-class dies at TSMC; it misses dies below the transistor line and anything made on mature nodes. Compliance was due from 31 January 2025.",
     "kind": "fabs",
     "paramShort": "Transistor count",
     "unitShort": "transistors",
@@ -425,7 +428,7 @@
     "cfr": "15 CFR 772.1; 744.23",
     "source": "https://www.bis.gov/ear/title-15/subtitle-b/chapter-vii/subchapter-c/part-744/ss-74423-supercomputer-advanced-node",
     "sourceTier": "A",
-    "note": "A catch-all that works on whole installations: even uncontrolled components need a license if the exporter knows they are going into a Chinese machine of this size. The eCFR note says the 41,600 cubic foot envelope corresponds, for example, to 6,400 square feet of floor space with 4 by 4 by 6.5 foot racks, and lets it include empty floor space between racks and adjacent floors.",
+    "note": "A catch-all that works on whole installations: chips and components that otherwise need no license for China, such as those in ECCN 3A991, need one if the exporter knows they are going into a machine of this size in China. The eCFR note says the 41,600 cubic foot envelope corresponds, for example, to 6,400 square feet of floor space with 4 by 4 by 6.5 foot racks, and lets it include empty floor space between racks and adjacent floors.",
     "kind": "systems",
     "paramShort": "Double-precision compute",
     "unitShort": "petaflops"
@@ -440,8 +443,8 @@
     "value": 1.5,
     "unit": "nanometers dedicated chuck overlay, together with a minimum resolvable feature size of 45 nm or less (3B001.f.1.b); ECCN 3B993.f.1 covers overlay greater than 1.50 nm and up to 2.40 nm",
     "alternative": "EUV tools, meaning a light source below 193 nm, are controlled separately and more tightly",
-    "destinations": "Macau and Country Group D:5, the scope to which the October 2023 rule extended semiconductor manufacturing equipment controls from the earlier China-only formulation",
-    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
+    "destinations": "At 1.50 nm or less: Macau and Country Group D:5. Above 1.50 and up to 2.40 nm, since 2 December 2024: entities with footnote 5 on the Entity List and the end uses in 15 CFR 744.23, among them plants that make advanced chips. No license is needed for China by destination alone",
+    "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed. For entities with footnote 5 the policy in the entity's own listing applies (742.6(b)(12)).",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
@@ -495,16 +498,15 @@
     "parameter": "Equipment designed or modified for isotropic dry etching (c.1.a) or anisotropic dry etching (c.1.c)",
     "operator": "designed for",
     "value": null,
-    "unit": "process capability, with no numeric parameter. Control is by function and by the advanced-node end use it enables",
+    "unit": "For c.1.a, an etch selectivity of silicon germanium to silicon of 100:1 or more. For c.1.c, a pulsed radio-frequency output, gas switching in less than 300 milliseconds and a chuck with 20 or more individually controlled heating elements, all three together",
     "alternative": "The 6 September 2024 rule added worldwide national security and regional stability license requirements for 3B001.c.1.a and c.1.c, with License Exception IEC for countries that have implemented equivalent controls.",
-    "destinations": "Worldwide national security and regional stability controls; license required for Macau and Country Group D:5",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "destinations": "Every destination",
+    "licensePolicy": "Presumption of denial for Country Groups D:1 and D:5, presumption of approval for A:1, A:5 and A:6, case by case for the rest (742.6(b)(11))",
     "effectiveDate": "2023-11-17",
     "status": "In force",
     "amendedBy": [
       "2024-09-06",
-      "2024-12-02",
-      "2024-12-31"
+      "2024-12-02"
     ],
     "chapter": "deposition-and-etch",
     "frCitation": "88 FR 73424; 89 FR 72926",
@@ -514,7 +516,7 @@
     "alsoSee": [
       "https://www.federalregister.gov/documents/2024/09/06/2024-19633/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies"
     ],
-    "note": "Unlike the chip entries, most etch controls are functional: BIS names the process, because etch capability is hard to reduce to one number. That makes the entry broad and hard to design around, and it is the reason Chinese etch suppliers such as AMEC became a national priority.",
+    "note": "The two etch entries name a process and then the features a tool must have, so no single number describes them. Other etch tools are listed in 3B001.c.2, c.3 and c.4, for Macau and Country Group D:5, and in ECCN 3B993.c.",
     "kind": "tools",
     "paramShort": "Designed for dry etching",
     "unitShort": ""
@@ -562,7 +564,7 @@
     "unit": "no numeric parameter. Control is by EUV designation",
     "alternative": "EUV pellicles were separately controlled by Japan in July 2023",
     "destinations": "Worldwide national security and regional stability license requirement; License Exception IEC covers countries that have implemented equivalent controls",
-    "licensePolicy": "Presumption of denial for China and Macau",
+    "licensePolicy": "Presumption of denial for Country Groups D:1 and D:5, presumption of approval for A:1, A:5 and A:6, case by case for the rest (742.6(b)(11))",
     "effectiveDate": "2024-09-06",
     "status": "In force",
     "amendedBy": [],
@@ -651,15 +653,13 @@
     "licensePolicy": "Reviewed under 744.23(d): presumption of denial for Macau, Country Group D:5 and entities headquartered there, and presumption of approval for end users headquartered in the US or Country Groups A:5 and A:6 that are not majority-owned by an entity headquartered in Macau or D:5. Case by case when 744.23 does not apply and no other part 744 license is needed.",
     "effectiveDate": "2024-12-02",
     "status": "In force",
-    "amendedBy": [
-      "2024-12-31"
-    ],
+    "amendedBy": [],
     "chapter": "deposition-and-etch",
     "frCitation": "89 FR 96790",
     "cfr": "15 CFR 734.9(k)",
     "source": "https://www.federalregister.gov/documents/2024/12/05/2024-28270/foreign-produced-direct-product-rule-additions-and-refinements-to-controls-for-advanced-computing",
     "sourceTier": "A",
-    "note": "It names the etch (3B001.c), deposition (3B001.d) and lithography (3B001.f.1) paragraphs among others, and reaches equipment that has never been near the United States. Its license requirement does not apply to items exported from abroad by entities in the countries listed in supplement no. 4 to part 742, Japan and the Netherlands among them, unless they are headquartered in Macau or Country Group D:5.",
+    "note": "It names the etch (3B001.c), deposition (3B001.d) and lithography (3B001.f.1) paragraphs among others, and reaches equipment that has never been near the United States. Its license requirement does not apply to items exported from abroad by entities in the countries listed in supplement no. 4 to part 742, Japan and the Netherlands among them, unless they are headquartered in Macau or Country Group D:5. Compliance was due from 31 December 2024.",
     "kind": "tools",
     "paramShort": "Direct product of US tools",
     "unitShort": ""
@@ -667,26 +667,26 @@
   {
     "id": "fdpr-footnote-5",
     "regime": "US EAR",
-    "instrument": "Footnote 5 entity list foreign direct product rule, 15 CFR 734.9(e)(3)",
+    "instrument": "Foreign direct product rule for footnote 5 entities and advanced-node plants, 15 CFR 734.9(e)(3)",
     "scope": "Foreign-made semiconductor equipment and related items going to designated Chinese fabs and toolmakers",
     "parameter": "Entity designation plus product scope in Category 3B",
     "operator": "meets",
     "value": null,
     "unit": "classification test against Footnote 5 designations on the Entity List",
     "alternative": "Parallel to Footnote 1, which was created for Huawei in 2020 and reaches any foreign chip made with US equipment",
-    "destinations": "Entities designated with Footnote 5 on the Entity List, wherever located",
-    "licensePolicy": "Presumption of denial",
+    "destinations": "Entities designated with Footnote 5 on the Entity List, wherever located, and plants in Macau or Country Group D:5 that make advanced logic or DRAM chips",
+    "licensePolicy": "As each entity's listing states. Where the listing is silent, case by case if a foreign-made item outside the requirement does the same job",
     "effectiveDate": "2024-12-02",
     "status": "In force",
     "amendedBy": [
-      "2024-12-31"
+      "2025-01-16"
     ],
     "chapter": "geopolitics",
-    "frCitation": "89 FR 96790",
+    "frCitation": "89 FR 96790; 90 FR 5298",
     "cfr": "15 CFR 734.9(e)(3); part 744, supplement no. 4",
     "source": "https://www.federalregister.gov/documents/2024/12/05/2024-28270/foreign-produced-direct-product-rule-additions-and-refinements-to-controls-for-advanced-computing",
     "sourceTier": "A",
-    "note": "A named-entity version of the equipment rule: instead of drawing a technical line, it draws a list. The December 2024 package attached it to a batch of 140 Entity List additions, which is how the equipment fence became a fence around specific Chinese companies.",
+    "note": "A named-entity version of the equipment rule. The December 2024 package gave footnote 5 to nine of its 140 new listings and to seven older ones, SMIC among them. Since 16 January 2025 the rule has also covered any plant in Macau or Country Group D:5 that makes advanced logic or DRAM chips, listed or not. Compliance was due from 31 December 2024.",
     "kind": "entities",
     "paramShort": "Listed under Footnote 5",
     "unitShort": ""
@@ -756,26 +756,29 @@
   {
     "id": "nl-duv-nxt2000i",
     "regime": "Netherlands national control",
-    "instrument": "Ministerial order under the Strategic Goods Decree, in force 1 September 2023",
+    "instrument": "Ministerial order under the Strategic Goods Decree, in force 1 September 2023, and since 15 November 2025 the EU control list, item 3B501.f.1.b",
     "scope": "Advanced immersion DUV lithography systems",
     "parameter": "ASML TWINSCAN model line",
     "operator": ">=",
     "value": 2000,
     "unit": "TWINSCAN NXT:2000i and subsequent immersion systems",
-    "alternative": "EUV systems were already under license before this order",
-    "destinations": "National license requirement administered by the Dutch government, for all shipments of the covered systems",
+    "alternative": "EUV systems were already under license before this order. Since 15 November 2025 these scanners have been licensed under the EU control list and are no longer in the Dutch annex",
+    "destinations": "Exports to destinations outside the EU. The Dutch government decides on licenses for exports from the Netherlands",
     "licensePolicy": "Case-by-case",
     "effectiveDate": "2023-09-01",
     "status": "In force",
     "amendedBy": [
-      "2024-09-07"
+      "2024-09-07",
+      "2025-11-15"
     ],
     "chapter": "lithography",
     "frCitation": "Ministerial order under the Strategic Goods Decree, in force 1 September 2023",
     "source": "https://www.asml.com/en/news/press-releases/2023/statement-regarding-export-control-regulations-dutch-government",
     "sourceTier": "A",
     "alsoSee": [
-      "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.html"
+      "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.html",
+      "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.html",
+      "https://eur-lex.europa.eu/eli/reg_del/2025/2003/oj/eng"
     ],
     "note": "The Dutch order draws its line by performance. For tools using light of 193 nm or longer, it covers those that can print features of 45 nm or less with a dedicated chuck overlay of 1.50 nm or less. Dedicated chuck overlay is the accuracy with which the same machine lays a new pattern over one already printed on the wafer. ASML said the controls pertain only to its TWINSCAN NXT:2000i and later immersion systems.",
     "kind": "tools",
@@ -848,7 +851,7 @@
     "operator": "<=",
     "value": 790000000,
     "unit": "TPP, cumulative maximum per country",
-    "alternative": "Presumption of approval up to the allocation; presumption of denial above it and for Macau and Country Group D:5",
+    "alternative": "Presumption of approval up to the allocation, a policy of denial above it, and a presumption of denial for Macau and Country Group D:5",
     "destinations": "All destinations outside the 18 Tier 1 allies and outside D:5",
     "licensePolicy": "Never enforced. Removed from the regulations on 19 November 2026",
     "effectiveDate": "2025-01-13",
@@ -955,7 +958,7 @@
     "cfr": "15 CFR 740.29",
     "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion",
     "sourceTier": "A",
-    "note": "Roughly the compute of 1,700 H100-class accelerators a year: the line the rule drew between a research group and a national program. It is the only place the regime has ever tried to say how much AI compute an ordinary customer should be able to buy without a license.",
+    "note": "The White House described the limit as the computing power of roughly 1,700 advanced GPUs.",
     "kind": "chips",
     "paramShort": "Annual TPP per buyer",
     "unitShort": "TPP",
@@ -1005,7 +1008,7 @@
     "unit": "moved into Country Group A:5; removed from Country Groups D:3 and D:4",
     "alternative": "License requirements for ECCN 3A090.a and 4A090.a are retained for the UAE except where the ultimate consignee and end user is a UAE government entity or an approved commercial entity listed in Supplement No. 8 to Part 740, currently two UAE firms (G42 and Core42) and eight US-headquartered AI companies with their subsidiaries. Strategic Trade Authorization becomes available for approved entities.",
     "destinations": "United Arab Emirates",
-    "licensePolicy": "Presumption of approval since 19 November 2026 (91 FR 74970), except presumption of denial for entities headquartered in Macau or Country Group D:5. Authorization for the two UAE-headquartered firms expires on 6 April 2027 unless they become US companies",
+    "licensePolicy": "Presumption of approval since 19 November 2026 (91 FR 74970), except presumption of denial for entities headquartered in Macau or Country Group D:5. Authorization for the two UAE-headquartered firms expires on 6 April 2027 unless BIS says otherwise",
     "effectiveDate": "2026-07-10",
     "status": "In force",
     "amendedBy": [],
@@ -1017,7 +1020,7 @@
     "alsoSee": [
       "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
     ],
-    "note": "The mechanism that replaced the AI Diffusion tiers: instead of a compute quota per country, a named list of approved companies per country. It catches the diversion risk by identity, and the April 2027 expiry for G42 and Core42 makes American incorporation the price of continued access.",
+    "note": "The mechanism that replaced the AI Diffusion tiers: instead of a compute quota per country, a named list of approved companies per country. The authorization for G42 and Core42 expires on 6 April 2027 unless BIS says otherwise. If the two have not become US companies by then, they must apply to keep it.",
     "kind": "entities",
     "paramShort": "Moved into Country Group A:5",
     "unitShort": ""
@@ -1056,7 +1059,7 @@
     "operator": "<=",
     "value": 90,
     "unit": "days from the rule's effective date, 19 November 2026",
-    "alternative": "The rule gives the period and the effective date. It does not print the date on which the period ends.",
+    "alternative": "BIS gave the last day as 17 February 2027 in its answers of 1 December 2026, which ask the data center to submit an advisory opinion request",
     "destinations": "Any destination worldwide",
     "licensePolicy": "A data center that wishes to continue providing these services must obtain a license within the period or face future export restrictions. Applications are reviewed case by case.",
     "effectiveDate": "2026-11-19",
@@ -1070,7 +1073,10 @@
     "note": "Listed as its own entry because the period is itself a governing number for data centers already serving these companies.",
     "kind": "chips",
     "paramShort": "Period to obtain a license",
-    "unitShort": "days"
+    "unitShort": "days",
+    "alsoSee": [
+      "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+    ]
   },
   {
     "id": "section232-25pct-tariff",
@@ -1080,11 +1086,11 @@
     "parameter": "Ad valorem duty rate",
     "operator": "=",
     "value": 25,
-    "unit": "% ad valorem on covered products described in the Annex",
-    "alternative": "Exempt uses include US data centers, repairs and replacements performed in the US, US research and development, startups, non-data-center consumer and civil industrial applications, and US public-sector applications",
+    "unit": "% ad valorem on logic chips, and products that contain them, in two bands: TPP above 14,000 and below 17,500 with DRAM bandwidth above 4,500 and below 5,000 GB/s, or TPP above 20,800 and below 21,100 with DRAM bandwidth above 5,800 and below 6,200 GB/s",
+    "alternative": "Exempt uses include US data centers with more than 100 megawatts of new AI load, repairs and replacements performed in the US, US research and development, startups, non-data-center consumer and civil industrial applications, and US public-sector applications",
     "destinations": "All imports into the United States",
     "licensePolicy": "Not a license: a duty. The Secretary was directed to report by 1 July 2026 on whether the data-center treatment should change.",
-    "forwardChecked": "2026-12-01",
+    "forwardChecked": "2026-12-23",
     "effectiveDate": "2026-01-15",
     "status": "In force",
     "amendedBy": [],
@@ -1173,7 +1179,7 @@
     "frCitation": "89 FR 73612",
     "source": "https://www.federalregister.gov/documents/2024/09/11/2024-20529/establishment-of-reporting-requirements-for-the-development-of-advanced-artificial-intelligence",
     "sourceTier": "A",
-    "note": "The only US threshold ever drawn on a data center, and the only one that uses interconnect bandwidth as a governing parameter, the same idea BIS abandoned in ECCN 3A090 in November 2023 because it was too easy to design around.",
+    "note": "Proposed and never in force. Since 19 November 2026 a US limit on data centers has been in force, the 12,000,000 aggregate TPP of 15 CFR 744.24. Like ECCN 3A090 as first written, this test used link speed together with computing power.",
     "kind": "systems",
     "paramShort": "Cluster compute",
     "unitShort": "operations per second"
@@ -1187,9 +1193,9 @@
     "operator": ">=",
     "value": 0.1,
     "unit": "% of the value of the foreign-made item",
-    "alternative": "A mirror of the US de minimis and foreign direct product logic, applied to materials",
-    "destinations": "Worldwide, with a license requirement enforced against re-export to designated end uses including advanced semiconductors",
-    "licensePolicy": "License required; suspended since 7 November 2025, before it took effect, alongside the US suspension of the affiliates rule, and extended on 9 November 2026 to 10 January 2027",
+    "alternative": "The announcement also covers items made abroad with Chinese rare earth technology, due on the same day, and listed items of Chinese origin sent on from another country, which needed a license from 9 October 2025 until the suspension",
+    "destinations": "Exports by firms and individuals outside China to any country other than China. Applications for research or production of logic chips at 14 nm or below or memory of 256 layers or more would be reviewed case by case, and those for foreign military users refused in principle",
+    "licensePolicy": "License required. Suspended since 7 November 2025, before the 0.1 percent rule took effect, and until 10 January 2027 by the extension of 9 November 2026",
     "effectiveDate": "2025-12-01",
     "status": "Suspended",
     "amendedBy": [
@@ -1198,12 +1204,13 @@
     ],
     "chapter": "chemicals-gases-and-photoresist",
     "frCitation": "MOFCOM Announcement 2025 No. 61",
-    "source": "https://cset.georgetown.edu/publication/mofcom-notice-2025-61/",
+    "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html",
     "sourceTier": "A",
     "alsoSee": [
+      "https://cset.georgetown.edu/publication/mofcom-notice-2025-61/",
       "http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html"
     ],
-    "note": "Included because it is the only non-US threshold in the map that reaches outside its own jurisdiction, and because 0.1 percent sits far below the standard American de minimis levels of 25 and 10 percent. Its suspension and the stay of the affiliates rule were both extended on 9 November 2026 and both now end on 10 January 2027, which is why the two must be read together.",
+    "note": "The limit of 0.1 percent sits far below the US de minimis levels of 25 and 10 percent. Its suspension and the stay of the US affiliates rule were both extended on 9 November 2026, and both end on 10 January 2027.",
     "kind": "china",
     "paramShort": "Chinese content by value",
     "unitShort": "%"

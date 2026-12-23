@@ -147,7 +147,7 @@ A US rule of 17 October 2023 says it limits China's access to technology that co
 
 **Wafers.** For the cheaper 950PR the limit is China's capacity for 7 nm wafers, CTS says. [memory-packaging-x01] The United States put SMIC on the Entity List in December 2020. [smic-process-27]
 
-**Machines.** In 2019, after pressure from the United States, the Dutch government did not renew ASML's license to ship an EUV lithography machine to China. [smic-process-41, d6-07] ASML is the only maker of EUV machines. [out-06] Chinese-owned fabs use an earlier type, immersion scanners, which ASML also makes. [tools-materials-33] The most advanced of those are banned from China. The next most advanced need a Dutch license, and many have been granted, CTS says. [out-06] Under the bill that Congress passed on 21 December, licenses to send immersion scanners to Chinese-owned fabs would normally be refused. [v2-20]
+**Machines.** In 2019, after pressure from the United States, the Dutch government did not renew ASML's license to ship an EUV lithography machine to China. [smic-process-41, d6-07] ASML is the only maker of EUV machines. [out-06] Chinese-owned fabs use an earlier type, immersion scanners, which ASML also makes. [tools-materials-33] CTS lists the most advanced of those as banned from China. The next most advanced need a Dutch license, and many have been granted, it says. [out-06] Under the bill that Congress passed on 21 December, licenses to send immersion scanners to Chinese-owned fabs would normally be refused. [v2-20]
 
 More (the memory CXMT makes): CXMT gave HBM about 5,000 of its roughly 265,000 wafers a month at the end of 2025, SemiAnalysis estimated in June 2026. SemiAnalysis forecasts 30,000 by the end of 2026, 55,000 by the end of 2027 and 100,000 in 2028, Epoch AI says. [memory-packaging-20, out-04] Morgan Stanley put CXMT's yield on HBM3E at about 40 percent in November 2026, Reuters reported. It estimates that China's own HBM3E could supply about 800,000 AI chips in 2027. [memory-packaging-06] Huawei calls the memory of its 950PR a low-cost HBM. [ascend-04] CTS does not class it as HBM. [memory-packaging-x01]
 
@@ -161,7 +161,7 @@ More (yields): In early 2025 SMIC's yield on the large Ascend 910B die was about
 
 *Figure 9. Five makers of chipmaking tools: sales in China, and China's share of revenue.* For each: name, country, what it makes, sales in China in its latest year, and bars for China's share of its revenue in fiscal 2023, 2024, 2025 and 2026, each number with a percent sign, with the month each year ended (ASML's latest is 2025). The amounts for all four years behind one plus sign. [revenue-foreign-lead]
 
-Nvidia sold $4.6 billion of its H20 chip, made for China, in the quarter to April 2025, before a US license rule took effect. It could not ship a further $2.5 billion. [revenue-foreign-15] In the quarter to October 2026 it shipped $2.4 billion of licensed data center chips to China. [revenue-foreign-29]
+Nvidia sold $4.6 billion of its H20 chip, made for China, in the quarter to April 2025, before a US license requirement took effect. It could not ship a further $2.5 billion. [revenue-foreign-15] In the quarter to October 2026 it shipped $2.4 billion of licensed data center chips to China. [revenue-foreign-29]
 
 More (24 firms that report how much of their revenue comes from China): the grid of 24, each with its country, with a table that starts with the latest year.
 

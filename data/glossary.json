@@ -100,7 +100,7 @@
     "term": "Country Groups",
     "aka": "Country Group, Country Group D:5, D:5, A:5, D:1, D:3, D:4, arms-embargoed countries",
     "plain": "The groups that US export rules sort the world's countries into, published as supplement no. 1 to 15 CFR part 740. A:5 and A:6 list close partners. D:1 covers national security, D:3 chemical and biological items, D:4 missile technology and D:5 the countries under a US arms embargo. China is in all four. Macau is in D:1, D:3 and D:4, so rules that reach D:5 name Macau as well. E:1 and E:2 are the most restricted. A country can be in several groups at once, and the license requirement usually depends on which.",
-    "why": "US license rules for AI chips are written in terms of these groups. Advanced AI chips need a license for D:1, D:4 and D:5 destinations not also in A:5 or A:6 (15 CFR 742.6(a)(6)(iii)(A)(2)). The UAE moved from D:3 and D:4 into A:5 in July 2026. But the rule names the UAE, so these chips still need a license there, except for approved Emirati entities (15 CFR 742.6(a)(6)(iii)(A)(2)). Since 19 November 2026 the rule also names Indonesia, Malaysia, Singapore, Brazil and Thailand, whatever group they are in (15 CFR 742.6(a)(6)(iii)(A)(1)).",
+    "why": "US license rules for AI chips are written in terms of these groups. Advanced AI chips need a license for D:1, D:4 and D:5 destinations not also in A:5 or A:6 (15 CFR 742.6(a)(6)(iii)(A)(2)). The UAE moved from D:3 and D:4 into A:5 in July 2026. But the rule names the UAE, so these chips still need a license there, except for the UAE's government agencies and the companies the rule approves by name (15 CFR 742.6(a)(6)(iii)(A)(2)). Since 19 November 2026 the rule also names Indonesia, Malaysia, Singapore, Brazil and Thailand, whatever group they are in (15 CFR 742.6(a)(6)(iii)(A)(1)).",
     "chapter": "geopolitics",
     "label": "Export control"
   },
@@ -123,7 +123,7 @@
     "term": "de minimis",
     "aka": "",
     "plain": "The share of controlled American content a foreign-made item may contain before US export rules, the EAR, apply to it. Under 15 CFR 734.4 the general threshold is 25 percent of the item's value, and 10 percent for the most restricted destinations. Above the threshold the item falls under the EAR, and below it the item does not.",
-    "why": "It decides whether foreign-made goods with some US content fall under American rules. The foreign direct product rules work differently and catch an item whatever its share of US content. Under 15 CFR 734.4(a)(3), equipment in ECCN 3B993.f.1 has no de minimis level when it is bound for advanced-node chip production. The exception is equipment first exported from a country that also controls it.",
+    "why": "It decides whether foreign-made goods with some US content fall under American rules. The foreign direct product rules work differently and catch an item whatever its share of US content. Under 15 CFR 734.4(a)(3), equipment in ECCN 3B993.f.1 has no de minimis level when it is bound for developing or making advanced-node logic chips. The exception is equipment first exported from a country that also controls it.",
     "chapter": null,
     "label": "Export control",
     "find": "de minimis rule"
@@ -170,7 +170,7 @@
     "term": "DUV",
     "aka": "deep ultraviolet, deep-ultraviolet, DUV scanner, DUV scanners, DUV tools",
     "plain": "Chipmaking light from gas lasers, at 248 or 193 nanometers, and the machines that print with it, which still make up most lithography tools. EUV light has a far shorter wavelength, 13.5 nanometers, and draws finer lines. Filling the gap between lens and wafer with water sharpens the DUV image, a method called immersion.",
-    "why": "China's SMIC cannot buy EUV machines, so it makes its 7 nm-class chips with immersion deep ultraviolet and prints the tightest layers in several passes. Dutch export licensing covers the most advanced immersion tools.",
+    "why": "China's SMIC cannot buy EUV machines, so it makes its 7 nm-class chips with immersion deep ultraviolet and prints the tightest layers in several passes. The EU's export control list covers the most advanced immersion scanners, and a Dutch order covers the next tier.",
     "chapter": "lithography",
     "find": "DUV light, DUV machine, DUV machines, DUV lithography, UV"
   },
@@ -380,7 +380,7 @@
     "term": "is-informed letter",
     "aka": "is informed letter, is-informed letters, by letter",
     "plain": "A letter from BIS to one named company imposing a license requirement on a specific export, without any rule being published. BIS's power to send one is written into the regulations themselves, for example 15 CFR 744.23(b), which lets BIS inform a person individually, with no amendment to the EAR.",
-    "why": "It imposes a control at once, with no published rule. BIS imposed the April 2025 license requirement for Nvidia's H20 this way, and the public learned of it from Nvidia's own filing.",
+    "why": "It imposes a control at once, with no published rule. The US government told Nvidia of the April 2025 license requirement for its H20 without publishing a rule, and the public learned of it from Nvidia's own filing.",
     "chapter": null,
     "label": "Export control",
     "page": "export-controls"
@@ -774,7 +774,7 @@
     "term": "immersion lithography",
     "aka": "immersion DUV, ArF immersion, immersion scanner, immersion scanners, immersion tools, immersion DUV scanners, immersion deep-ultraviolet",
     "plain": "Immersion lithography prints with a thin layer of ultrapure water between the scanner's lens and the wafer. Water has a higher refractive index than air, which lifts the lens's numerical aperture above 1, the limit in air, so the same light prints finer lines. It is the most advanced form of deep ultraviolet lithography, one step below extreme ultraviolet.",
-    "why": "Dutch export licensing covers the most advanced immersion scanners. Reuters reported in July 2026, citing one unnamed source, that a Chinese state-owned firm had started producing its own immersion scanners.",
+    "why": "The EU's export control list covers the most advanced immersion scanners, and a Dutch order covers the next tier. Reuters reported in July 2026, citing one unnamed source, that a Chinese state-owned firm had started producing its own immersion scanners.",
     "chapter": "lithography"
   },
   {
@@ -873,7 +873,7 @@
     "term": "backside power delivery",
     "aka": "backside power, backside vias, PowerVia, Super Power Rail, backside power network",
     "plain": "Backside power delivery moves a chip's power wiring to the underside of the wafer, so the wiring above the transistors carries only signals. After the transistors and signal wiring are built, the wafer is bonded face down to a second wafer and ground thin, and the power wires are built on its back. Power arrives through tiny holes etched up from below, clear of the crowded top.",
-    "why": "It can make a chip faster or cut its power use without shrinking the transistors. Intel ships it on its 18A process, and TSMC's first process with it is A16. Since 15 December 2026 the design software and manufacturing technology for it have needed a US license for every destination, with an exception for close partners.",
+    "why": "It can make a chip faster or cut its power use without shrinking the transistors. Intel ships it on its 18A process, and TSMC's first process with it is A16. Since 15 December 2026 the design software for it, and the technology to develop or make it, have needed a US license for every destination, with an exception for close partners.",
     "chapter": "foundries-and-fabs"
   },
   {
@@ -1158,7 +1158,7 @@
     "term": "indium phosphide",
     "aka": "InP, indium",
     "plain": "Indium phosphide is a crystal grown from the metal indium and phosphorus. It gives off light when current passes through it, which silicon cannot do efficiently. The lasers inside the fastest optical modules are made of it.",
-    "why": "China produced about 70 percent of the world's indium in 2025. In February 2025 it put indium under new export restrictions and began requiring export permits for indium phosphide substrates. In March 2026 Nvidia agreed to invest $2 billion each in Coherent and Lumentum, alongside purchase commitments for their lasers.",
+    "why": "China produced about 70 percent of the world's indium in 2025. In February 2025 it put indium phosphide and two other indium compounds, trimethylindium and triethylindium, under dual-use export license. In March 2026 Nvidia agreed to invest $2 billion each in Coherent and Lumentum, alongside purchase commitments for their lasers.",
     "chapter": "systems-and-networking"
   },
   {
@@ -1374,7 +1374,7 @@
   {
     "term": "3B001",
     "aka": "3B090, 3B001.c.1, 3B001.d.9, 3B001.d.10, 3B001.d.5",
-    "plain": "3B001 is the main entry in the US export control list for chipmaking equipment. It is written as process specifications, such as an etch tool that cuts sideways or a deposition tool that coats holes more than 200 times deeper than they are wide. BIS created 3B090 in October 2022 and folded it into 3B001 and 3B002 in October 2023 (88 FR 73424). The related 3D and 3E entries cover the software and know-how that go with the tools.",
+    "plain": "3B001 is the main entry in the US export control list for chipmaking equipment. It is written as process specifications, such as an etch tool that cuts sideways or a deposition tool that coats holes more than 200 times deeper than they are wide. BIS created 3B090 in October 2022 and moved its tools into 3B001 in October 2023 (88 FR 73424). The related 3D and 3E entries cover the software and know-how that go with the tools.",
     "why": "It decides which chipmaking tools need an export license. It defines a tool by the process it can run, because the same chamber can add or remove material depending on its recipe.",
     "chapter": "deposition-and-etch",
     "label": "Export control"
@@ -1382,7 +1382,7 @@
   {
     "term": "Affiliates Rule",
     "aka": "50 percent rule, affiliates of listed entities",
-    "plain": "The Affiliates Rule extended the Entity List to any company anywhere in the world that is at least half owned by a listed firm. The aim was to stop a listed company from buying through a subsidiary. It took effect on 29 September 2025 and was suspended for a year six weeks later.",
+    "plain": "The Affiliates Rule extended the Entity List to any company outside the United States that is at least half owned by one or more listed firms. The aim was to stop a listed company from buying through a subsidiary. It took effect on 29 September 2025 and was suspended for a year six weeks later.",
     "why": "On 9 November 2026 BIS extended the suspension to 10 January 2027. If the rule returns, subsidiaries at least half owned by listed firms will again need licenses.",
     "chapter": "geopolitics",
     "label": "Export control"
@@ -1399,7 +1399,7 @@
     "term": "consignee",
     "aka": "consignees, named consignee, named consignees, ultimate consignee",
     "plain": "The consignee is the party a shipment is sent to, the name on the export license. A named consignee, such as G42 in the United Arab Emirates, can receive controlled chips on the terms attached to its own name.",
-    "why": "The July 2026 UAE rule names the Emirati government, G42 and eight US-headquartered AI companies as consignees who can take controlled AI chips without a license. The license-free treatment is tied to those named buyers.",
+    "why": "The July 2026 UAE rule names the Emirati government, G42 and Core42, and eight US-headquartered AI companies as consignees who can take controlled AI chips without a license. The license-free treatment is tied to those named buyers.",
     "chapter": null,
     "label": "Export control",
     "page": "export-controls"
@@ -1475,7 +1475,7 @@
   {
     "term": "MOFCOM",
     "aka": "Ministry of Commerce, China's Ministry of Commerce",
-    "plain": "MOFCOM is China's Ministry of Commerce, the ministry that writes and administers China's own export controls. Its notices put gallium, germanium and seven rare earths under license. In December 2024 it banned exports of gallium, germanium, antimony and superhard materials to the United States, a ban it has suspended until 27 January 2027.",
+    "plain": "MOFCOM is China's Ministry of Commerce, the ministry that writes and administers China's own export controls. Its notices put gallium, germanium and seven rare earths under license. In December 2024 it said it would in principle not license exports of gallium, germanium, antimony and superhard materials to the United States, a policy it has suspended until 27 January 2027.",
     "why": "China's retaliation targets inputs such as these minerals, and MOFCOM signs each notice.",
     "chapter": "geopolitics",
     "label": "Export control",
@@ -1542,7 +1542,7 @@
     "term": "gallium and germanium",
     "aka": "gallium, germanium, antimony",
     "plain": "Gallium and germanium are metals used in electronics. Gallium goes into compound chips such as radio parts, LEDs and lasers, and germanium into fiber optics, infrared optics, semiconductors and solar cells. Both are recovered as byproducts, gallium from processing bauxite and germanium from certain zinc ores and coal.",
-    "why": "The US Geological Survey put China's share of world production of primary low-purity gallium at 99 percent in February 2026. China has required licenses to export both metals since August 2023. Its December 2024 ban on exports of both to the United States is suspended until 27 January 2027.",
+    "why": "The US Geological Survey put China's share of world production of primary low-purity gallium at 99 percent in February 2026. China has required dual-use licenses to export both metals since August 2023. Its December 2024 policy of in principle not licensing exports of both to the United States is suspended until 27 January 2027.",
     "chapter": "chemicals-gases-and-photoresist",
     "find": "critical minerals"
   },
@@ -1550,7 +1550,7 @@
     "term": "rare earths",
     "aka": "rare earth, rare-earth, rare earth elements, medium and heavy rare earths",
     "plain": "The rare earths are a group of 17 metals. Neodymium goes into the strong magnets in motors, disk drives and wind turbines, samarium into some heat-resistant magnets, and yttrium into ceramics, phosphors and some lasers. In chipmaking, cerium oxide is the grit in some polishing slurries, and yttrium coatings protect parts inside some etch and deposition chambers from plasma. SEMI, the chip-equipment industry association, said in 2021 that neodymium magnets are in almost every chipmaking tool.",
-    "why": "China put seven of them under export license in April 2025. In October 2025 it announced that from 1 December 2025 it would require licenses for magnets, sputtering targets and parts made abroad that contain Chinese rare earths worth 0.1 percent or more of their value. That rule was suspended in November 2025, before it took effect, and on 9 November 2026 the suspension was extended to 10 January 2027.",
+    "why": "China put seven of them under dual-use export license in April 2025. In October 2025 it announced that from 1 December 2025 it would require licenses for magnets, sputtering targets and parts made abroad that contain Chinese rare earths worth 0.1 percent or more of their value. That rule was suspended in November 2025, before it took effect, and on 9 November 2026 the suspension was extended to 10 January 2027.",
     "chapter": "chemicals-gases-and-photoresist",
     "find": "rare earth metals, rare earth minerals"
   },

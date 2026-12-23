@@ -1,23 +1,16 @@
 {
- "2023-10-17-density-test": [
+ "2022-10-07-october-rules": [
   {
    "k": "Instrument",
    "p": [
     {
-     "t": "“Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections” (chip rule) and “Export Controls on Semiconductor Manufacturing Items” (tool rule).",
+     "t": "“Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification,” interim final rule. As issued on 13 October 2022.",
      "c": [
       {
-       "label": "88 FR 73458",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=1"
-      },
-      {
-       "label": "88 FR 73424",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=1"
+       "label": "87 FR 62186",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=1"
       }
      ]
-    },
-    {
-     "t": "Interim final rules, effective 17 November 2023. The detail is as issued on 25 October 2023. Later changes are under Amended."
     }
    ]
   },
@@ -25,19 +18,23 @@
    "k": "Before",
    "p": [
     {
-     "t": "3A090 covered chips of 4,800 or more, measured as bit length times TOPS, with a transfer rate of 600 GB/s or more. A license was needed for China, and from January 2023 for Macau. Nvidia set the A800 and H800 at 400 GB/s.",
+     "t": "ECCNs 3A090, 4A090 and 3B090 did not exist. The controls on US persons generally required knowledge of a prohibited end use or end user. The 28 entities below already needed a license for every item subject to the EAR.",
      "c": [
       {
-       "label": "87 FR 62211",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=26"
+       "label": "87 FR 62188",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=3"
       },
       {
-       "label": "88 FR 2821",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-01-18/pdf/2023-00888.pdf#page=1"
+       "label": "62192",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=7"
       },
       {
-       "label": "Congressional Research Service",
-       "url": "https://www.congress.gov/crs_external_products/R/PDF/R48642/R48642.4.pdf#page=9"
+       "label": "62187",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=2"
+      },
+      {
+       "label": "62191",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=6"
       }
      ]
     }
@@ -47,119 +44,15 @@
    "k": "Chip limits",
    "p": [
     {
-     "t": "Performance density is total processing performance (TPP) per square millimeter of logic die made with non-planar transistors. Chips under 4,800 TPP neither designed nor marketed for data centers were outside 3A090.",
+     "t": "The 600 GB/s left out links to volatile memory. Lesser chips, from 8 TOPS or 150 GB/s, went into 3A991.p under anti-terrorism controls only.",
      "c": [
       {
-       "label": "88 FR 73503",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=46"
-      }
-     ]
-    }
-   ],
-   "table": {
-    "head": [
-     "3A090",
-     "TPP",
-     "Performance density"
-    ],
-    "rows": [
-     [
-      ".a",
-      "4,800 or more",
-      "Any"
-     ],
-     [
-      "",
-      "1,600 or more",
-      "5.92 or more"
-     ],
-     [
-      ".b",
-      "2,400 to under 4,800",
-      "1.6 to under 5.92"
-     ],
-     [
-      "",
-      "1,600 or more",
-      "3.2 to under 5.92"
-     ]
-    ]
-   }
-  },
-  {
-   "k": "Reach",
-   "p": [
-    {
-     "t": "Country Groups D:1, D:4 and D:5, except countries also in A:5 or A:6, for the chips, items that contain or match them (ECCN 4A090 and nine .z paragraphs), and related software and technology.",
-     "s": "§ 742.6(a)(6)(iii)",
-     "c": [
-      {
-       "label": "88 FR 73493",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=36"
-      }
-     ]
-    },
-    {
-     "t": "Any other country, if the exporter, reexporter or transferor had “knowledge” (§ 772.1) that the item was for a company with its headquarters or ultimate parent in Macau or D:5 (a “covered company”).",
-     "s": "§ 744.23(a)(3)(i)",
-     "c": [
-      {
-       "label": "88 FR 73495",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=38"
-      }
-     ]
-    },
-    {
-     "t": "The foreign direct product rule of October 2022, widened to the same countries and companies, reached chips made abroad with listed US technology or software, or in a plant built with it.",
-     "s": "§ 734.9(h)",
-     "c": [
-      {
-       "label": "88 FR 73489",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=32"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "k": "License review",
-   "p": [
-    {
-     "t": "Presumption of denial for Macau, D:5, and covered companies in D:1 or D:4. Presumption of approval for other buyers in D:1 or D:4.",
-     "s": "§ 742.6(b)(10)(ii)",
-     "c": [
-      {
-       "label": "88 FR 73494",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=37"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "k": "Exceptions",
-   "p": [
-    {
-     "t": "License Exception NAC covered 3A090.b chips, and 3A090.a chips neither designed nor marketed for data centers, on 25 calendar days’ notice for Macau and D:5. It was closed to military end uses and end users, and where part 744 or 746 required another license.",
-     "s": "§ 740.8",
-     "c": [
-      {
-       "label": "88 FR 73491",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=34"
+       "label": "87 FR 62211",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=26"
       },
       {
-       "label": "73492",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=35"
-      }
-     ]
-    },
-    {
-     "t": "TMP, RPL, GOV and TSU were also open, within limits. Listed tools had GOV alone.",
-     "s": "§ 740.2(a)(9)",
-     "c": [
-      {
-       "label": "88 FR 73447",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=24"
+       "label": "62212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=27"
       }
      ]
     }
@@ -169,21 +62,286 @@
    "k": "Tools",
    "p": [
     {
-     "t": "The tool rule replaced ECCN 3B090 with a longer list in 3B001 and 3B002, for epitaxy, etching, deposition, lithography, annealing, cleaning and EUV masks. It extended the license requirement from China and Macau to Macau and all of D:5.",
+     "t": "ECCN 3B090 listed eleven kinds of deposition equipment.",
+     "c": [
+      {
+       "label": "87 FR 62208",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "t": "§ 744.23 also reached any item known to be for making listed chipmaking tools in China, and Category 3 items in product groups B to E for a Chinese fab of unknown output.",
+     "s": "(a)(2)(iv), (v)",
+     "c": [
+      {
+       "label": "87 FR 62201",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Three direct product rules reached goods made abroad with listed US technology or software: advanced chips and computers bound for China (h), items for a supercomputer there (i), and items for 28 entities given footnote 4 (e)(2).",
+     "s": "§ 734.9",
+     "c": [
+      {
+       "label": "87 FR 62196",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=11"
+      },
+      {
+       "label": "62197",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=12"
+      },
+      {
+       "label": "62192",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "t": "A supercomputer had 100 or more double-precision petaflops, or 200 or more single-precision, within 41,600 cubic feet.",
+     "s": "§ 772.1",
+     "c": [
+      {
+       "label": "87 FR 62208",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "t": "US persons needed a license to ship, help ship or service items outside the EAR for the covered fabs. The same held for Category 3 items in product groups B to E for a fab of unknown output, and for anything meeting 3B090 whatever its use.",
+     "s": "§ 744.6(c)(2)",
+     "c": [
+      {
+       "label": "87 FR 62199",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=14"
+      },
+      {
+       "label": "62200",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Presumption of denial. Case by case for chipmaking items for end users in China headquartered in the United States or Country Group A:5 or A:6.",
+     "s": "§§ 742.6(b)(10), 744.6(e)(3), 744.23(d)",
+     "c": [
+      {
+       "label": "87 FR 62199",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=14"
+      },
+      {
+       "label": "62200",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=15"
+      },
+      {
+       "label": "62201",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "RPL, TSU and, for the US Government, GOV were open for 3A090 and 4A090. GOV alone was open for 3B090.",
+     "s": "§ 740.2(a)(9)",
+     "c": [
+      {
+       "label": "87 FR 62198",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "t": "None applied under § 744.23.",
+     "c": [
+      {
+       "label": "87 FR 62201",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=16"
+      }
+     ]
+    },
+    {
+     "t": "A temporary general license ran from 21 October 2022 to 7 April 2023. It let companies not headquartered in Country Groups D:1, D:5 or E go on assembling, testing and distributing these items in China for customers elsewhere.",
+     "s": "Part 736, General Order no. 4",
+     "c": [
+      {
+       "label": "87 FR 62198",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-10-13/pdf/2022-21658.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "Extended to Macau.",
+     "d": "17 Jan 2023",
+     "c": [
+      {
+       "label": "88 FR 2821",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-01-18/pdf/2023-00888.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "3B090 was removed. Its deposition tools moved to 3B001.d.",
+     "d": "17 Nov 2023",
+     "e": "2023-10-17-density-test",
+     "c": [
+      {
+       "label": "88 FR 73438",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=15"
+      },
+      {
+       "label": "73439",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=16"
+      }
+     ]
+    },
+    {
+     "t": "Cell area and memory density replaced the 18 nm DRAM test.",
+     "d": "2 Dec 2024",
+     "e": "2024-12-02-hbm-package",
+     "c": [
+      {
+       "label": "89 FR 96798",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force, as amended, on 21 December 2026.",
+     "c": [
+      {
+       "label": "15 CFR 744.23",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2023-10-17-density-test": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections” and “Export Controls on Semiconductor Manufacturing Items,” interim final rules. As issued on 25 October 2023.",
+     "c": [
+      {
+       "label": "88 FR 73458",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=1"
+      },
+      {
+       "label": "73424",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Licenses covered China and, from 17 January 2023, Macau.",
+     "c": [
+      {
+       "label": "88 FR 2825",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-01-18/pdf/2023-00888.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "table": {
+    "head": [
+     "ECCN",
+     "TPP",
+     "Performance density"
+    ],
+    "rows": [
+     [
+      "3A090.a",
+      "4,800 or more",
+      "Any"
+     ],
+     [
+      "",
+      "1,600 or more",
+      "5.92 or more"
+     ],
+     [
+      "3A090.b",
+      "2,400 to under 4,800",
+      "1.6 to under 5.92"
+     ],
+     [
+      "",
+      "1,600 or more",
+      "3.2 to under 5.92"
+     ]
+    ]
+   },
+   "p": [
+    {
+     "t": "Performance density is TPP per mm² of logic die made with non-planar transistors. Chips under 4,800 TPP neither designed nor marketed for data centers were outside 3A090.",
+     "c": [
+      {
+       "label": "88 FR 73503",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=46"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "A longer list in 3B001 and 3B002 replaced 3B090, for Macau and Country Group D:5. GOV alone was open.",
+     "s": "§ 742.6(a)(6)(i)",
      "c": [
       {
        "label": "88 FR 73437",
        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=14"
       },
       {
-       "label": "73451",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=28"
+       "label": "73447",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=24"
+      },
+      {
+       "label": "73492",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=35"
       }
      ]
     },
     {
-     "t": "Any item subject to the Export Administration Regulations (EAR) needed a license if known to be for a plant there making advanced-node chips: logic at 16/14 nm or less or non-planar, NAND of 128 layers or more, or DRAM at 18 nm half-pitch or less.",
-     "s": "§ 744.23(a)(2), § 772.1",
+     "t": "Any item subject to the EAR needed a license if known to be for a plant there making logic at 16/14 nm or less or non-planar, NAND of 128 layers or more, or DRAM at 18 nm half-pitch or less.",
+     "s": "§§ 744.23(a)(2), 772.1",
      "c": [
       {
        "label": "88 FR 73495",
@@ -196,7 +354,7 @@
      ]
     },
     {
-     "t": "US persons needed one to ship or service items outside the EAR for such plants, except individuals working for companies headquartered in the US, A:5 or A:6 and not majority-owned from Macau or D:5.",
+     "t": "US persons needed one to ship or service items outside the EAR for such plants of companies headquartered, or with an ultimate parent, in Macau or D:5 (“covered companies”), and to ship listed tools to anyone there. Individuals working for companies headquartered in the United States, A:5 or A:6 were excluded, unless those were majority-owned from Macau or D:5.",
      "s": "§ 744.6(c)(2), (d)(4)",
      "c": [
       {
@@ -210,25 +368,2927 @@
      ]
     },
     {
-     "t": "Review: presumption of denial for Macau and D:5. Presumption of approval for end users so headquartered and owned, and where a foreign-made item outside the EAR did the same job. Case by case for the rest, and for listed tools needing no license under part 744, as for a plant known to make only older chips.",
-     "s": "§ 744.23(d), § 742.4(b)(2)",
+     "t": "Presumption of denial. Presumption of approval for end users headquartered in the United States, A:5 or A:6 and not majority-owned from Macau or D:5, or where a foreign-made equivalent outside the EAR existed. Case by case for a listed tool that needed no license under part 744.",
+     "s": "§§ 744.23(d), 742.6(b)(10)(i)",
      "c": [
       {
        "label": "88 FR 73450",
        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=27"
       },
       {
-       "label": "73448",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=25"
+       "label": "73494",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=37"
       }
      ]
     },
     {
-     "t": "Immersion scanners were listed at a resolution of 45 nm or less and overlay of 2.4 nm or less. Above 1.50 nm no de minimis level applied: any US content made a foreign scanner subject to the EAR if bound for advanced-node logic, unless first exported from a country that controlled it.",
+     "t": "Immersion scanners were listed at 45 nm resolution and 2.4 nm overlay, or less. Above 1.50 nm, tools for advanced logic had no de minimis level unless the country of first export controlled them.",
      "s": "§ 734.4(a)(3)",
      "c": [
       {
-       "label": "88 FR 73446",
+       "label": "88 FR 73452",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=29"
+      },
+      {
+       "label": "73446",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Country Groups D:1, D:4 and D:5, except countries also in A:5 or A:6, for 3A090, 4A090, nine .z paragraphs, and related software and technology.",
+     "s": "§ 742.6(a)(6)(iii)",
+     "c": [
+      {
+       "label": "88 FR 73493",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "t": "Any other country, if the item was known to be for a covered company.",
+     "s": "§ 744.23(a)(3)(i)",
+     "c": [
+      {
+       "label": "88 FR 73495",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=38"
+      },
+      {
+       "label": "73449",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=26"
+      }
+     ]
+    },
+    {
+     "t": "The direct product rule, § 734.9(h), was widened to match.",
+     "c": [
+      {
+       "label": "88 FR 73489",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=32"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Presumption of denial for Macau, D:5, and covered companies in D:1 or D:4. Presumption of approval for other buyers there. For covered companies in any other country, § 744.23(d) as issued gave case by case.",
+     "s": "§§ 742.6(b)(10)(ii), 744.23(d)",
+     "c": [
+      {
+       "label": "88 FR 73494",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=37"
+      },
+      {
+       "label": "73450",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "NAC covered 3A090.b, and 3A090.a chips neither designed nor marketed for data centers. Shipments to Macau and D:5 needed 25 calendar days’ notice. Military end uses and users were excluded.",
+     "s": "§ 740.8",
+     "c": [
+      {
+       "label": "88 FR 73491",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=34"
+      },
+      {
+       "label": "73492",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=35"
+      }
+     ]
+    },
+    {
+     "t": "TMP, RPL, TSU and GOV were open too. A temporary general license to 31 December 2025 let companies other than covered ones assemble, test and distribute chips for use outside D:1, D:4 and D:5.",
+     "s": "§ 740.2(a)(9)(ii), part 736",
+     "c": [
+      {
+       "label": "88 FR 73491",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=34"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "§ 744.23(d) set a presumption of denial for covered companies anywhere, and case by case for a tool with a foreign-made equivalent. NAC notice became due for them anywhere. A new exception, ACA, needs no notice for other buyers in D:1 and D:4.",
+     "d": "4 Apr 2024",
+     "c": [
+      {
+       "label": "89 FR 23886",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=11"
+      },
+      {
+       "label": "23884",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "Scanners above 1.50 nm moved to 3B993. Its license requirement covers entities given footnote 5, in place of all of Macau and D:5.",
+     "s": "§ 742.6(a)(11)",
+     "d": "2 Dec 2024",
+     "e": "2024-12-02-hbm-package",
+     "c": [
+      {
+       "label": "89 FR 96826",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=37"
+      },
+      {
+       "label": "96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      }
+     ]
+    },
+    {
+     "t": "A worldwide requirement replaced D:1, D:4 and D:5 for 3A090.a. BIS enforced it only for the same destinations and companies.",
+     "d": "13 Jan 2025",
+     "e": "2025-01-13-diffusion-rule",
+     "c": [
+      {
+       "label": "90 FR 4561",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=18"
+      },
+      {
+       "label": "91 FR 43036",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14132.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Case by case for exports to China and Macau of chips under 21,000 TPP and 6,500 GB/s of memory bandwidth.",
+     "d": "15 Jan 2026",
+     "e": "2026-01-15-h200-case-by-case",
+     "c": [
+      {
+       "label": "91 FR 1687",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=4"
+      }
+     ]
+    },
+    {
+     "t": "The United Arab Emirates (UAE) left D:4 but stayed under the requirement, except for approved entities.",
+     "d": "10 Jul 2026",
+     "e": "2026-07-10-uae-group-a5",
+     "c": [
+      {
+       "label": "91 FR 43036",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14132.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "The worldwide text was removed. Indonesia, Malaysia, Singapore, Brazil and Thailand were added, and data centers that give covered companies more than 12,000,000 TPP.",
+     "d": "19 Nov 2026",
+     "e": "2026-11-19-remote-access-rule",
+     "c": [
+      {
+       "label": "91 FR 74972",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=3"
+      },
+      {
+       "label": "74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      },
+      {
+       "label": "74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force, as amended, on 21 December 2026. The chip limits are unchanged.",
+     "c": [
+      {
+       "label": "15 CFR part 774",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-01-13-diffusion-rule": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Framework for Artificial Intelligence Diffusion,” interim final rule. As issued on 15 January 2025.",
+     "c": [
+      {
+       "label": "90 FR 4544",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "3A090 chips needed a license for Country Groups D:1, D:4 and D:5, except countries also in A:5 or A:6, and anywhere for companies with a headquarters or ultimate parent in Macau or D:5 (“covered companies”).",
+     "c": [
+      {
+       "label": "88 FR 73493",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=36"
+      },
+      {
+       "label": "73495",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=38"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "3A090.a, 4A090.a, the matching .z paragraphs, and their software and technology. 3A090.b kept its former destinations.",
+     "s": "§ 742.6(a)(6)(iii)",
+     "c": [
+      {
+       "label": "90 FR 4561",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=18"
+      }
+     ]
+    },
+    {
+     "t": "4E091 covered the parameters of models trained with 10²⁶ or more operations. It left out published weights, and models trained with fewer operations than it takes to match the most advanced published one.",
+     "c": [
+      {
+       "label": "90 FR 4578",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=35"
+      },
+      {
+       "label": "4579",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The chip direct product rule was widened to every destination (h). A new one covered weights produced abroad on controlled chips (l).",
+     "s": "§ 734.9",
+     "c": [
+      {
+       "label": "90 FR 4557",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=14"
+      },
+      {
+       "label": "4558",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Presumption of denial for Macau, D:5 and covered companies. Presumption of approval for the 19 destinations in supplement no. 5 and companies headquartered there.",
+     "s": "§ 742.6(b)(10)(iii)(A)",
+     "c": [
+      {
+       "label": "90 FR 4561",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=18"
+      }
+     ]
+    },
+    {
+     "t": "Elsewhere, presumption of approval up to a country’s allocation, which assurances between governments could raise by up to 100 percent, then policy of denial.",
+     "s": "§ 742.6(b)(10)(iii)(B), (C)",
+     "c": [
+      {
+       "label": "90 FR 4562",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=19"
+      }
+     ]
+    },
+    {
+     "t": "For weights, presumption of denial for end users headquartered outside the 19.",
+     "s": "§ 742.6(b)(14)",
+     "c": [
+      {
+       "label": "90 FR 4562",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "For chips, AIA required the recipient to be located in the 19 and to have its headquarters and ultimate parent there.",
+     "s": "§ 740.27",
+     "c": [
+      {
+       "label": "90 FR 4559",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=16"
+      }
+     ]
+    },
+    {
+     "t": "ACM let private companies develop, produce or store chips for customers outside Macau and D:5.",
+     "s": "§ 740.28",
+     "c": [
+      {
+       "label": "90 FR 4560",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=17"
+      }
+     ]
+    },
+    {
+     "t": "A universal validated end user headquartered in the 19 could place up to 25 percent of its computing power outside them, and up to 7 percent in any one country there. One headquartered in the United States could place up to 50 percent abroad in all.",
+     "s": "Part 748, supplement no. 10",
+     "c": [
+      {
+       "label": "90 FR 4565",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=22"
+      }
+     ]
+    },
+    {
+     "t": "A national one could install 633,000,000 TPP per country in the first quarter of 2025, rising to 5,064,000,000 in 2027.",
+     "s": "§ 748.15(a)(2)(iii)(B)",
+     "c": [
+      {
+       "label": "90 FR 4563",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "BIS said that it would not enforce the rule. By its later account it went on requiring licenses for D:1, D:4 and D:5 destinations, except countries also in A:5 or A:6, and for covered companies.",
+     "d": "13 May 2025",
+     "e": "2025-05-13-diffusion-rescinded",
+     "c": [
+      {
+       "label": "91 FR 43036",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14132.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "BIS took the rule out of the regulations. § 740.28 and the worldwide reach of § 734.9(h) stayed.",
+     "d": "19 Nov 2026",
+     "e": "2026-11-19-remote-access-rule",
+     "c": [
+      {
+       "label": "91 FR 74973",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=4"
+      },
+      {
+       "label": "74974",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-01-16-foundry-diligence": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Implementation of Additional Due Diligence Measures for Advanced Computing Integrated Circuits; Amendments and Clarifications; and Extension of Comment Period,” interim final rule. Compliance due from 31 January 2025. As issued on 16 January 2025.",
+     "c": [
+      {
+       "label": "90 FR 5298",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Red flag 19, of October 2023, covered chips for Macau or Country Group D:5 customers with more than 50 billion transistors and high-bandwidth memory.",
+     "c": [
+      {
+       "label": "88 FR 73488",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23055.pdf#page=31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "table": {
+    "head": [
+     "Shipment completed",
+     "High-bandwidth memory",
+     "Transistors"
+    ],
+    "rows": [
+     [
+      "Any year",
+      "With or without",
+      "Under 30 billion"
+     ],
+     [
+      "2027",
+      "Without",
+      "Under 35 billion"
+     ],
+     [
+      "2029 or later",
+      "Without",
+      "Under 40 billion"
+     ]
+    ]
+   },
+   "p": [
+    {
+     "t": "A foundry that packaged the chip outside Macau and D:5, or an approved packager, could attest to the count. The text gives no separate count for 2028.",
+     "s": "3A090.a, Note 1(b), (c)",
+     "c": [
+      {
+       "label": "90 FR 5314",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Memory limits",
+   "p": [
+    {
+     "t": "The rule reset the advanced DRAM test: cell area under 0.0026 µm², density above 0.20 gigabits per square millimeter, or more than 3,000 through-silicon vias per die.",
+     "s": "§ 772.1",
+     "c": [
+      {
+       "label": "90 FR 5313",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The presumption covered logic chips made at the 16/14 nm node or below, or with non-planar transistors. It also treated them as made for data centers.",
+     "s": "§ 772.1, 3A090.a, Note 1",
+     "c": [
+      {
+       "label": "90 FR 5313",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=16"
+      },
+      {
+       "label": "5314",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=17"
+      }
+     ]
+    },
+    {
+     "t": "It bound only foundries and packagers. If it stood, every license requirement for 3A090.a applied.",
+     "c": [
+      {
+       "label": "90 FR 5314",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "An approved or authorized designer could clear a chip by attesting that its TPP and performance density put it outside 3A090.a.",
+     "s": "Note 1(a)",
+     "c": [
+      {
+       "label": "90 FR 5314",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=17"
+      }
+     ]
+    },
+    {
+     "t": "Supplements no. 6 and 7 to part 740 name 33 approved designers and 24 approved packagers, unchanged on 21 December 2026.",
+     "c": [
+      {
+       "label": "90 FR 5310",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=13"
+      },
+      {
+       "label": "15 CFR part 740, supp. 6",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/appendix-Supplement%20No.%206%20to%20Part%20740"
+      },
+      {
+       "label": "15 CFR part 740, supp. 7",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/appendix-Supplement%20No.%207%20to%20Part%20740"
+      }
+     ]
+    },
+    {
+     "t": "An authorized designer could have no location or ultimate parent in Macau or D:5, and gave the foundry details for a quarterly report to BIS.",
+     "s": "§ 743.9",
+     "c": [
+      {
+       "label": "90 FR 5314",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=17"
+      },
+      {
+       "label": "5310",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "BIS said that chips under the presumption need a license for every country.",
+     "d": "11 Feb 2025",
+     "c": [
+      {
+       "label": "90 FR 9605",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-14/pdf/2025-02655.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "After 31 December 2026 a qualifying designer counts as authorized only once it has applied to be approved, and for no more than 180 days from applying. The rule’s dates section requires applications by that day. Note 1 sets no last day.",
+     "d": "7 Apr 2026",
+     "c": [
+      {
+       "label": "91 FR 17851",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06851.pdf#page=1"
+      },
+      {
+       "label": "15 CFR part 774",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774"
+      }
+     ]
+    },
+    {
+     "t": "The foundry or packager needs a license for any country when the designer of a 3A090.a chip is neither approved nor authorized.",
+     "s": "§ 744.23(a)(3)(i)(C)",
+     "d": "19 Nov 2026",
+     "e": "2026-11-19-remote-access-rule",
+     "c": [
+      {
+       "label": "91 FR 74977",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=8"
+      },
+      {
+       "label": "74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2026-01-15-h200-case-by-case": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Revision to License Review Policy for Advanced Computing Commodities,” final rule. As issued on 15 January 2026.",
+     "c": [
+      {
+       "label": "91 FR 1684",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "3A090.a chips met a presumption of denial for Macau, Country Group D:5, and companies anywhere with a headquarters or ultimate parent there.",
+     "s": "§ 742.6(b)(10)(iii)(A)(1)",
+     "c": [
+      {
+       "label": "90 FR 4561",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "p": [
+    {
+     "t": "TPP under 21,000 and total DRAM bandwidth under 6,500 GB/s, both required. The bandwidth counts memory on and off the package, except what is already counted as interconnect.",
+     "c": [
+      {
+       "label": "91 FR 1687",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=4"
+      },
+      {
+       "label": "1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Exports from the United States to end users in China or Macau. Reexports, exports from abroad, transfers, other D:5 countries, and companies located elsewhere with a headquarters or ultimate parent in D:5 or Macau keep the presumption of denial.",
+     "c": [
+      {
+       "label": "91 FR 1685",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=2"
+      },
+      {
+       "label": "1687",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Case by case, if the applicant files the certification in paragraph (dd) or commits to file it before export. Otherwise the presumption of denial applies.",
+     "s": "Part 748, supplement no. 2, (dd)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Volume. Total TPP exported to China and Macau is no more than 50 percent of the TPP of the same chips shipped to US customers for use in the United States, from the first shipment to the application.",
+     "s": "(dd)(1)(iii)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Supply. No delay to US orders for advanced-node chips, and no foundry capacity diverted from US end users.",
+     "s": "(dd)(1)(ii)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "End use. No military, military-intelligence or weapons use, and no party under § 744.8 or § 744.11 (the Entity List), in the sale or by remote access.",
+     "s": "(dd)(1)(iv)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Remote users. A list of those located, headquartered or with an ultimate parent in Belarus, China, Cuba, Iran, Macau, North Korea, Russia or Venezuela.",
+     "s": "(dd)(1)(vi)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Buyer. The applicant describes its customer checks and physical security. A buyer that rents out computing may not pass on model weights trained on the chips to end users the license does not disclose, unless BIS authorizes it.",
+     "s": "(dd)(1)(v), (vii), (viii)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Testing. A laboratory headquartered in the United States, with no control from Macau or D:5 and no stake in any party, reviews every shipment in US customs territory. By the preamble it may test a sample.",
+     "s": "(dd)(1)(ix), (3)",
+     "c": [
+      {
+       "label": "91 FR 1688",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=5"
+      },
+      {
+       "label": "1689",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=6"
+      },
+      {
+       "label": "1686",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "The preamble also limits the policy to chips on sale in the United States when the rule was published. The regulation does not.",
+     "c": [
+      {
+       "label": "91 FR 1685",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=2"
+      },
+      {
+       "label": "1687",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "The policy moved to § 742.6(b)(10)(iii)(A)(2) with the same limits. § 744.23(d)(3)(iii) and paragraph (dd) still cited (A)(1) on 21 December 2026.",
+     "d": "19 Nov 2026",
+     "e": "2026-11-19-remote-access-rule",
+     "c": [
+      {
+       "label": "91 FR 74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      },
+      {
+       "label": "74977",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=8"
+      },
+      {
+       "label": "15 CFR 744.23",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23"
+      },
+      {
+       "label": "part 748",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-748/appendix-Supplement%20No.%202%20to%20Part%20748"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force on 21 December 2026.",
+     "c": [
+      {
+       "label": "15 CFR 742.6",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-742/section-742.6"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2026-11-19-remote-access-rule": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Addressing Remote Access to Advanced Semiconductors,” interim final rule. As issued on 19 November 2026.",
+     "c": [
+      {
+       "label": "91 FR 74970",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Chips for companies with a headquarters or ultimate parent in Macau or Country Group D:5 (“covered companies”) already needed a license everywhere. BIS says that this took in data centers where such a company was the primary remote user, with more than 50 percent of the computing.",
+     "s": "§ 744.23(a)(3)(i)(A)",
+     "c": [
+      {
+       "label": "91 FR 74973",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=4"
+      }
+     ]
+    },
+    {
+     "t": "The five countries were under the AI Diffusion Rule’s worldwide requirement, which by BIS’s account was never enforced.",
+     "c": [
+      {
+       "label": "91 FR 74970",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=1"
+      },
+      {
+       "label": "74971",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "3A090 except high-bandwidth memory (.c), 4A090, nine .z paragraphs, and related software and technology. The de minimis rules cannot be relied on.",
+     "s": "§ 744.24(a)(1), Note 2",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The 12,000,000 is a total for all covered companies together, by BIS’s answers. The regulation says only “companies.”",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      },
+      {
+       "label": "BIS answers, 1 December 2026",
+       "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+      }
+     ]
+    },
+    {
+     "t": "A data center that does not show its customer checks is a red flag. The shipper is presumed to know until that is resolved.",
+     "s": "§ 744.24(a)(1), Note 3",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "A later change to a covered use is a transfer and needs authorization, whenever the chips were first shipped. Shippers must tell recipients so.",
+     "s": "§ 744.24(e)",
+     "c": [
+      {
+       "label": "91 FR 74972",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=3"
+      },
+      {
+       "label": "74979",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=10"
+      },
+      {
+       "label": "BIS answers, 1 December 2026",
+       "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+      }
+     ]
+    },
+    {
+     "t": "By the preamble, access for others counts when they train models for a covered company or provide models to one.",
+     "c": [
+      {
+       "label": "91 FR 74972",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "For the five countries BIS weighs export controls there and cooperation on enforcement.",
+     "s": "§ 742.6(b)(10)(iii)(A)(1)",
+     "c": [
+      {
+       "label": "91 FR 74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "t": "Presumption of denial for D:5, Macau and covered companies, apart from the January 2026 policy for China and Macau. Presumption of approval for other D:1 and D:4 destinations and the United Arab Emirates (UAE).",
+     "s": "§ 742.6(b)(10)(iii)(A)(2)",
+     "e": "2026-01-15-h200-case-by-case",
+     "c": [
+      {
+       "label": "91 FR 74977",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "No license exception overcomes § 744.24, except as BIS notes when it designates a destination.",
+     "s": "§ 744.24(b)(1)",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "For the five countries TMP, ACA, RPL, GOV, TSU and ACM stay open, each on its own terms.",
+     "s": "§ 740.2(a)(9)(ii)",
+     "c": [
+      {
+       "label": "91 FR 74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "t": "The filing for a recommender system names the company, the TPP provided and the checks made. A system that generates content does not qualify.",
+     "s": "§ 744.24(b)(2), (d)(1)",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "Reports for the five countries are due by the first business day of the next month.",
+     "s": "§ 743.10(d)",
+     "c": [
+      {
+       "label": "91 FR 74977",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=8"
+      }
+     ]
+    },
+    {
+     "t": "UAE entities listed in supplement no. 8 to part 740 need no license for the items they are approved to receive.",
+     "s": "§ 742.6(a)(6)(iii)(A)(2)",
+     "c": [
+      {
+       "label": "91 FR 74976",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "For a data center already over the limit the rule requires a license within 90 days. BIS’s answers ask for an advisory opinion. Access begun after 19 November 2026 has no grace period.",
+     "s": "§ 744.24(b)(3)",
+     "c": [
+      {
+       "label": "91 FR 74978",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+      },
+      {
+       "label": "BIS answers, 1 December 2026",
+       "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+      }
+     ]
+    },
+    {
+     "t": "The 90 days also cover a data center that breaks § 744.23 only by a recommender service. BIS directs other violators to disclose voluntarily.",
+     "c": [
+      {
+       "label": "91 FR 74973",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=4"
+      },
+      {
+       "label": "BIS answers, 1 December 2026",
+       "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "§ 744.24 was unchanged on 21 December 2026. § 734.9(h), the direct product rule, keeps its worldwide reach.",
+     "c": [
+      {
+       "label": "15 CFR 744.24",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.24"
+      },
+      {
+       "label": "91 FR 74974",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2020-08-17-fdpr-broadened": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Addition of Huawei Non-U.S. Affiliates to the Entity List, the Removal of Temporary General License, and Amendments to General Prohibition Three (Foreign-Produced Direct Product Rule)”, final rule, effective 17 August 2020. As issued on 20 August 2020.",
+     "c": [
+      {
+       "label": "85 FR 51596",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "From 15 May 2020 the rule reached items that a listed Huawei company had produced or developed with certain technology or software subject to the Export Administration Regulations (EAR). It also reached items made from such a company’s own technology or software in a plant with US-derived equipment.",
+     "s": "Footnote 1",
+     "c": [
+      {
+       "label": "85 FR 29863",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-05-19/pdf/2020-10856.pdf#page=15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "The technology or software must be subject to the EAR under one of 16 ECCNs: 3D001, 3D991, 3E001, 3E002, 3E003, 3E991, 4D001, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D991, 5E001 or 5E991.",
+     "s": "Footnote 1(a), (b)",
+     "c": [
+      {
+       "label": "85 FR 51629",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=34"
+      }
+     ]
+    },
+    {
+     "t": "Plant equipment counts if it is essential to production, testing included. Wafers are covered, finished or unfinished.",
+     "s": "Footnote 1(b), notes",
+     "c": [
+      {
+       "label": "85 FR 51629",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=34"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The license requirement turned on “knowledge” of one of two things. One was that the item would go into, or be used to produce or develop, any part, component or equipment that a footnote 1 company (Huawei or a listed affiliate) produced, purchased or ordered. The other was that such a company was a party to the transaction.",
+     "s": "§ 736.2(b)(3)(vi)",
+     "c": [
+      {
+       "label": "85 FR 51603",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Presumption of denial. Case by case for foreign-made items able to support telecom equipment only below the 5G level.",
+     "s": "Footnote 1, note",
+     "c": [
+      {
+       "label": "85 FR 51602",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=7"
+      },
+      {
+       "label": "51629",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=34"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "No license exception was open to the 38 companies added.",
+     "c": [
+      {
+       "label": "85 FR 51597",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "Information on security vulnerabilities in Huawei’s own items needed no license when it served to keep existing networks reliable. Neither did EAR99 or anti-terrorism-only technology released to a standards organization’s members for a standard.",
+     "s": "Footnote 2, Huawei entry",
+     "c": [
+      {
+       "label": "85 FR 51629",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=34"
+      },
+      {
+       "label": "51611",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Items under footnote 1(a) on the dock, loaded or under way on 17 August 2020, under actual orders, could go on. Items under 1(b) whose production began before that day could be sent until 14 September 2020.",
+     "c": [
+      {
+       "label": "85 FR 51602",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-08-20/pdf/2020-18213.pdf#page=7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "The rule moved to § 734.9(e), and its license requirement and review policy to § 744.11(a)(2). The new text lets license exceptions apply to these foreign-made items if their terms are met and § 740.2 does not bar them.",
+     "d": "3 Feb 2022",
+     "c": [
+      {
+       "label": "87 FR 6025",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-02-03/pdf/2022-02302.pdf#page=4"
+      },
+      {
+       "label": "6026",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2022-02-03/pdf/2022-02302.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Eight ECCNs were added to the 16: 3D901, 3D992 to 3D994, 3E901 and 3E992 to 3E994. Compliance was due from 31 December 2024.",
+     "d": "2 Dec 2024",
+     "e": "2024-12-02-hbm-package",
+     "c": [
+      {
+       "label": "89 FR 96790",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=1"
+      },
+      {
+       "label": "96811",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force on 21 December 2026, with the same 5G policy, at §§ 734.9(e)(1) and 744.11(a)(2)(i).",
+     "c": [
+      {
+       "label": "15 CFR 734.9",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734/section-734.9"
+      },
+      {
+       "label": "15 CFR 744.11",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.11"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2020-12-18-smic-listed": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Addition of Entities to the Entity List, Revision of Entry on the Entity List, and Removal of Entities From the Entity List”, final rule, effective 18 December 2020. As issued on 22 December 2020.",
+     "c": [
+      {
+       "label": "85 FR 83416",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "A license was already needed to send the items in part 744, supplement no. 2, to China if known to be for a military end use. On 29 June 2020 that rule was extended to military end users in China and to more items.",
+     "s": "§ 744.21(a)",
+     "c": [
+      {
+       "label": "85 FR 83416",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=1"
+      },
+      {
+       "label": "85 FR 23460",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-28/pdf/2020-07241.pdf#page=2"
+      },
+      {
+       "label": "23463",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-04-28/pdf/2020-07241.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The ten related entities are SMIC Beijing, SMIC Tianjin, SMIC Shenzhen, SMIC Semiconductor Manufacturing (Shanghai), SMIC Holdings, SMIC South China, SMIC Northern, SMIC Hong Kong, SJ Semiconductor and Ningbo Semiconductor.",
+     "c": [
+      {
+       "label": "85 FR 83416",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "A license was needed for every item subject to the Export Administration Regulations (EAR) when one of the eleven was a party to the transaction.",
+     "s": "§ 744.11(a)",
+     "c": [
+      {
+       "label": "85 FR 83418",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The 10 nm test applied to all eleven companies. The rule does not define “uniquely required”.",
+     "c": [
+      {
+       "label": "85 FR 83418",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "No license exception was available.",
+     "c": [
+      {
+       "label": "85 FR 83418",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Goods under way on a carrier on 22 December 2020, under actual orders, could go on under the earlier rules.",
+     "c": [
+      {
+       "label": "85 FR 83419",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2020-12-22/pdf/2020-28031.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "SMIC, SMIC Beijing, SMIC South China and SMIC Northern moved to a presumption of denial and received footnote 5. The 200 mm exception is in SMIC’s own entry only.",
+     "d": "2 Dec 2024",
+     "e": "2024-12-02-hbm-package",
+     "c": [
+      {
+       "label": "89 FR 96834",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Footnote 5 extends the license requirement to many chipmaking tools made abroad with US technology, or containing a US-origin chip or a chip from a plant with US-derived equipment. Firms based in 33 countries, Japan and the Netherlands among them, are largely outside it. Compliance was due from 31 December 2024.",
+     "s": "§§ 734.4(a)(9), 734.9(e)(3), 744.11(a)(2)(v)",
+     "d": "2 Dec 2024",
+     "c": [
+      {
+       "label": "89 FR 96830",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=1"
+      },
+      {
+       "label": "89 FR 96810",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=21"
+      },
+      {
+       "label": "96811",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=22"
+      },
+      {
+       "label": "96817",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=28"
+      }
+     ]
+    },
+    {
+     "t": "The other seven moved to a presumption of denial, with case-by-case review where § 744.23(d)(3) applies. One such ground is a foreign-made item outside the license requirement that does the same job.",
+     "d": "2 Dec 2024",
+     "c": [
+      {
+       "label": "89 FR 96834",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=5"
+      },
+      {
+       "label": "96835",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=6"
+      },
+      {
+       "label": "15 CFR 744.23",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23"
+      }
+     ]
+    },
+    {
+     "t": "SMIC Advanced Technology R&D (Shanghai) was listed, with footnote 5 and a presumption of denial.",
+     "d": "2 Dec 2024",
+     "c": [
+      {
+       "label": "89 FR 96832",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "On 21 December 2026 the eleven entries stood as amended in December 2024. The 10 nm test was gone from all of them.",
+     "c": [
+      {
+       "label": "Entity List",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/appendix-Supplement%20No.%204%20to%20Part%20744"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2024-12-02-hbm-package": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Foreign-Produced Direct Product Rule Additions, and Refinements to Controls for Advanced Computing and Semiconductor Manufacturing Items”, interim final rule. A companion rule put footnote 5 on 16 Entity List entries. As issued on 5 December 2024.",
+     "c": [
+      {
+       "label": "89 FR 96790",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=1"
+      },
+      {
+       "label": "89 FR 96830",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28267.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Memory sold on its own was outside 3A090. DRAM was advanced-node at a half-pitch of 18 nm or less.",
+     "c": [
+      {
+       "label": "89 FR 96800",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=11"
+      },
+      {
+       "label": "96798",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "DRAM limits",
+   "table": {
+    "head": [
+     "Advanced-node DRAM",
+     "Cell area",
+     "Density",
+     "Through-silicon vias"
+    ],
+    "rows": [
+     [
+      "From 2 Dec 2024 (compliance 31 Dec)",
+      "Under 0.0019 µm²",
+      "Over 0.288 Gb/mm²",
+      "No test"
+     ],
+     [
+      "From 16 Jan 2025 (compliance 31 Jan)",
+      "Under 0.0026 µm²",
+      "Over 0.20 Gb/mm²",
+      "Over 3,000 per die"
+     ]
+    ]
+   },
+   "p": [
+    {
+     "t": "DRAM is advanced-node if it meets any one limit.",
+     "s": "§ 772.1",
+     "c": [
+      {
+       "label": "89 FR 96790",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=1"
+      },
+      {
+       "label": "96819",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=30"
+      },
+      {
+       "label": "90 FR 5298",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=1"
+      },
+      {
+       "label": "5313",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "Listed for Macau and D:5: 3B001.a.4, c, d, f.1, f.5, k to n, p.2, p.4 and r, and 3B002.c.",
+     "s": "§ 742.6(a)(6)(i)(A)",
+     "c": [
+      {
+       "label": "89 FR 96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      }
+     ]
+    },
+    {
+     "t": "Immersion scanners with overlay above 1.50 and up to 2.40 nm moved to 3B993, where a license depends on the buyer (footnote 5) or the use (§ 744.23).",
+     "s": "§ 742.6(a)(11)",
+     "c": [
+      {
+       "label": "89 FR 96806",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=17"
+      },
+      {
+       "label": "96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      },
+      {
+       "label": "96826",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=37"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Memory: Macau and D:5, and buyers elsewhere with headquarters or an ultimate parent there.",
+     "s": "§§ 742.6(a)(6)(i)(B), 744.23(a)(3)(i)(B)",
+     "c": [
+      {
+       "label": "89 FR 96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      },
+      {
+       "label": "96818",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=29"
+      }
+     ]
+    },
+    {
+     "t": "Tools made abroad: one new rule covers listed tools bound for Macau or D:5, the other most remaining 3B tools for footnote 5 companies. A tool is caught even if only a chip inside it comes from a plant with US-derived equipment. Any chip inside is a red flag. The de minimis level is zero if the chip is of US origin.",
+     "s": "§§ 734.4(a)(8), (9), 734.9(e)(3), (k)",
+     "c": [
+      {
+       "label": "89 FR 96810",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=21"
+      },
+      {
+       "label": "96811",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=22"
+      },
+      {
+       "label": "96812",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "t": "Listed tools made abroad are outside this requirement if the exporter is located in one of 33 countries, or in another with equivalent controls, and has neither headquarters nor ultimate parent in Macau or D:5.",
+     "s": "§ 742.6(a)(6)(i)(A)(2)",
+     "c": [
+      {
+       "label": "89 FR 96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      },
+      {
+       "label": "96817",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=28"
+      }
+     ]
+    },
+    {
+     "t": "Under the footnote 5 rule, firms based in those 33 countries need a license only for 3B993 tools shipped from elsewhere.",
+     "s": "§ 744.11(a)(2)(v)(A)",
+     "c": [
+      {
+       "label": "89 FR 96817",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Memory sent to Macau or D:5: presumption of approval for entities with neither headquarters nor ultimate parent there, and of denial for others.",
+     "s": "§ 742.6(b)(10)(ii)",
+     "c": [
+      {
+       "label": "89 FR 96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      },
+      {
+       "label": "96817",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=28"
+      }
+     ]
+    },
+    {
+     "t": "Memory sent elsewhere to companies with headquarters or a parent there: the preamble says presumption of denial, and the wording of paragraph (d)(3)(i) points to case by case.",
+     "s": "§ 744.23(d)",
+     "c": [
+      {
+       "label": "89 FR 96801",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=12"
+      },
+      {
+       "label": "15 CFR 744.23",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23"
+      }
+     ]
+    },
+    {
+     "t": "Listed tools: presumption of denial, or of approval for end users headquartered in the US, A:5 or A:6 that are not majority-owned from Macau or D:5. Case by case where part 744 requires no license.",
+     "s": "§§ 742.6(b)(10)(i), 744.23(d)",
+     "c": [
+      {
+       "label": "89 FR 96816",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=27"
+      },
+      {
+       "label": "15 CFR 744.23",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "For Macau and D:5, listed tools, 3B993 and 3B994 had GOV alone. Memory had TMP, RPL, GOV, TSU and the new HBM. NAC and ACA were closed to it.",
+     "s": "§§ 740.2(a)(9), 740.8(a)",
+     "c": [
+      {
+       "label": "89 FR 96814",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Goods on a carrier on 6 January 2025 could finish the trip by 3 February 2025.",
+     "c": [
+      {
+       "label": "89 FR 96808",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "§ 734.9(e)(3) was extended to plants in Macau or D:5 that make advanced-node logic or DRAM. 3B001.f.6 joined the listed tools.",
+     "d": "16 Jan 2025",
+     "e": "2025-01-16-foundry-diligence",
+     "c": [
+      {
+       "label": "90 FR 5309",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00711.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "t": "The temporary general licenses for memory packaging and for tool parts left the Code, although the 2024 rule ran both to 31 December 2026.",
+     "s": "General Order no. 4",
+     "d": "1 Jan 2026",
+     "c": [
+      {
+       "label": "88 FR 73447",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=24"
+      },
+      {
+       "label": "89 FR 96813",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "3A090.c kept its limit of 2 GB/s per mm² on 21 December 2026.",
+     "c": [
+      {
+       "label": "15 CFR part 774, supplement no. 1",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-09-29-affiliates-rule": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Expansion of End-User Controls To Cover Affiliates of Certain Listed Entities”, interim final rule, effective 29 September 2025. As issued on 30 September 2025. It has been stayed since 10 November 2025.",
+     "c": [
+      {
+       "label": "90 FR 47201",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=1"
+      },
+      {
+       "label": "90 FR 50857",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-12/pdf/2025-19846.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "BIS used a “legally distinct” standard. A listed entity’s branch in the same country was covered. An affiliate that was legally distinct was free of the listing unless BIS listed it too.",
+     "c": [
+      {
+       "label": "90 FR 47202",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Direct and indirect holdings count, and those of several listed owners are added. In BIS’s example, owners with 35 and 15 percent reach 50 percent together.",
+     "s": "§ 744.11(a)(1)",
+     "c": [
+      {
+       "label": "90 FR 47204",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=4"
+      },
+      {
+       "label": "47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "t": "The rule also covers affiliates of parties on the Military End-User List and of persons blocked under the sanctions programs named in § 744.8(a)(1).",
+     "s": "§§ 744.8(a)(2), 744.21(a)(3)",
+     "c": [
+      {
+       "label": "90 FR 47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      },
+      {
+       "label": "47213",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "t": "Every listing was extended to the listed company’s own offices in all foreign countries.",
+     "c": [
+      {
+       "label": "90 FR 47209",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "t": "The foreign direct product rules for the Entity List and for Russian and Belarusian military end users extend to such affiliates, even if only one owner falls under the rule.",
+     "s": "§ 734.9(e), (g)",
+     "c": [
+      {
+       "label": "90 FR 47211",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "t": "Liability is strict. An exporter that knows of a listed owner and cannot establish the owner’s share must resolve the red flag or obtain a license, unless a license exception is available. Significant minority ownership is a red flag too.",
+     "s": "§ 744.11(a)(1)",
+     "c": [
+      {
+       "label": "90 FR 47203",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=3"
+      },
+      {
+       "label": "47209",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=9"
+      },
+      {
+       "label": "47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "t": "The rule leaves out US companies that listed firms own, affiliates of denied persons and of parties on the Unverified List, and affiliates of firms that are listed only by address.",
+     "c": [
+      {
+       "label": "90 FR 47203",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=3"
+      },
+      {
+       "label": "47210",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=10"
+      },
+      {
+       "label": "47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The strictest license requirement, exception eligibility and review policy of any listed owner applies.",
+     "s": "§ 744.11(a)(1)",
+     "c": [
+      {
+       "label": "90 FR 47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "A temporary general license covered shipments to or within A:5 and A:6 countries. Elsewhere, except in E:1 and E:2, it covered joint ventures with an unlisted partner headquartered in the US, A:5 or A:6. It lifted only the requirements of §§ 744.11 and 744.21. It expired on 28 November 2025 by the rule’s dates section and on 1 December 2025 by its text.",
+     "s": "General Order no. 7",
+     "c": [
+      {
+       "label": "90 FR 47201",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=1"
+      },
+      {
+       "label": "47211",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=11"
+      },
+      {
+       "label": "47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "t": "An affiliate may ask BIS to modify its owner’s entry to exclude it.",
+     "s": "§ 744.16(e)",
+     "c": [
+      {
+       "label": "90 FR 47212",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Goods on a carrier on 29 September 2025 could finish the trip by 29 October 2025.",
+     "c": [
+      {
+       "label": "90 FR 47210",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/pdf/2025-19001.pdf#page=10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "Every change the rule made was stayed until 9 November 2026.",
+     "d": "10 Nov 2025",
+     "e": "2025-11-10-one-year-truce",
+     "c": [
+      {
+       "label": "90 FR 50857",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-12/pdf/2025-19846.pdf#page=1"
+      }
+     ],
+     "forwardChecked": "2026-12-23"
+    },
+    {
+     "t": "The stay was extended until 10 January 2027.",
+     "d": "9 Nov 2026",
+     "e": "2026-11-09-affiliates-suspension-extended",
+     "c": [
+      {
+       "label": "91 FR 70789",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22793.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "On 21 December 2026 the Code printed the stayed paragraphs, with a note of the stay.",
+     "c": [
+      {
+       "label": "15 CFR 744.11",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.11"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2026-12-15-backside-power": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies”, interim final rule. As issued on 15 December 2026.",
+     "c": [
+      {
+       "label": "91 FR 82664",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Backside power delivery had no ECCN of its own.",
+     "c": [
+      {
+       "label": "91 FR 82665",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "table": {
+    "head": [
+     "ECCN",
+     "Item",
+     "Limit"
+    ],
+    "rows": [
+     [
+      "3D007",
+      "Design software (ECAD) for chips with backside power delivery",
+      "None"
+     ],
+     [
+      "3E005",
+      "Technology to develop or produce them",
+      "None"
+     ],
+     [
+      "3A004",
+      "Closed-loop helium refrigeration systems and specially designed components",
+      "1,500 W or more at 4.5 K"
+     ],
+     [
+      "3D008",
+      "ECAD for cryogenic CMOS chips",
+      "Chips for 4.5 K or below"
+     ],
+     [
+      "6A004.a.5",
+      "Mirrors for resonator cavities",
+      "Total optical loss under 30 ppm"
+     ],
+     [
+      "6A005.d.7",
+      "Lasers",
+      "Linewidth under 10 kHz, fractional frequency stability of 1 × 10⁻¹⁰ over 1 second or less"
+     ]
+    ]
+   },
+   "p": [
+    {
+     "t": "3E005 includes process recipes, the conditions and parameters of a process step. It leaves out tool qualification and maintenance.",
+     "s": "3E005, notes 1 and 2",
+     "c": [
+      {
+       "label": "91 FR 82668",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5"
+      },
+      {
+       "label": "82669",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=6"
+      },
+      {
+       "label": "82670",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=7"
+      },
+      {
+       "label": "82674",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "t": "Also listed are cavities with more than one such mirror (6A005.e.4), substrate blanks with a surface roughness of 1.0 angstrom or less in five materials (6C004.g), and technology for the quantum items (3E001, 6E001).",
+     "c": [
+      {
+       "label": "91 FR 82665",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=2"
+      },
+      {
+       "label": "82674",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=11"
+      },
+      {
+       "label": "82675",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Release to a foreign national needs a license under the rule only if the person’s latest citizenship or permanent residency is in D:1 or D:5.",
+     "s": "§ 742.6(a)(15)",
+     "c": [
+      {
+       "label": "91 FR 82668",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "General Order no. 6 permits such releases, subject to reporting, for the quantum technology and 3D008. The preamble adds 3E005, and the text of the order does not name it.",
+     "s": "Part 736, supplement no. 1(f)(3)",
+     "c": [
+      {
+       "label": "91 FR 82665",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=2"
+      },
+      {
+       "label": "82667",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=4"
+      },
+      {
+       "label": "82668",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "The regional stability control makes the items critical technologies for reviews of foreign investment in the US (CFIUS).",
+     "c": [
+      {
+       "label": "91 FR 82665",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Case by case, on whether the transaction is contrary to US national security or foreign policy interests.",
+     "s": "§ 742.6(b)(16)",
+     "c": [
+      {
+       "label": "91 FR 82668",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Only GOV, for the US government, and STA under § 740.20(c)(1), for Country Group A:5. The same limit now applies to 3D006, design software for gate-all-around chips.",
+     "s": "§ 740.2(a)(27)",
+     "e": "2022-08-15-gaafet-ecad",
+     "c": [
+      {
+       "label": "91 FR 82665",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=2"
+      },
+      {
+       "label": "82668",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "STA to the United Arab Emirates, in A:5 since 10 July 2026, is limited to approved entities.",
+     "s": "§ 740.2(a)(26)",
+     "e": "2026-07-10-uae-group-a5",
+     "c": [
+      {
+       "label": "91 FR 43036",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14132.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Goods on a carrier on 15 December 2026 may finish the trip by 14 January 2027.",
+     "c": [
+      {
+       "label": "91 FR 82667",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25447.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2026-12-21-export-controls-act-passed": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "As enrolled, section 2 would add section 1758A to the Export Controls Act of 2018. Sections 3 to 6 cover tools, chip security, enforcement and the copying of AI models.",
+     "c": [
+      {
+       "label": "S. 6088, p. 1",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=1"
+      },
+      {
+       "label": "6",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=6"
+      },
+      {
+       "label": "13",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=13"
+      },
+      {
+       "label": "22",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=22"
+      },
+      {
+       "label": "27",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=27"
+      }
+     ]
+    },
+    {
+     "t": "The statutory maximum civil penalty would rise from $300,000 or twice the transaction’s value to $1,200,000 or four times the value, for violations from enactment. The time limit for cases would be 10 years.",
+     "s": "§ 5(a), (d)",
+     "c": [
+      {
+       "label": "S. 6088, p. 22",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=22"
+      },
+      {
+       "label": "25",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Since 15 January 2026 BIS has reviewed chips below both 21,000 TPP and 6,500 GB/s of DRAM bandwidth case by case for China and Macau, on set certifications. Chips at or above either figure are presumed denied.",
+     "s": "§ 742.6(b)(10)(iii)",
+     "e": "2026-01-15-h200-case-by-case",
+     "c": [
+      {
+       "label": "91 FR 1687",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "table": {
+    "head": [
+     "Chip",
+     "TPP",
+     "Performance density",
+     "Bandwidth"
+    ],
+    "rows": [
+     [
+      "Covered",
+      "4,800 or more",
+      "Any",
+      "Any"
+     ],
+     [
+      "",
+      "2,400 or more",
+      "1.6 or more",
+      "Any"
+     ],
+     [
+      "",
+      "1,600 or more",
+      "3.2 or more",
+      "Any"
+     ],
+     [
+      "",
+      "Any",
+      "Any",
+      "1,400 GB/s DRAM, 1,100 GB/s interconnect or 1,700 GB/s combined, or more"
+     ],
+     [
+      "Restricted",
+      "21,000 or more",
+      "Any",
+      "Any"
+     ],
+     [
+      "",
+      "Any",
+      "Any",
+      "6,500 GB/s DRAM or more"
+     ]
+    ]
+   },
+   "p": [
+    {
+     "t": "One row is enough. Products in 3A090, 4A090 and related ECCNs, and their functional equivalents, are covered too. Central processors and products not designed or marketed for data centers are outside.",
+     "s": "§ 1758A(g)(4), (7)",
+     "c": [
+      {
+       "label": "S. 6088, p. 4",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=4"
+      },
+      {
+       "label": "5",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=5"
+      },
+      {
+       "label": "6",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "Key tools would include everything in 3B001 and 3B002, immersion scanners in 3B993.f.1 whatever their overlay, and advanced through-silicon via and bonding tools. Dry deep ultraviolet machines are excluded. The definition also requires a joint finding by Commerce and State that no country of concern makes a comparable tool in sufficient volume.",
+     "s": "§ 3(a)(2)",
+     "c": [
+      {
+       "label": "S. 6088, p. 6",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "t": "BIS would have to bar every item it can bring under its rules from three kinds of site in countries of concern, owned or run by companies from there: advanced-node plants, other chip plants under US restrictions on 1 October 2026, and restricted toolmakers. Servicing would need a license.",
+     "s": "§ 3(c)(1), (k)(3), (k)(8)",
+     "c": [
+      {
+       "label": "S. 6088, p. 8",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=8"
+      },
+      {
+       "label": "11",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=11"
+      },
+      {
+       "label": "12",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "The chip license would be needed for buyers located in a country of concern and for companies elsewhere with headquarters or an ultimate parent there.",
+     "s": "§ 1758A(a)(1)",
+     "c": [
+      {
+       "label": "S. 6088, p. 1",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "For chips, countries of concern are those in Country Group D:5 at enactment or under a comprehensive arms embargo, with Hong Kong and Macau. For tools they are China, Russia, Iran and North Korea.",
+     "s": "§§ 1758A(g)(3), 3(k)(6)",
+     "c": [
+      {
+       "label": "S. 6088, p. 4",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=4"
+      },
+      {
+       "label": "11",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=11"
+      },
+      {
+       "label": "10 U.S.C. 4872(f)",
+       "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title10/pdf/USCODE-2024-title10-subtitleA-partV-subpartI-chap385-subchapIII-sec4872.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Restricted chips: mandatory denial for buyers located in a country of concern, and for companies elsewhere that are on the Pentagon’s section 1260H list or have a parent on it.",
+     "s": "§ 1758A(d)",
+     "c": [
+      {
+       "label": "S. 6088, p. 3",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Covered or restricted chips for other companies elsewhere with headquarters or an ultimate parent there: presumption of denial. No policy is named for covered chips sent to buyers located there.",
+     "s": "§ 1758A(e)",
+     "c": [
+      {
+       "label": "S. 6088, p. 3",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Applicants would certify that shipments of the chip to China and Macau stay within 50 percent of those for US use.",
+     "s": "§ 1758A(b)(4)(D)",
+     "c": [
+      {
+       "label": "S. 6088, p. 2",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "Key tools: presumption of denial anywhere in a country of concern, except for plants that exist at enactment and stay owned and run by companies from elsewhere.",
+     "s": "§ 3(c)(1)(A), (k)(7)",
+     "c": [
+      {
+       "label": "S. 6088, p. 8",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=8"
+      },
+      {
+       "label": "11",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=11"
+      },
+      {
+       "label": "12",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "The chip license requirement would start at enactment, and no general license could meet it.",
+     "s": "§ 1758A(a)",
+     "c": [
+      {
+       "label": "S. 6088, p. 1",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "t": "The list of key tools would be due 90 days after enactment and the US rules on them after 150 days, or up to 240 with a one-time waiver. Section 3 would end after five years.",
+     "s": "§ 3(a)(5), (c)(1), (c)(3), (j)",
+     "c": [
+      {
+       "label": "S. 6088, p. 7",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=7"
+      },
+      {
+       "label": "8",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=8"
+      },
+      {
+       "label": "10",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "The Congress status file, updated on 22 December 2026, showed no signature.",
+     "c": [
+      {
+       "label": "Bill status",
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2023-07-23-japan-tools": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "METI Ordinance No. 25 of 2023, which amended Ordinance No. 49 of 1991, where the technical limits of Japan’s control list stand. As in force on 23 July 2023.",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 23 July 2023"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Optical scanners were listed with a light source shorter than 193 nm, or with a resolution of 45 nm or less, worked out as wavelength times 0.35 divided by numerical aperture.",
+     "s": "art. 6(17)(ヘ)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 6 December 2022"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "The new scanner item takes light sources of 193 nm or longer and works out the same 45 nm limit with 0.25 in place of 0.35, which brings in more scanners. As issued, it had no overlay limit.",
+     "s": "art. 6(17)(ヲ)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 23 July 2023"
+      }
+     ]
+    },
+    {
+     "t": "The 23 categories are 4 for lithography (ル to ワ, and EUV pellicles in item 17-2), 3 for etching (カ to タ), 11 for deposition (レ to オ), 1 for annealing (ク), 3 for cleaning (ヤ to ケ) and 1 for EUV mask inspection (フ).",
+     "c": [
+      {
+       "label": "CISTEC, 28 April 2023, p. 2"
+      },
+      {
+       "label": "Ordinance No. 49, text of 23 July 2023"
+      }
+     ]
+    },
+    {
+     "t": "Anisotropic dry etchers are listed with a pulsed radio-frequency output, gas valves that switch in under 300 milliseconds and an electrostatic chuck with 20 or more temperature zones.",
+     "s": "art. 6(17)(カ)(二)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 23 July 2023"
+      }
+     ]
+    },
+    {
+     "t": "Parts and accessories are listed with the tools. So are technology and software to design or make them, and software to use them.",
+     "s": "arts. 6(17), 19(1) and (2)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 23 July 2023"
+      },
+      {
+       "label": "art. 19(1)"
+      },
+      {
+       "label": "art. 19(2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Row 7 of the control list gives the destination as all regions.",
+     "s": "Table 1",
+     "c": [
+      {
+       "label": "Export Trade Control Order, text of 21 July 2023"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The ordinance states no review policy. On 31 March 2023, when the draft came out, the minister said that it was no embargo and that licenses were possible where no military use was feared, as recorded by CISTEC, a Japanese export control center.",
+     "c": [
+      {
+       "label": "CISTEC, 28 April 2023, p. 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Under the plan of March 2023, bulk licenses would be open for 42 countries and regions: the Wassenaar Arrangement’s participants without Russia and Japan, plus Taiwan and Singapore. About 160 others, China included, would need individual licenses, the minister said.",
+     "c": [
+      {
+       "label": "CISTEC, 28 April 2023, p. 2"
+      },
+      {
+       "label": "p. 3"
+      }
+     ]
+    },
+    {
+     "t": "Goods with a total value of ¥1,000,000 or less needed no license, except to Iran, Iraq and North Korea. Outside the 27 countries of Table 3, the exemption ended where the order’s tests for weapons use were met. It now stands in article 4(1)(v), and a notice from the minister can end it for those 27 too.",
+     "s": "art. 4(1)(iv)",
+     "c": [
+      {
+       "label": "Export Trade Control Order, text of 21 July 2023"
+      },
+      {
+       "label": "Table 3"
+      },
+      {
+       "label": "text of 16 October 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "Ordinance No. 44 of 2024 narrowed the scanner item with a second limit, a single-machine overlay of 2.4 nm or less. It also widened deposition of work function metals to precursor vessels above 30 °C, where the limit had been above 45 °C.",
+     "s": "art. 6(17)(ヲ), (レ)(六)",
+     "d": "8 Sep 2024",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 8 September 2024"
+      }
+     ]
+    },
+    {
+     "t": "Ordinance No. 34 of 2025 widened the dry etching item to valves under 500 milliseconds and chucks with 10 or more zones, and listed more tools.",
+     "s": "art. 6(17)(カ)(二), (コ) to (シ)",
+     "d": "28 May 2025",
+     "e": "2025-03-28-japan-advanced-chips",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 25",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=25"
+      },
+      {
+       "label": "Ordinance No. 49, text of 28 May 2025"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force on 23 December 2026, as amended in 2024 and 2025.",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 14 February 2026"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2023-09-01-dutch-licence": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Regeling geavanceerde productieapparatuur voor halfgeleiders”, ministerial order of 23 June 2023, no. MinBuza.2023.15246-27. It rests on article 4 of the Dutch Strategic Goods Decree and article 9 of Regulation (EU) 2021/821. As issued on 30 June 2023.",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=1"
+      },
+      {
+       "label": "p. 5",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "The EU list covered scanners with a light source shorter than 193 nm, or with a resolution of 45 nm or less. Resolution was worked out as wavelength times a K factor of 0.35, divided by numerical aperture.",
+     "s": "3B001.f.1",
+     "c": [
+      {
+       "label": "OJ L 138, p. 143",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32023R0996#page=143"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "The order set the K factor at 0.25, which brings in more scanners. It listed those with a light source of 193 nm or longer, a resolution of 45 nm or less and a maximum dedicated chuck overlay of 1.50 nm or less. It also named light sources shorter than 193 nm, which the EU list already covered.",
+     "s": "3B001.f.4",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=3"
+      },
+      {
+       "label": "OJ C/2023/441, p. 2",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202300441#page=2"
+      }
+     ]
+    },
+    {
+     "t": "Five more items: EUV pellicles (3B001.l), equipment to make them (3B001.m), atomic layer deposition of work function metals (3B001.d.12), epitaxy of silicon or silicon germanium at 685 °C or less (3B001.a.4), and plasma deposition of low-k insulators in gaps under 25 nm wide (3B001.d.19).",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=3"
+      },
+      {
+       "label": "OJ C/2023/441, p. 1",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202300441#page=1"
+      },
+      {
+       "label": "p. 3",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202300441#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Specially designed parts and accessories were covered, with software (3D007) and technology (3E005).",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=3"
+      },
+      {
+       "label": "OJ C/2023/441, p. 5",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202300441#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Exports from the Netherlands out of the EU’s customs territory. The order names no country and holds no exemption.",
+     "s": "art. 2",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=1"
+      },
+      {
+       "label": "p. 5",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "The European Commission published the Dutch list on 20 October 2023, with the codes 3B1001, 3D1007 and 3E1005. From then a license was also required to export the items from another member state, once that state had told the exporter that a use of concern for public security or human rights was possible.",
+     "s": "Regulation 2021/821, art. 10(1)",
+     "c": [
+      {
+       "label": "OJ C/2023/441, p. 1",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202300441#page=1"
+      },
+      {
+       "label": "OJ L 206, p. 13",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Case by case, under a framework of December 2022 that the government repeated to parliament on 8 March 2023. Its aims are to prevent undesirable end use, such as military use or weapons of mass destruction, to avoid unwanted strategic dependence in the long term, and to keep Dutch technological leadership.",
+     "c": [
+      {
+       "label": "Kamerstuk 22 054, no. 384, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/kst-22054-384.pdf#page=1"
+      },
+      {
+       "label": "p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/kst-22054-384.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "Applications go to Dutch Customs. A license can carry conditions. It can be withdrawn for false or incomplete information, breach of its conditions or reasons of foreign and security policy.",
+     "s": "arts. 3 to 5",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=1"
+      },
+      {
+       "label": "p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "The annex was replaced and its items renumbered. Scanners with an overlay above 1.50 and up to 2.40 nm were added. Equipment to make pellicles and light sources shorter than 193 nm were left out.",
+     "d": "7 Sep 2024",
+     "e": "2024-09-06-dutch-extension",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=2"
+      },
+      {
+       "label": "p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Measuring, inspection, cleaning and more deposition tools were added, with equipment that raises the output of listed scanners.",
+     "s": "3B802.c, 3B801.c, d.3 to d.9, f.7",
+     "d": "1 Apr 2025",
+     "e": "2025-04-01-dutch-metrology",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 1894, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1894.pdf#page=2"
+      },
+      {
+       "label": "p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1894.pdf#page=3"
+      },
+      {
+       "label": "p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1894.pdf#page=4"
+      },
+      {
+       "label": "p. 5",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1894.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "The scanners up to 1.50 nm and the four other items left from 2023 moved to the EU list. The amending order of 20 November, published on 24 November, applied back to 15 November.",
+     "d": "15 Nov 2025",
+     "e": "2025-11-22-eu-control-list",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 38653, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=1"
+      },
+      {
+       "label": "p. 6",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "The order was in force on 23 December 2026, in the version of 25 November 2025. None of the equipment it listed in 2023 is still in its annex.",
+     "c": [
+      {
+       "label": "Dutch register, BWBR0048439, list of versions (XML)"
+      },
+      {
+       "label": "Staatscourant 2025, 38653, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=3"
+      },
+      {
+       "label": "p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2024-09-06-dutch-extension": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "Ministerial order of 2 September 2024, no. BZ2404162. It replaced the annex to the order of 2023. As issued on 6 September 2024, in force the next day.",
+     "s": "arts. II, III",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "For scanners of 193 nm or longer, Dutch licensing stopped at an overlay of 1.50 nm.",
+     "s": "3B001.f.4",
+     "c": [
+      {
+       "label": "Staatscourant 2023, 18212, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "From 17 November 2023, scanners above 1.50 and up to 2.40 nm came under US rules with any US content at all, when bound for developing or making advanced-node logic chips. Machines first exported from a country that had listed them were excepted.",
+     "s": "§ 734.4(a)(3)",
+     "c": [
+      {
+       "label": "88 FR 73424",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=1"
+      },
+      {
+       "label": "73440",
+       "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=17"
+      },
+      {
+       "label": "73446",
        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-25/pdf/2023-23049.pdf#page=23"
       },
       {
@@ -240,80 +3300,1665 @@
    ]
   },
   {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "The new item takes scanners with a light source of 193 nm or longer, a resolution of 45 nm or less at a K factor of 0.25, and a maximum dedicated chuck overlay above 1.50 and up to 2.40 nm.",
+     "s": "3B801.f.6",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "t": "It covers specially designed parts and accessories, software specially designed for developing, making or using the scanners (3D806), and the technology required for that (3E806).",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=2"
+      },
+      {
+       "label": "p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "t": "Of the scanners listed in 2023, those of 193 nm or longer became 3B801.f.5, and shorter light sources were left out. The codes moved from 3B001 to 3B801, with new numbers for software and technology, because the EU list had begun to use the same numbers for other products.",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=2"
+      },
+      {
+       "label": "p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=3"
+      },
+      {
+       "label": "p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=4"
+      }
+     ]
+    },
+    {
+     "t": "Atomic layer deposition of work function metals was listed from a precursor vessel temperature above 30 °C, where the limit had been above 45 °C. Equipment to make EUV pellicles was left out.",
+     "s": "3B801.d.1",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 2",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=2"
+      },
+      {
+       "label": "Staatscourant 2023, 18212, p. 3",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2023-18212.pdf#page=3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Exports from the Netherlands to any destination outside the EU.",
+     "s": "art. 2 of the 2023 order",
+     "c": [
+      {
+       "label": "Government.nl",
+       "url": "https://www.government.nl/latest/news/2024/09/06/the-netherlands-expands-export-control-measure-advanced-semiconductor-manufacturing-equipment"
+      }
+     ]
+    },
+    {
+     "t": "Since the Dutch listing, that US rule has not applied to scanners first exported from the Netherlands. Other parts of § 734.4 can still bring them under US rules, such as the 25 percent limit on controlled US content in (d). The US footnote dates the Dutch listing 9 September 2024. The Dutch gazette gives 7 September.",
+     "s": "§ 734.4(a)(3), note 1, and (d)",
+     "c": [
+      {
+       "label": "15 CFR 734.4",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734/section-734.4"
+      },
+      {
+       "label": "Staatscourant 2024, 29008, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The government said it would assess applications “on a case-by-case basis, so this is not an export ban”. It expected the extension to bring nine applications at first and five a year after that.",
+     "c": [
+      {
+       "label": "Government.nl",
+       "url": "https://www.government.nl/latest/news/2024/09/06/the-netherlands-expands-export-control-measure-advanced-semiconductor-manufacturing-equipment"
+      },
+      {
+       "label": "Staatscourant 2024, 29008, p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Licenses already granted stayed valid for their full term under the old codes. The newly listed scanners needed one from the day the order took effect.",
+     "s": "art. III",
+     "c": [
+      {
+       "label": "Staatscourant 2024, 29008, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=1"
+      },
+      {
+       "label": "p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2024-29008.pdf#page=4"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "k": "Amended",
    "p": [
     {
-     "t": "NAC notice and the presumption of denial in § 744.23(d) were amended to name covered companies anywhere. ACA took over sales needing no notice. Tools with a foreign-made equivalent moved from presumption of approval to case by case.",
-     "d": "4 Apr 2024",
+     "t": "A new item covers equipment that raises the wafers per hour of a listed scanner by 1 percent or more.",
+     "s": "3B801.f.7",
+     "d": "1 Apr 2025",
+     "e": "2025-04-01-dutch-metrology",
      "c": [
       {
-       "label": "89 FR 23877",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=2"
+       "label": "Staatscourant 2025, 1894, p. 5",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-1894.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "t": "Scanners with an overlay up to 1.50 nm moved to the EU list. Those above 1.50 and up to 2.40 nm stayed under the Dutch order.",
+     "d": "15 Nov 2025",
+     "e": "2025-11-22-eu-control-list",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 38653, p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=4"
       },
       {
-       "label": "23878",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-04/pdf/2024-07004.pdf#page=3"
+       "label": "p. 6",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=6"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
     {
-     "t": "Scanners with overlay above 1.50 nm moved to ECCN 3B993, where a license depends on the use (§ 744.23) or on a footnote 5 mark on the Entity List, no longer on the country alone.",
-     "d": "2 Dec 2024",
-     "e": "2024-12-02-hbm-package",
+     "t": "Item 3B801.f.6 was in force on 23 December 2026. The Commission’s compilation of July 2026 prints it as 3B901f6. The EU list in force since 20 November 2026 still stops at 1.50 nm.",
      "c": [
       {
-       "label": "89 FR 96806",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/pdf/2024-28270.pdf#page=17"
-      }
-     ]
-    },
-    {
-     "t": "The AI Diffusion Rule required a license for 3A090.a chips worldwide, with exceptions. It was never enforced and was removed on 19 November 2026, but § 734.9(h) still reaches chips bound for any country.",
-     "d": "13 Jan 2025",
-     "e": "2025-01-13-diffusion-rule",
-     "c": [
-      {
-       "label": "90 FR 4557",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/pdf/2025-00636.pdf#page=14"
+       "label": "Dutch register, BWBR0048439, list of versions (XML)"
       },
       {
-       "label": "91 FR 74970",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=1"
-      }
-     ]
-    },
-    {
-     "t": "Exports from the United States to China and Macau of chips under 21,000 TPP and 6,500 GB/s of total DRAM bandwidth moved to case by case, on conditions. Reexports, transfers and sales to covered companies elsewhere did not.",
-     "d": "15 Jan 2026",
-     "e": "2026-01-15-h200-case-by-case",
-     "c": [
-      {
-       "label": "91 FR 1685",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00789.pdf#page=2"
-      }
-     ]
-    },
-    {
-     "t": "A license is also needed for Brazil, Indonesia, Malaysia, Singapore and Thailand, and for data centers anywhere that give covered companies more than 12,000,000 aggregate TPP. It is still needed for the United Arab Emirates, in A:5 since July 2026. Each has exceptions.",
-     "d": "19 Nov 2026",
-     "e": "2026-11-19-remote-access-rule",
-     "c": [
-      {
-       "label": "91 FR 74976",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=7"
+       "label": "OJ C/2026/3577, p. 4",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202603577#page=4"
       },
       {
-       "label": "74978",
-       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf#page=9"
+       "label": "OJ L, 2026/2288, p. 143",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=143"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-03-28-japan-advanced-chips": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "Cabinet Order No. 102 of 2025 amended the Foreign Exchange Order and the Export Trade Control Order. METI Ordinance No. 34 of 2025 set the technical limits, in Ordinance No. 49 of 1991. As of 28 May 2025, when both took effect.",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 2",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "The list had no limit in TPP. Chips using a neural network were already on it.",
+     "s": "art. 6(1)(チ)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 8 September 2024"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "p": [
+    {
+     "t": "A chip had to meet two limits: a TPP of 6,000 or more, and a total of 600 GB/s or more to and from other chips, volatile memory not counted. Digital units, analog units or the two together could reach the 6,000. Chips that could be programmed to meet the limits counted too.",
+     "s": "art. 6(1)(ヨ)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 15",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=15"
       }
      ]
     },
     {
-     "t": "The chip limits were unchanged on 21 December 2026.",
+     "t": "TPP is bit length times trillions of operations a second (TOPS), added up over all processor units. The maker’s highest claimed value counts, for dense matrices.",
      "c": [
       {
-       "label": "15 CFR part 774, supplement no. 1",
-       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774"
+       "label": "METI briefing, May 2025, p. 15",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=15"
+      }
+     ]
+    },
+    {
+     "t": "Computers, electronic assemblies and parts with such a chip were listed too.",
+     "s": "art. 7(7)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 43",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=43"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "Scanner upgrades: to a resolution of 45 nm or less and an overlay of 2.4 nm or less, or for 1 percent or more wafers per hour on a listed scanner.",
+     "s": "art. 6(17)(エ)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 28 May 2025"
+      }
+     ]
+    },
+    {
+     "t": "Dry etching: gas valves under 500 milliseconds and electrostatic chucks with 10 or more temperature zones, where the limits had been 300 and 20.",
+     "s": "(カ)(二)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 25",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=25"
+      }
+     ]
+    },
+    {
+     "t": "Imprint lithography: overlay of 4.0 nm or less.",
+     "s": "(テ)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 32",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=32"
+      }
+     ]
+    },
+    {
+     "t": "Annealing: 300 mm wafers heated above 1,000 °C for less than 2 milliseconds.",
+     "s": "(ユ)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 36",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "t": "Defect inspection: defects of 21 nm or less on patterned wafers of 300 mm or more, with a light source under 400 nm or one of three kinds of electron beam.",
+     "s": "(ミ)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 38",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "t": "Overlay and focus metrology after resist development or etching: overlay accuracy of 0.5 nm or less, with track integration or fast wavelength switching.",
+     "s": "(シ)(二)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 39",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=39"
+      }
+     ]
+    },
+    {
+     "t": "Also listed: plasma doping (コ), more etching (ア) and deposition (キ), EUV pattern shaping (サ), more wafer cleaning (メ), cryogenic wafer probers and EUV masks.",
+     "s": "art. 6(17), (17-2)(ロ), (17-3)(ニ)",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 28 May 2025"
+      },
+      {
+       "label": "item 17-2"
+      },
+      {
+       "label": "item 17-3"
+      }
+     ]
+    },
+    {
+     "t": "Design software for multi-chip packages and multi-patterning, and computational lithography software for DUV masks.",
+     "s": "art. 19(3)(9) to (11)",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 19",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Rows 7 and 8 of the control list give the destination as all regions. Technology needed to design or make the listed chips, tools and computers is covered too.",
+     "s": "Table 1, and Ordinance No. 49, arts. 19(1), 20(1)",
+     "c": [
+      {
+       "label": "Export Trade Control Order, text of 28 May 2025"
+      },
+      {
+       "label": "Ordinance No. 49, art. 19(1)"
+      },
+      {
+       "label": "art. 20(1)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The minister of economy, trade and industry decides. METI’s briefing on the rule states no review policy.",
+     "c": [
+      {
+       "label": "METI briefing, May 2025, p. 2",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/20250328_ristshiryou.pdf#page=2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Chips and tools with a total value of ¥1,000,000 or less needed no license, except to Iran, Iraq and North Korea. For computers named in a METI notice the limit was ¥50,000. Outside the 27 countries of Table 3, the exemption ended where the order’s tests for weapons use were met. It now stands in article 4(1)(v), and a notice from the minister can end it for those 27 too.",
+     "s": "art. 4(1)(iv), Tables 3 and 3-3",
+     "c": [
+      {
+       "label": "Export Trade Control Order, text of 28 May 2025"
+      },
+      {
+       "label": "Table 3"
+      },
+      {
+       "label": "Table 3-3"
+      },
+      {
+       "label": "text of 16 October 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "Ordinance No. 72 of 2025 rewrote the chip item. It takes chips with one or more digital processor units and a TPP of 6,000 or more. The link speed, the tests for analog and other units and the words on programmable chips were dropped.",
+     "s": "art. 6(1)(ヨ)",
+     "d": "14 Feb 2026",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 14 February 2026"
+      }
+     ]
+    },
+    {
+     "t": "Ordinance No. 94 of 2026, issued on 18 December, is due to add chips with a TPP from 1,600 to under 6,000 and a performance density of 5.92 or more, except those not designed for data centers. Applications can be filed before that day.",
+     "s": "art. 6(1)(ヨ)",
+     "d": "18 Feb 2027",
+     "c": [
+      {
+       "label": "METI Ordinance No. 94 of 2026, p. 22",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/shourei/20261218_kamotsutousyourei.pdf#page=22"
+      },
+      {
+       "label": "p. 23",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/shourei/20261218_kamotsutousyourei.pdf#page=23"
+      },
+      {
+       "label": "p. 67",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/shourei/20261218_kamotsutousyourei.pdf#page=67"
+      },
+      {
+       "label": "METI outline, December 2026, p. 6",
+       "url": "https://www.meti.go.jp/policy/anpo/law_document/seirei/20261218_gaiyo01.pdf#page=6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force on 23 December 2026, as amended in February 2026.",
+     "c": [
+      {
+       "label": "Ordinance No. 49, text of 14 February 2026"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-11-22-eu-control-list": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "Commission Delegated Regulation (EU) 2025/2003 replaced the whole of Annex I to Regulation (EU) 2021/821. It cites commitments that all member states told the Commission on 23 May 2025 they had accepted. As issued on 14 November 2025.",
+     "s": "art. 1, recital 3, and art. 17(1)(a) of 2021/821",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 1",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "The EU list of 2024 had no limit in TPP. It took scanners with a light source shorter than 193 nm, or with a resolution of 45 nm or less at a K factor of 0.35.",
+     "s": "3B001.f.1",
+     "c": [
+      {
+       "label": "OJ L, 2024/2547, p. 134",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202402547#page=134"
+      }
+     ]
+    },
+    {
+     "t": "Dutch orders already required a license for most of the new items, AI chips included (3A901.a.16). Two products were new to Dutch law.",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 38653, p. 6",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=6"
+      },
+      {
+       "label": "p. 7",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Chip limits",
+   "p": [
+    {
+     "t": "Integrated circuits with one or more digital processing units and a TPP of 6,000 or more. The item sets no condition on link speed or density.",
+     "s": "3A501.a.16",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 137",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=137"
+      }
+     ]
+    },
+    {
+     "t": "TPP is 2 times MacTOPS (trillions of multiply-accumulate operations a second) times bit length, added up over all processing units. The maker’s highest claimed value counts, for dense matrices.",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 137",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=137"
+      },
+      {
+       "label": "p. 138",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=138"
+      }
+     ]
+    },
+    {
+     "t": "Computers, electronic assemblies and components with such a chip.",
+     "s": "4A507",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 154",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=154"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Tools",
+   "p": [
+    {
+     "t": "Scanners with a light source of 193 nm or longer, a resolution of 45 nm or less at a K factor of 0.25, and a maximum dedicated chuck overlay of 1.50 nm or less.",
+     "s": "3B501.f.1.b",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 141",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=141"
+      }
+     ]
+    },
+    {
+     "t": "Tools for epitaxy (3B501.a.4), dry etching (k) and deposition (n), EUV masks and pellicles (l, m), scanning electron microscopes (3B503) and cryogenic wafer probers (3B504).",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 141",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=141"
+      },
+      {
+       "label": "p. 142",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=142"
+      },
+      {
+       "label": "p. 143",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=143"
+      },
+      {
+       "label": "p. 145",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=145"
+      }
+     ]
+    },
+    {
+     "t": "Specially designed components and accessories are covered, with software (3D001, 3D002) and technology (3E001). Technology for gate-all-around transistors has its own item (3E505).",
+     "c": [
+      {
+       "label": "OJ L, 2025/2003, p. 141",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=141"
+      },
+      {
+       "label": "p. 147",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=147"
+      },
+      {
+       "label": "p. 148",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=148"
+      },
+      {
+       "label": "p. 150",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=150"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "An Annex I item needs a license to leave the EU’s customs territory from any member state, whatever the destination.",
+     "s": "Regulation 2021/821, art. 3(1)",
+     "c": [
+      {
+       "label": "OJ L 206, p. 9",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "The member state where the exporter is resident or established decides. It must take into account all relevant considerations, including international commitments, sanctions, foreign and security policy, the intended end use and the risk of diversion.",
+     "s": "arts. 12(2), 15(1)",
+     "c": [
+      {
+       "label": "OJ L 206, p. 14",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=14"
+      },
+      {
+       "label": "p. 16",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Union general authorization EU001 covers exports to Australia, Canada, Iceland, Japan, New Zealand, Norway, Switzerland, Liechtenstein, the United Kingdom and the United States. It takes in every Annex I item outside its list of exclusions, which names none of the new ones. Exporters must notify their authority of the first use. Items that they know, or have been told, are for a listed weapons or military use are not covered.",
+     "s": "Annex II, sections A and I",
+     "c": [
+      {
+       "label": "OJ L 206, p. 425",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=425"
+      },
+      {
+       "label": "p. 426",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R0821#page=426"
+      },
+      {
+       "label": "consolidated text of 15 November 2025, p. 381",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021R0821-20251115#page=381"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Dutch licenses granted before 15 November 2025 for items that moved to the EU list run to the end of their term as EU licenses.",
+     "s": "Dutch order of 20 November 2025, art. III",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 38653, p. 1",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "A corrigendum took light sources shorter than 193 nm out of 3B501.f.1. They remain in 3B001.f.1.",
+     "s": "3B501.f.1.a",
+     "d": "9 Feb 2026",
+     "c": [
+      {
+       "label": "OJ L, 2026/90092, p. 1",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202690092#page=1"
+      },
+      {
+       "label": "OJ L, 2025/2003, p. 140",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202502003#page=140"
+      }
+     ]
+    },
+    {
+     "t": "Delegated Regulation (EU) 2026/2288 replaced the annex and kept the scanner limit. Its chip item also takes a TPP from 1,600 to under 6,000 with a performance density of 5.92 or more, except chips not designed for data centers.",
+     "s": "3A501.a.16, 3B501.f.1.b",
+     "d": "20 Nov 2026",
+     "c": [
+      {
+       "label": "OJ L, 2026/2288, p. 138",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=138"
+      },
+      {
+       "label": "p. 143",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=143"
+      }
+     ]
+    },
+    {
+     "t": "It also added six kinds of tool, among them EUV resist coaters, EUV mask inspection and single wafer cleaners, and deposition of molybdenum and ruthenium.",
+     "s": "3B501.o to t, n.1.d",
+     "d": "20 Nov 2026",
+     "c": [
+      {
+       "label": "OJ L, 2026/2288, p. 145",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=145"
+      },
+      {
+       "label": "p. 147",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=147"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "This version of the annex ended on 20 November 2026, when the annex of Regulation (EU) 2026/2288 took its place.",
+     "c": [
+      {
+       "label": "OJ L, 2026/2288, p. 1",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=1"
+      },
+      {
+       "label": "p. 2",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2023-07-03-gallium-germanium": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Announcement on Export Control of Gallium and Germanium Items” (translated title). Issued with State Council approval under the Export Control Law, the Foreign Trade Law and the Customs Law. As issued on 3 July 2023.",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Gallium and germanium metal and germanium oxides already needed an ordinary export license. They stood in the catalog of licensed goods for 2023, issued under the Foreign Trade Law. Gallium compounds did not.",
+     "c": [
+      {
+       "label": "2022 No. 40, p. 22",
+       "url": "http://images.mofcom.gov.cn/wms/202212/20221230211147281.pdf#page=22"
+      },
+      {
+       "label": "p. 23",
+       "url": "http://images.mofcom.gov.cn/wms/202212/20221230211147281.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "t": "The dual-use licensing catalog for 2023 did not name gallium or germanium.",
+     "c": [
+      {
+       "label": "2022 No. 42",
+       "url": "http://images.mofcom.gov.cn/aqygzj/202212/20221230192140395.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "Gallium: the metal, nitride, oxide, phosphide, arsenide, indium gallium arsenide, selenide and antimonide. Germanium: the metal, zone-refined ingots, zinc germanium phosphide, substrates for epitaxial growth, dioxide and tetrachloride.",
+     "s": "Paragraph 1",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    },
+    {
+     "t": "The forms named are examples. They include wafers for six of the gallium compounds and epitaxial wafers for five. No minimum purity, weight or value is stated.",
+     "s": "Paragraph 1",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Exports from China to every destination. No country is named and no exemption is given.",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    },
+    {
+     "t": "Export includes supply by Chinese citizens and entities to foreign organizations and individuals.",
+     "s": "Article 2",
+     "c": [
+      {
+       "label": "Export Control Law",
+       "url": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "No presumption is stated. Exports with a major effect on national security go to the State Council for approval.",
+     "s": "Paragraph 3",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    },
+    {
+     "t": "The factors include national security and interests, international obligations, sensitivity of the item, destination, end user, end use and the exporter’s credit record.",
+     "s": "Article 13",
+     "c": [
+      {
+       "label": "Export Control Law",
+       "url": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html"
+      }
+     ]
+    },
+    {
+     "t": "The Regulations on Export Control of Dual-Use Items set a limit of 45 working days from acceptance. Time for expert opinions and site checks does not count. The limit does not apply to State Council cases or to buyers on China’s watch list.",
+     "s": "Articles 17, 26",
+     "d": "1 Dec 2024",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    },
+    {
+     "t": "A single license covers one export to one end user and lasts up to one year. A general license covers several exports and lasts up to three years. The exporter needs a working compliance program, a record of exporting such items, and fairly fixed channels and end users.",
+     "s": "Articles 15, 16",
+     "d": "1 Dec 2024",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Gallium and germanium with a dual-use license could leave without the ordinary one.",
+     "s": "Paragraph 1(7)",
+     "d": "1 Jan 2025",
+     "c": [
+      {
+       "label": "2024 No. 65",
+       "url": "https://wms.mofcom.gov.cn/zcfb/wmgl/art/2024/art_b07e2b76210d4dfdad51e207be377339.html"
+      }
+     ]
+    },
+    {
+     "t": "The same holds for every dual-use item in the catalog of licensed goods.",
+     "s": "Paragraph 1(7)",
+     "d": "1 Jan 2026",
+     "c": [
+      {
+       "label": "Catalogue for 2026",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e37829cdaabc4a729279b078b765543a.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Nothing is said about contracts signed before 1 August 2023.",
+     "s": "Paragraph 8",
+     "c": [
+      {
+       "label": "2023 No. 23",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Amended",
+   "p": [
+    {
+     "t": "Announcement 2024 No. 51 repealed this one and moved the same items to the single control list, as 3C001.a to .h and 3C002.a to .f.",
+     "d": "1 Dec 2024",
+     "c": [
+      {
+       "label": "2024 No. 51, annex 1, pp. 69–70",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      },
+      {
+       "label": "annex 2",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      }
+     ]
+    },
+    {
+     "t": "Exports to US military users or for US military use are prohibited. Other exports to the United States were refused in principle, a policy suspended from 9 November 2025 to 27 January 2027.",
+     "d": "3 Dec 2024",
+     "e": "2024-12-03-minerals-ban",
+     "c": [
+      {
+       "label": "2024 No. 46, paras. 1, 2",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      },
+      {
+       "label": "2025 No. 72",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html"
+      },
+      {
+       "label": "2026 No. 59",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html"
+      }
+     ]
+    },
+    {
+     "t": "Exports to Japanese military users or uses, or for any other use that helps raise Japan’s military strength, are prohibited.",
+     "d": "6 Jan 2026",
+     "c": [
+      {
+       "label": "2026 No. 1",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_5acdf51490094b39b7ffb381280b2a3b.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "Repealed. The license requirement continues through the control list.",
+     "c": [
+      {
+       "label": "2024 No. 51",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      }
+     ]
+    },
+    {
+     "t": "The White House said that China would issue general licenses for rare earths, gallium, germanium, antimony and graphite, for US end users and their suppliers.",
+     "d": "1 Nov 2025",
+     "c": [
+      {
+       "label": "White House",
+       "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2024-12-03-minerals-ban": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Announcement on Strengthening Export Control of Relevant Dual-Use Items to the United States” (translated title). Issued by MOFCOM under the Export Control Law and other laws. As issued on 3 December 2024.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "A dual-use license was needed for every destination: for gallium and germanium since 1 August 2023, for antimony and superhard materials since 15 September 2024, and for graphite under announcements of 2006 and 2023.",
+     "c": [
+      {
+       "label": "2023 No. 23, para. 8",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202307/847.html"
+      },
+      {
+       "label": "2024 No. 33, para. 8",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_a4711acb06364199a3c5a06d7f2be6d8.html"
+      },
+      {
+       "label": "2023 No. 39, paras. 1, 9",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2023/art_f6b1bc49e2c8482f8eb749012bc66dec.html"
+      }
+     ]
+    },
+    {
+     "t": "One control list had held all of these items since 1 December 2024.",
+     "c": [
+      {
+       "label": "2024 No. 51",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "The announcement gives no control codes. On the list then in force the matching entries were 3C001 (gallium), 3C002 (germanium), 3C003 and 3E003 (antimony), 2A901, 2B005, 2B901, 2C901 and 2E901 (superhard materials), and 1C108 (graphite).",
+     "c": [
+      {
+       "label": "2024 No. 51, annex 1, pp. 8–9, 37, 59, 61, 69–71",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      }
+     ]
+    },
+    {
+     "t": "“Superhard materials” takes in six-anvil presses with a cylinder of 500 mm or more or a design pressure of 5 GPa or more, their key parts, and technology to make them or to grow diamond and cubic boron nitride crystals in them. It also takes in microwave plasma deposition systems above 10 kW at 915 or 2450 MHz, curved diamond windows, and flat ones at least 3 inches across that pass 65 percent or more of visible light.",
+     "s": "Paragraph 1(2)",
+     "c": [
+      {
+       "label": "2024 No. 33",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_a4711acb06364199a3c5a06d7f2be6d8.html"
+      }
+     ]
+    },
+    {
+     "t": "“Antimony” takes in ore, metal, oxides of 99.99 percent purity or more, organic compounds and hydrides above 99.999 percent, indium antimonide (single crystals with fewer than 50 dislocations per square centimeter, polycrystals above 99.99999 percent), and gold-antimony smelting and separation technology.",
+     "s": "Paragraph 1(1)",
+     "c": [
+      {
+       "label": "2024 No. 33",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_a4711acb06364199a3c5a06d7f2be6d8.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Paragraph 1 covers every dual-use item and turns on the user or the use. Paragraph 2 turns on the destination.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      }
+     ]
+    },
+    {
+     "t": "Any organization or individual, in any country, is liable for passing these items of Chinese origin to US organizations or individuals in breach of the rules. The clause does not mention goods made abroad from them.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      },
+      {
+       "label": "Export Control Law, Art. 44",
+       "url": "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/flfg/202111/226.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Paragraph 1 prohibits and mentions no license. “Military user” and “military use” are not defined.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      }
+     ]
+    },
+    {
+     "t": "Paragraph 2 refuses licenses “in principle” for gallium, germanium, antimony and superhard materials, and does not say when one may be granted. Graphite is not refused. It faces stricter checks on the end user and end use.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "In force on publication. Nothing is said about contracts already signed.",
+     "c": [
+      {
+       "label": "2024 No. 46",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "The White House said that China would issue general licenses for rare earths, gallium, germanium, antimony and graphite, for US end users and their suppliers.",
+     "d": "1 Nov 2025",
+     "c": [
+      {
+       "label": "White House",
+       "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/"
+      }
+     ]
+    },
+    {
+     "t": "Paragraph 2 suspended until 27 November 2026.",
+     "d": "9 Nov 2025",
+     "e": "2025-11-09-us-ban-suspended",
+     "c": [
+      {
+       "label": "2025 No. 72",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html"
+      }
+     ],
+     "forwardChecked": "2026-12-23"
+    },
+    {
+     "t": "Renewed until 27 January 2027.",
+     "d": "28 Nov 2026",
+     "e": "2026-11-24-us-ban-suspension-extended",
+     "c": [
+      {
+       "label": "2026 No. 59",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html"
+      }
+     ]
+    },
+    {
+     "t": "Both acts suspend paragraph 2 alone. The military ban in paragraph 1 stays in force. Neither act mentions the clause on transfers from other countries.",
+     "c": [
+      {
+       "label": "2025 No. 72",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_5c68985a6b1a46778e2e8dbff1bb1601.html"
+      },
+      {
+       "label": "2026 No. 59",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_fc4036b0e6b046e0a84c5579ce09e5b0.html"
+      }
+     ]
+    },
+    {
+     "t": "During the suspension the materials still need a license, under the Regulations on Export Control of Dual-Use Items.",
+     "s": "Article 14",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-04-04-rare-earths": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Decision to implement export control on some medium and heavy rare earth related items”. Issued with State Council approval under the Export Control Law, the Foreign Trade Law, the Customs Law and the Regulations on Export Control of Dual-Use Items. The Chinese text is the authentic one. As issued on 4 April 2025.",
+     "c": [
+      {
+       "label": "2025 No. 18, English",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      },
+      {
+       "label": "2025 No. 18, Chinese",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_5e663d0bfec7452dabd950d0f0e42153.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Rare earth metals and compounds already needed an ordinary export license, under the catalog of licensed goods for 2025.",
+     "s": "Paragraph 1(5)",
+     "c": [
+      {
+       "label": "2024 No. 65",
+       "url": "https://wms.mofcom.gov.cn/zcfb/wmgl/art/2024/art_b07e2b76210d4dfdad51e207be377339.html"
+      }
+     ]
+    },
+    {
+     "t": "The dual-use control list had no entry for these metals, alloys, oxides or magnets.",
+     "c": [
+      {
+       "label": "2024 No. 51, annex 1",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2024/art/2024/art_e70d9a6b24cb4578a1f866ac123fc030.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "The codes are 1C902 (samarium), 1C903 (gadolinium), 1C904 (terbium), 1C905 (dysprosium), 1C906 (lutetium), 1C907 (scandium) and 1C908 (yttrium). In each, .a is the metal, its alloys and its targets, .b the oxide and its mixtures, and .c other compounds and their mixtures.",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      }
+     ]
+    },
+    {
+     "t": "Alloys and targets are listed by name. For dysprosium they are dysprosium-iron and terbium-dysprosium-iron alloys, and targets of dysprosium and terbium-dysprosium-iron.",
+     "s": "1C905.a",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      }
+     ]
+    },
+    {
+     "t": "MOFCOM counts alloys, targets and mixtures that also hold unlisted substances. Its examples include an aluminum alloy with 1 percent scandium and a drying agent with 0.15 percent dysprosium oxide.",
+     "s": "Answers 1, 2",
+     "d": "25 Apr 2025",
+     "c": [
+      {
+       "label": "MOFCOM guidance, part 4",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/cjwt/202605/1272.html"
+      }
+     ]
+    },
+    {
+     "t": "Magnets, as magnets or as powder, are in 1C902.a.4 (samarium-cobalt), 1C904.a.4 and 1C905.a.4 (neodymium-iron-boron with terbium or with dysprosium). No minimum content is stated.",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      }
+     ]
+    },
+    {
+     "t": "MOFCOM treats simply worked magnets, such as sheets, tiles, rings and magnet assemblies, as controlled. Motors, loudspeakers and earphones are not, and neither are phosphors, catalysts, crystals and ceramics made with rare earths.",
+     "s": "Answer 3",
+     "d": "25 Apr 2025",
+     "c": [
+      {
+       "label": "MOFCOM guidance, part 4",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/cjwt/202605/1272.html"
+      }
+     ]
+    },
+    {
+     "t": "Rotor and stator assemblies, molded sensors and consumer goods that hold magnets are generally outside the control.",
+     "d": "26 Jan 2026",
+     "c": [
+      {
+       "label": "MOFCOM guidance, part 5",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/cjwt/202509/1163.html"
+      }
+     ]
+    },
+    {
+     "t": "Exporters state on the customs declaration whether goods are controlled, and give the code. Goods are held while customs has doubts.",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      }
+     ]
+    },
+    {
+     "t": "Customs and MOFCOM should usually settle such doubts within 30 working days of receiving the exporter’s full papers.",
+     "d": "19 Oct 2026",
+     "c": [
+      {
+       "label": "MOFCOM guidance, part 7, on 2026 No. 52",
+       "url": "http://exportcontrol.mofcom.gov.cn/article/cjwt/202610/1328.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Exports from China to every destination. Export includes supply by Chinese citizens and entities to foreign organizations and individuals.",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      },
+      {
+       "label": "Regulations, Art. 2",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    },
+    {
+     "t": "End users promise not to change the use or pass items to a third party without MOFCOM’s consent.",
+     "s": "Article 24",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "No presumption is stated. MOFCOM decides within 45 working days of acceptance. Time for expert opinions and site checks does not count. The limit does not apply to State Council cases or to buyers on China’s watch list.",
+     "s": "Articles 17, 26",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    },
+    {
+     "t": "Exports to US military users or for US military use are prohibited, as for all dual-use items. Since 6 January 2026 the same holds for Japan, along with any other use that helps raise Japan’s military strength.",
+     "c": [
+      {
+       "label": "2024 No. 46, para. 1",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2024/art_3d5e990b43424e60828030f58a547b60.html"
+      },
+      {
+       "label": "2026 No. 1",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_5acdf51490094b39b7ffb381280b2a3b.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "For certain items a registered export certificate can replace the license, as for goods returning to China from repair or a trade fair and spare parts for civil aircraft.",
+     "s": "Article 19",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    },
+    {
+     "t": "Rare earths with a dual-use license no longer need the ordinary one.",
+     "s": "Paragraph 1(7)",
+     "d": "1 Jan 2026",
+     "c": [
+      {
+       "label": "Catalogue for 2026",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e37829cdaabc4a729279b078b765543a.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "In force on publication. Nothing is said about contracts already signed.",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "In force. The suspensions of November 2025 and November 2026 do not name it.",
+     "c": [
+      {
+       "label": "2025 No. 70",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html"
+      },
+      {
+       "label": "2026 No. 58",
+       "url": "http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html"
+      }
+     ]
+    },
+    {
+     "t": "Announcement 2025 No. 57 was to add holmium, erbium, thulium, europium and ytterbium as 1C909 to 1C913 on 8 November 2025. It was suspended the day before and stays so until 10 January 2027.",
+     "d": "9 Oct 2025",
+     "e": "2025-11-07-october-controls-suspended",
+     "c": [
+      {
+       "label": "2025 No. 57",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_9510f263c3c246d8936fbfa684a58ca8.html"
+      },
+      {
+       "label": "2025 No. 70",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html"
+      },
+      {
+       "label": "2026 No. 58",
+       "url": "http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html"
+      }
+     ]
+    },
+    {
+     "t": "MOFCOM said that it had approved a number of applications for general licenses, which last up to three years.",
+     "d": "18 Dec 2025",
+     "c": [
+      {
+       "label": "MOFCOM press conference",
+       "url": "https://english.mofcom.gov.cn/News/PressConference/art/2025/art_ab552360b92f43ccbeb0054d2715768b.html"
+      },
+      {
+       "label": "Regulations, Art. 15",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "2025-10-09-rare-earth-reach": [
+  {
+   "k": "Instrument",
+   "p": [
+    {
+     "t": "“Decision to Implement Export Control on Relevant Rare Earth Items Abroad” (translated title). Issued with State Council approval under the Export Control Law and the Regulations on Export Control of Dual-Use Items. As issued on 9 October 2025.",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Before",
+   "p": [
+    {
+     "t": "Since 1 December 2024 MOFCOM could require parties outside China to follow the Regulations when passing certain Chinese dual-use items, or dual-use items made with them or with Chinese technology, to specified destinations or recipients.",
+     "s": "Article 49",
+     "c": [
+      {
+       "label": "Regulations",
+       "url": "https://www.gov.cn/zhengce/zhengceku/202410/content_6981400.htm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Items",
+   "p": [
+    {
+     "t": "Part 1 of annex 1 lists inputs: samarium, dysprosium, gadolinium, terbium, lutetium, scandium and yttrium metal, samarium-cobalt, terbium-iron, dysprosium-iron and terbium-dysprosium-iron alloys, and dysprosium and terbium oxide.",
+     "c": [
+      {
+       "label": "2025 No. 61, annex 1",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Part 2 lists products: samarium-cobalt magnets, neodymium-iron-boron magnets with terbium or dysprosium, parts and assemblies with them, and named sputtering targets of the seven elements.",
+     "c": [
+      {
+       "label": "2025 No. 61, annex 1",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Reach",
+   "p": [
+    {
+     "t": "Organizations and individuals outside China needed a MOFCOM license to export these goods to any country or region but China.",
+     "s": "Paragraph 1",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Part 2 goods made abroad, if Chinese part 1 goods in them came to 0.1 percent or more of their value.",
+     "s": "Paragraph 1(1)",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Goods in either part made abroad with Chinese technology for rare earth mining, separation, smelting, magnet making or recycling.",
+     "s": "Paragraph 1(2)",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Goods in either part of Chinese origin.",
+     "s": "Paragraph 1(3)",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Exporters in China of part 1 goods had to declare the final destination and give the importer and end user a compliance notice. Parties abroad had to give one to the next recipient. The model notice measures the share on each item usable on its own, and says above 0.1 percent where the rule says 0.1 percent or more.",
+     "s": "Paragraph 7, annex 2",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "License review",
+   "p": [
+    {
+     "t": "Refused in principle: foreign military users, and importers and end users on China’s control or watch lists, with their branches and subsidiaries held 50 percent or more.",
+     "s": "Paragraph 2",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "The same for use, or possible use, in weapons of mass destruction and their delivery systems, terrorism, military purposes or greater military potential.",
+     "s": "Paragraph 3",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    },
+    {
+     "t": "Case by case: R&D or production of logic chips at 14 nm or below or memory of 256 layers or more, tools and materials to make or test such chips, and R&D of AI with potential military uses. No policy is stated for other uses.",
+     "s": "Paragraph 4",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Exceptions",
+   "p": [
+    {
+     "t": "Exports for humanitarian relief, such as emergency medical care, public health emergencies and natural disasters, needed no license. The exporter had to report to MOFCOM within 10 working days after export and pledge that the goods would not be used to harm China’s national security and interests.",
+     "s": "Paragraph 5",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Transition",
+   "p": [
+    {
+     "t": "Paragraph 1(3) took force on publication. The other two were due on 1 December 2025. Nothing is said about contracts already signed.",
+     "s": "Paragraph 8",
+     "c": [
+      {
+       "label": "2025 No. 61",
+       "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "Status",
+   "p": [
+    {
+     "t": "Suspended until 10 November 2026. Paragraphs 1(1) and 1(2) had not taken force.",
+     "d": "7 Nov 2025",
+     "e": "2025-11-07-october-controls-suspended",
+     "c": [
+      {
+       "label": "2025 No. 70",
+       "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_b1ec77dd3f0d4762952904df7cdaadec.html"
+      }
+     ],
+     "forwardChecked": "2026-12-23"
+    },
+    {
+     "t": "Renewed until 10 January 2027.",
+     "d": "11 Nov 2026",
+     "e": "2026-11-09-october-controls-suspension-extended",
+     "c": [
+      {
+       "label": "2026 No. 58",
+       "url": "http://dltb.mofcom.gov.cn/swyw/art/2026/art_bab1f1be0cee4e4ab0b496f02e7cff0d.html"
+      }
+     ]
+    },
+    {
+     "t": "Exports from China stay under Announcement 2025 No. 18.",
+     "e": "2025-04-04-rare-earths",
+     "c": [
+      {
+       "label": "2025 No. 18",
+       "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html"
       }
      ]
     }

@@ -13,7 +13,7 @@ module.exports = (details, timeline) => {
       (r.p || []).forEach((p) => {
         if (!p.t) bad.push(`${id}, ${r.k}: an empty line`);
         if (p.e && !known.has(p.e)) bad.push(`${id}, ${r.k}: no such entry ${p.e}`);
-        (p.c || []).forEach((c) => { if (!c.label || !/^https:\/\//.test(c.url || '')) bad.push(`${id}, ${r.k}: a citation without a label or an address`); });
+        (p.c || []).forEach((c) => { if (!c.label || (c.url && !/^https?:\/\//.test(c.url))) bad.push(`${id}, ${r.k}: a citation without a label, or with a broken address`); });
       });
       if (r.table && r.table.rows.some((x) => x.length !== r.table.head.length)) bad.push(`${id}, ${r.k}: a table row of another length than its head`);
       if (!(r.p || []).some((p) => (p.c || []).length)) bad.push(`${id}, ${r.k}: nothing cited`);
@@ -21,7 +21,7 @@ module.exports = (details, timeline) => {
   });
   if (bad.length) throw new Error('data/rule-details.json\n  ' + bad.join('\n  '));
   const line = (p, to) => {
-    const cites = (p.c || []).map((c) => `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>`).join(' ');
+    const cites = (p.c || []).map((c) => (c.url ? `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>` : `<span class="law-s">${tie(c.label)}</span>`)) /* a source whose site is not on the list yet is named and not linked */.join(' ');
     const sec = p.s ? p.s.split(/(?<=,) /).map((x) => ` <span class="law-s">${tie(x)}</span>`).join('') : '';
     const other = p.e ? ` <a class="law-e" href="${esc(to(p.e))}">Entry</a>` : '';
     return `<p${p.d ? ' class="law-a"' : ''}>${p.d ? `<b class="law-day">${tie(p.d)}</b>` : ''}<span>${tie(p.t)}${sec} ${cites}${other}</span></p>`;
