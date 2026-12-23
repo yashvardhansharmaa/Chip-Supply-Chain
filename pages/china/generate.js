@@ -10,7 +10,7 @@ const dot1 = (h, ts) => (ts || []).reduce((t, w) => { const [g, s] = [].concat(w
 const ask = (id, qs, a1, a2, ts, tq) => { T('## ' + qs, qs); return `<h2 class="two-l"><span class="q">${dot1(smart(qs), tq)}</span> ${dot1(lines(inline(T('**' + a1, a2))), ts)}</h2>`; };
 const tx = (html, c) => `<div class="tx${c ? ' ' + c : ''}">${html}</div>`, folds = (html) => `<div class="tx folds">${html}</div>`;
 const reason = (t, body, pic) => `<li><h3>${inline(T('**' + t + '**', t + '**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div>${body}${pic || ''}</div></li>`;
-const NAV = [['models', 'Models', 'models'], ['computing-power', 'Compute', 'compute'], ['why-so-close', 'Why so close', 'why so close'], ['made-in-china', 'Made in China?', 'made in China?'], ['how-they-perform', 'How they perform', 'how they perform'], ['how-many', 'How many Huawei can make', 'how many Huawei can make'], ['suppliers', 'Suppliers outside China', 'suppliers outside China'], ['own-equipment', "China's own equipment", "China's own equipment"], ['next', 'What comes next', 'what comes next']];
+const NAV = [['models', 'Models', 'models'], ['computing-power', 'Compute', 'compute'], ['why-so-close', 'Why so close', 'why so close'], ['made-in-china', 'Made in China?', 'made in China?'], ['how-they-perform', 'How they perform', 'how they perform'], ['how-many', 'How many Huawei can ship', 'how many Huawei can ship'], ['suppliers', 'Suppliers outside China', 'suppliers outside China'], ['own-equipment', "China's own equipment", "China's own equipment"], ['next', 'What comes next', 'what comes next']];
 NAV.forEach((n) => { n[1] = L(n[1]); });
 const list = (c, id) => `<ol class="${c}" id="${id}" hidden>${NAV.map((n) => `<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}</ol>`;
 const sec = (id, body, foot) => { const i = NAV.findIndex((n) => n[0] === id); return `<section class="s" id="${id}" data-name="${NAV[i][1]}">${body}<div class="foot">${foot ? `<div class="folds">${foot}</div>` : ''}</div></section>`; };
@@ -65,8 +65,9 @@ ${reason('Distillation.', P('Developers in many countries use distillation', 'us
 /* ---------- 4. made in China. Figure 5 comes from the designer of the light ---------- */
 T('Under the 910C:', 'Under the 910C:'); T('Under the 950PR:', 'Under the 950PR:');
 S.push(sec('made-in-china', `${ask('made-in-china', 'Can China make an AI chip by itself?', 'Only in part:', 'with imported machines.')}
-${tx(P('Of the AI compute installed in China', 'memory made there.') + P("SMIC, China's largest foundry,", 'able to import.'), 'duo')}
-${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'who makes it.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('By number of chips', 'Hygon 3.'))));
+${tx(P('Of the AI compute installed in China', 'memory made there.') + P('By number of chips, Chinese designers', 'uses logic made in China.'), 'duo')}
+${G.makers()}
+${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'calls the memory its own.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('Nvidia supplied 55 percent', 'Hygon 3.'))));
 
 /* ---------- 5. how they perform ---------- */
 S.push(sec('how-they-perform', `${ask('how-they-perform', "How well do Huawei's chips work?", "In two hours of DeepSeek's own service", "a competitor's.", [['token', 'tokens']])}
@@ -76,13 +77,16 @@ ${tx(P('DeepSeek ran one model on both kinds of chip', 'kinds of chip.') + P('Se
 /* ---------- 6. how many ---------- */
 { const m = K.SER['compute-made-2026'].points.map((p) => p.y); if (m.join() !== '880000,23000000') throw new Error('made in 2026: ' + m); }
 const lim = (id, n, body) => { T(`**${n}.**`, `${n}.**`); return `<li id="${id}"><div class="lim">${G.limit(id)}</div><div><h3>${n}</h3>${body}</div></li>`; };
-S.push(sec('how-many', `${ask('how-many', 'How many can Huawei make?', 'About 1.5 million chips in 2026,', 'on paper.')}
-${tx(P('That is 880,000 H100 equivalents,', '5.9 million chips.') + P('Huawei says its Ascend shipments passed one million', 'counts as a unit.'), 'duo')}
+S.push(sec('how-many', `${ask('how-many', 'How many AI chips can Huawei ship?', 'More than 1 million in 2026,', '10 million in 2028.')}
+${tx(P('Huawei did not say what it counts', '1.5 million in 2026.') + P("Epoch AI's estimate includes 430,000", 'Epoch AI forecasts.'), 'duo')}
+${G.huawei()}
+${G.compared()}
+${folds(more('ranges-by-year', 'the ranges for each year', G.ranges()))}
 <h3 class="sub two-l">${lines(inline(T('**Memory, wafers and machines set the limit.', 'all three.')))}</h3>
 ${tx(P('In May 2019 the United States put', 'with US equipment.') + P('A US rule of 17 October 2023 says', 'abuses export controls.'), 'duo')}
-<ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'in November 2026.'))}
+<ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'that use it.'))}
 ${lim('wafers', 'Wafers', P('For the cheaper 950PR the limit', 'in December 2020.'))}
-${lim('machines', 'Machines', P('In 2019 the Dutch government did not', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'by the end of 2026.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
+${lim('machines', 'Machines', P('In 2019, after pressure from the United States', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'class it as HBM.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', 'establish their capacity.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
 
 /* ---------- 7. suppliers ---------- */
 S.push(sec('suppliers', `${ask('suppliers', 'What do suppliers outside China sell there?', 'Five big toolmakers sell more there', 'since fiscal 2024.')}
@@ -91,21 +95,21 @@ ${folds(fold('amounts-by-year', L('The amounts for each year'), G.amountsAll()))
 ${tx(P('Nvidia sold $4.6 billion of its H20', 'data center chips to China.'))}`, more('all-24-firms', '24 firms that report how much of their revenue comes from China', G.all24(), 'full')));
 
 /* ---------- 8. China's own equipment, and what its firms earn. Their Chinese names are the ones on their own filings ---------- */
-const HAN = { Naura: ['revenue-chinese-20', '北方华创'], SMIC: ['revenue-chinese-x01', '中芯国际'], CXMT: ['revenue-chinese-46', '长鑫科技'], Cambricon: ['revenue-chinese-30', '寒武纪'] };
+const HAN = { Naura: ['revenue-chinese-20', '北方华创'], SMIC: ['revenue-chinese-x01', '中芯国际'], Cambricon: ['revenue-chinese-30', '寒武纪'] };
 const han = (h, ns) => ns.reduce((t, n) => { const [id, zh] = HAN[n]; if (!K.LED[id].title.startsWith(zh)) throw new Error('the name on the filing of ' + n); const re = new RegExp('(^|[>\\s])' + n + '(?=[\\s,’])'); if (!re.test(t)) throw new Error('no ' + n); return t.replace(re, `$1${n} <span class="zh" lang="zh-Hans">${zh}</span>`); }, h);
 S.push(sec('own-equipment', `${ask('own-equipment', 'How much of its chipmaking equipment does China make itself?', 'Between 11 and 18 percent in 2024,', 'than in lithography.')}
 ${tx(P('TechInsights put it at 11.3 percent,', 'in another filing.'))}
 ${G.machines()}
-<div class="own"><h3>${inline(T("**What China's own firms earn.**", 'earn.**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div class="tx">${han(P('Naura, which makes chip tools,', 'its Ascend chips.'), ['Naura', 'SMIC', 'CXMT'])}</div></div>`, more('smic-cambricon-cxmt', 'SMIC, Cambricon and CXMT', han(P("Customers in China provided 85.6 percent of SMIC's", 'share of its revenue.'), ['Cambricon']))));
+<div class="own"><h3>${inline(T("**What China's own firms earn.**", 'earn.**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div class="tx">${han(P('Naura, which makes chip tools,', 'its Ascend chips.'), ['Naura', 'SMIC'])}</div></div>`, more('smic-cambricon-cxmt', 'SMIC, Cambricon and CXMT', han(P("Customers in China provided 85.6 percent of SMIC's", 'share of its revenue.'), ['Cambricon']))));
 
 /* ---------- 9. what comes next ---------- */
 S.push(sec('next', `${ask('next', 'What comes next?', "Epoch AI expects Huawei's chips", 'at least 2030.')}
 ${G.coming()}
-${tx(P('With only Chinese-made HBM', 'through 2028.') + P('Two researchers at the American Enterprise', 'packaging it needs.'), 'duo')}
+${tx(P('With only Chinese-made HBM', 'through 2028.') + P('The AEI researchers projected that Huawei', 'packaging it needs.'), 'duo')}
 ${G.doors()}`));
 
 /* ---------- put together ---------- */
-const list_ = docs.map((d) => `<li id="s${d.n}">${smart(esc(d.pub))}. ${d.urls.length > 1 ? `${smart(esc(d.title))}: ${d.urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.pubs[i])}</a>`).join(', ')}` : `<a href="${esc(d.urls[0])}" target="_blank" rel="noopener">${smart(esc(d.title))}</a>`}${d.zh ? ', in Chinese.' : /[?!]$/.test(d.title) ? '' : '.'} ${whenOf(d)}.</li>`).join('');
+const list_ = docs.map((d) => `<li id="s${d.n}">${smart(esc(d.pub)).replace(/\.$/, '')}. ${d.urls.length > 1 ? `${smart(esc(d.title))}: ${d.urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.pubs[i])}</a>`).join(', ')}` : `<a href="${esc(d.urls[0])}" target="_blank" rel="noopener">${smart(esc(d.title))}</a>`}${d.zh ? ', in Chinese.' : /[?!]$/.test(d.title) ? '' : '.'} ${whenOf(d)}.</li>`).join('');
 const data = { src: SRC.map((s) => [s.d.n - 1, s.urls.join(' ') === s.d.urls.join(' ') ? 0 : s.urls, s.at].concat(s.note ? [s.note] : [])), docs: docs.map((d) => [smart(d.pub), smart(d.title), whenOf(d), d.urls, d.urls.length > 1 ? d.pubs : 0, d.zh ? 1 : 0]), gap: gap.stops.map((s) => Object.assign({}, s, { say: K.tie(s.say).replace(/-(?=\d)/g, '-\u2060') })), copy: K.copies.map((f) => f()), gl: K.GL, bars: G.bars };
 const sources = K.tieHtml(`<section class="end cx" aria-label="Sources"><details class="more" id="sources"><summary><span>${L(`All ${docs.length} sources`)}</span></summary><ol class="src-list">${list_}</ol></details></section>`);
 const main = K.tieHtml(K.gloss(S.join('\n')) + '\n' + sources);

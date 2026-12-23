@@ -1,6 +1,6 @@
-/* Figures 5 to 8, and the dated list. Figure 5 and the thirty machines are the designers' own markup, lifted at every build. */
+/* Figures 5 to 10, and the dated list. Figure 5 and the thirty machines are the designers' own markup, lifted at every build. */
 'use strict';
-const K = require('./lib.js'), F = require('./figs.js'), { fs, path, SITE, DATA, SER, json, f1, f2, f3, pc, esc, smart, MONTH, T, P, L, R, inline, marks, name, plain, fold, gw } = K, { at, xy, poly, TH } = F;
+const K = require('./lib.js'), F = require('./figs.js'), { MD, fs, path, SITE, DATA, SER, json, f1, f2, f3, pc, esc, smart, MONTH, T, P, L, R, inline, marks, name, plain, fold, gw } = K, { at, xy, poly, TH } = F;
 const SIZE = json(path.join(DATA, 'sizes.json'));
 const dot = (s) => s.replace(/\.(<\/|$)/, '$1').replace(/\.$/, '');
 // a small drawing in its two themes, cut to its edges. Its soft shadow hangs outside
@@ -40,7 +40,36 @@ function writing() {
 <div class="wr-w">${side(t[0], t[1], A)}${side(u[0], u[1], B)}</div><p class="under">${inline(T("DeepSeek did not name the competitor's chip.", 'of late 2024.'))}</p></figure>`;
 }
 
-/* ---------- 7. five makers of tools, and the 24 firms (data/exposure.json; how a firm counts China, its peak and its address: build/exposure.js) ---------- */
+/* ---------- the four main makers, one for each step, with no figure number (23 December 2026) ---------- */
+const MAKERS = [['Huawei', '华为', 'pic/as/bl/13.webp', 'pic/as/bd/13.webp', 'Designs chips.', 'AI chips too.', 'as'], ['SMIC', '中芯国际', 'img/wafer.webp', 'img/wafer-d.webp', 'Makes logic.', "logic of Huawei's 950PR.", 'wa'], ['CXMT', '长鑫存储', 'img/memory.webp', 'img/memory-d.webp', 'Makes memory.', 'in its 950PR.', 'me'], ['SJ Semiconductor', '盛合晶微', 'img/m-pack.webp', 'img/m-pack-d.webp', 'Does 2.5D packaging.', "cited in the company's prospectus.", 'pk']];
+function makers() {
+  T('A row of four makers,', 'no figure number:');
+  return `<h3 class="sub mk-h">${R('Leading Chinese firms at four steps')}</h3><ol class="mk">${MAKERS.map(([n, zh, l, d, a, b, k]) => { T(`**${n}.**`, `${n}.**`); const [job, ...rest] = T(a, b).split(/(?<=\.) (?=[A-Z])/); return `<li class="mk-${k}"><span class="mk-p" aria-hidden="true"><img class="lt" src="${l}" alt="" loading="lazy" decoding="async"><img class="dk" src="${d}" alt="" loading="lazy" decoding="async"></span><p class="mk-j">${inline(job).replace(/\.$/, '')}</p><h3>${n} <span class="zh" lang="zh-Hans">${zh}</span></h3><p class="mk-t">${inline(rest.join(' '))}</p></li>`; }).join('')}</ol>`;
+}
+
+/* ---------- 7 and 8. what is forecast. Two figures, one under the other: side by side, readers compared bars of two different units (23 December 2026).
+   Plain boxes, so that the words keep their size on a phone. Every bar is one published number ---------- */
+const HUA = [['Epoch AI', 'ascend-51', [[2025, [0.8]], [2026, [1.5]]]], ['AEI', 'out-02', [[2026, [1.35]], [2027, [1.1, 2.1, 3.2]], [2028, [3.3, 6.7, 10]]]]], CNM = [[2026, 0.3], [2027, 1.1], [2028, 1.6], [2029, 5.4], [2030, 19]], USD = [17, 47, 76, 108, 150], SCEN = ['25%', '50%', '75%'];
+const RANGE = [[2026, '0.31', '0.17 to 0.48', '17', ''], [2027, '1.1', '0.6 to 1.6', '47', '42 to 52'], [2028, '1.6', '0.8 to 3', '76', '66 to 89'], [2029, '5.4', '2.8 to 9.9', '108', '87 to 147'], [2030, '19', '9 to 37', '150', '100 to 240']];
+const tall = (v, top) => `${f2(v / top * 100)}%`, says = (t) => { if (!MD.includes(t)) throw new Error('figures 7 and 8: ' + t); };
+function huawei() {
+  HUA.forEach(([by, , ys]) => { says(`"${by}", ${ys[0][0]}: ${ys[0][1][0]}.`); ys.forEach(([y, v]) => says(`${y}: ${v.length > 1 ? `${v[0]}, ${v[1]} and ${v[2]}` : v[0]}.`)); }); T('"Epoch AI", 2025', '2026: 1.5.'); T('"AEI", 2026', '6.7 and 10.'); T('Under each bar of 2027', 'China gets".'); T('Beside it: Two researchers', 'Two researchers');
+  const year = ([y, v]) => `<li class="${v.length > 1 ? 'tri' : 'uno'}">${v.map((n, i) => `<div class="ob"><b>${n}</b><i style="height:${tall(n, 10)}"></i>${v.length > 1 ? `<small>${SCEN[i]}</small>` : ''}</div>`).join('')}<span>${y}</span></li>`;
+  return `<figure class="out" id="figure-7" aria-labelledby="fig-n-7">${name(7, dot(inline(T("Huawei's AI chips a year, in millions, estimated and forecast.", 'and forecast.'))), 'Huawei made about 0.8 million AI chips in 2025, Epoch AI estimates. In September 2026 Epoch AI forecast about 1.5 million for that year. Two researchers at the American Enterprise Institute project 1.1 to 3.2 million in 2027 and 3.3 to 10 million in 2028, if China gets 25 to 75 percent of the memory and packaging it needs.', 'ascend-51', 'From Epoch AI and the American Enterprise Institute.')}
+<div class="out-w"><p class="out-t">${inline(T('Two researchers at the American Enterprise Institute (AEI)', 'Amazon make that year.'))}</p><div class="hua">${HUA.map(([by, src, ys]) => `<div class="hg" style="--n:${ys.reduce((q, [, v]) => q + (v.length > 1 ? 2.7 : 1), 0)}"><ol class="oc">${ys.map(year).join('')}</ol><p class="hua-b">${L(by)}${marks(src)}${by === 'AEI' ? `<span class="by">${L('by share of the memory and packaging China gets')}</span>` : ''}</p></div>`).join('')}</div></div></figure>`;
+}
+function compared() {
+  T('"Compute in US-designed chips" 2026', '2030: 150.'); T('"Compute in chips with logic made in China" 2026', '2030: 19.'); CNM.forEach(([y, v], i) => { says(`${y}: ${v}.`); says(`${y}: ${USD[i]}.`); }); T("Beside it: CTS's forecast", "CTS's forecast");
+  const two = ([y, v], i) => `<li><div class="ob us"><b>${USD[i]}</b><i style="height:${tall(USD[i], 150)}"></i></div><div class="ob"><b>${v}</b><i style="height:${tall(v, 150)}"></i></div><span>${y}</span></li>`;
+  return `<figure class="out" id="figure-8" aria-labelledby="fig-n-8">${name(8, dot(inline(T('Compute sold worldwide each year, in millions', 'Nvidia B300 equivalents.'))), 'US-designed AI chips sold in 2026 add up to the compute of 17 million Nvidia B300 chips, and chips with logic made in China to 0.3 million, CTS forecasts. For 2030, if export controls stay as they were in November 2026, it forecasts 150 million and 19 million.', 'out-03')}
+<div class="out-w"><div class="out-t"><p class="out-k"><span class="us">${L('Compute in US-designed chips')}</span><span class="cn">${L('Compute in chips with logic made in China')}</span></p><p>${inline(T("CTS's forecast assumes", 'HBM still ship.'))}</p></div><ol class="oc pair">${CNM.map(two).join('')}</ol></div></figure>`;
+}
+function ranges() {
+  T('A table of the values above', 'their ranges.'); const c = (v, r) => `<td>${v}</td><td>${r || '–'}</td>`;
+  return `<p class="under tb-h">${inline(T('8-bit compute sold each year,', '80 percent range.'))}</p><div class="tb"><table><thead><tr><th></th><th>${L('Logic made in China')}</th><th>${L('Range')}</th><th>${L('US-designed')}</th><th>${L('Range')}</th></tr></thead><tbody>${RANGE.map(([y, a, b, d, e]) => `<tr><th>${y}</th>${c(a, b)}${c(d, e)}</tr>`).join('')}</tbody></table></div>${P('By memory bandwidth the gap is narrower,', 'about 2.5 H100s.')}${P('By compute, CTS has chips without HBM', 'has observed so far.')}`;
+}
+
+/* ---------- 9. five makers of tools, and the 24 firms (data/exposure.json; how a firm counts China, its peak and its address: build/exposure.js) ---------- */
 const EXF = require('../../build/exposure.js');
 const LANDS = { US: 'United States', NL: 'Netherlands', JP: 'Japan', IL: 'Israel', KR: 'South Korea', TW: 'Taiwan' }, EXP = json(path.join(SITE, 'data/exposure.json')), FIRMS = []; EXP.forEach((r) => { let f = FIRMS.find((x) => x.n === r.firm); if (!f) FIRMS.push(f = { n: r.firm, cat: r.category, at: LANDS[r.country], r: [] }); f.r.push(r); });
 const CATS = ['Lithography', 'Metrology and inspection', 'Deposition and etch', 'Advanced packaging and OSAT', 'Test', 'Photomasks', 'Chemicals and gases', 'Foundry', 'Memory', 'AI accelerator vendors', 'Design and EDA']; FIRMS.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
@@ -58,7 +87,7 @@ const sum1 = (r) => { const b = r.chinaRevenue / 1000; return r.currency === 'JP
 function toolmakers() {
   T('For each: name, country', 'behind one plus sign.'); const YEARS = [2023, 2024, 2025, 2026], five = FIVE.map(([n, c, w]) => ({ f: FIRMS.find((x) => x.n === n), c, w }));
   const row = ({ f, c, w }) => { const last = f.r[f.r.length - 1]; return `<li><div class="sup-n"><h3>${f.n}</h3><p>${L(c)}</p><p class="mu">${L(w)}</p></div><p class="sup-s"><b>${money(last)}</b><span>${L('Year to ' + monL(last.fyEnd))}</span></p><div class="sup-b">${YEARS.map((y) => { const r = f.r.find((q) => q.fiscalYear === 'FY' + y); return r ? `<a href="${esc(r.source)}" target="_blank" rel="noopener" data-b="${bar(f, r)}"${r === last ? ' class="last"' : ''} style="--r:${f3(r.chinaShare / 44.4)}" aria-label="${esc(f.n)}, year to ${monL(r.fyEnd)}: ${share(r)} percent"><b>${share(r)}%</b><i></i><span>${mon(r.fyEnd)}</span></a>` : '<span class="none"></span>'; }).join('')}</div></li>`; };
-  return `<figure class="sup" id="figure-7" aria-labelledby="fig-n-7">${name(7, dot(inline(T("Five makers of chipmaking tools: sales in China, and China's share of revenue.", 'share of revenue.'))), "China's share of revenue at five big makers of chipmaking tools was 27.1 to 34.1 percent in their latest fiscal years, against 36.1 to 44.4 percent in fiscal 2024.", 'revenue-foreign-lead', 'From the annual reports and results of ASML, Applied Materials, Lam Research, KLA and Tokyo Electron.')}
+  return `<figure class="sup" id="figure-9" aria-labelledby="fig-n-9">${name(9, dot(inline(T("Five makers of chipmaking tools: sales in China, and China's share of revenue.", 'share of revenue.'))), "China's share of revenue at five big makers of chipmaking tools was 27.1 to 34.1 percent in their latest fiscal years, against 36.1 to 44.4 percent in fiscal 2024.", 'revenue-foreign-lead', 'From the annual reports and results of ASML, Applied Materials, Lam Research, KLA and Tokyo Electron.')}
 <p class="sup-h" aria-hidden="true"><span></span><span>${L('Sales in China')}</span><span>${L("China's share of revenue")}</span></p><ol>${five.map(row).join('')}</ol></figure>`;
 }
 function amountsAll() {
@@ -87,7 +116,7 @@ function machines() {
   // each row: its share and what the tool does are the designer's, and must be the draft's. The makers' names come after
   const ROWS = [['Etching', 'etch', '"Etching, 30 to 40 percent.', 'AMEC and Naura.', 'tools-materials-04, 16'], ['Deposition', 'deposition', '"Deposition, 25 to 30 percent.', 'Naura and Piotech.', 'tools-materials-09'], ['Lithography', 'lithography', '"Lithography, less than 1 percent.', 'Shanghai Micro Electronics.', 'tools-materials-21']], parts = ol.split('</li>'); if (parts.length !== 4) throw new Error('three rows'); T('Ten small machines of each kind:', 'kind:');
   const dotted = parts.map((li, i) => { if (!ROWS[i]) return li; const [w, g, a, b, ids] = ROWS[i], [, share, who] = /^(.*?percent)\. (Chinese makers.*)$/.exec(plain(T(a, b)).replace(/^[“"]|[”"]$/g, '')), bare = li.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), h3 = (/<h3>([\s\S]*?)<\/h3>/.exec(li) || [])[1] || ''; if (h3.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() !== share) throw new Error('machine row: ' + bare.slice(0, 120)); const p = /<\/h3>\s*<p([^>]*)>([\s\S]*?)<\/p>/.exec(li); if (!p) throw new Error('machine words: ' + li.slice(0, 200)); return li.replace(p[0], `</h3><p${p[1]}><span class="mt-w">${who.replace(/\.$/, '')}${marks(ids)}</span></p>`).replace(`<h3>${w}`, '<h3>' + (g ? gw(g, w) : w)); }).join('</li>');
-  return `<figure class="mt" id="figure-8" aria-labelledby="fig-n-8">${name(8, dot(inline(T('Chinese-made share of the tools sold in China, 2024.', '2024.'))), 'Chinese-made share of the tools sold in China, 2024: etching, 30 to 40 percent, deposition, 25 to 30 percent, lithography, less than 1 percent. Frost & Sullivan\'s estimate.', 'tools-materials-x02')}
+  return `<figure class="mt" id="figure-10" aria-labelledby="fig-n-10">${name(10, dot(inline(T('Chinese-made share of the tools sold in China, 2024.', '2024.'))), 'Chinese-made share of the tools sold in China, 2024: etching, 30 to 40 percent, deposition, 25 to 30 percent, lithography, less than 1 percent. Frost & Sullivan\'s estimate.', 'tools-materials-x02')}
 ${dotted}
 <p class="under">${inline(T("Frost & Sullivan's estimate, in a filing", 'parts maker.'))}</p></figure>`;
 }
@@ -104,4 +133,4 @@ function doors() { // the link that ends the site's chapters (build/build.js cha
   [['geopolitics']].forEach(([p]) => ['', '-dark'].forEach((k) => { if (!fs.existsSync(path.join(SITE, `build/assets/plates/${p}-door${k}.webp`))) throw new Error('no plate ' + p + k); }));
   return `<nav class="ways" aria-label="${L('Two ways on')}">${d("Compare Huawei's chips with Nvidia's", '../chips/#950dt-and-b200', 'AI Chips', '')}${d('The US rules, by date', '../#/controls', 'Export Controls', 'geopolitics')}</nav>`;
 }
-module.exports = { limit, img, ascends, writing, toolmakers, amountsAll, all24, machines, coming, doors, bars, files: () => ({ [CSV]: csv() }) };
+module.exports = { makers, huawei, compared, ranges, limit, img, ascends, writing, toolmakers, amountsAll, all24, machines, coming, doors, bars, files: () => ({ [CSV]: csv() }) };
