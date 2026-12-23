@@ -95,12 +95,12 @@ ${folds(fold('amounts-by-year', L('The amounts for each year'), G.amountsAll()))
 ${tx(P('Nvidia sold $4.6 billion of its H20', 'data center chips to China.'))}`, more('all-24-firms', '24 firms that report how much of their revenue comes from China', G.all24(), 'full')));
 
 /* ---------- 8. China's own equipment, and what its firms earn. Their Chinese names are the ones on their own filings ---------- */
-const HAN = { Naura: ['revenue-chinese-20', '北方华创'], SMIC: ['revenue-chinese-x01', '中芯国际'], CXMT: ['revenue-chinese-46', '长鑫科技'], Cambricon: ['revenue-chinese-30', '寒武纪'] };
+const HAN = { Naura: ['revenue-chinese-20', '北方华创'], SMIC: ['revenue-chinese-x01', '中芯国际'], Cambricon: ['revenue-chinese-30', '寒武纪'] };
 const han = (h, ns) => ns.reduce((t, n) => { const [id, zh] = HAN[n]; if (!K.LED[id].title.startsWith(zh)) throw new Error('the name on the filing of ' + n); const re = new RegExp('(^|[>\\s])' + n + '(?=[\\s,’])'); if (!re.test(t)) throw new Error('no ' + n); return t.replace(re, `$1${n} <span class="zh" lang="zh-Hans">${zh}</span>`); }, h);
 S.push(sec('own-equipment', `${ask('own-equipment', 'How much of its chipmaking equipment does China make itself?', 'Between 11 and 18 percent in 2024,', 'than in lithography.')}
 ${tx(P('TechInsights put it at 11.3 percent,', 'in another filing.'))}
 ${G.machines()}
-<div class="own"><h3>${inline(T("**What China's own firms earn.**", 'earn.**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div class="tx">${han(P('Naura, which makes chip tools,', 'its Ascend chips.'), ['Naura', 'SMIC', 'CXMT'])}</div></div>`, more('smic-cambricon-cxmt', 'SMIC, Cambricon and CXMT', han(P("Customers in China provided 85.6 percent of SMIC's", 'share of its revenue.'), ['Cambricon']))));
+<div class="own"><h3>${inline(T("**What China's own firms earn.**", 'earn.**')).replace(/<\/?b>/g, '').replace(/\.$/, '')}</h3><div class="tx">${han(P('Naura, which makes chip tools,', 'its Ascend chips.'), ['Naura', 'SMIC'])}</div></div>`, more('smic-cambricon-cxmt', 'SMIC, Cambricon and CXMT', han(P("Customers in China provided 85.6 percent of SMIC's", 'share of its revenue.'), ['Cambricon']))));
 
 /* ---------- 9. what comes next ---------- */
 S.push(sec('next', `${ask('next', 'What comes next?', "Epoch AI expects Huawei's chips", 'at least 2030.')}
@@ -109,7 +109,7 @@ ${tx(P('With only Chinese-made HBM', 'through 2028.') + P('The AEI researchers p
 ${G.doors()}`));
 
 /* ---------- put together ---------- */
-const list_ = docs.map((d) => `<li id="s${d.n}">${smart(esc(d.pub))}. ${d.urls.length > 1 ? `${smart(esc(d.title))}: ${d.urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.pubs[i])}</a>`).join(', ')}` : `<a href="${esc(d.urls[0])}" target="_blank" rel="noopener">${smart(esc(d.title))}</a>`}${d.zh ? ', in Chinese.' : /[?!]$/.test(d.title) ? '' : '.'} ${whenOf(d)}.</li>`).join('');
+const list_ = docs.map((d) => `<li id="s${d.n}">${smart(esc(d.pub)).replace(/\.$/, '')}. ${d.urls.length > 1 ? `${smart(esc(d.title))}: ${d.urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.pubs[i])}</a>`).join(', ')}` : `<a href="${esc(d.urls[0])}" target="_blank" rel="noopener">${smart(esc(d.title))}</a>`}${d.zh ? ', in Chinese.' : /[?!]$/.test(d.title) ? '' : '.'} ${whenOf(d)}.</li>`).join('');
 const data = { src: SRC.map((s) => [s.d.n - 1, s.urls.join(' ') === s.d.urls.join(' ') ? 0 : s.urls, s.at].concat(s.note ? [s.note] : [])), docs: docs.map((d) => [smart(d.pub), smart(d.title), whenOf(d), d.urls, d.urls.length > 1 ? d.pubs : 0, d.zh ? 1 : 0]), gap: gap.stops.map((s) => Object.assign({}, s, { say: K.tie(s.say).replace(/-(?=\d)/g, '-\u2060') })), copy: K.copies.map((f) => f()), gl: K.GL, bars: G.bars };
 const sources = K.tieHtml(`<section class="end cx" aria-label="Sources"><details class="more" id="sources"><summary><span>${L(`All ${docs.length} sources`)}</span></summary><ol class="src-list">${list_}</ol></details></section>`);
 const main = K.tieHtml(K.gloss(S.join('\n')) + '\n' + sources);
