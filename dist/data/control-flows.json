@@ -1021,18 +1021,6 @@
   ],
   "upcoming": [
     {
-      "date": "2026-12-04",
-      "label": "US minimum import prices on polysilicon and its products, and an extra 15 percent duty on ingots and other listed products, take effect",
-      "event": "2026-08-06-polysilicon-proclamation",
-      "source": "https://www.federalregister.gov/documents/2026/08/11/2026-16400/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states"
-    },
-    {
-      "date": "2026-12-21",
-      "label": "Last day to complete shipments that were on a carrier on 19 November 2026 under the terms the US remote access rule removed",
-      "event": "2026-11-19-remote-access-rule",
-      "source": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf"
-    },
-    {
       "date": "2026-12-31",
       "label": "Last day for chip designers to apply for approved IC designer status under the US foundry rule",
       "event": "2025-01-16-foundry-diligence",

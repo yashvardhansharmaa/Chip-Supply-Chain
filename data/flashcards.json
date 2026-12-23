@@ -555,7 +555,7 @@
    {
     "q": "What is the hard part of making high-bandwidth memory (HBM)?",
     "a": "Stacking. Each chip is ground thinner than a human hair, and the finished cube has to stay within a set height.",
-    "why": "One chip that fails after stacking can scrap the whole cube. Only SK hynix, Samsung and Micron make HBM in volume.",
+    "why": "One chip that fails after stacking can scrap the whole cube. SK hynix, Samsung and Micron make nearly all HBM.",
     "chapter": "memory-and-hbm"
    },
    {
@@ -589,7 +589,7 @@
    "Only ASML, a Dutch company, makes the extreme ultraviolet (EUV) machines that print a chip's finest layers.",
    "Each EUV mask is a mirror, and AGC says only three firms make the blank plates and that it is one of them. Hoya, also of Japan, is another.",
    "TSMC, the biggest foundry, has all six of its largest plants in Taiwan.",
-   "Only SK hynix, Samsung and Micron make HBM in volume, and stacking the chips is the hard part.",
+   "SK hynix, Samsung and Micron make nearly all HBM, and stacking the chips is the hard part.",
    "Packaging joins an AI accelerator's calculating chips and memory, and Nvidia, Google, AMD and Amazon all use TSMC's version, made in Taiwan.",
    "Ajinomoto, a Japanese food company, dominates the insulating film inside package substrates.",
    "For the newest AI data centers, getting electricity to the site is harder than putting up the building.",

@@ -1,8 +1,8 @@
-built 2026-12-23T07:42:21.318Z
-source tiers: A 851 · B 43 · disallowed 0 · unclassified 0
+built 2026-12-23T08:16:59.656Z
+source tiers: A 858 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 44678
-sources: 894
+words: 44729
+sources: 901
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 240 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
 size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB · chips 96 KB · china 197 KB
@@ -14,13 +14,12 @@ size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB 
   06 deposition-and-etch: 2577 words, 63 sources (D 0, ? 0), 4 figures
   07 metrology-and-inspection: 2276 words, 38 sources (D 0, ? 0), 4 figures
   08 foundries-and-fabs: 3818 words, 68 sources (D 0, ? 0), 5 figures
-  09 memory-and-hbm: 2409 words, 34 sources (D 0, ? 0), 4 figures
+  09 memory-and-hbm: 2554 words, 41 sources (D 0, ? 0), 4 figures
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
   11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
-  12 test-and-assembly: 1920 words, 44 sources (D 0, ? 0), 4 figures
+  12 test-and-assembly: 1826 words, 44 sources (D 0, ? 0), 4 figures
   13 systems-and-networking: 2157 words, 48 sources (D 0, ? 0), 2 figures
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4201 words, 98 sources (D 0, ? 0), 4 figures
-forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-23 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
-  data/export-controls-timeline.json:1232: "21 December 2026" ended 2026-12-21: Shipments that were on a carrier on 19 November 2026 could proceed under the earlier terms if completed by 21 December 2026.
+forward dates that have passed: none by 2026-12-23

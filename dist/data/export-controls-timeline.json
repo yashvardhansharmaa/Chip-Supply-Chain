@@ -1238,6 +1238,7 @@
     "gist": "Advanced AI chips now need a US license for five more countries, and for data centers that give firms from Macau or D:5 countries such as China more than 12,000,000 aggregate TPP.",
     "plain": "Advanced AI chips now need a US license for Indonesia, Malaysia, Singapore, Brazil and Thailand, and for any data center giving firms from Macau or US arms-embargoed countries such as China more than a set amount of computing power.",
     "id": "2026-11-19-remote-access-rule",
+    "forwardChecked": "2026-12-23",
     "flows": [
       "ai-chips",
       "ai-chips-top",

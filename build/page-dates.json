@@ -1,8 +1,8 @@
 {
   "/": {
     "published": "2026-10-01",
-    "modified": "2026-12-22",
-    "content": "7978109c078e6dca"
+    "modified": "2026-12-23",
+    "content": "39341e3c9dec6357"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -66,8 +66,8 @@
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-22",
-    "content": "8d0fbc5e1eb9c000"
+    "modified": "2026-12-23",
+    "content": "82b90dbc326e7632"
   },
   "/lithography/": {
     "published": "2026-09-09",
@@ -76,8 +76,8 @@
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
-    "modified": "2026-12-22",
-    "content": "3fcc35dc7637c5a8"
+    "modified": "2026-12-23",
+    "content": "6bc4d6859e430eff"
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
@@ -136,8 +136,8 @@
   },
   "/pdf/memory-and-hbm.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "ea0a245be67901fd"
+    "modified": "2026-12-23",
+    "content": "753a9aeb00de7401"
   },
   "/pdf/metrology-and-inspection.pdf": {
     "published": "2026-10-20",
@@ -162,7 +162,7 @@
   "/pdf/summary.pdf": {
     "published": "2026-10-26",
     "modified": "2026-12-23",
-    "content": "5487f310b267506c"
+    "content": "d85c7f651f9f724a"
   },
   "/pdf/systems-and-networking.pdf": {
     "published": "2026-10-20",
@@ -171,8 +171,8 @@
   },
   "/pdf/test-and-assembly.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "d9bcfdf8e8e278b0"
+    "modified": "2026-12-23",
+    "content": "4bf4785f967b0c70"
   },
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
@@ -191,8 +191,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-22",
-    "content": "059b7eb1e3c06fe5"
+    "modified": "2026-12-23",
+    "content": "10257a885dc4d696"
   },
   "/suppliers/": {
     "published": "2026-10-21",
@@ -211,7 +211,7 @@
   },
   "/test-and-assembly/": {
     "published": "2026-09-09",
-    "modified": "2026-12-15",
-    "content": "42e73cd1a3d0d705"
+    "modified": "2026-12-23",
+    "content": "046aaff6c54276c4"
   }
 }

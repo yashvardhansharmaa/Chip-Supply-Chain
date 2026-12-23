@@ -8632,5 +8632,33 @@
     "date": "2026-12",
     "type": "page",
     "accessed": "2026-12-22"
+  },
+  "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3": {
+    "title": "Fiscal Q1 2027 Earnings Call Prepared Remarks",
+    "publisher": "Micron Technology",
+    "date": "2026-12-17",
+    "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://news.samsungsemiconductor.com/global/samsung-electronics-announces-third-quarter-2026-results/": {
+    "title": "Samsung Electronics Announces Third Quarter 2026 Results",
+    "publisher": "Samsung Semiconductor Global Newsroom",
+    "date": "2026-10-29",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://news.samsung.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples": {
+    "title": "Samsung Electronics Begins Shipment of Industry-First HBM4E Samples",
+    "publisher": "Samsung Global Newsroom",
+    "date": "2026-05-29",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/": {
+    "title": "SK hynix Ships Samples of 12-Layer Next-Gen ‘HBM4E’",
+    "publisher": "SK hynix",
+    "date": "2026-06-18",
+    "type": "press release",
+    "accessed": "2026-12-23"
   }
 }
