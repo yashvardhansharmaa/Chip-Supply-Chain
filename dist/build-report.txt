@@ -1,11 +1,11 @@
-built 2026-12-22T23:50:02.774Z
+built 2026-12-23T06:39:02.841Z
 source tiers: A 851 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 44678
 sources: 894
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 240 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB · chips 96 KB · china 198 KB
+size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB · chips 96 KB · china 197 KB
   01 design-and-eda: 2502 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3462 words, 77 sources (D 0, ? 0), 3 figures
@@ -22,5 +22,5 @@ size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB 
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4201 words, 98 sources (D 0, ? 0), 4 figures
-forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-22 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
+forward dates that have passed: 1 sentence looks forward to a period that had ended by 2026-12-23 (warnings, the build goes on; build/forward-dates.js says how to mark a checked line)
   data/export-controls-timeline.json:1232: "21 December 2026" ended 2026-12-21: Shipments that were on a carrier on 19 November 2026 could proceed under the earlier terms if completed by 21 December 2026.
