@@ -34,7 +34,7 @@ const ZH = {
   'revenue-chinese-46': ['CXMT third-quarter report, 2026', 'CXMT'], 'tools-materials-16': ['AMEC annual report, 2025', 'AMEC'], 'tools-materials-21': ['SSX600 series scanners, product page', 'Shanghai Micro Electronics Equipment'], 'tools-materials-x04': ['Tuolunsi’s reply to the Shenzhen Stock Exchange’s inquiry on its listing', 'Tuolunsi Precision Manufacturing'],
   'revenue-chinese-30': ['Cambricon annual report, 2025', 'Cambricon'], 'revenue-chinese-20': ['Naura annual report, 2025', 'Naura Technology Group'], 'revenue-chinese-x16': ['Enflame listing prospectus', 'Enflame Technology']
 };
-const PAGES = { 'tools-materials-x02': 'pages 29 and 30', 'out-02': 'pages 18 and 19', 'v2-18': 'section 2', 'v2-20': 'section 3' }; // the makers' names stand on both
+const PAGES = { 'tools-materials-x02': 'pages 29 and 30', 'out-01': 'pages 43 and 207', 'out-02': 'pages 18 and 19', 'v2-18': 'section 2', 'v2-20': 'section 3' }; // the makers' names stand on both
 const NOTES = { 'ascend-29': 'Epoch AI calls the photograph of the 950PR “purported”.' }; // a word of the source on what it rests on
 const docs = [], byKey = {}, SRC = [], srcOf = {};
 function src(id) {

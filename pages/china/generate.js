@@ -65,7 +65,7 @@ ${reason('Distillation.', P('Developers in many countries use distillation', 'us
 /* ---------- 4. made in China. Figure 5 comes from the designer of the light ---------- */
 T('Under the 910C:', 'Under the 910C:'); T('Under the 950PR:', 'Under the 950PR:');
 S.push(sec('made-in-china', `${ask('made-in-china', 'Can China make an AI chip by itself?', 'Only in part:', 'with imported machines.')}
-${tx(P('Of the AI compute installed in China', 'memory made there.') + P('By number of chips, Chinese makers', 'Reuters reported.'), 'duo')}
+${tx(P('Of the AI compute installed in China', 'memory made there.') + P('By number of chips, Chinese designers', 'CTS estimates.'), 'duo')}
 ${G.makers()}
 ${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'who makes it.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('Nvidia supplied 55 percent', 'Hygon 3.'))));
 
@@ -78,14 +78,14 @@ ${tx(P('DeepSeek ran one model on both kinds of chip', 'kinds of chip.') + P('Se
 { const m = K.SER['compute-made-2026'].points.map((p) => p.y); if (m.join() !== '880000,23000000') throw new Error('made in 2026: ' + m); }
 const lim = (id, n, body) => { T(`**${n}.**`, `${n}.**`); return `<li id="${id}"><div class="lim">${G.limit(id)}</div><div><h3>${n}</h3>${body}</div></li>`; };
 S.push(sec('how-many', `${ask('how-many', 'How many AI chips can Huawei ship?', 'More than 1 million in 2026,', '10 million in 2028.')}
-${tx(P('Huawei did not say what it counts', '1.5 million in 2026.') + P('Epoch AI counts 430,000', 'Epoch AI forecasts.'), 'duo')}
+${tx(P('Huawei did not say what it counts', '1.5 million in 2026.') + P("Epoch AI's estimate includes 430,000", 'Epoch AI forecasts.'), 'duo')}
 ${G.huawei()}
 ${G.compared()}
 ${folds(more('ranges-by-year', 'the ranges for each year', G.ranges()))}
 <h3 class="sub two-l">${lines(inline(T('**Memory, wafers and machines set the limit.', 'all three.')))}</h3>
 ${tx(P('In May 2019 the United States put', 'with US equipment.') + P('A US rule of 17 October 2023 says', 'abuses export controls.'), 'duo')}
 <ol class="rs">${lim('memory', 'Memory', P('The most capable Ascends need', 'that use it.'))}
-${lim('wafers', 'Wafers', P('The cheaper 950PR does not use HBM', 'in December 2020.'))}
+${lim('wafers', 'Wafers', P('Huawei calls the memory of its cheaper', 'in December 2020.'))}
 ${lim('machines', 'Machines', P('In 2019, after pressure from the United States', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'AI chips in 2027.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', 'establish their capacity.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
 
 /* ---------- 7. suppliers ---------- */
@@ -105,7 +105,7 @@ ${G.machines()}
 /* ---------- 9. what comes next ---------- */
 S.push(sec('next', `${ask('next', 'What comes next?', "Epoch AI expects Huawei's chips", 'at least 2030.')}
 ${G.coming()}
-${tx(P('With only Chinese-made HBM', 'through 2028.') + P('AEI projected that Huawei could meet', 'packaging it needs.'), 'duo')}
+${tx(P('With only Chinese-made HBM', 'through 2028.') + P('The AEI researchers projected that Huawei', 'packaging it needs.'), 'duo')}
 ${G.doors()}`));
 
 /* ---------- put together ---------- */
