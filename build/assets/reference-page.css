@@ -262,18 +262,21 @@ a.latest-row:hover .latest-go { text-decoration-color: var(--accent); }
 .law dt { font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 22px; font-weight: 500; color: var(--ink); margin: 0; padding: 9px 0 0; }
 .law dd { margin: 0; padding: 9px 0 4px; border-top: 1px solid var(--line); }
 .law dd > p, .timeline .tl-panel .law dd > p, .cf-hist .tl-panel .law dd > p { font-size: calc(var(--fs-small, 15.5px) * .97); line-height: 1.47; color: var(--ink-2); margin: 0 0 5px; max-width: none; }
-.law-c, .law-e, .law-s { font-family: var(--font-ui, var(--font-label)); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0 3px 0 0; }
+.law-c, .law-e, .law-s { font-family: var(--font-ui, var(--font-label)); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0; }
 .law-s { white-space: nowrap; }
 .law-c, .law-e { white-space: nowrap; text-decoration-line: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
 .law-e { color: var(--ink-2); }
 .law-c:hover, .law-c:focus-visible, .law-e:hover, .law-e:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 .law dd > p.law-a { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 10px; }
+.law-a .law-c, .law-a .law-s { white-space: normal; } /* the long names of foreign texts wrap */
+@media (max-width: 760px) { .law-c, .law-s { white-space: normal; } }
 .law-day { font-family: var(--font-ui, var(--font-label)); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .law-t { border-collapse: collapse; margin: 1px 0 9px; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; width: 100%; max-width: 480px; }
 .law-t th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 2px 12px 5px 0; border-bottom: 1px solid var(--line-2); }
 .law-t td { padding: 4px 12px 4px 0; color: var(--ink); vertical-align: baseline; }
 .law-t tr.law-g:not(:first-child) td { border-top: 1px solid var(--line); }
 .law-t td:first-child { font-weight: 500; }
+@media (max-width: 360px) { .law-t { font-size: 12.5px; } .law-t th { font-size: 12px; } .law-t th, .law-t td { padding-right: 6px; } }
 .law-d { margin: 10px 0 12px; }
 .law-d > summary { cursor: pointer; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 20px; color: var(--ink-2); width: max-content; padding: 5px 0; }
 .law-d > summary:hover { color: var(--ink); }
@@ -293,3 +296,6 @@ a.latest-row:hover .latest-go { text-decoration-color: var(--accent); }
 /* what each state means, before the rows: the word, and under it what it says, three across */
 .key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; margin: 18px 0 26px; } .key li { display: block; } .key li > span:last-child { display: block; margin-top: 6px; max-width: 34em; line-height: 1.45; }
 @media (max-width: 760px) { .key { grid-template-columns: 1fr; gap: 14px; } }
+/* a script opens every rule just before the page prints (the app's beforeprint; build/modules/reference-pages.js on the plain page).
+   Where none runs, a closed rule is left out, so no heading stands over nothing */
+@media print { .law-d:not([open]) { display: none; } .law-d > summary { list-style: none; } .law-d > summary::-webkit-details-marker { display: none; } }

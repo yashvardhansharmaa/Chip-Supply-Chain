@@ -21,7 +21,7 @@ module.exports = (details, timeline) => {
   });
   if (bad.length) throw new Error('data/rule-details.json\n  ' + bad.join('\n  '));
   const line = (p, to) => {
-    const cites = (p.c || []).map((c) => (c.url ? `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>` : `<span class="law-s">${tie(c.label)}</span>`)) /* a source whose site is not on the list yet is named and not linked */.join(' ');
+    const cites = (p.c || []).map((c) => (c.url ? `<a class="law-c" href="${esc(c.url)}" target="_blank" rel="noopener">${tie(c.label)}</a>` : `<span class="law-s">${tie(c.label)}</span>`)) /* a source whose site is not on the list yet is named and not linked */.join(', ');
     const sec = p.s ? p.s.split(/(?<=,) /).map((x) => ` <span class="law-s">${tie(x)}</span>`).join('') : '';
     const other = p.e ? ` <a class="law-e" href="${esc(to(p.e))}">Entry</a>` : '';
     return `<p${p.d ? ' class="law-a"' : ''}>${p.d ? `<b class="law-day">${tie(p.d)}</b>` : ''}<span>${tie(p.t)}${sec} ${cites}${other}</span></p>`;

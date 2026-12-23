@@ -1677,6 +1677,7 @@
         unconfirmed: unconfirmed,
         also: this.alsoOf(s), // the other review policies in the same state, each with whom it covers, or null
         scope: s.for || '',
+        brief: s.forShort || '',
         pending: pending,
         cite: s.cite || null, // missing: nothing is printed
         event: s.event || null
@@ -1685,7 +1686,7 @@
     /* a state's other review policies: "also" is one { status, for } or a list of them (the tools row has three policies at once) */
     alsoOf: function (s) {
       var self = this, raw = s && s.also, list = Object.prototype.toString.call(raw) === '[object Array]' ? raw : (raw ? [raw] : []);
-      list = list.filter(function (a) { return a && a.status; }).map(function (a) { return { status: self.norm(a.status), scope: a.for || '' }; });
+      list = list.filter(function (a) { return a && a.status; }).map(function (a) { return { status: self.norm(a.status), scope: a.for || '', brief: a.forShort || '' }; });
       return list.length ? list : null;
     },
     keyOf: function (s) {
@@ -1845,7 +1846,8 @@
       var counts = {}, order = this.SEVERITY, parts = [], susp = 0;
       this.flows.forEach(function (f) {
         var s = self.stateAt(f, end);
-        if (s.status !== 'open') counts[s.status] = (counts[s.status] || 0) + 1;
+        var strict = order.filter(function (k) { return s.status === k || (s.also || []).some(function (a) { return a.status === k; }); })[0]; // the strictest of the row's policies
+        if (strict) counts[strict] = (counts[strict] || 0) + 1;
         if (s.suspended) susp++;
       });
       order.forEach(function (k) { if (counts[k]) parts.push(counts[k] + ' ' + esc(String(self.STATE[k]).toLowerCase())); });
@@ -1994,7 +1996,7 @@
        compliance began, "compliance from 31 Dec 2024 · effective 2 Dec 2024" (expert review F10, 24 Nov 2026). The static
        /export-controls/ page prints the same (build/modules/reference-pages.js) */
     datesText: function (st) {
-      if (!st.date) return 'open since 2018';
+      if (!st.date) return st.status === 'open' && !st.also ? 'open since 2018' : 'already in place in 2018'; // a first state that asks for a license is not open
       if (st.effective && st.effective !== st.date) return 'compliance from ' + this.fmtDate(st.date) + ' · effective ' + this.fmtDate(st.effective);
       var dates = 'last change ' + this.fmtDate(st.date); // the day of the latest change to the row, which is seldom the day its policy began
       if (st.published && st.published !== st.date) dates += ' · published ' + this.fmtDate(st.published); // the Federal Register's day
@@ -2004,17 +2006,18 @@
     },
     /* the pill, the stay beside it, the label, the two dates and the citation */
     /* one review policy: its pill and whom it covers, kept together on a line of their own */
-    polHTML: function (status, scope, cls) {
+    /* brief: the scope in a few words, for the narrow board beside the dated list. controls.css shows one of the two */
+    polHTML: function (status, scope, cls, brief) {
       return '<span class="cf-pol"><span class="cf-pill is-' + esc(status) + (cls || '') + '">' + esc(this.STATE[status]) + '</span>' +
-        (scope ? '<span class="cf-for">' + esc(scope) + '</span>' : '') + '</span>';
+        (scope ? '<span class="cf-for' + (brief ? ' is-full' : '') + '">' + esc(scope) + '</span>' : '') + (brief ? '<span class="cf-for is-brief">' + esc(brief) + '</span>' : '') + '</span>';
     },
     pillHTML: function (st) {
       var self = this, word = this.STATE[st.status];
       var dates = this.datesText(st);
       var stay = this.stayText(st);
       return '<span class="cf-pills">' +
-        this.polHTML(st.status, st.scope, st.suspended && !st.suspends ? ' is-suspended' : '') +
-        (st.also || []).map(function (a) { return self.polHTML(a.status, a.scope); }).join('') +
+        this.polHTML(st.status, st.scope, st.suspended && !st.suspends ? ' is-suspended' : '', st.brief) +
+        (st.also || []).map(function (a) { return self.polHTML(a.status, a.scope, '', a.brief); }).join('') +
         (stay ? '<span class="cf-susp' + (st.unconfirmed ? ' is-unconfirmed' : '') + '">' + esc(stay) + '</span>' : '') +
         (st.pending ? '<span class="cf-susp is-unconfirmed">Change due ' + esc(this.fmtDate(st.pending.date)) + ', not confirmed</span>' : '') +
         '</span>' +
@@ -2064,7 +2067,7 @@
           self.setMode('subject', false);
           if (keep && keep !== self.now) self.setAsOf(keep, [keep, keep]);
           self.toggleRow(row, true);
-          row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); // its name under the masthead (scroll-margin-top in controls.css), however long the history
           return;
         }
         self.toggleRow(row, row.getAttribute('data-open') !== '1');
@@ -3195,7 +3198,8 @@
       };
       addExport('#matrix', 'country-share matrix', DATA.matrix, 'before');
       addExport('#cf-side .cf-legend', 'chokepoint board', function () { return Geo.boardRows ? Geo.boardRows() : []; }, 'after', 'board'); // under the board's key, in both modes
-      addExport('.tl-bar', 'export-control timeline', function () { return Geo.visible || DATA.timeline; }, 'append', 'timeline'); // on the filter row
+      addExport('.tl-bar', 'export-control timeline', function () { return (Geo.visible || DATA.timeline).map(function (e) { var o = {}; Object.keys(e).forEach(function (k) { if (k !== 'detail') o[k] = e[k]; }); return o; }); }, 'append', 'timeline'); // without the rule in detail, which is the page's own HTML
+      // on the filter row
       addExport('[data-sub="exposure"] .matrix-wrap', 'China revenue share by firm and year', DATA.exposure, 'after', 'figures'); // under the table it copies
       // cite-this block in the footer, in the form "Cite this chapter" and the PDFs use (build/build.js citeBlock, src/modules/print.js):
       // on a chapter's page the chapter, its title and its own "Updated" day; elsewhere the site, with the footer's "Updated" day.

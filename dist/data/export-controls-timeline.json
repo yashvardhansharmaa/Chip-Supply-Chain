@@ -889,7 +889,7 @@
   {
     "date": "2025-09-29",
     "actor": "US (BIS)",
-    "title": "Affiliates rule extends the Entity List to subsidiaries",
+    "title": "Affiliates Rule extends the Entity List to subsidiaries",
     "summary": "Until 29 September 2025 an Entity List entry did not cover a legally distinct subsidiary unless BIS named it. BIS's interim final rule then covered any foreign entity 50 percent or more owned, directly or indirectly, by one or more Entity List or Military End User parties. Such entities became subject to the same license requirements as their listed owners, worldwide. BIS suspended the rule from 10 November 2025, at first for a year (90 FR 50857), and later until 10 January 2027 (91 FR 70789).",
     "category": "US export control",
     "instrument": "rule",
@@ -980,14 +980,14 @@
   {
     "date": "2025-11-10",
     "actor": "US (BIS)",
-    "title": "US suspends affiliates rule for a year in truce with China",
-    "summary": "After the Trump-Xi meeting in Busan on 30 October 2025, BIS suspended the affiliates rule from 10 November 2025, at first until 9 November 2026 and later until 10 January 2027. Until then a foreign firm at least half owned by a listed one is covered only if BIS names it. China suspended its October 2025 export controls on 7 November and its ban on mineral exports to the United States on 9 November. The White House said China also agreed to general licenses, which cover repeated exports, for rare earths, gallium, germanium, antimony and graphite, for US end users and their suppliers.",
+    "title": "US suspends Affiliates Rule for a year in truce with China",
+    "summary": "After the Trump-Xi meeting in Busan on 30 October 2025, BIS suspended the Affiliates Rule from 10 November 2025, at first until 9 November 2026 and later until 10 January 2027. Until then a foreign firm at least half owned by a listed one is covered only if BIS names it. China suspended its October 2025 export controls on 7 November and its ban on mineral exports to the United States on 9 November. The White House said China also agreed to general licenses, which cover repeated exports, for rare earths, gallium, germanium, antimony and graphite, for US end users and their suppliers.",
     "category": "US export control",
     "instrument": "rule",
     "frCitation": "90 FR 50857",
     "cfr": "15 CFR 744.11(a)(1)",
     "source": "https://www.federalregister.gov/documents/2025/11/12/2025-19846/one-year-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed-entities",
-    "gist": "For a year the US suspended its rule on firms owned by Entity List companies, and China suspended its October 2025 export controls.",
+    "gist": "The US suspended its rule on firms owned by Entity List companies, at first for a year, and China did the same with its October 2025 export controls.",
     "id": "2025-11-10-one-year-truce",
     "flows": [
       "entity"
@@ -1226,8 +1226,8 @@
   {
     "date": "2026-11-09",
     "actor": "US (BIS)",
-    "title": "US extends the suspension of the affiliates rule",
-    "summary": "BIS extended the suspension of the affiliates rule, due to end on 9 November 2026. The rule's amendments \"are further stayed until January 10, 2027.\" Until then a listed firm's legally distinct subsidiaries are covered only if BIS names them.",
+    "title": "US extends the suspension of the Affiliates Rule",
+    "summary": "BIS extended the suspension of the Affiliates Rule, due to end on 9 November 2026. The rule's amendments \"are further stayed until January 10, 2027.\" Until then a listed firm's legally distinct subsidiaries are covered only if BIS names them.",
     "category": "US export control",
     "instrument": "rule",
     "frCitation": "91 FR 70789",
@@ -1312,7 +1312,7 @@
     "date": "2026-12-21",
     "actor": "US (Congress)",
     "title": "Export control bill passes both houses of Congress",
-    "summary": "The Senate passed S. 6088, the Export Controls Modernization Act of 2026, on 20 December 2026, and the House on 21 December by 331 to 0. On 22 December it awaited the president's signature. Since January 2026 the Commerce Department has reviewed licenses to sell China chips up to the level of Nvidia's H200 case by case and presumed denial for stronger ones. The bill would leave the case-by-case route open. No data center AI chip at or above 21,000 total processing performance (TPP) or 6,500 GB/s of memory bandwidth could be licensed for China, other countries under a US arms embargo or companies on the Pentagon's list of Chinese military companies. Those limits could change only after 18 months and with notice to Congress, which would see any license for a weaker chip at least 15 days before approval. Since November 2026 shipping chips to data centers that give companies from those countries large-scale access has needed a license. Within 60 days of enactment the bill would require one for the access itself, above a limit Commerce sets. US rules require a license for older immersion deep ultraviolet scanners bound for China's advanced chip plants, toolmakers or listed companies. The bill would require one, normally refused, for any immersion scanner or other key tool sent to China, Russia, Iran or North Korea, except to existing plants of foreign companies there. Allies would have 150 days, extendable once by up to 90, to match those limits before the United States applied its own to their tools. Within a year, data center AI chips sent abroad would need a safeguard able to show whether they were diverted. The bill would also allow sanctions on networks selling false accounts used to copy US AI models.",
+    "summary": "The Senate passed S. 6088, the Export Controls Modernization Act of 2026, on 20 December 2026, and the House on 21 December by 331 to 0. On 22 December it awaited the president's signature. Since January 2026 the Commerce Department has reviewed licenses to sell China chips up to the level of Nvidia's H200 case by case and presumed denial for stronger ones. The bill would leave the case-by-case route open. No data center AI chip at or above 21,000 total processing performance (TPP) or 6,500 GB/s of memory bandwidth could be licensed for China, other countries under a US arms embargo or companies on the Pentagon's list of Chinese military companies. Those limits could change only after 18 months and with notice to Congress, which would see any license for a weaker chip at least 15 days before approval. Since November 2026 shipping chips to data centers that give companies from those countries large-scale access has needed a license. Within 60 days of enactment the bill would require one for the access itself, above a limit Commerce sets. US rules require a license for older immersion deep ultraviolet scanners bound for China's advanced chip plants, toolmakers or listed companies. Since September 2024 they have largely not applied to shipments from the Netherlands, which need a Dutch license. The bill would require one, normally refused, for any immersion scanner or other key tool sent to China, Russia, Iran or North Korea, except to existing plants of foreign companies there. Allies would have 150 days, extendable once by up to 90, to match those limits before the United States applied its own to their tools. Within a year, data center AI chips sent abroad would need a safeguard able to show whether they were diverted. The bill would also allow sanctions on networks selling false accounts used to copy US AI models.",
     "category": "US export control",
     "instrument": "pending",
     "frCitation": "S. 6088, 119th Congress",
@@ -1320,7 +1320,7 @@
       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
     },
     "source": "https://clerk.house.gov/evs/2026/roll382.xml",
-    "gist": "Congress passed a bill, awaiting signature, to bar top AI chips from China, tighten limits on chipmaking tools and press allies to match them.",
+    "gist": "Congress passed a bill to bar sales of top AI chips to China, tighten limits on chipmaking tools and press allies to match them. It awaits the president's signature.",
     "id": "2026-12-21-export-controls-act-passed",
     "flows": [
       "ai-chips",

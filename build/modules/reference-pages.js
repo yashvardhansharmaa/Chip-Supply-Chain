@@ -319,7 +319,7 @@ ${S.shareTags(p, versions)}
       const st = stateAt(f, today), word = STATE[st.status];
       // the dates as the interactive board prints them (Geo.datesText in src/app.js): a state dated by the day compliance began
       // names the day the rule took effect, and a later compliance day follows the effective one (expert review F10)
-      let when = st.date ? 'last change ' + shortDate(st.date) : `open since ${first}`;
+      let when = st.date ? 'last change ' + shortDate(st.date) : st.status === 'open' && !st.also ? `open since ${first}` : `already in place in ${first}`;
       if (st.date && st.effective && st.effective !== st.date) when = 'compliance from ' + shortDate(st.date) + ' · effective ' + shortDate(st.effective);
       else {
         if (st.published && st.date && st.published !== st.date) when += ' · published ' + shortDate(st.published); // the Federal Register's day
@@ -411,7 +411,9 @@ ${S.shareTags(p, versions)}
     const stripJS = ctx.read(path.join(root, 'src', 'modules', 'ec-strip.js')) || '';
     return page({
       slug: 'export-controls', route: '#/controls', h1: 'Export Controls',
-      headStrip: stripHTML ? stripHTML + (stripJS ? `<script>${stripJS.replace(/<\/script/gi, '<\\/script')}</script>` : '') : '',
+      headStrip: (stripHTML ? stripHTML + (stripJS ? `<script>${stripJS.replace(/<\/script/gi, '<\\/script')}</script>` : '') : '')
+        // paper shows every rule in detail: opened just before the page prints, and shut again after (Chrome prints a closed fold empty)
+        + `<script>(function(){var o=[];addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.law-d:not([open])'),function(d){d.open=true;o.push(d)})});addEventListener('afterprint',function(){o.splice(0).forEach(function(d){d.open=false})})})()</script>`,
       css: S.minCSS((ctx.read(path.join(root, 'src', 'modules', 'ec-strip.css')) || '') + '\n.ref .ch-head { max-width: none; }\n.ref .ch-head > :not(.ec-a) { max-width: 52rem; }\n.ref .ch-head .ec-a { margin: 30px 0 34px; }'),
       headAfter: lr.html ? lr.html + LATEST.SCRIPT : '', next: lr.next,
       ...titled('export-controls', [[/since (\d{4})/g, +first, 'as the first year'], [/at (\d+) firms/, fOrder.length, 'firms']], ctx.controlsDek || ''),

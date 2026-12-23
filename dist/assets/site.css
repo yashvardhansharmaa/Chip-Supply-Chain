@@ -2867,6 +2867,9 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
 .cf-pill.is-letter { border-color: var(--ink-2); color: var(--ink); background: var(--bg-2); }
 .cf-pol { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; max-width: 100%; }
 .cf-pol .cf-for { margin-right: 0; white-space: normal; }
+.cf-for.is-brief { display: none; }
+.cf-row { scroll-margin-top: calc(var(--masthead) + 16px); }
+.cf-asof b { white-space: nowrap; }
 .cf-ev-p { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
 .cf-ev-p .cf-pol { display: flex; flex-wrap: wrap; gap: 2px 6px; }
 .cf-ev-p .cf-pill { white-space: normal; text-align: left; }
@@ -2880,6 +2883,8 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
   /* a policy reads whom it covers, then its pill, on one line, the words wrapping on their own beside the pill */
   .cf[data-mode="date"] .cf-pol { flex-direction: row-reverse; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; text-align: right; }
   .cf[data-mode="date"] .cf-pol .cf-pill { flex: 0 0 auto; }
+  .cf[data-mode="date"] .cf-for.is-full { display: none; }
+  .cf[data-mode="date"] .cf-for.is-brief { display: inline; } /* the full words are in By subject, on the plain page and in the row's name for screen readers */
   .cf[data-mode="date"] .cf-pol .cf-for { flex: 1 1 auto; min-width: 0; text-align: right; }
   .cf[data-mode="date"] .cf-rowh { padding: 5px 2px 5px 0; }
   .cf[data-mode="date"] .cf-id { display: block; line-height: 1.2; }
@@ -2893,6 +2898,11 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
   .cf[data-mode="date"] .cf-yb, .cf[data-mode="date"] .cf-yn { display: none; } /* each year's count is in the list's own year heads */
   .cf[data-mode="date"] .cf-route { display: none; } /* the compact board names each row; its route is in the row's name for screen readers and in By subject */
 }
+@media (min-width: 900px) and (max-height: 860px) { /* a laptop's window: the rows close up, so all of them still show at 1280 x 800 and 1366 x 768 */
+  .cf[data-mode="date"] .cf-rowh { padding: 3px 2px 3px 0; }
+  .cf[data-mode="date"] .cf-pills { gap: 1px; }
+}
+@media (min-width: 900px) and (max-height: 780px) { .cf[data-mode="date"] .cf-rowh { padding: 2px 2px 2px 0; } }
 @media (min-width: 900px) and (max-width: 1399px) {
   .cf[data-mode="date"] .cf-side { flex-basis: 42%; } /* a little wider below 1400 px, so every row still fits beside the list at 1280 x 800 */
   body:has(.view[data-view="controls"]:not([hidden]) .sub:not([hidden]) > .cf[data-mode="date"]) .to-top {
@@ -2905,18 +2915,21 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
 .law dt { font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 22px; font-weight: 500; color: var(--ink); margin: 0; padding: 9px 0 0; }
 .law dd { margin: 0; padding: 9px 0 4px; border-top: 1px solid var(--line); }
 .law dd > p, .timeline .tl-panel .law dd > p, .cf-hist .tl-panel .law dd > p { font-size: calc(var(--fs-small, 15.5px) * .97); line-height: 1.47; color: var(--ink-2); margin: 0 0 5px; max-width: none; }
-.law-c, .law-e, .law-s { font-family: var(--font-ui, var(--font-label)); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0 3px 0 0; }
+.law-c, .law-e, .law-s { font-family: var(--font-ui, var(--font-label)); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 0; }
 .law-s { white-space: nowrap; }
 .law-c, .law-e { white-space: nowrap; text-decoration-line: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
 .law-e { color: var(--ink-2); }
 .law-c:hover, .law-c:focus-visible, .law-e:hover, .law-e:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 .law dd > p.law-a { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 10px; }
+.law-a .law-c, .law-a .law-s { white-space: normal; } /* the long names of foreign texts wrap */
+@media (max-width: 760px) { .law-c, .law-s { white-space: normal; } }
 .law-day { font-family: var(--font-ui, var(--font-label)); font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .law-t { border-collapse: collapse; margin: 1px 0 9px; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; width: 100%; max-width: 480px; }
 .law-t th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 2px 12px 5px 0; border-bottom: 1px solid var(--line-2); }
 .law-t td { padding: 4px 12px 4px 0; color: var(--ink); vertical-align: baseline; }
 .law-t tr.law-g:not(:first-child) td { border-top: 1px solid var(--line); }
 .law-t td:first-child { font-weight: 500; }
+@media (max-width: 360px) { .law-t { font-size: 12.5px; } .law-t th { font-size: 12px; } .law-t th, .law-t td { padding-right: 6px; } }
 .law-d { margin: 10px 0 12px; }
 .law-d > summary { cursor: pointer; font-family: var(--font-ui, var(--font-label)); font-size: 14px; line-height: 20px; color: var(--ink-2); width: max-content; padding: 5px 0; }
 .law-d > summary:hover { color: var(--ink); }
@@ -2933,6 +2946,9 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
   .law dd > p.law-a { display: block; }
   .law-day { display: block; }
 }
+/* a script opens every rule just before the page prints (the app's beforeprint; build/modules/reference-pages.js on the plain page).
+   Where none runs, a closed rule is left out, so no heading stands over nothing */
+@media print { .law-d:not([open]) { display: none; } .law-d > summary { list-style: none; } .law-d > summary::-webkit-details-marker { display: none; } }
 
 
 /* module: ec-strip.css */

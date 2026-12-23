@@ -1,4 +1,4 @@
-built 2026-12-23T22:02:01.970Z
+built 2026-12-23T22:21:31.671Z
 source tiers: A 861 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 44837
@@ -22,5 +22,5 @@ size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB 
   14 data-centers-and-power: 2630 words, 60 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4303 words, 101 sources (D 0, ? 0), 4 figures
-WARN reference page /export-controls/ weighs 455 KB, over the 400 KB budget
+WARN reference page /export-controls/ weighs 457 KB, over the 400 KB budget
 forward dates that have passed: none by 2026-12-23
