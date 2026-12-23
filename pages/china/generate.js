@@ -64,7 +64,7 @@ ${reason('Distillation.', P('Developers in many countries use distillation', 'us
 
 /* ---------- 4. made in China. Figure 5 comes from the designer of the light ---------- */
 T('Under the 910C:', 'Under the 910C:'); T('Under the 950PR:', 'Under the 950PR:');
-S.push(sec('made-in-china', `${ask('made-in-china', 'Can China make an AI chip by itself?', 'Only in part:', 'the OECD says.')}
+S.push(sec('made-in-china', `${ask('made-in-china', 'Can China make an AI chip by itself?', 'Only in part:', 'with imported machines.')}
 ${tx(P('Of the AI compute installed in China', 'memory made there.') + P("SMIC, China's largest foundry,", 'able to import.'), 'duo')}
 ${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'who makes it.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('By number of chips', 'Hygon 3.'))));
 

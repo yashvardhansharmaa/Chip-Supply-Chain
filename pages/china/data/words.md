@@ -69,7 +69,7 @@ More (the limits of less compute): DeepSeek said in December 2025 that its V3.2 
 
 ## Can China make an AI chip by itself?
 
-**Only in part: on a small scale, and with imported machines. No country carries out every step of making chips, the OECD says.** [frames-16, tools-materials-33, d6-01]
+**Only in part: on a small scale, and with imported machines.** [frames-16, tools-materials-33]
 
 Of the AI compute installed in China at the end of 2026, CTS estimates that about 2 percent has both logic and memory made there. [frames-16]
 
