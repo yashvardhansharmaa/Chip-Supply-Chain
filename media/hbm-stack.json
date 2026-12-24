@@ -1,5 +1,5 @@
 {
- "duration": 24,
+ "duration": 28.7,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,22 +11,22 @@
   },
   {
    "k": "Thin",
-   "t0": 5,
+   "t0": 6.9,
    "cap": "Each memory chip but the top one is ground until the copper in its holes shows."
   },
   {
    "k": "Stack",
-   "t0": 8.4,
+   "t0": 10.9,
    "cap": "Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one."
   },
   {
    "k": "Height",
-   "t0": 12.6,
+   "t0": 15.9,
    "cap": "The stack must fit under the cooling plate. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips."
   },
   {
    "k": "Width",
-   "t0": 17.2,
+   "t0": 21.9,
    "cap": "An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048."
   }
  ]

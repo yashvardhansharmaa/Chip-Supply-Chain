@@ -11,18 +11,19 @@ const { PAL, clamp, ease, mix, label, text } = A, dark = A.theme === 'dark';
 // outdoors. Water takes most of the heat, about 90 percent, and air the rest; the same rack takes supply water of up to
 // 45 °C (both Lenovo, GB300 NVL72 product guide, LP2357). A diagram, not to scale. Corrected 23 Dec 2026: it had read as if
 // water took all the heat, it had given a large site a hundred thousand chips with no source, and it stated Nvidia's plan of May 2025 for megawatt racks from 2027 as if it still held.
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'The site', t0: 0.4, t1: 5.4, cap: 'Data centers are where AI chips go to work, in rows of racks. One of them, Colossus 1, held over 220,000 Nvidia GPUs in May 2026.' },
-  { k: 'Power in', t0: 5.4, t1: 9.6, cap: 'A substation steps down the grid’s voltage, and power runs to every rack. One rack of AI chips can draw 142 kilowatts.' },
-  { k: 'Heat', t0: 9.6, t1: 13.8, cap: 'Every watt of it comes back out as heat, more than air can carry away.' },
-  { k: 'Water out', t0: 13.8, t1: 19.6, cap: 'So water runs through plates on the chips, carries most of the heat to coolers outdoors and comes back. In Lenovo’s version of Nvidia’s GB300 NVL72 rack, the water may come in as warm as 45 °C.' },
+  { k: 'The site', t0: 0.4, t1: 6.9, cap: 'AI chips go to work in data centers, in rows of racks. One data center, Colossus 1, held over 220,000 Nvidia GPUs in May 2026.' },
+  { k: 'Power in', t0: 6.9, t1: 12.4, cap: 'A substation steps down the grid’s voltage, and power runs to every rack. One rack of AI chips can draw 142 kilowatts.' },
+  { k: 'Heat', t0: 12.4, t1: 16.6, cap: 'Every watt of it comes back out as heat, more than air can carry away.' },
+  { k: 'Water out', t0: 16.6, t1: 22.4, cap: 'So water runs through plates on the chips, carries most of the heat to coolers outdoors and comes back. In Lenovo’s version of Nvidia’s GB300 NVL72 rack, the water may come in as warm as 45 °C.' },
 ];
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
-  { t0: 0.4, t1: 5.3, h: 'A data center', s: 'Cut open, with rows of racks inside' },
-  { t0: 5.3, t1: 9.9, h: 'Power in', s: 'Grid, then substation, then the racks inside' },
-  { t0: 9.9, t1: 14.1, h: 'Power becomes heat', s: 'More than air can carry away' },
-  { t0: 14.1, h: 'Water carries most of the heat away', s: 'Out to coolers, and back again', red: 1 },
+  { t0: 0.4, t1: 6.8, h: 'A data center', s: 'Cut open, with rows of racks inside' },
+  { t0: 6.8, t1: 12.7, h: 'Power in', s: 'Grid, then substation, then the racks inside' },
+  { t0: 12.7, t1: 16.9, h: 'Power becomes heat', s: 'More than air can carry away' },
+  { t0: 16.9, h: 'Water carries most of the heat away', s: 'Out to coolers, and back again', red: 1 },
 ];
 function heads(ctx, t) {
   HEADS.forEach(({ t0, t1, h, s, red }) => {
@@ -80,7 +81,7 @@ function render(ctx, t) {
   label('Racks of AI chips', 250, 322, PAL.ink2, { align: 'center', alpha: la });
   label('The whole data center', INSET.x, 386, PAL.muted, { alpha: ease((q - 0.8) / 0.2) });
   heads(ctx, t);
-  const a0 = ease((t - 5.3) / 0.8), heat = ease((p[1] - 0.1) / 0.5), water = ease(p[2] / 0.25);
+  const a0 = ease((t - 6.8) / 0.8), heat = ease((p[1] - 0.1) / 0.5), water = ease(p[2] / 0.25);
   // pylon
   ctx.save(); ctx.globalAlpha = a0; ctx.strokeStyle = C.line; ctx.lineWidth = 1.4; ctx.beginPath();
   ctx.moveTo(22, 300); ctx.lineTo(38, 156); ctx.lineTo(54, 300); ctx.moveTo(25, 168); ctx.lineTo(51, 168); ctx.moveTo(30, 220); ctx.lineTo(46, 220);
@@ -144,5 +145,5 @@ function render(ctx, t) {
   ro(150, '142', 'kW', 'In, as power', p[1] === 0, ease((p[0] - 0.3) / 0.3));
   ro(238, '142', 'kW', 'Out, as heat', p[1] > 0, ease((p[1] - 0.35) / 0.3));
 }
-A.start({ W, H, duration: 20.6, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 23.4, fade: 0.8, steps: STEPS, render });
 </script></body></html>

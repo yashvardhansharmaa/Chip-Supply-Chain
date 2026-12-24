@@ -16,12 +16,13 @@ const { PAL, clamp, ease, easeOut, mix, mixc, label, text } = A, dark = A.theme 
 // them. The base under the stack is an interposer, which chapter 10 gives as one piece of silicon or layers of fine wiring
 // (corrected 23 Dec 2026: the film had called it a silicon base, had filled the holes after stacking, and had given the
 // ground chip a thickness no source on the site states). The chips and the gaps are not to scale. The GPU is wider than the stack, so it ends in a broken edge.
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'Base chip', t0: 0.4, t1: 5.0, cap: 'Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip controls the memory stacked above it.' },
-  { k: 'Thin', t0: 5.0, t1: 8.4, cap: 'Each memory chip but the top one is ground until the copper in its holes shows.' },
-  { k: 'Stack', t0: 8.4, t1: 12.6, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
-  { k: 'Height', t0: 12.6, t1: 17.2, cap: 'The stack must fit under the cooling plate. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips.' },
-  { k: 'Width', t0: 17.2, t1: 22.4, cap: 'An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048.' },
+  { k: 'Base chip', t0: 0.4, t1: 6.9, cap: 'Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip controls the memory stacked above it.' },
+  { k: 'Thin', t0: 6.9, t1: 10.9, cap: 'Each memory chip but the top one is ground until the copper in its holes shows.' },
+  { k: 'Stack', t0: 10.9, t1: 15.9, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
+  { k: 'Height', t0: 15.9, t1: 21.9, cap: 'The stack must fit under the cooling plate. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips.' },
+  { k: 'Width', t0: 21.9, t1: 27.1, cap: 'An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048.' },
 ];
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 const W = 760, H = 420;
@@ -142,5 +143,5 @@ function render(ctx, t) {
     band(y3, 2048, 'One HBM4 stack', ease((p4 - 0.6) / 0.35), true);
   }
 }
-A.start({ W, H, duration: 24.0, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 28.7, fade: 0.8, steps: STEPS, render });
 </script></body></html>

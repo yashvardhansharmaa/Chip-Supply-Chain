@@ -13,12 +13,13 @@ const { PAL, clamp, ease, easeOut, mix, rng, label, text } = A, dark = A.theme =
 // Order: chips and memory go onto the interposer first, and that group is then fixed to the package base (chapter 10, chip
 // on wafer on substrate). No source settles whether logic or memory is bonded first, so the captions claim no order between
 // them. The logic chips lie face down, so their plain silicon backs show, as in the chapter's plate (corrected 23 Dec 2026).
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'Interposer', t0: 0.4, t1: 3.6, cap: 'The interposer is a thin layer of very fine wiring that joins everything placed on top.' },
-  { k: 'Logic chips', t0: 3.6, t1: 7.0, cap: 'Two logic chips do the calculating. Each is about as large as a chipmaking machine can print.' },
-  { k: 'Memory', t0: 7.0, t1: 10.4, cap: 'Eight stacks of memory hold the AI model’s weights and the record of each conversation so far.' },
-  { k: 'Package base', t0: 10.4, t1: 13.6, cap: 'The interposer is then fixed to the package base, which connects everything to the circuit board below.' },
-  { k: 'One package', t0: 13.6, t1: 17.4, cap: 'Together they make one AI accelerator. Most AI accelerators are built with CoWoS, TSMC’s packaging method.' },
+  { k: 'Interposer', t0: 0.4, t1: 4.4, cap: 'The interposer is a thin layer of very fine wiring that joins everything placed on top.' },
+  { k: 'Logic chips', t0: 4.4, t1: 8.7, cap: 'Two logic chips do the calculating. Each is about as large as a chipmaking machine can print.' },
+  { k: 'Memory', t0: 8.7, t1: 13.0, cap: 'Eight stacks of memory hold the AI model’s weights and the record of each conversation so far.' },
+  { k: 'Package base', t0: 13.0, t1: 17.3, cap: 'The interposer is then fixed to the package base, which connects everything to the circuit board below.' },
+  { k: 'One package', t0: 17.3, t1: 21.1, cap: 'Together they make one AI accelerator. Virtually all high-end ones use CoWoS, TSMC’s packaging method.' },
 ];
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 const W = 760, H = 420, K = 3.0, OX = 226, OY = 232;
@@ -102,5 +103,5 @@ function render(ctx, t) {
   entry(A.labels ? 88 : 65, 'Eight memory stacks', 'Hold model weights and working data', [HBMS[3].x + 8, HBMS[3].y + 4, TOPZ + up + CH], ease((p[3] - 0.4) / 0.3), cur === 3);
   if (done > 0) label('One AI accelerator', 470, 30, PAL.garnet, { alpha: done });
 }
-A.start({ W, H, duration: 18.6, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 22.3, fade: 0.8, steps: STEPS, render });
 </script></body></html>

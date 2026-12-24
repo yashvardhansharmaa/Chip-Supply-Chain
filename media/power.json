@@ -1,5 +1,5 @@
 {
- "duration": 20.6,
+ "duration": 23.4,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -7,21 +7,21 @@
   {
    "k": "The site",
    "t0": 0.4,
-   "cap": "Data centers are where AI chips go to work, in rows of racks. One of them, Colossus 1, held over 220,000 Nvidia GPUs in May 2026."
+   "cap": "AI chips go to work in data centers, in rows of racks. One data center, Colossus 1, held over 220,000 Nvidia GPUs in May 2026."
   },
   {
    "k": "Power in",
-   "t0": 5.4,
+   "t0": 6.9,
    "cap": "A substation steps down the grid\u2019s voltage, and power runs to every rack. One rack of AI chips can draw 142 kilowatts."
   },
   {
    "k": "Heat",
-   "t0": 9.6,
+   "t0": 12.4,
    "cap": "Every watt of it comes back out as heat, more than air can carry away."
   },
   {
    "k": "Water out",
-   "t0": 13.8,
+   "t0": 16.6,
    "cap": "So water runs through plates on the chips, carries most of the heat to coolers outdoors and comes back. In Lenovo\u2019s version of Nvidia\u2019s GB300 NVL72 rack, the water may come in as warm as 45 \u00b0C."
   }
  ]
