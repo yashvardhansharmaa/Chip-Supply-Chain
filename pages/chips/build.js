@@ -3,7 +3,7 @@
    entries, and the plates' and pictures' addresses. */
 'use strict';
 const fs = require('fs'), path = require('path');
-const CLIENT = ['lay', 'draw', 'words', 'view', 'mech', 'stacks', 'pair', 'rest', 'how', 'parts-load']; // in the order they run; lay.js also stands in the page itself (page.js)
+const CLIENT = ['lay', 'draw', 'words', 'view', 'mech', 'stacks', 'pair', 'rest', 'how', 'sections', 'parts-load']; // in the order they run; lay.js also stands in the page itself (page.js)
 
 module.exports = function (ctx) {
   const { chips, plates, csv, csvName } = require('./data.js'), page = require('./page.js'), says = require('./parts.js')(chips, plates);
@@ -28,7 +28,7 @@ module.exports = function (ctx) {
       distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: url + csvName }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: ctx.refs.BASE + 'data/landscape.json' }],
       variableMeasured: ['Foundry', 'Process node', 'Memory', 'Memory bandwidth', 'Dense TFLOPS', 'Power'], mainEntityOfPage: url }),
     css: ['chips.css'], scripts: ['kit.js', 'chips-data.js', 'chips.js', 'terms.js'], early: ['chips-plates.json', 'chips-parts.js'],
-    noscript: '.d-q .pk { border: 0; padding: 0; box-shadow: none; } .d-q .pk svg, .pp .cp, .pp .tabs5, .pp .lk, .pp .lk2, .pp canvas, .pp .sk-s, .pp .sort5, .pop, .tip, .rf th [data-sort]::after, .rf .nmb::after, .rf .mini { display: none !important; } .sk-t { position: static; } .sk-n { height: auto; margin-top: 24px; } .sk-n > div { position: static; display: flex; justify-content: space-between; } .six .ad { display: none; } .hw[hidden] { display: block !important; } .hw h3 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; margin-top: 30px !important; } .sk-n [data-c] { position: static; width: auto; margin: 0; } @media (max-width: 899px) { .d-lab.a .d-cn b { transform: none; } }',
+    noscript: '.ix, .ix-a { display: none !important; } .d-q .pk { border: 0; padding: 0; box-shadow: none; } .d-q .pk svg, .pp .cp, .pp .tabs5, .pp .lk, .pp .lk2, .pp canvas, .pp .sk-s, .pp .sort5, .pop, .tip, .rf th [data-sort]::after, .rf .nmb::after, .rf .mini { display: none !important; } .sk-t { position: static; } .sk-n { height: auto; margin-top: 24px; } .sk-n > div { position: static; display: flex; justify-content: space-between; } .six .ad { display: none; } .hw[hidden] { display: block !important; } #job { min-height: 0 !important; } .hw h3 { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; margin-top: 30px !important; } .sk-n [data-c] { position: static; width: auto; margin: 0; } @media (max-width: 899px) { .d-lab.a .d-cn b { transform: none; } }',
     assets: {
       'chips.css': read('../shell.css') + read('page.css') + read('parts.css') + read('site.css'),
       'chips-data.js': `/* the chips, from data/landscape.json (pages/chips/data.js) */\nwindow.PAIR_CHIPS = ${JSON.stringify(chips)};\n`,
