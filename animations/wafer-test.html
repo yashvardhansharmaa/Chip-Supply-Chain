@@ -20,6 +20,13 @@ const STEPS = [
   { k: 'Chip by chip', t0: 12.6, t1: 17.4, cap: 'The wafer moves under the needles, chip by chip. The tester marks any chip that answers wrong, and that chip goes no further.' },
   { k: 'Into the package', t0: 17.4, t1: 22.4, cap: 'Only chips that pass go on to be packaged. A modern accelerator bonds together a dozen expensive pieces, and one bad piece throws away all of them, so each piece is tested before it goes in.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The first stop is on the whole wafer, and the fourth on the chip that fails.
+const HOLDS = [[3.24, 1.9], [8.6, 1.0], [12.3, 1.0], [14.64, 1.0]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
   { t0: 0.4, t1: 2.9, h: 'A finished wafer of chips', s: 'Made, but not yet tested' },
@@ -255,5 +262,5 @@ function render(ctx, t) {
   });
   readout(ctx, 'A dozen', 'pieces', 'In one accelerator', ease((t - 19.7) / 0.4), PAL.garnet);
 }
-A.start({ W, H, duration: 23.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(23.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)) });
 </script></body></html>

@@ -121,8 +121,6 @@ function manifest(root) {
 
   let suppliers = [];
   try { suppliers = JSON.parse(fs.readFileSync(path.join(root, 'data', 'suppliers.json'), 'utf8')); } catch (e) { /* the count is decorative */ }
-  let exposureFirms = 24;
-  try { exposureFirms = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data', 'exposure.json'), 'utf8')).map((r) => r.firm)).size; } catch (e) { /* keep the last known count */ }
   const walkWords = chapters.reduce((a, c) => a + wordCount(c.plain), 0);
   const mins = Math.max(1, Math.round(walkWords / 230));
 
@@ -139,10 +137,10 @@ function manifest(root) {
     // /chain/ forwards to the contents page's own address, /supply-chain/ (28 Oct 2026), and keeps its card
     { slug: 'chain', route: 'supply-chain/', eyebrow: `${SITE} · Supply Chain`, title: 'Supply Chain', line: 'Every stage of the supply chain, and who controls it.', description: `Every stage of the supply chain, and who controls it. ${chapters.length} chapters, from chip design to the data center.` },
     { slug: 'chips', route: 'chips/', own: true, eyebrow: `${SITE} · AI Chips`, title: 'AI Chips', line: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026.', description: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026. Each entry names the foundry, process node, memory supplier and packaging plant behind the chip wherever the maker or a cited source has published them.' },
-    { slug: 'suppliers', route: '#/suppliers', eyebrow: `${SITE} · Suppliers`, title: 'Suppliers', line: `What each of the ${suppliers.length || 220} firms makes, where it is based and its position in its market.` },
+    { slug: 'suppliers', route: 'suppliers/', own: true, eyebrow: `${SITE} · Suppliers`, title: 'Suppliers', line: `What each of the ${suppliers.length || 223} firms makes, where it makes it, and who else does.` },
     // China wears the site's own card until build/cards.py has drawn its own (cards/china.png)
     ...(require('../../pages/index.js').PAGES.includes('china') ? [{ slug: 'china', route: 'china/', own: true, card: fs.existsSync(path.join(root, 'build', 'assets', 'cards', 'china.png')) ? 'china' : 'home', eyebrow: `${SITE} · China`, title: 'China', line: "How far China's AI models and chips trail the best US ones, and what limits them." }] : []),
-    { slug: 'export-controls', route: '#/controls', eyebrow: `${SITE} · Export Controls`, title: 'Export Controls', line: `The main rules since 2018, what can still be sold to China, and China's share of revenue at ${exposureFirms} firms, from their filings.` },
+    { slug: 'export-controls', route: '#/controls', eyebrow: `${SITE} · Export Controls`, title: 'Export Controls', line: 'The main rules since 2018, and what can still be sold to and from China.' },
     { slug: 'glossary', route: '#/glossary', eyebrow: `${SITE} · Glossary`, title: 'Glossary', line: 'Every term, firm, chip and country, with the passages that use them.' },
     // /summary/ is written by build/modules/summary-brief.js (own: no page here), the page the summary PDF prints, which sends a
     // reader on to the Introduction's page; it is listed for its share card (28 Oct 2026)
@@ -152,7 +150,7 @@ function manifest(root) {
   const CARD_TITLE = { home: 'How AI chips are made', intro: 'Start here', introduction: 'Introduction' };
   const CARD_LINE = {
     home: 'An introduction to the entire semiconductor supply chain.',
-    suppliers: `What each of the ${suppliers.length || 226} firms makes, where it is based and its position in its market.`,
+    suppliers: `What each of the ${suppliers.length || 223} firms makes, where it makes it, and who else does.`,
     'export-controls': 'A timeline of the main chip export rules since 2018 and what can still be sold to China.',
   };
   // (a page that wears another's card says what that card shows)

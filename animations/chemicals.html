@@ -20,6 +20,13 @@ const STEPS = [
   { k: 'The fab stops', t0: 14.1, cap: 'When the stock runs out, wafers pile up at that step, and the rest of the fab stands idle.' },
   { k: 'A new supplier', t0: 18.4, cap: 'A new supplier’s resist goes through round after round of tests in the fab. Even one that passes the first time takes seven to 17 months to approve.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// A step falls idle on the film's time (now), so the last one has turned grey while the drawing stands.
+const HOLDS = [[6.57, 1.5], [11.09, 0.6], [18.39, 0.5]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const W = 760, H = 420, DURATION = 24.6;
 const C = {
   track: dark ? '#3a414b' : '#cfcac0', pipe: dark ? '#4c535d' : '#b9b4aa', box: dark ? '#1b1f25' : '#ffffff',
@@ -149,14 +156,14 @@ function line(ctx, x0, y0, x1, y1, col, w, a, dash) {
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore();
 }
 
-function render(ctx, t) {
+function render(ctx, t, now) {
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
   CX = mix(CX0, CX1, ease((t - T_PAN) / 0.9));
   const base = ease((t - 0.25) / 0.6);
   const cut = ease((t - T_CUT) / 0.3), empty = ease((t - T_EMPTY) / 0.3);
   const nb = ease((t - 18.85) / 0.75);                              // the new supplier
   // a step falls idle once the fab has stopped and its last wafer has gone: its words turn grey and its drawing fades by half
-  const idle = MAT.map((_, k) => (k === RES ? 0 : (t > T_STOP ? ease((t - LAST[k] - 0.25) / 0.5) : 0)));
+  const idle = MAT.map((_, k) => (k === RES ? 0 : (t > T_STOP ? ease((now - film(LAST[k] + 0.25)) / 0.5) : 0)));
   const lit = MAT.map((_, k) => ease((t - FIRST[k] + 0.1) / 0.4));  // a step's words appear when the first wafer gets there
 
   // the ring and its direction
@@ -241,6 +248,6 @@ function render(ctx, t) {
     tag('in the fab', X0 + (N - 1) * DX / 2, ny + 57, PAL.muted, { align: 'center', alpha: nb });
   }
 }
-A.start({ W, H, duration: DURATION, fade: 0.8, steps: STEPS, render, fonts: [TAG, NAME] });
+A.start({ W, H, duration: film(DURATION), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t), t), fonts: [TAG, NAME] });
 window.INFO = { T_CUT, T_EMPTY, T_STOP, CAPS, LAST };
 </script></body></html>

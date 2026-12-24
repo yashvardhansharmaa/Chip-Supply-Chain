@@ -8,7 +8,7 @@ module.exports = { labels: {
   5: { is: 'to', align: 'center', x: 625.5, m: false },                            // centered between the two numbers, in the label size
   7: { is: 'FILM', tone: { c: '#3c4852', cd: '#3c4852' } },
   // "Resist" sits centered in its band until the etch thins the band to 9 px. From then it sits over the first block, in the label gray
-  8: { is: 'RESIST', y: 278.3, tone: { c: '#3a2600', cd: '#3a2600' }, then: [{ from: 12.7, y: 250, tone: '', plate: true }] },
+  8: { is: 'RESIST', y: 278.3, tone: { c: '#3a2600', cd: '#3a2600' }, then: [{ from: 14.5, y: 250, tone: '', plate: true }] },
   6: { is: 'SIA ESTIMATE, 2025', y: 98 },
   10: { is: 'STENCIL', x: 14 }
 } };

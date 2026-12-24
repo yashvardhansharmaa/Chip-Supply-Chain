@@ -56,7 +56,12 @@ const HOWS = [
   ['software', 'Software', 'Software turns a model into instructions for the chip. Better software leaves less of the chip idle.', [
     ['soft', 'More from the same chips', 'In Nvidia’s own entries to MLPerf, a rack of 72 B300 chips wrote 420,659 tokens a second in September 2025 and 679,740 a year later. The chips were the same and the software was new.[[soft]]']]]
 ];
-const howbox = '<section class="sec how" id="how"><h2>How each one works</h2><div class="tabs5" role="tablist" aria-label="How each one works">' + HOWS.map((g, i) => '<a role="tab" href="#job/how' + (i ? '/' + g[0] : '') + '" data-how="' + g[0] + '" aria-controls="how-' + g[0] + '" aria-selected="' + (i === 0) + '">' + g[1] + '</a>').join('') + '</div>' + HOWS.map((g, i) => '<div class="hw" role="tabpanel" id="how-' + g[0] + '"' + (i ? ' hidden' : '') + '>' + V.dot('<div class="hw-h"><h3>' + g[1] + '</h3><p>' + x(g[2]) + '</p></div>' + g[3].map((q) => '<div class="hw-t"><h4>' + q[1] + '</h4><p>' + x(q[2]) + '</p></div>' + DRAWS[q[0]]).join(''), 4) + '</div>').join('') + more('Power, and the number of chips', p('Power. The H100 is rated at 700 watts.[[w700]] Rubin draws up to 2,300.[[w2300]]') + p('Number. In September 2026 Epoch AI forecast that Huawei would make 1.5 million AI chips that year and Nvidia 5.9 million. In compute on paper, that is 880,000 H100 equivalents against 23 million.[[epoch]]')) + '</section>';
+const howbox = '<section class="sec how" id="how"><div class="hw-w"><h2>How each one works</h2><div class="tabs5" role="tablist" aria-label="How each one works">' + HOWS.map((g, i) => '<a role="tab" href="#job/how' + (i ? '/' + g[0] : '') + '" data-how="' + g[0] + '" aria-controls="how-' + g[0] + '" aria-selected="' + (i === 0) + '">' + g[1] + '</a>').join('') + '</div>' + HOWS.map((g, i) => '<div class="hw" role="tabpanel" id="how-' + g[0] + '"' + (i ? ' hidden' : '') + '>' + V.dot('<div class="hw-h"><h3>' + g[1] + '</h3><p>' + x(g[2]) + '</p></div>' + g[3].map((q) => '<div class="hw-t"><h4>' + q[1] + '</h4><p>' + x(q[2]) + '</p></div>' + DRAWS[q[0]]).join(''), 4) + '</div>').join('') + '</div>' + more('Power, and the number of chips', p('Power. The H100 is rated at 700 watts.[[w700]] Rubin draws up to 2,300.[[w2300]]') + p('Number. In September 2026 Epoch AI forecast that Huawei would make 1.5 million AI chips that year and Nvidia 5.9 million. In compute on paper, that is 880,000 H100 equivalents against 23 million.[[epoch]]')) + '</section>';
+
+/* the page's sections, in a list that opens beside the drawing and from the bar under it, as on the China page (client/sections.js) */
+const SECS = [['duel', 'Compare two chips'], ['job', 'What makes one better?'], ['job/how', 'How each one works'], ['ahead', 'How much faster is Nvidia’s newest chip?'], ['china', 'Which chips may be sold to China?'], ['measured', 'What has been measured?'], ['two-h800s', 'Do two H800s make one H100?'], ['all', 'All 38 chips']];
+const all6 = '<button type="button" class="ix-b" aria-expanded="false" aria-controls="ix-l">All sections<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>';
+const secList = '<ol class="ix-l" id="ix-l" hidden>' + SECS.map((s) => '<li><a href="#' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ol>';
 
 const after = `
 <section class="sec" id="job"><div class="two">
@@ -103,9 +108,11 @@ module.exports = {
 <div class="pic now" style="${BAKE.h}">${BAKE.a}${BAKE.b}<div class="d-lab a" data-id="${r.a.id}" style="${BAKE.la}">${V.side(r.a)}</div><div class="d-lab b" data-id="${r.b.id}" style="${BAKE.lb}">${V.side(r.b)}</div><p class="est">${esc(V.est(r.a, r.b))}</p></div>
 <div class="sixw">${V.six(r)}</div>
 ${V.next}
+<div class="ix-a">${all6}</div>
 </div>
 <script>${LAY}
 ASK(document.querySelector('.d-q'));if(document.querySelector('.ch')){SET(document.querySelector('.pic'));if(document.fonts)document.fonts.ready.then(function(){ASK(document.querySelector('.d-q'));SET(document.querySelector('.pic'));});}</script>
+<div class="ix"><span class="ix-h"></span><div class="ix-w">${all6}${secList}</div></div>
 <section class="panel" id="panel" hidden></section>
 ${after}${list}`,
   after: `<div class="tip" id="tip" role="dialog" aria-label="Source" hidden></div>

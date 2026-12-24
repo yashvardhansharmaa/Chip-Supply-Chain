@@ -5,16 +5,14 @@
  *      once in its chapter, does not carry its link on the approved words, holds a second solid link in its paragraph, or
  *      a linked date breaks across lines on a phone; or a chapter holds a link to a data page that is not on the list;
  *   2. a sentence link does not land where the list says: a rule's entry opened and in view on the Export Controls
- *      timeline, a firm's chart in view, a chip's plate open on AI Chips;
- *   3. a Suppliers segment's name does not link to its chapter while a firm's card is open (18 segments), links
- *      at rest or in the two segments with no one chapter, or links By country. Every link is opened and its landing read;
- *   4. the term help is wrong: a code's mark that opens no panel or another entry's, an entry marked twice in one view, an
+ *      timeline, a firm's chart open and in view on the China page, a chip's plate open on AI Chips;
+ *   3. the term help is wrong: a code's mark that opens no panel or another entry's, an entry marked twice in one view, an
  *      expected code with no mark, a panel that opens over its word, under the masthead or outside the window, a word in a
  *      page's head whose panel opens above it, a mark in a link whose touch target is under 44 px or whose tap follows the
  *      link, marks that change under an open panel, or the Glossary's old address #gl-fp8-and-fp4 not opening the entry.
  * Nothing leaves this machine: Chrome resolves every host but 127.0.0.1 and the font hosts to nothing (qa/redesign/cdp.js).
  *
- * usage: node qa/scripts/check-crosslinks.js [--dist dist] [--port 8859] [--only links,segments,terms] [--verbose] */
+ * usage: node qa/scripts/check-crosslinks.js [--dist dist] [--port 8859] [--only links,terms] [--verbose] */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -35,7 +33,7 @@ const want = (part) => !ONLY.length || ONLY.includes(part);
 const LINKS = [
   ['lithography', 'Dutch licensing of immersion scanners with a single-machine overlay of 1.5 nm or less, for every destination outside the EU, took effect on 1 September 2023.', '1 September 2023', '#/controls/2023-09-01-dutch-licence'],
   ['lithography', 'The Netherlands widened its licensing on 7 September 2024 to immersion scanners with a single-machine overlay above 1.5 nm and up to 2.4 nm.', '7 September 2024', '#/controls/2024-09-06-dutch-extension'],
-  ['lithography', "The Export Controls page measures China's share against total net sales.", 'Export Controls page', '#/exposure/asml'],
+  ['lithography', "The China page measures China's share against total net sales.", 'China page', 'china/#ex-asml'],
   // three December 2026 rules, added with their entries on 21 December 2026
   ['foundries-and-fabs', 'On 15 December 2026 it added a worldwide license requirement', '15 December 2026', '#/controls/2026-12-15-backside-power'],
   ['geopolitics', 'which Congress passed in December 2026, includes the Chip Security Act', 'passed in December 2026', '#/controls/2026-12-21-export-controls-act-passed'],
@@ -52,18 +50,8 @@ const LINKS = [
   ['geopolitics', '9 October 2025. It announced that from 1 December 2025', '9 October 2025', '#/controls/2025-10-09-rare-earth-reach'],
   ['geopolitics', '9 November 2025. MOFCOM suspended that policy', '9 November 2025', '#/controls/2025-11-09-us-ban-suspended'],
   ['geopolitics', 'enough for about 1.6 million Ascend 910C packages.', 'Ascend 910C', 'chips/#all/910c'],
-  ['geopolitics', 'Against total net sales, the measure in the chart, it fell from 36.1 percent to 29.1 percent.', 'total net sales', '#/exposure/asml'],
+  ['geopolitics', 'Against total net sales, the measure in the chart, it fell from 36.1 percent to 29.1 percent.', 'total net sales', 'china/#ex-asml'],
 ];
-// each Suppliers segment's chapter (src/app.js Suppliers.SEG_CHAPTER; the two segments with none span several stages)
-const SEGMENTS = {
-  'Design and EDA': 'design-and-eda', 'IP and architecture': 'design-and-eda', 'AI accelerator vendors': 'design-and-eda',
-  'Silicon and wafers': 'silicon-and-wafers', 'Photoresist and materials': 'chemicals-gases-and-photoresist', 'Chemicals and gases': 'chemicals-gases-and-photoresist',
-  'Lithography': 'lithography', 'Photomasks': 'photomasks-and-pellicles', 'Metrology and inspection': 'metrology-and-inspection',
-  'Deposition and etch': 'deposition-and-etch', 'Foundry': 'foundries-and-fabs', 'Memory': 'memory-and-hbm',
-  'Advanced packaging and OSAT': 'advanced-packaging', 'Substrates and PCBs': 'substrates-and-pcbs', 'Test': 'test-and-assembly',
-  'Interconnect and networking': 'systems-and-networking', 'Systems and servers': 'systems-and-networking', 'Power and cooling': 'data-centers-and-power',
-};
-const PLAIN_SEGMENTS = ['Equipment subsystems and components', 'Optics and photonics'];
 // the codes and the Glossary entry each opens (src/app.js Codes); every one must show a mark somewhere in the walk below
 const CODE_ENTRY = { 'country groups': 'Country Groups', 'foreign direct product rule': 'foreign direct product rule', 'entity list': 'Entity List', tpp: 'TPP', veu: 'VEU', '3a090': '3A090', hbm: 'HBM' };
 
@@ -114,7 +102,7 @@ const BLOCKS = `(() => {
   const plain = (el) => { const c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('sup, .sr-only'), (x) => x.remove()); return c.textContent.replace(/[\\u2018\\u2019]/g, "'").replace(/\\s+/g, ' ').trim(); };
   return JSON.stringify(els.map((el) => ({ text: plain(el), links: [].filter.call(el.querySelectorAll('a[href]'), (a) => !a.closest('sup')).map((a) => ({ words: a.textContent.replace(/[\\u2018\\u2019]/g, "'"), href: a.getAttribute('href'), cls: a.className, lines: a.getClientRects().length })) })));
 })()`;
-const DATA_LINK = /#\/(controls\/|exposure\/)|chips\/#/;
+const DATA_LINK = /#\/(controls\/|exposure\/)|(chips|china)\/#/;
 async function checkSentences(chrome) {
   for (const w of [1440, 390]) {
     for (const ch of DATA.chapters.map((c) => c.id)) {
@@ -165,14 +153,15 @@ async function checkLandings(chrome) {
       if (land.title !== e.title) fail(`landing: "${words}" (${ch}) → the entry reads "${land.title}", the data "${e.title}"`);
       if (!dated) fail(`landing: "${words}" (${ch}) → ${id} is dated ${days.join(', ')}, which does not hold the linked date`);
       ok(`"${words}" (${ch}) → ${land.d} · ${land.title}`);
-    } else if ((m = /^#\/exposure\/(.+)$/.exec(href))) {
-      land = await until(p, `(() => { const f = document.getElementById('ex-${m[1]}'); if (!f || !f.getClientRects().length || !document.documentElement.classList.contains('booted')) return null; return '1'; })()`);
+    } else if ((m = /^china\/#ex-(.+)$/.exec(href))) {
+      const F = `document.getElementById('ex-${m[1]}')`;
+      land = await until(p, `(() => { const f = ${F}; return f && f.getClientRects().length && document.readyState === 'complete' ? '1' : null; })()`);
       if (!land) { fail(`landing: "${words}" (${ch}) → ${href}: no such chart showing`); await p.close(); continue; }
       await sleep(900);
-      land = JSON.parse(await p.ev(`(() => { const f = document.getElementById('ex-${m[1]}'), r = f.getBoundingClientRect(); return JSON.stringify({ hash: location.hash, path: location.pathname, inView: r.top >= 0 && r.top < innerHeight, text: f.innerText.replace(/\\s+/g, ' ').slice(0, 160) }); })()`));
-      if (land.path !== '/' || land.hash !== href) fail(`landing: "${words}" (${ch}) lands on ${land.path}${land.hash}, not /${href}`);
+      land = JSON.parse(await p.ev(`(() => { const f = ${F}, r = f.getBoundingClientRect(); return JSON.stringify({ hash: location.hash, path: location.pathname, inView: r.top >= 0 && r.bottom <= innerHeight, text: f.innerText.replace(/\\s+/g, ' ').slice(0, 160) }); })()`));
+      if (land.path + land.hash !== '/' + href) fail(`landing: "${words}" (${ch}) lands on ${land.path}${land.hash}, not /${href}`);
       if (!land.inView || !/ASML/.test(land.text)) fail(`landing: "${words}" (${ch}) → the chart is ${land.inView ? '' : 'not '}in view and reads "${land.text}"`);
-      if (/36\.1 percent to 29\.1 percent/.test(sentence) && !(/\b36(\.1)?%/.test(land.text) && /\b29(\.1)?%/.test(land.text))) fail(`landing: "${words}" (${ch}) → the chart does not show 36 and 29 percent: "${land.text}"`);
+      if (/36\.1 percent to 29\.1 percent/.test(sentence) && !(/\b36\.1%/.test(land.text) && /\b29\.1%/.test(land.text))) fail(`landing: "${words}" (${ch}) → the chart does not show 36.1 and 29.1 percent: "${land.text}"`);
       ok(`"${words}" (${ch}) → ${land.text.slice(0, 90)}`);
     } else if ((m = /^chips\/#all\/(.+)$/.exec(href))) {
       const c = CHIP[m[1]];
@@ -188,45 +177,7 @@ async function checkLandings(chrome) {
   }
 }
 
-/* ---------- 3: the way back from cards ---------- */
-// the chapter landed on: its address and its title (the h1 says "Chapter 4: " first, for a screen reader)
-const landed = `(() => { const h = document.querySelector('article.chapter h1'); return h && document.documentElement.classList.contains('booted') ? JSON.stringify({ path: location.pathname, h1: h.textContent.replace(/\\s+/g, ' ').trim().replace(/^Chapter \\d+: /, '') }) : null; })()`;
-async function checkSegments(chrome) {
-  const ready = `document.querySelectorAll('#sup-ladder .sup-rung').length > 0 && document.documentElement.classList.contains('booted')`;
-  const p = await open(chrome, `${B}/suppliers/`, { width: 1440, wait: 1500 });
-  await until(p, ready);
-  const names = JSON.parse(await p.ev(`JSON.stringify([].map.call(document.querySelectorAll('#sup-ladder .sup-rung-name'), (h) => h.textContent))`));
-  const atRest = await p.ev(`document.querySelectorAll('#sup-ladder .sup-rung-name a, #sup-ladder-cc .sup-rung-name a').length`);
-  if (atRest) fail(`segments: ${atRest} segment names are links with no card open`);
-  const known = Object.keys(SEGMENTS).concat(PLAIN_SEGMENTS);
-  names.forEach((n) => { if (!known.includes(n)) fail(`segments: the segment "${n}" is on the page and in no list here`); });
-  known.forEach((n) => { if (!names.includes(n)) fail(`segments: the segment "${n}" is not on the page`); });
-  let linked = 0;
-  for (let i = 0; i < names.length; i++) {
-    const name = names[i], chap = SEGMENTS[name];
-    await go(p, `${B}/suppliers/`, ready);
-    // a firm's card opened: the first name in the segment
-    const st = JSON.parse(await p.ev(`(() => { const rung = document.querySelectorAll('#sup-ladder .sup-rung')[${i}], b = rung.querySelector('.sup-name'); b.click(); const h = rung.querySelector('.sup-rung-name'), a = h.querySelector('a'); const open = { firm: b.textContent, card: !!rung.querySelector('.sup-panel[data-open="1"]'), text: h.textContent, href: a ? a.href : '', all: document.querySelectorAll('#sup-ladder .sup-rung-name a').length }; b.click(); open.shut = !h.querySelector('a') && h.textContent === open.text && !rung.querySelector('.sup-panel[data-open="1"]'); b.click(); return JSON.stringify(open); })()`));
-    if (!st.card) { fail(`segments: ${name}: no card opened`); continue; }
-    if (st.text !== name) fail(`segments: ${name}: the name reads "${st.text}" while a card is open`);
-    if (!st.shut) fail(`segments: ${name}: the name keeps its link after the card shuts`);
-    if (!chap) { if (st.href) fail(`segments: ${name} spans several chapters and links to ${st.href}`); else ok(`segments: ${name} stays plain`); continue; }
-    if (st.href !== `${B}/${chap}/` || st.all !== 1) { fail(`segments: ${name}: links to ${st.href || 'nothing'}, not /${chap}/ (${st.all} names linked)`); continue; }
-    await p.ev(`(document.querySelectorAll('#sup-ladder .sup-rung')[${i}].querySelector('.sup-rung-name a').click(), 1)`);
-    const l = JSON.parse(await until(p, `(location.pathname !== '/suppliers/' ? ${landed} : null)`) || 'null');
-    if (!l || l.path !== `/${chap}/` || l.h1 !== TITLE[chap]) fail(`segments: ${name} → lands on ${l ? l.path + ' "' + l.h1 + '"' : 'nothing'}, not ${TITLE[chap]}`);
-    else { linked++; ok(`segments: ${name} (card: ${st.firm.trim().slice(0, 30)}) → ${l.path} "${l.h1}"`); }
-  }
-  if (linked !== Object.keys(SEGMENTS).length) fail(`segments: ${linked} segment links land on their chapter, not ${Object.keys(SEGMENTS).length}`);
-  // By country: the name beside the card is the country, and stays plain
-  await go(p, `${B}/suppliers/#/suppliers?tab=country`, ready);
-  const cc = await until(p, `(() => { const b = document.querySelector('#sup-ladder-cc .sup-name'); if (!b || !b.getClientRects().length) return null; b.click(); return JSON.stringify({ open: !!document.querySelector('#sup-ladder-cc .sup-panel[data-open="1"]'), links: document.querySelectorAll('.sup-rung-name a').length }); })()`);
-  if (!cc) fail('segments: By country did not open'); else if (!JSON.parse(cc).open || JSON.parse(cc).links) fail(`segments: By country: card open ${JSON.parse(cc).open}, ${JSON.parse(cc).links} names linked`);
-  if (p.errors.length) fail(`segments: ${p.errors.join(' | ')}`);
-  await p.close();
-}
-
-/* ---------- 4: term help on the codes ---------- */
+/* ---------- 3: term help on the codes ---------- */
 // every mark that shows in the view, with its view (the strip, the dated list as it reads closed, an opened entry, the board and its key)
 const MARKS = `(() => {
   const shown = (el) => !!(el && el.getClientRects().length && !el.closest('[hidden]'));
@@ -378,11 +329,10 @@ async function checkTerms(chrome) {
   const server = await serve(), chrome = launch(), t0 = Date.now();
   try {
     if (want('links')) { await checkSentences(chrome); await checkLandings(chrome); }
-    if (want('segments')) await checkSegments(chrome);
     if (want('terms')) await checkTerms(chrome);
   } catch (e) { fail('the check stopped: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' ') : e)); }
   await chrome.close(); server.close();
   const secs = Math.round((Date.now() - t0) / 1000);
   if (fails.length) { console.error(`check-crosslinks: ${fails.length} problem${fails.length === 1 ? '' : 's'} (${notes.length} checks passed, ${secs} s)`); process.exit(1); }
-  console.log(`check-crosslinks: ${LINKS.length} sentence links, ${Object.keys(SEGMENTS).length} segments and the term marks: ${notes.length} checks, no problems (${secs} s)`);
+  console.log(`check-crosslinks: ${LINKS.length} sentence links, the term marks: ${notes.length} checks, no problems (${secs} s)`);
 })();

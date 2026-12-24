@@ -23,7 +23,7 @@
   {
     "path": "/silicon-and-wafers/",
     "title": "How silicon wafers are made from quartz",
-    "description": "How a silicon crystal is grown and cut into wafers. Five firms based in Japan, Taiwan, Germany and South Korea served around 75 percent of the market in 2025."
+    "description": "How a silicon crystal is grown and cut into wafers. Siltronic says five firms served around 75 percent of the market in the first nine months of 2025."
   },
   {
     "path": "/chemicals-gases-and-photoresist/",
@@ -113,16 +113,16 @@
   {
     "path": "/suppliers/",
     "title": "Who makes what in the AI chip supply chain",
-    "description": "What each of the 223 firms in the AI chip supply chain makes, where it is based and its position in its market. Revenue figures come from company filings."
+    "description": "Pick a country, a part or a firm to see who makes what for AI chips, and whether anyone else does. 223 firms, each with its sources."
   },
   {
     "path": "/export-controls/",
     "title": "Chip export controls since 2018",
-    "description": "A timeline of the main chip export rules since 2018 and what can still be sold to China. Company filings show China's share of revenue at 24 firms."
+    "description": "A timeline of the main chip export rules since 2018 and what can still be sold to China. US, Chinese, Dutch and Japanese rules, each with its date and source."
   },
   {
     "path": "/glossary/",
     "title": "Semiconductor and AI chip glossary",
-    "description": "Plain definitions of 240 terms from the AI chip supply chain, such as CoWoS, EUV and HBM, each linked to the chapters that use it."
+    "description": "Plain definitions of 267 terms from the AI chip supply chain, such as CoWoS, EUV and HBM, each linked to the chapters that use it."
   }
 ]

@@ -12,8 +12,8 @@
  "concentration": "High",
  "chokepointScore": 4,
  "leaders": [
+ {"name": "Tokyo Ohka Kogyo", "country": "JP", "share": "Counts itself the largest supplier of photoresist for chips, with 26.1 percent of world shipments in 2025", "source": "https://www.tok.co.jp/eng/products/semiconductor-pre"},
  {"name": "JSR", "country": "JP", "share": "A vehicle of the state-backed Japan Investment Corporation bought 84.36 percent of JSR in April 2024", "source": "https://www.jiccapital.co.jp/en/news/.assets/E_20240417_JIC_JICC_PressRelease.pdf"},
- {"name": "Tokyo Ohka Kogyo", "country": "JP", "share": "Resist maker with ¥139,668 million of sales in the first half of fiscal 2026", "source": "https://www.tok.co.jp/application/files/7417/8598/0069/q2_2612_en.pdf#page=4"},
  {"name": "Air Liquide", "country": "FR", "share": "€2,465 million of electronics revenue in 2025, 9.1 percent of group sales", "source": "https://www.airliquide.com/group/activities/electronics"},
  {"name": "Entegris", "country": "US", "share": "Bought the polishing-slurry maker CMC Materials in July 2022", "source": "https://www.sec.gov/Archives/edgar/data/1101302/000114036122025275/ny20004647x3_ex99-1.htm"},
  {"name": "JX Advanced Metals", "country": "JP", "share": "Says it holds about 65 percent of the world market for semiconductor sputtering targets as of fiscal 2026", "source": "https://www.jx-nmm.com/english/company/glance/"}
@@ -114,7 +114,7 @@ Japanese companies sell most of the world's photoresist, by two different counts
 
 {{figure:resist-country}}
 
-CSET's January 2021 brief lists five Japanese resist makers: JSR, Tokyo Ohka Kogyo, Shin-Etsu Chemical, Fujifilm and Sumitomo Chemical ([source](https://cset.georgetown.edu/wp-content/uploads/The-Semiconductor-Supply-Chain-Issue-Brief-1.pdf#page=56)). It also lists Dongjin of South Korea, four Chinese firms and three firms it counts as American: DuPont, EMD Performance Materials and Inpria ([source](https://cset.georgetown.edu/wp-content/uploads/The-Semiconductor-Supply-Chain-Issue-Brief-1.pdf#page=56)). Qnity Electronics, the former DuPont electronics business, says in its 2025 annual report that it offers lithography materials for every wavelength, including EUV ([source](https://www.sec.gov/Archives/edgar/data/2058873/000205887326000010/q-20251231.htm)).
+CSET's January 2021 brief lists five Japanese resist makers: JSR, Tokyo Ohka Kogyo, Shin-Etsu Chemical, Fujifilm and Sumitomo Chemical ([source](https://cset.georgetown.edu/wp-content/uploads/The-Semiconductor-Supply-Chain-Issue-Brief-1.pdf#page=56)). Tokyo Ohka Kogyo counts itself the largest supplier of photoresist for chips, with 26.1 percent of world shipments in 2025 ([source](https://www.tok.co.jp/eng/products/semiconductor-pre)). CSET's brief also lists Dongjin of South Korea, four Chinese firms and three firms it counts as American: DuPont, EMD Performance Materials and Inpria ([source](https://cset.georgetown.edu/wp-content/uploads/The-Semiconductor-Supply-Chain-Issue-Brief-1.pdf#page=56)). Qnity Electronics, the former DuPont electronics business, says in its 2025 annual report that it offers lithography materials for every wavelength, including EUV ([source](https://www.sec.gov/Archives/edgar/data/2058873/000205887326000010/q-20251231.htm)).
 
 In its 2025 annual report summary, the Chinese firm Hubei Dinglong said China had yet to reach large-scale production of advanced resist for 248 nm, 193 nm or EUV printing ([source](https://static.cninfo.com.cn/finalpage/2026-03-27/1225036148.PDF#page=2)). But it said three of its own resists for 248 nm and 193 nm printing had moved into stable volume supply ([source](https://static.cninfo.com.cn/finalpage/2026-03-27/1225036148.PDF#page=8)).
 
@@ -134,7 +134,7 @@ A few firms held most of the markets for wet chemicals and polishing slurries in
 
 The slurry businesses of both leaders CSET named have since moved to other companies. Cabot Microelectronics renamed itself CMC Materials in October 2020 ([source](https://www.sec.gov/Archives/edgar/data/1102934/000110293420000048/ccmp-20201001xex991.htm)). The American firm Entegris completed its purchase of CMC Materials on 6 July 2022 ([source](https://www.sec.gov/Archives/edgar/data/1101302/000114036122025275/ny20004647x3_ex99-1.htm)). DuPont separated its electronics business into an independent company, Qnity Electronics, on 1 November 2025 ([source](https://www.dupont.com/news/dupont-completes-separation-of-qnity-electronics.html)). Qnity sells polishing slurries and pads ([source](https://www.qnityelectronics.com/semiconductor-cmp.html)).
 
-In sputtering targets for semiconductors, JX Advanced Metals puts its own share of the world market at about 65 percent as of fiscal 2026 ([source](https://www.jx-nmm.com/english/company/glance/)).
+Japanese firms took 60 percent of world sales of target materials in 2023, by Fuji Keizai data that Japan's trade ministry published ([source](https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/0014/handeji14-4.pdf#page=8)). JX Advanced Metals puts its own share of the world market for semiconductor sputtering targets at about 65 percent as of fiscal 2026 ([source](https://www.jx-nmm.com/english/company/glance/)).
 
 ## The narrowest step
 

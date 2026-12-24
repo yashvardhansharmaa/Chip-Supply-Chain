@@ -5,7 +5,7 @@
     "parts": [
       { "n": 1, "name": "Seed", "maker": "lowered to the melt and drawn slowly back up", "at": [[-0.2, 1.565, 0]], "light": [{"box": [[-0.212, 1.528, -0.012], [-0.188, 1.602, 0.012]], "soft": 0.008}] },
       { "n": 2, "name": "Neck", "maker": "keeps the seed's first flaws out of the ingot", "at": [[-0.2, 1.465, 0]], "light": [{"rod": [[-0.2, 1.405, 0], [-0.2, 1.528, 0]], "r": 0.009, "soft": 0.006}] },
-      { "n": 3, "name": "Ingot", "maker": "grown by Shin-Etsu Handotai (JP), SUMCO (JP), GlobalWafers (TW), SK Siltron (KR) and Siltronic (DE)", "at": [[-0.05, 0.3, 0]], "light": [{"rod": [[-0.2, -0.72, 0], [-0.2, 1.4, 0]], "r": 0.162, "soft": 0.02}] },
+      { "n": 3, "name": "Ingot", "maker": "grown by Shin-Etsu (JP), SUMCO (JP), GlobalWafers (TW), SK Siltron (KR) and Siltronic (DE)", "at": [[-0.05, 0.3, 0]], "light": [{"rod": [[-0.2, -0.72, 0], [-0.2, 1.4, 0]], "r": 0.162, "soft": 0.02}] },
       { "n": 4, "name": "Wafers", "maker": "sawn from the ingot, then lapped, etched and polished", "at": [[0.28, -0.56, -0.06], [0.34, -0.708, 0.26]], "light": [{"ball": [0.28, -0.5597, -0.06], "r": 0.16, "soft": 0.02}, {"ball": [0.34, -0.708, 0.26], "r": 0.16, "soft": 0.02}] }
     ]
   },
@@ -98,7 +98,7 @@
     "parts": [
       { "n": 1, "name": "Copper layers", "maker": "plated on by the substrate maker, such as Ibiden (JP) or Unimicron (TW)", "link": ["#substrates-and-pcbs--how-it-works", "see How it works"] },
       { "n": 2, "name": "Build-up film", "maker": "nearly all made by Ajinomoto (JP), as Ajinomoto Build-up Film (ABF)", "link": ["#substrates-and-pcbs--abf-build-up-substrates", "see ABF build-up substrates"] },
-      { "n": 3, "name": "Core of glass cloth and resin", "maker": "glass cloth from Nitto Boseki (JP) and others, laminated by firms such as Mitsubishi Gas Chemical (JP)", "link": ["#substrates-and-pcbs--the-materials-underneath", "see The materials underneath"] }
+      { "n": 3, "name": "Core of glass cloth and resin", "maker": "glass cloth from Nittobo (JP) and others, laminated by firms such as Mitsubishi Gas Chemical (JP)", "link": ["#substrates-and-pcbs--the-materials-underneath", "see The materials underneath"] }
     ]
   },
   "test-and-assembly": {

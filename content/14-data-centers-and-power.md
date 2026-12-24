@@ -60,7 +60,7 @@
       },
       {
         "code": "DE",
-        "note": "Siemens Energy grid technologies and turbines"
+        "note": "Omterra (formerly Siemens Energy) grid technologies and turbines"
       },
       {
         "code": "JP",
@@ -87,7 +87,7 @@
       "testSources": [
         "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin"
       ],
-      "why": "Buyers of grid equipment can choose among suppliers, and GE Vernova's 2025 annual report names Hitachi Energy, Siemens Energy, Schneider Electric and ABB among its key competitors. But in the United States in 2024 the longest large power transformer lead times reached 60 months. An International Energy Agency survey published in 2025 found waits of up to four years worldwide.",
+      "why": "Buyers of grid equipment can choose among suppliers, and GE Vernova's 2025 annual report names Hitachi Energy, Omterra (formerly Siemens Energy), Schneider Electric and ABB among its key competitors. But in the United States in 2024 the longest large power transformer lead times reached 60 months. An International Energy Agency survey published in 2025 found waits of up to four years worldwide.",
       "whySources": [
         "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5",
         "https://www.energy.gov/sites/default/files/2024-10/EXEC-2022-001242%20-%20Large%20Power%20Transformer%20Resilience%20Report%20signed%20by%20Secretary%20Granholm%20on%207-10-24.pdf#page=8",
@@ -363,7 +363,7 @@ On the Texas grid, big power users have asked for far more electricity than is c
 
 By September 2026 Texas had paused new connections for large data centers while it audited them. On 3 August 2026 Texas Governor Greg Abbott ordered the state's Public Utility Commission and ERCOT to audit every data center waiting to connect to the grid before any data center project moves forward ([source](https://gov.texas.gov/news/post/governor-abbott-directs-comprehensive-data-center-audit)). ERCOT then paused approvals to energize data centers and crypto mining sites of 75 MW or more until the audit and a review of their impact on local communities are complete ([source](https://www.ercot.com/files/docs/2026/09/11/14-Batch-Zero-Update.pdf)).
 
-Data center projects also wait on power equipment from makers such as GE Vernova. GE Vernova builds large gas turbines, and its 2025 annual report names Siemens Energy and Mitsubishi Power among the key competitors of its power generation business ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)). Its electrification business makes power transformers and switchgear, and the report names Hitachi Energy, Siemens Energy, Schneider Electric and ABB among that business's key competitors ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)).
+Data center projects also wait on power equipment from makers such as GE Vernova. GE Vernova builds large gas turbines, and its 2025 annual report names Omterra (formerly Siemens Energy) and Mitsubishi Power among the key competitors of its power generation business ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)). Its electrification business makes power transformers and switchgear, and the report names Hitachi Energy, Omterra, Schneider Electric and ABB among that business's key competitors ([source](https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf#page=5)).
 
 - **Gas turbines.** GE Vernova's gas equipment backlog and reserved factory slots grew from 116 GW to 122 GW in the third quarter of 2026 ([source](https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance)). In July 2026 it expected yearly gas turbine output of 20 GW in the third quarter of 2026 and 24 GW in 2028, and it was taking steps to reach 30 GW in 2030 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)). It shipped 5 GW of gas equipment in the third quarter of 2026 ([source](https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf)). {{checked:2026-11-28}}
 - **Grid equipment for data centers.** In the first half of 2026, data center orders for GE Vernova's electrification business passed $5 billion, more than double that business's data center orders for all of 2025 ([source](https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial)).

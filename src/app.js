@@ -1,4 +1,4 @@
-/* CHIP SUPPLY CHAIN runtime: theme, router, the specimen stage (the chapters' plates, src/plate.js), section tracking, suppliers / geopolitics views. */
+/* CHIP SUPPLY CHAIN runtime: theme, router, the specimen stage (the chapters' plates, src/plate.js), section tracking, the Export Controls and Glossary views. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -619,7 +619,7 @@
   };
 
   /* ---------------- router ---------------- */
-  var VIEWS = ['home', 'stack', 'chain', 'intro', 'walk', 'briefing', 'suppliers', 'geopolitics', 'controls', 'export-controls', 'thresholds', 'exposure', 'glossary', 'sources'];
+  var VIEWS = ['home', 'stack', 'chain', 'intro', 'walk', 'briefing', 'geopolitics', 'controls', 'export-controls', 'thresholds', 'glossary', 'sources'];
   var ALIAS = { chain: 'stack', home: 'walk', intro: 'walk', briefing: 'walk', geopolitics: 'stack', thresholds: 'controls', sources: 'stack', 'export-controls': 'controls' }; // the tab names typed as routes land on their pages // the Sources page was retired; its sources sit at the end of each chapter // the licence-thresholds tab was retired; its route lands on the board
   var MODULE_VIEWS = {}; // modules register { activate(), stage: bool } per view through window.CP.register
   /* Each chapter has a page of its own since 28 Oct 2026 (build/build.js), and so do The Chain's contents: PAGE says which page
@@ -630,8 +630,7 @@
      where this page serves it, else that page's address, so a link to a chapter is a real link */
   var PAGE = (window.CP_PRE && window.CP_PRE.page) || { kind: 'book', chapter: '', root: '' };
   var INTRO = 'introduction'; // the Introduction's page, introduction/ (23 Nov 2026): the walk alone (src/preroute.js INTRO)
-  // (Suppliers' page, suppliers/, is kind "suppliers": src/preroute.js SUPPLIERS)
-  // an address on a page that is not the app's (AI Chips, "chips/#all/h200"; pages/, 22 Dec 2026) is a path from the site's root
+  // an address on a page that is not the app's (AI Chips and Suppliers, "chips/#all/h200"; pages/, 22 Dec 2026) is a path from the site's root
   var OWNPAGE = /^[a-z][a-z0-9-]*\/(#|$)/;
   var away = function (h) { return OWNPAGE.test(h) ? PAGE.root + h : window.CP_PRE && window.CP_PRE.away ? window.CP_PRE.away(h) : ''; };
   var addr = function (h) { return away(h) || h; };
@@ -692,10 +691,8 @@
       var act = null; try { act = JSON.parse(sessionStorage.getItem(AFTER) || 'null'); sessionStorage.removeItem(AFTER); } catch (e) { act = null; }
       if (act) setTimeout(function () { self.after(act); }, 60);
     },
-    /* the kept action (go()): a filter on Suppliers, a deck at one card, a passage flashed */
+    /* the kept action (go()): a deck at one card, a passage flashed */
     after: function (act) {
-      if (act.q) Suppliers.show({ q: act.q });
-      if (act.country) Suppliers.show({ country: act.country }); // a Glossary country's firms (src/modules/lookup.js)
       if (act.card && Tools.openCard) Tools.openCard(act.card.id, act.card.i);
       if (act.para && window.CP.Lookup && window.CP.Lookup.flash) window.CP.Lookup.flash(act.para);
       if (act.land) Keys.land(act.land); // a search result's place takes focus, as it did on one page
@@ -722,15 +719,10 @@
         else if (window.CP_PRE && window.CP_PRE.route) v = window.CP_PRE.route(h).view || v; // not on the page yet (the Glossary's entries come with glossary.js): the view its prefix names
       }
       if (ALIAS[v]) v = ALIAS[v];
-      // the Introduction's page holds its walk alone (a bare anchor in it keeps its place), and Suppliers' page Suppliers alone (an
-      // old anchor of its static page lands in it: Suppliers.landOld)
+      // the Introduction's page holds its walk alone (a bare anchor in it keeps its place)
       if (PAGE.kind === INTRO && v !== 'walk') v = 'walk';
-      if (PAGE.kind === 'suppliers' && v !== 'suppliers') v = 'suppliers';
-      var sub = null; // the Export Controls page has three sections
-      if (v === 'exposure') { v = 'controls'; sub = 'exposure'; } else if (v === 'controls') sub = 'timeline';
       var em = h.match(/^#\/controls\/([^?#\/]+)/), evId = em ? dec(em[1]) : null; // #/controls/<event-id> opens the chronology on that entry
-      var xm = h.match(/^#\/exposure\/([^?#\/]+)/), exId = xm ? dec(xm[1]).toLowerCase() : null; // #/exposure/<slug> opens the China revenue share panel on that firm's chart
-      var changed = v !== this.current || sub !== this.currentSub;
+      var changed = v !== this.current;
       // The Chain shows one chapter at a time, at the chapter's own address: an anchor opens the chapter that holds it (a
       // section, a figure, a source, the chapter itself), and #/chain the contents. turned: The Chain now shows another one
       var chain = v === 'stack' ? this.chainOf(anchor) : this.chain, turned = v === 'stack' && chain !== this.chain;
@@ -750,12 +742,8 @@
         document.documentElement.setAttribute('data-chain', chain); // src/template.html shows that one alone
       }
       this.from = this.current; // the walk reads this to tell a return from a step within it
-      this.current = v; this.currentSub = sub;
+      this.current = v;
       if (changed || turned) Sections.currentId = null; // a new view draws its own specimen on arrival: the chain its chapter's
-      if (sub) {
-        $$('.view[data-view="controls"] .sub').forEach(function (s) { s.hidden = s.getAttribute('data-sub') !== sub; });
-        $$('#controls-subtabs a').forEach(function (a) { if (a.getAttribute('data-sub') === sub) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      }
       $$('.view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
       document.documentElement.setAttribute('data-view', v); // the chapter page's styles read it (src/modules/chapter.css: the stage beside the page goes on The Chain)
       if (v !== 'stack') Stage.host(null); // the drawing leaves a chapter's slot for the stage of the view it goes to
@@ -781,24 +769,19 @@
       var mv = MODULE_VIEWS[v];
       Stage.setVisible(v === 'stack' || (v === 'walk' && PAGE.kind !== 'home') || !!(mv && mv.stage)); // the home's walk view is the drawing alone, so the stage does not show there
       if (mv && mv.activate) { try { mv.activate(); } catch (err) { console.warn('view module failed', v, err); } }
-      if (v === 'suppliers') Suppliers.activate();
-      else if (v === 'controls') { Controls.activate(); if (!Geo.built) Geo.build(); else Geo.terms(); Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
+      if (v === 'controls') { if (!Geo.built) Geo.build(); else { Geo.sync(); Geo.terms(); } Geo.renderLatest(); if (window.CP_STRIP) window.CP_STRIP(); } // the next date's countdown is redrawn each visit, from that day, and the history strip is drawn as the view shows (src/modules/ec-strip.js)
       // an entry's address (#/controls/<event-id>) opens and marks that entry; leaving it for the board's own address (the tab, a
       // link) is a new place too, so the mark goes, a By subject choice the entry set aside comes back, and the page starts at the top
       var leftEntry = v === 'controls' && !evId && !!this.evId, focused = false;
       if (v === 'controls' && !evId) { Geo.mark(null); if (Geo.modeBack) { var mb = Geo.modeBack; Geo.modeBack = null; Geo.setMode(mb, false); } }
       if (evId && v === 'controls') { focused = Geo.focusEvent(evId, !this.routed || changed); if (!focused) Geo.mark(null); }
       this.evId = v === 'controls' ? evId : null;
-      // a firm's address (#/exposure/<slug>) lands on that firm's chart; the panel's own address (#/exposure, the tab) starts at the top again
-      var leftFirm = sub === 'exposure' && !exId && !!this.exId;
-      if (exId && sub === 'exposure') focused = Controls.focusFirm(exId, !this.routed || changed) || focused;
-      this.exId = sub === 'exposure' ? exId : null;
       // no anchor to land on (or an entry address naming no entry), so start the new view at the top ("#/" included); a view that
       // places the page itself (the walk returning the reader to the step they left) says so through owns()
       var root = document.documentElement, sb = root.style.scrollBehavior;
       var jump = function (y) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, y); root.style.scrollBehavior = sb; }; // html glides (styles.css); these are jumps
       if (turned && !anchor && backY === null && !kept) jump(0); // The Chain's contents, from a chapter: its top
-      else if ((changed || leftEntry || leftFirm) && !anchor && !focused && backY === null && !kept && !(mv && mv.owns && mv.owns())) window.scrollTo(0, 0);
+      else if ((changed || leftEntry) && !anchor && !focused && backY === null && !kept && !(mv && mv.owns && mv.owns())) window.scrollTo(0, 0);
       if (v === 'stack' || v === 'walk') {
         if (backY !== null) { // Back or Forward to an entry of the chain: the place the reader left, at once
           jump(backY);
@@ -831,7 +814,7 @@
     title: function () {
       if (!this.titles) { try { this.titles = JSON.parse(document.querySelector('meta[name="cp-titles"]').getAttribute('content')) || {}; } catch (e) { this.titles = {}; } }
       var T = this.titles, v = this.current, ch = v === 'stack' && this.chain !== 'contents' && Sections.currentId ? '/' + Sections.currentId + '/' : '';
-      var page = { walk: PAGE.kind === INTRO ? '/' + INTRO + '/' : '/', suppliers: '/suppliers/', controls: '/export-controls/', glossary: '/glossary/', stack: '/supply-chain/' }[v];
+      var page = { walk: PAGE.kind === INTRO ? '/' + INTRO + '/' : '/', controls: '/export-controls/', glossary: '/glossary/', stack: '/supply-chain/' }[v];
       document.title = (ch && T[ch]) || (page && T[page]) || (v === 'stack' ? 'Supply Chain · Chip Supply Chain' : T['/'] || 'Chip Supply Chain');
     },
     /* what The Chain shows for an anchor: the chapter that holds it, or the contents (#/chain, the contents' own ids, an id
@@ -1041,398 +1024,32 @@
     }
   };
 
-  /* ---------------- suppliers ----------------
-     One list of firms, listed three ways: by segment (the ladder, from design to power), by country, or in a table, every
-     name opening its own panel. Over it, the ribbons by share (src/modules/supshares.js, since 29 Oct 2026): which countries
-     hold each of the country-share matrix's twenty segments. Until then the ribbons counted the firms on this list. "Stages" are the
-     stage chapters of the chain (build/stages.js); the list's own categories are "segments". */
-  var Suppliers = {
-    rows: DATA.suppliers || [], built: false, stage: '', country: '', chk: '', q: '', sortKey: 'name', sortDir: 1,
-    tab: 'segment', savedTab: '', atlasCC: '', stages: [],
-    CO: ['US', 'JP', 'CN', 'TW', 'KR', 'NL', 'DE'], // the firm filter's "Other countries" holds every country but these
-    /* the EU-27 members, for the firm filter's "EU-27 members", which #/suppliers?group=eu sets (the Glossary's EU-27 card) */
+  /* ---------------- a firm's facts ----------------
+     What the Glossary prints about a firm (src/modules/lookup.js) beside the record itself. The firms' own page, /suppliers/, is
+     made by pages/suppliers/ since 22 Dec 2026 and does not load the app. */
+  var Firms = {
     EU27: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'], // the members in 2026
-    colOf: function (cc) { return this.CO.indexOf(cc) >= 0 ? cc : 'Other'; }, // the firm filter's "Other countries" are those outside CO
-    LEVELS: ['Critical', 'Important', 'Contested', 'Diversified'],
-    RANK: { Critical: 0, Important: 1, Contested: 2, Diversified: 3 },
     /* each firm's market position as readers see it, and what each means (owner, 23 Nov 2026: the column "Market position";
        "more than half for dominant"; 24 Nov 2026: the main-product rule dropped, so a firm with more than half of an essential
-       product, or its only supplier, is dominant). The data keeps its four values (data/suppliers.json "chokepoint"), which the classes,
-       the filter's values and the sort use. build/build.js, build/modules/reference-pages.js and src/modules/lookup.js read
-       these two, so every page uses the same words */
+       product, or its only supplier, is dominant). The data keeps its four values (data/suppliers.json "chokepoint"), and
+       src/modules/lookup.js reads these two */
     POSITION: { Critical: 'Dominant', Important: 'Major', Contested: 'Challenger', Diversified: 'One of many' },
     POSITION_DEF: { Critical: 'Holds more than half of the market for an essential product, or is its only supplier.', Important: 'A leading supplier, with rivals.', Contested: 'A smaller supplier competing with the leaders.', Diversified: 'One of many firms that make the same product.' },
-    pos: function (lv) { return this.POSITION[lv] || lv || ''; },
     /* a firm owned by another company keeps the country where it is based, and its parent shows beside it when the parent's
        home is another country (UX test, 24 Nov 2026: Siemens EDA read US here and Germany in the ribbons' note). data/suppliers.json
-       "parent" names the owner, its home and how it owns the firm. build/build.js and build/modules/reference-pages.js print the same */
+       "parent" names the owner, its home and how it owns the firm. */
     abroad: function (r) { return r && r.parent && r.parent.country && r.parent.country !== r.country ? r.parent : null; },
-    ccTag: function (r) { var p = this.abroad(r); return r.country + (p ? ' · parent ' + p.country : ''); },
     parentLine: function (r) { var p = this.abroad(r); return p ? 'parent ' + p.name + ' (' + cname(p.country) + ')' : ''; },
-    ownedBy: function (r) { var p = r && r.parent; return p ? (p.kind === 'division' ? 'Part of ' : p.kind === 'majority' ? 'Majority owned by ' : 'Subsidiary of ') + p.name + (p.stake ? ', which holds ' + p.stake : '') : ''; }, // stake: a parent's holding where it is under half (Wiwynn, expert review C1)
-    // the line under a firm's name in the Table: its ticker, and for a firm with a parent, who owns it in place of "Private"
-    tickerLine: function (r) { return r.parent ? [/^private$/i.test(r.ticker || '') ? '' : r.ticker, this.ownedBy(r)].filter(Boolean).join(' · ') : (r.ticker || ''); },
     /* what a dominant firm dominates, in one line with its share or "as its only supplier", the year and who measured it
-       (data/suppliers.json dominantIn, each figure as a chapter, a card or ETO's provision table cites it). The detail panel, the
-       Table and Copy table print it; build/modules/reference-pages.js and src/modules/lookup.js print the same words */
+       (data/suppliers.json dominantIn, each figure as a chapter, a card or ETO's provision table cites it). */
     domLine: function (r) { var d = r && r.chokepoint === 'Critical' && r.dominantIn; if (!d || !d.product) return ''; return d.product + ', ' + (d.only ? 'as its only supplier' : d.share) + ' (' + [d.year, d.by].filter(Boolean).join(', ') + ')'; },
     domHTML: function (r, cls) { var t = this.domLine(r); return t ? esc(t) + (r.dominantIn.source ? ' <a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + safeUrl(r.dominantIn.source) + '" target="_blank" rel="noopener">Source</a>' : '') : ''; },
-    // a firm's other sources (data/suppliers.json moreSources), after its Source link
-    moreSrc: function (r, cls) { return (r.moreSources || []).filter(function (s) { return s && s.url; }).map(function (s) { return ' <a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + safeUrl(s.url) + '" target="_blank" rel="noopener">' + esc(s.label || 'Source') + '</a>'; }).join(''); },
-    // a level's pill: the word readers see, and its meaning as the pill's title
-    pill: function (lv) { return lv ? '<span class="chk ' + esc(lv) + '" title="' + esc(this.POSITION_DEF[lv] || '') + '">' + esc(this.pos(lv)) + '</span>' : ''; },
-    ORDER: ['Design and EDA', 'IP and architecture', 'Silicon and wafers', 'Photomasks', 'Lithography', 'Deposition and etch', 'Photoresist and materials', 'Chemicals and gases', 'Optics and photonics', 'Equipment subsystems and components', 'Metrology and inspection', 'Foundry', 'Memory', 'Advanced packaging and OSAT', 'Test', 'Substrates and PCBs', 'Interconnect and networking', 'Power and cooling', 'Systems and servers', 'AI accelerator vendors'], // chain order, design first
-    /* the shorter names the ladder's jump list and /suppliers/ use for the long categories (build/modules/reference-pages.js reads them) */
-    SHORT: {
-      'Equipment subsystems and components': 'Equipment subsystems', 'Advanced packaging and OSAT': 'Advanced packaging',
-      'Interconnect and networking': 'Interconnect', 'AI accelerator vendors': 'Accelerator vendors',
-      'Photoresist and materials': 'Photoresist', 'Metrology and inspection': 'Metrology',
-      'Deposition and etch': 'Deposition and etch', 'Chemicals and gases': 'Chemicals and gases',
-      'Systems and servers': 'Systems and servers', 'Power and cooling': 'Power and cooling',
-      'Silicon and wafers': 'Silicon wafers', 'IP and architecture': 'IP and architecture'
-    },
-    /* the address: #/suppliers opens By segment, ?tab=country By country and ?tab=table the table; &group=eu filters the firms
-       to the EU-27 members and lands on them (the Glossary's EU-27 card links there). Until 29 Oct 2026 it drew the members as
-       one column of the ribbons; the ribbons by share have no EU-27 column, since it would draw sums of shares. */
-    activate: function () {
-      var h = location.hash || '', eu = /[?&]group=eu\b/.test(h);
-      var tab = /[?&]tab=country\b/.test(h) ? 'country' : /[?&]tab=table\b/.test(h) ? 'table' : '';
-      if (!this.built) this.build();
-      this.setTab(tab || this.savedTab || 'segment', true);
-      // the router has just put the page at its top; the EU-27 address lands on the firms, under the ribbons
-      if (eu) { this.show({ country: '__eu' }); setTimeout(function () { var t = $('#sup-reg'); if (t && !t.closest('[hidden]')) { scrollToEl(t, false); Router.settle(t); } }, 0); }
-      else this.landOld();
-    },
-    /* an old link to the static reference page that stood at suppliers/ until 23 Nov 2026 (#stage-<segment>, #<firm>, #countries,
-       #country-<cc>, #pos-k): the page keeps those anchors as data-old on its firm list for search engines and on the market
-       positions' band (build/modules/reference-pages.js), and the link lands on the same thing in the interactive page: the
-       firm opened on the list, the segment's firms, the country chosen on the route map, the route map, or the band. The
-       address then becomes the page's own */
-    landOld: function () {
-      var id = (location.hash || '').slice(1), self = this, el = null;
-      if (!id || id.charAt(0) === '/') return;
-      try { id = decodeURIComponent(id); } catch (e) { }
-      try { el = document.querySelector('.view[data-view="suppliers"] [data-old="' + id.replace(/["\\]/g, '') + '"]'); } catch (e) { el = null; }
-      if (!el) return;
-      var firm = el.getAttribute('data-firm'), stage = el.getAttribute('data-stage'), cc = el.getAttribute('data-cc'), at = el.getAttribute('data-at');
-      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { }
-      setTimeout(function () {
-        var to = null;
-        if (firm) { self.setTab('segment', true); self.show({ q: firm }); return; } // (show opens the firm and brings it in)
-        if (stage) { self.setTab('segment', true); self.show({ stage: stage }); to = $('#sup-reg'); }
-        else if (cc || at === 'atlas') { if (cc && CP.SummaryA) CP.SummaryA.selectCountry(cc, false); to = $('.view[data-view="suppliers"] .atlas') || $('#atlas-h'); }
-        else if (!el.closest('.sup-static')) to = el; // the market positions' band
-        if (to && !to.closest('[hidden]')) { scrollToEl(to, false); Router.settle(to); }
-      }, 0);
-    },
-    /* the address follows the tab, without a new history entry */
-    url: function () {
-      var q = [];
-      if (this.tab === 'country' || this.tab === 'table') q.push('tab=' + this.tab);
-      try { history.replaceState(history.state, '', '#/suppliers' + (q.length ? '?' + q.join('&') : '')); } catch (e) { }
-    },
-    otherCount: function () { // "Other countries" in the firm filter counts the firms of every country outside CO
-      var self = this, o = $('#sup-country option[value="__other"]'); if (!o) return;
-      o.textContent = 'Other countries (' + this.rows.filter(function (r) { return self.colOf(r.country) === 'Other'; }).length + ')';
-    },
-    /* three tabs over the firms: by segment (the ladder), by country, and the table */
-    setTab: function (tab, quiet) {
-      tab = tab === 'country' || tab === 'table' ? tab : 'segment';
-      var was = this.tab;
-      this.tab = tab;
-      $$('.sup-tabs a').forEach(function (a) { if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      if (!quiet) { this.savedTab = tab === 'table' ? 'table' : ''; try { localStorage.setItem('cp-sup-mode', tab === 'table' ? 'table' : 'ladder'); } catch (e) { } }
-      if (this.built && was !== tab) { this.sync(); this.render(); }
-      if (!quiet) this.url();
-    },
-    toStage: function () { if (this.tab !== 'segment') this.setTab('segment'); }, // the ribbons index the ladder by segment
-    light: function (cc) { // the route's chosen country follows its column in the ribbons, where it has one (src/modules/supshares.js)
-      this.atlasCC = cc || '';
-      var S = window.CP_SUPSHARES; if (S) S.follow(S.column(this.atlasCC));
-    },
-
-    build: function () {
-      this.built = true;
-      var self = this, countries = {};
-      try { var saved = localStorage.getItem('cp-sup-mode'); if (saved === 'table' || saved === 'detailed') this.savedTab = 'table'; } catch (e) { }
-      this.groupStages();
-
-      var sel = $('#sup-country'), other = 0;
-      this.rows.forEach(function (r) { countries[r.country] = (countries[r.country] || 0) + 1; });
-      Object.keys(countries).forEach(function (c) { if (self.CO.indexOf(c) < 0) other += countries[c]; });
-      Object.keys(countries).sort(function (a, b) { return countries[b] - countries[a]; }).forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = cname(c) + ' (' + countries[c] + ')'; sel.appendChild(o); });
-      var eu = this.rows.filter(function (r) { return self.EU27.indexOf(r.country) >= 0; }).length;
-      if (eu) { var eo = document.createElement('option'); eo.value = '__eu'; eo.textContent = 'EU-27 members (' + eu + ')'; sel.appendChild(eo); }
-      if (other) { var oo = document.createElement('option'); oo.value = '__other'; oo.textContent = 'Other countries (' + other + ')'; sel.appendChild(oo); }
-      this.otherCount();
-      sel.addEventListener('change', function () { self.setCountry(sel.value, false); });
-      // the tabs change the list in place and keep the reader where they are; the address follows (url)
-      $$('.sup-tabs a').forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); self.setTab(a.getAttribute('data-tab')); }); });
-
-      $('#sup-chk').addEventListener('change', function (e) { self.chk = e.target.value; self.render(); });
-      var supTimer; $('#sup-search').addEventListener('input', function (e) { var v = e.target.value; clearTimeout(supTimer); supTimer = setTimeout(function () { self.q = v.trim().toLowerCase(); self.render(); }, 120); });
-      $('#sup-copy').addEventListener('click', function () { self.copy(); });
-      var allStages = $('#sup-allstages'); if (allStages) allStages.addEventListener('click', function () { self.clearStage(); });
-      $('#sup-table').addEventListener('click', function (e) { var b = e.target.closest('button[data-sort]'); if (b) self.sortBy(b.getAttribute('data-sort')); });
-      $$('#sup-ladder, #sup-ladder-cc').forEach(function (l) { l.addEventListener('click', function (e) { var b = e.target.closest('.sup-name'); if (b) self.openName(b); }); });
-
-      this.buildLadder();
-      this.buildCountries();
-      this.sync();
-      this.render();
-    },
-
-    /* every stage carries its firms, its count by country and its dominant (Critical) names; the drawing reads only this */
-    groupStages: function () {
-      var self = this, by = {};
-      this.rows.forEach(function (r, i) {
-        r._ix = i; // where the row sits in the dataset, so a name button can find it again
-        var s = by[r.category] || (by[r.category] = { name: r.category, rows: [], crit: [], by: {}, n: 0 });
-        s.rows.push(r); s.n++;
-        var c = self.colOf(r.country);
-        s.by[c] = (s.by[c] || 0) + 1;
-        if (r.chokepoint === 'Critical') s.crit.push(r.name);
-      });
-      var order = this.ORDER.filter(function (c) { return by[c]; }); // a category the data adds later lands at the end
-      Object.keys(by).sort().forEach(function (c) { if (order.indexOf(c) < 0) order.push(c); });
-      this.stages = order.map(function (c, i) { var s = by[c]; s.i = i; s.short = self.SHORT[c] || c; s.id = 'sup-rung-' + i; return s; });
-    },
-    clearStage: function () {
-      this.stage = '';
-      $$('.sup-rung[data-lit], .sup-lab[data-lit]').forEach(function (el) { el.removeAttribute('data-lit'); });
-      this.render();
-    },
-
-    /* ---- filters ---- */
-    setCountry: function (c, scroll, force) { // a country label toggles its country; force (a ribbon) sets it, as the ribbon's stage is set
-      this.country = (force ? c : (c === this.country ? '' : c)) || '';
-      this.sync(); this.render();
-      if (scroll) { var t = $('#sup-reg'); if (t) t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
-    },
-    /* a link from elsewhere (the Glossary's firm and country cards) sets the whole filter, so a search or stage left from an
-       earlier visit cannot narrow it: Japan's card shows all of Japan's firms (correctness P1-2) */
-    show: function (f) {
-      f = f || {};
-      if (!this.built) this.build();
-      var q = String(f.q || ''), s = $('#sup-search'), k = $('#sup-chk');
-      if (s) s.value = q;
-      this.q = q.trim().toLowerCase();
-      this.chk = f.chk || ''; if (k) k.value = this.chk;
-      this.stage = f.stage || '';
-      $$('.sup-rung[data-lit], .sup-lab[data-lit]').forEach(function (el) { el.removeAttribute('data-lit'); });
-      this.country = f.country || '';
-      this.sync(); this.render();
-      if (q) this.reveal(q);
-    },
-    /* a filter that names one firm (a search result, a Glossary firm card) opens that firm on the list and brings it to the
-       middle of the screen, with focus on its name: the filtered list alone left it 2,000 px down and shut (28 Oct 2026) */
-    reveal: function (name) {
-      var n = String(name).trim().toLowerCase(), r = this.rows.filter(function (x) { return String(x.name).toLowerCase() === n; })[0];
-      if (!r) return;
-      if (this.tab === 'table') return; // the table, filtered to the firm, has it at its head
-      var w = $((this.tab === 'country' ? '#sup-ladder-cc' : '#sup-ladder') + ' .sup-nw[data-r="' + r._ix + '"]');
-      if (!w || w.hidden) return;
-      var btn = $('.sup-name', w);
-      if (btn.getAttribute('aria-expanded') !== 'true') this.openName(btn);
-      try { btn.focus({ preventScroll: true }); } catch (e) { }
-      // the firm's segment (or country) at the top, under the masthead: its heading, the names and the opened firm below them
-      var rung = w.closest('.sup-rung');
-      var go = function () { var top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--masthead')) || 64) + 12; document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, Math.max(0, rung.getBoundingClientRect().top + window.pageYOffset - top)); document.documentElement.style.scrollBehavior = ''; };
-      go(); setTimeout(go, 200); // again once the route has settled the page (Keys.land, the masthead)
-    },
-    sortBy: function (k) {
-      if (this.sortKey === k) this.sortDir = -this.sortDir; else { this.sortKey = k; this.sortDir = 1; }
-      var a = document.activeElement, inTable = !!(a && a.closest && a.closest('#sup-table'));
-      this.render();
-      // the table is drawn afresh, so the pressed header would take focus with it: give it to the new one (accessibility #12)
-      var b = inTable ? $('#sup-table button[data-sort="' + k + '"]') : null; if (b) b.focus();
-    },
-    sync: function () { // every control and the lists show the same state
-      var tab = this.tab;
-      var sel = $('#sup-country'); if (sel) sel.value = this.country || '';
-      $('#sup-ladder').hidden = tab !== 'segment';
-      $('#sup-ladder-cc').hidden = tab !== 'country';
-      $('#sup-wrap').hidden = tab !== 'table';
-      var lh = $('#sup-ladder-h'); if (lh) { lh.hidden = tab === 'table'; lh.textContent = tab === 'country' ? 'Countries by number of firms, most first' : 'Segments from chip design to power'; }
-      var key = $('#sup-key'); if (key) key.hidden = tab === 'table'; // the key names the colors of the names, so it goes with the lists
-    },
-    countryLabel: function () { return this.country === '__other' ? 'Other countries' : this.country === '__eu' ? 'EU-27 members' : cname(this.country); },
-    filtering: function () { return !!this.stage || !!(this.country || this.chk || this.q); },
-    inCountry: function (r) { // the firm filter's country test: one country, the EU-27 members, or every country outside CO
-      if (this.country === '__other') return this.colOf(r.country) === 'Other';
-      if (this.country === '__eu') return this.EU27.indexOf(r.country) >= 0;
-      return !this.country || r.country === this.country;
-    },
-    match: function (r) {
-      if (this.stage && r.category !== this.stage) return false; // a stage picked on the pipeline filters the list and the export
-      if (!this.inCountry(r)) return false;
-      if (this.chk && r.chokepoint !== this.chk) return false;
-      // a parent's name and a firm folded into this one (data/suppliers.json "folded": Ansys into Synopsys, ZT Systems into AMD) find it too
-      if (this.q) { var hay = [r.name, r.nativeName, r.city, r.ticker, r.role, r.subcategory, cname(r.country), (r.parent || {}).name, (r.folded || []).join(' ')].join(' ').toLowerCase(); if (hay.indexOf(this.q) < 0) return false; }
-      return true;
-    },
-    filtered: function () {
-      var self = this, CHK = this.RANK;
-      var out = this.rows.filter(function (r) { return self.match(r); });
-      var k = this.sortKey, d = this.sortDir;
-      out.sort(function (a, b) {
-        var va = k === 'chokepoint' ? CHK[a.chokepoint] : (k === 'country' ? cname(a.country) : a[k]);
-        var vb = k === 'chokepoint' ? CHK[b.chokepoint] : (k === 'country' ? cname(b.country) : b[k]);
-        if (va == null) return 1; if (vb == null) return -1;
-        if (typeof va === 'number') return (va - vb) * d;
-        return String(va).localeCompare(String(vb)) * d;
-      });
-      return out;
-    },
-    render: function () {
-      var rows = this.filtered();
-      $('#sup-count').textContent = (rows.length === this.rows.length ? rows.length + ' suppliers' : rows.length + ' of ' + this.rows.length + ' suppliers') +
-        (this.stage ? ' · ' + this.stage : '') + (this.country ? ' · ' + this.countryLabel() : '') + (this.chk ? ' · ' + this.pos(this.chk) : '') +
-        (this.q ? ' · matching “' + this.q + '”' : ''); // the search narrows the list too, so the line names it
-      // a polite status, so the new count is read out; set after the first count, so arriving on the page says nothing (accessibility #5)
-      var cnt = $('#sup-count'); if (cnt && !cnt.hasAttribute('role')) setTimeout(function () { cnt.setAttribute('role', 'status'); }, 0);
-      var allBtn = $('#sup-allstages'); if (allBtn) allBtn.hidden = !this.stage;
-      if (this.tab === 'table') this.renderTable(rows); else this.applyFilter();
-    },
-
-    /* ---- the ladder: the segments in the list's own order, from design to power (owner, 25 Oct), every firm named ---- */
-    ladderOrder: function () {
-      return this.stages.slice().sort(function (a, b) { return a.i - b.i; });
-    },
-    buildLadder: function () {
-      var self = this, html = '';
-      this.ladderOrder().forEach(function (s, r) {
-        var names = s.rows.slice().sort(function (a, b) {
-          return (self.RANK[a.chokepoint] - self.RANK[b.chokepoint]) || String(a.name).localeCompare(String(b.name));
-        }).map(function (f) {
-          return '<span class="sup-nw" data-r="' + f._ix + '"><button type="button" class="sup-name lv-' + esc(f.chokepoint || 'Important') +
-            '" aria-expanded="false" aria-controls="' + s.id + '-p">' + esc(f.name) + '<i class="sup-cc">' + esc(self.ccTag(f)) + '</i>' +
-            (f.chokepoint === 'Critical' || f.chokepoint === 'Diversified' ? '<span class="sr-only">, ' + esc(self.pos(f.chokepoint)) + '</span>' : '') + // the name's color, said aloud
-            '</button></span>'; // the list stays names only: a firm's revenue and its China share open with the firm (detail, below)
-        }).join(' '); // the lines break at these spaces, so a name never leaves its comma at the start of the next line
-        // the numeral is the segment's number of firms
-        html += '<section class="sup-rung" id="' + s.id + '" data-i="' + s.i + '" data-crit="' + s.crit.length + '" aria-labelledby="' + s.id + '-h">' +
-          '<span class="sup-rank" aria-hidden="true" data-unit="' + (s.n === 1 ? 'firm' : 'firms') + '">' + s.n + '</span>' +
-          '<div class="sup-rung-head"><h3 class="sup-rung-name" id="' + s.id + '-h">' + esc(s.name) + '</h3>' +
-          '<p class="sup-rung-n">' + self.rungCount(s.n, s.crit.length) + '</p></div>' +
-          '<p class="sup-names">' + names + '</p>' +
-          '<div class="sup-panel" id="' + s.id + '-p"><div class="sup-panel-in"></div></div></section>';
-      });
-      $('#sup-ladder').innerHTML = html;
-    },
-    /* ---- by country: every country on the list, the most firms first, each firm with its segment ---- */
-    buildCountries: function () {
-      var self = this, by = {}, html = '', seg = {};
-      this.stages.forEach(function (s) { seg[s.name] = s.i; });
-      this.rows.forEach(function (r) { (by[r.country] = by[r.country] || []).push(r); });
-      Object.keys(by).map(function (cc) { return { cc: cc, rows: by[cc], crit: by[cc].filter(function (r) { return r.chokepoint === 'Critical'; }).length }; })
-        .sort(function (a, b) { return (b.rows.length - a.rows.length) || (b.crit - a.crit) || cname(a.cc).localeCompare(cname(b.cc)); })
-        .forEach(function (c) {
-          var id = 'sup-cc-' + c.cc.toLowerCase();
-          var names = c.rows.slice().sort(function (a, b) {
-            return (self.RANK[a.chokepoint] - self.RANK[b.chokepoint]) || ((seg[a.category] || 0) - (seg[b.category] || 0)) || String(a.name).localeCompare(String(b.name));
-          }).map(function (f) {
-            return '<span class="sup-nw" data-r="' + f._ix + '"><button type="button" class="sup-name lv-' + esc(f.chokepoint || 'Important') +
-              '" aria-expanded="false" aria-controls="' + id + '-p">' + esc(f.name) + '<i class="sup-cc">' + esc(self.SHORT[f.category] || f.category) + '</i>' +
-              (f.chokepoint === 'Critical' || f.chokepoint === 'Diversified' ? '<span class="sr-only">, ' + esc(self.pos(f.chokepoint)) + '</span>' : '') + '</button></span>';
-          }).join(' ');
-          html += '<section class="sup-rung" id="' + id + '" data-crit="' + c.crit + '" aria-labelledby="' + id + '-h">' +
-            '<span class="sup-rank" aria-hidden="true" data-unit="' + (c.rows.length === 1 ? 'firm' : 'firms') + '">' + c.rows.length + '</span>' +
-            '<div class="sup-rung-head"><h3 class="sup-rung-name" id="' + id + '-h">' + esc(cname(c.cc)) + '</h3>' +
-            '<p class="sup-rung-n">' + self.rungCount(c.rows.length, c.crit) + '</p></div>' +
-            '<p class="sup-names">' + names + '</p>' +
-            '<div class="sup-panel" id="' + id + '-p"><div class="sup-panel-in"></div></div></section>';
-        });
-      $('#sup-ladder-cc').innerHTML = html;
-    },
-    // beside a segment's or a country's name: its dominant firms, one red wine mark each (the numeral already shows the number of firms; a screen reader hears it here)
-    rungCount: function (n, crit) {
-      return '<span class="sr-only">' + n + ' firms. </span>' + (crit ? '<span class="sup-crit-n"><span class="sup-crit-sq" aria-hidden="true">' + new Array(crit + 1).join('<i></i>') + '</span>' + crit + ' ' + esc(this.pos('Critical').toLowerCase()) + '</span>' : '');
-    },
-    applyFilter: function () { // the rungs never move; the filters only hide names and change the count
-      var self = this, on = this.filtering();
-      $$(this.tab === 'country' ? '#sup-ladder-cc .sup-rung' : '#sup-ladder .sup-rung').forEach(function (rung) {
-        var items = $$('.sup-nw', rung), hits = 0, last = null;
-        items.forEach(function (w) {
-          var ok = self.match(self.rows[+w.getAttribute('data-r')]);
-          w.hidden = !ok; w.classList.remove('is-last');
-          if (ok) { hits++; last = w; }
-        });
-        if (last) last.classList.add('is-last');
-        var crit = +rung.getAttribute('data-crit');
-        var cn = $('.sup-rung-n', rung); if (on) cn.textContent = hits + ' of ' + items.length + ' firms'; else cn.innerHTML = self.rungCount(items.length, crit);
-        rung.setAttribute('data-empty', hits ? '0' : '1');
-        var open = $('.sup-name[aria-expanded="true"]', rung);
-        if (open && (!hits || open.parentNode.hidden)) self.closePanel(rung);
-      });
-    },
-    openName: function (btn) {
-      var rung = btn.closest('.sup-rung'), panel = $('.sup-panel', rung);
-      var was = btn.getAttribute('aria-expanded') === 'true';
-      this.closePanel(rung);
-      if (was) return;                                                   // one panel a rung: clicking the open name shuts it
-      $('.sup-panel-in', panel).innerHTML = this.detail(this.rows[+btn.parentNode.getAttribute('data-r')]);
-      btn.setAttribute('aria-expanded', 'true');
-      panel.setAttribute('data-open', '1');
-      this.segLink(rung, true);
-    },
-    closePanel: function (rung) {
-      var p = $('.sup-panel', rung); if (p) p.removeAttribute('data-open');
-      $$('.sup-name[aria-expanded="true"]', rung).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-      this.segLink(rung, false);
-    },
-    /* the way back from a firm's card (owner, 30 Nov 2026): while a card is open, the name of its segment, which stands beside
-       it, links to the chapter of that stage. At rest the name is plain. Two segments serve several stages and have no one
-       chapter, so they stay plain: Equipment subsystems and components, and Optics and photonics. By country the name
-       beside the card is the country, which has no chapter */
-    SEG_CHAPTER: {
-      'Design and EDA': 'design-and-eda', 'IP and architecture': 'design-and-eda', 'AI accelerator vendors': 'design-and-eda',
-      'Silicon and wafers': 'silicon-and-wafers', 'Photoresist and materials': 'chemicals-gases-and-photoresist', 'Chemicals and gases': 'chemicals-gases-and-photoresist',
-      'Lithography': 'lithography', 'Photomasks': 'photomasks-and-pellicles', 'Metrology and inspection': 'metrology-and-inspection',
-      'Deposition and etch': 'deposition-and-etch', 'Foundry': 'foundries-and-fabs', 'Memory': 'memory-and-hbm',
-      'Advanced packaging and OSAT': 'advanced-packaging', 'Substrates and PCBs': 'substrates-and-pcbs', 'Test': 'test-and-assembly',
-      'Interconnect and networking': 'systems-and-networking', 'Systems and servers': 'systems-and-networking', 'Power and cooling': 'data-centers-and-power'
-    },
-    segLink: function (rung, on) {
-      var h = rung && rung.closest('#sup-ladder') ? $('.sup-rung-name', rung) : null; if (!h) return;
-      var name = h.textContent, to = this.SEG_CHAPTER[name], a = $('a', h);
-      if (on && to && !a) h.innerHTML = '<a href="' + safeUrl(addr('#' + to)) + '">' + esc(name) + '</a>';
-      else if (!on && a) h.textContent = name;
-    },
-    detail: function (r) {
-      if (!r) return '';
-      var facts = [];
-      if (this.domLine(r)) facts.push(['Dominant in', this.domHTML(r)]);
-      if (r.shareNote) facts.push(['Share', esc(r.shareNote)]);
-      if (r.founded) facts.push(['Founded', esc(r.founded)]);
-      if (r.ownership) facts.push(['Ownership', esc(r.ownership)]);
-      if (r.revenueShown) facts.push(['Revenue', this.revenueHTML(r.revenueShown)]);
-      else if (r.revenueUSDb != null) { // a firm with no filed revenue yet keeps its earlier dollar figure (build/build.js names them)
-        var v = (r.revenueUSDb >= 10 ? r.revenueUSDb.toFixed(1) : r.revenueUSDb.toFixed(2)).replace(/0+$/, '').replace(/\.$/, '');
-        facts.push(['Revenue', '$' + v + 'B' + (r.revenueYear ? ' (' + esc(r.revenueYear) + ')' : '')]);
-      }
-      // right under the revenue, the share of it that came from China, from the China revenue panel (for a division, its
-      // parent's share, and the label says so), linked to the firm's chart of every year
-      if (r.china) facts.push(['From China', '<a href="' + safeUrl(r.china.href) + '">' + esc(String(r.china.label).replace(/^China /, '')) +
-        '<span class="sr-only">. Opens the chart of every year</span> <span aria-hidden="true">→</span></a>' + this.exMini(r.china.href)]);
-      var pl = this.parentLine(r), tag = [r.subcategory, cname(r.country) + (r.city ? ', ' + r.city : '') + (pl ? ', ' + pl : ''), /^private$/i.test(r.ticker || '') ? '' : r.ticker].filter(Boolean).join(' · ');
-      return '<div class="sup-detail-body">' +
-        '<p class="sup-detail-h">' + esc(r.name) + (r.chokepoint ? ' ' + this.pill(r.chokepoint) : '') +
-        (tag ? '<em>' + esc(tag) + '</em>' : '') + '</p>' +
-        (r.role ? '<p class="sup-role">' + esc(r.role) + '</p>' : '') +
-        (facts.length ? '<dl class="sup-facts">' + facts.map(function (f) { return '<dt>' + f[0] + '</dt><dd>' + f[1] + '</dd>'; }).join('') + '</dl>' : '') +
-        (r.source ? '<a class="sup-src" href="' + safeUrl(r.source) + '" target="_blank" rel="noopener" aria-label="Source for ' + esc(r.name) + '">Source</a>' : '') + this.moreSrc(r, 'sup-src') + '</div>';
-    },
-    // the firm's China revenue chart, small, under its From China line: a copy of its panel on Export Controls (#ex-<slug>, written by
-    // build/build.js and already in the page), its links unwrapped and hidden from screen readers, since the line beside it says the
-    // figure. A firm with no panel gets nothing. The Index firm card (src/modules/lookup.js) uses it too
+    // the firm's China revenue chart, small, under its From China line in the Glossary (src/modules/lookup.js): an SVG the build draws
+    // (chinaMinis in build/build.js) and glossary.js brings, under the name the firm's address on the China page ends in
+    // (china/#ex-asml). It is hidden from screen readers, since the line beside it says the figure. A firm with none gets nothing
     exMini: function (href) {
-      var m = /\/exposure\/([a-z0-9-]+)/.exec(String(href || '')), fig = m && document.getElementById('ex-' + m[1]), svg = fig && fig.querySelector('svg');
-      if (!svg) return '';
-      var c = svg.cloneNode(true);
-      $$('a', c).forEach(function (a) { while (a.firstChild) a.parentNode.insertBefore(a.firstChild, a); a.parentNode.removeChild(a); });
-      c.removeAttribute('role'); c.removeAttribute('aria-label'); c.setAttribute('focusable', 'false');
-      return '<span class="sup-ex-mini ex-panel" aria-hidden="true">' + c.outerHTML + '</span>';
+      var m = /#ex-([a-z0-9-]+)$/.exec(String(href || '')), svg = m && ((window.CP_GLOSSARY || {}).charts || {})[m[1]];
+      return svg ? '<span class="sup-ex-mini" aria-hidden="true">' + svg + '</span>' : '';
     },
     // a firm's revenue as its filing prints it, linked to the filing, then the fiscal year by the month it ends, then, for a firm
     // that does not file in dollars, about how much in dollars: "¥2,443,533 million (year to March 2026), about $16.2 billion".
@@ -1441,40 +1058,6 @@
       if (!s || !s.filed) return '';
       return (s.href ? '<a class="rev-filed" href="' + safeUrl(s.href) + '" target="_blank" rel="noopener">' + esc(s.filed) + '<span class="sr-only">, opens the filing</span></a>' : '<span class="rev-filed">' + esc(s.filed) + '</span>') +
         (s.year ? ' (' + (s.group ? 'group revenue, ' : '') + esc(s.year) + ')' : '') + (s.about ? ', <span class="rev-usd">' + esc(s.about) + '</span>' : '');
-    },
-
-    /* ---- detailed table: every field, as before ---- */
-    renderTable: function (rows) {
-      var self = this;
-      // aria-sort belongs on the column header, not on the button inside it (accessibility #12)
-      var th = function (k, label) { return '<th' + (self.sortKey === k ? ' aria-sort="' + (self.sortDir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-sort="' + k + '">' + label + '</button></th>'; };
-      var html = '<thead><tr>' + th('name', 'Supplier') + th('category', 'Segment') + th('country', 'Country') + th('founded', 'Founded') + th('chokepoint', 'Market position') + '<th>What they make</th></tr></thead><tbody>';
-      rows.forEach(function (r) {
-        html += '<tr><td class="name"><b>' + esc(r.name) + '</b><span>' + esc([r.nativeName, self.tickerLine(r)].filter(Boolean).join(' · ')) + '</span>' +
-          (r.china ? '<a class="sup-ex-a" href="' + safeUrl(r.china.href) + '">' + esc(r.china.label) + '</a>' : '') + '</td>' +
-          '<td>' + esc(r.category) + (r.subcategory ? '<br><span class="cc" style="color:var(--muted)">' + esc(r.subcategory) + '</span>' : '') + '</td>' +
-          '<td><span class="cc">' + esc(self.ccTag(r)) + '</span> ' + esc(r.city || '') + '</td>' +
-          '<td class="num">' + (r.founded || '—') + '</td>' +
-          '<td>' + self.pill(r.chokepoint) + (self.domLine(r) ? '<br><span class="cc sup-dom">Dominant in: ' + self.domHTML(r) + '</span>' : '') + (r.shareNote ? '<br><span class="cc" style="color:var(--muted)">' + esc(r.shareNote) + '</span>' : '') + '</td>' +
-          '<td class="role">' + esc(r.role || '') + (r.source ? ' <a href="' + safeUrl(r.source) + '" target="_blank" rel="noopener" class="cc" aria-label="Source for ' + esc(r.name) + '">Source</a>' : '') + self.moreSrc(r, 'cc') + '</td></tr>';
-      });
-      $('#sup-table').innerHTML = html + '</tbody>';
-    },
-    copy: function () {
-      var rows = this.filtered(), cols = ['name', 'nativeName', 'category', 'subcategory', 'country', 'city', 'founded', 'ticker', 'ownership', 'parent', 'parentCountry', 'marketPosition', 'dominantIn', 'dominantInSource', 'shareNote', 'role', 'revenueUSDb', 'revenueYear', 'source',
-        'revenueAmount', 'revenueUnit', 'revenueCurrency', 'revenueFiscalYear', 'revenueFyEnd', 'revenueSource', 'revenueUSD', 'revenueUSDBasis'];
-      // the filed revenue after the earlier columns: the amount as filed (without commas, so a spreadsheet reads it as a number) and the
-      // revenue object's own fields, then the dollar figure build/build.js converted and the rates it used
-      var REV = { revenueUnit: 'unit', revenueCurrency: 'currency', revenueFiscalYear: 'fiscalYear', revenueFyEnd: 'fyEnd', revenueSource: 'source' };
-      // the market position in the reader's word (the data's own value is "chokepoint")
-      // a firm's parent, by name and home (data/suppliers.json "parent")
-      var self = this, val = function (r, c) { return c === 'marketPosition' ? (r.chokepoint ? self.pos(r.chokepoint) : '') : c === 'parent' ? (r.parent || {}).name : c === 'parentCountry' ? (r.parent || {}).country : c === 'dominantIn' ? self.domLine(r) : c === 'dominantInSource' ? (self.domLine(r) ? r.dominantIn.source : '') : c === 'revenueAmount' ? (r.revenueShown || {}).amount : REV[c] ? (r.revenue || {})[REV[c]] : r[c]; };
-      var q = function (v) { if (v == null) return ''; if (Array.isArray(v)) v = v.join('; '); return String(v).replace(/[\t\n\r]+/g, ' '); }; // tab-separated: a spreadsheet splits it on paste
-      var csv = cols.join('\t') + '\n' + rows.map(function (r) { return cols.map(function (c) { return q(val(r, c)); }).join('\t'); }).join('\n');
-      var btn = $('#sup-copy');
-      var done = function (ok) { btn.textContent = ok ? 'Copied ' + rows.length + ' rows' : 'Copy failed'; setTimeout(function () { btn.textContent = 'Copy table'; }, 2200); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).then(function () { done(true); }, function () { done(false); });
-      else done(false);
     }
   };
 
@@ -1554,18 +1137,6 @@
     },
     build: function () {
       this.built = true;
-      var mx = DATA.matrix || [], pref = ['US', 'TW', 'KR', 'JP', 'NL', 'CN', 'DE', 'GB', 'IL', 'CH', 'AT', 'SG', 'MY', 'EU-other', 'Other'];
-      var present = {}; mx.forEach(function (s) { Object.keys(s.shares || {}).forEach(function (k) { if ((s.shares || {})[k] > 0) present[k] = 1; }); });
-      var cols = pref.filter(function (c) { return present[c]; }).concat(Object.keys(present).filter(function (c) { return pref.indexOf(c) < 0; }));
-      var used = cols;
-      var html = '<thead><tr><th>Segment</th>' + used.map(function (c) { return '<th title="' + esc(cname(c)) + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
-      mx.forEach(function (s) {
-        var max = 0; used.forEach(function (c) { max = Math.max(max, (s.shares || {})[c] || 0); });
-        html += '<tr title="' + esc((s.note || '') + (s.source ? ' Source: ' + s.source : '')) + '"><td>' + esc(s.segment) + '<small>' + esc((s.metric || '') + (s.year ? ' · ' + s.year : '')) + (s.aiCritical ? ' · AI-critical' : '') + '</small></td>' +
-          used.map(function (c) { var v = (s.shares || {})[c] || 0; return '<td><span class="cell' + (v ? '' : ' zero') + '" style="--v:' + Math.round(Math.min(100, v) * 0.85) + '"' + (v === max && v > 0 ? ' data-hi="1"' : '') + '>' + (v ? Math.round(v) + '%' : '·') + '</span></td>'; }).join('') + '</tr>';
-      });
-      if ($('#matrix')) $('#matrix').innerHTML = html + '</tbody>';
-      if ($('#matrix-note')) $('#matrix-note').innerHTML = mx.length ? 'Each segment shows what is measured and in which year. ' + (DATA.matrixNotesHtml ? '' : '') + 'Every figure links to its filing or report; hover a footnote for the document.' : 'The matrix has no data to show.';
       // timeline
       var tl = (DATA.timeline || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       var cats = {}; tl.forEach(function (e) { cats[e.category] = (cats[e.category] || 0) + 1; });
@@ -2586,86 +2157,6 @@
     }
   };
 
-  /* ---------------- controls view: threshold map + China exposure (rendered only if the section exists) ---------------- */
-  var Controls = {
-    built: false,
-    activate: function () { if (!this.built) this.build(); if (Geo.built) Geo.sync(); },
-    /* #/exposure/<slug>: that firm's chart (id ex-<slug>, written by build/build.js) just under the masthead. A reader who came by a
-       link on the page gets focus there, so the next Tab reaches its bars; a short wash of the accent shows which chart it is,
-       once the page has settled, and never under reduced motion */
-    focusFirm: function (id, jumpIt) { // jumpIt: a first load or an arrival from another view, so no glide
-      var el = document.getElementById('ex-' + id), self = this;
-      if (!el || !el.closest('#exposure-viz')) return false;
-      scrollToEl(el, !jumpIt);
-      if (jumpIt) Router.settle(el);
-      if (Router.routed && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { } }
-      if (reduced) return true;
-      clearTimeout(this.flashT);
-      $$('#exposure-viz .ex-flash').forEach(function (x) { x.classList.remove('ex-flash'); });
-      var go = function () { self.flashT = setTimeout(function () { el.classList.add('ex-flash'); self.flashT = setTimeout(function () { el.classList.remove('ex-flash'); }, 2000); }, jumpIt ? 250 : 500); };
-      if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
-      return true;
-    },
-    build: function () { // the China revenue share sub-tab: tooltips on the charts and the table behind the toggle
-      this.built = true;
-      var ex = DATA.exposure || [];
-      var viz = $('#exposure-viz');
-      if (viz && viz.firstElementChild) { // tooltips on the exposure charts
-        var tip = document.createElement('div'); tip.className = 'ex-tip'; tip.hidden = true; document.body.appendChild(tip);
-        var fmtU = function (v, u) { return Number(v).toLocaleString('en-US') + u; };
-        var showTip = function (c) {
-          // the row's currency names its unit ("USD million", "JPY billion"): the code goes in front, the unit after each amount
-          var d = c.dataset, cu = d.cur || '', u = /billion/i.test(cu) ? 'bn' : /thousand/i.test(cu) ? 'k' : 'm', cur = cu.replace(/\s*(million|billion|thousand)\s*/i, '');
-          var money = d.china && d.total ? ' · ' + (cur ? cur + ' ' : '') + fmtU(d.china, u) + ' of ' + fmtU(d.total, u) : '';
-          tip.innerHTML = '<b>' + esc(d.firm) + ' · ' + esc(d.fy) + '</b>China was ' + esc(d.share) + '% of revenue' + money + (d.basis ? '<br>' + esc(d.basis) : '');
-          tip.hidden = false;
-          var r = c.getBoundingClientRect(), x = r.left + r.width / 2 + window.scrollX, y = r.top + window.scrollY;
-          tip.style.left = Math.max(8, Math.min(x - tip.offsetWidth / 2, window.scrollX + window.innerWidth - tip.offsetWidth - 8)) + 'px';
-          tip.style.top = (y - tip.offsetHeight - 10) + 'px';
-        };
-        // the tip stays while the pointer crosses onto it, and Escape closes it (WCAG 1.4.13; accessibility #10)
-        var tipT = null, hideSoon = function () { clearTimeout(tipT); tipT = setTimeout(function () { tip.hidden = true; }, 260); };
-        tip.addEventListener('mouseenter', function () { clearTimeout(tipT); });
-        tip.addEventListener('mouseleave', function () { clearTimeout(tipT); tip.hidden = true; });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tip.hidden) { clearTimeout(tipT); tip.hidden = true; } });
-        viz.addEventListener('mouseover', function (e) { var c = e.target.closest && e.target.closest('[data-firm]'); if (c) { clearTimeout(tipT); showTip(c); } });
-        viz.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('[data-firm]')) hideSoon(); });
-        viz.addEventListener('focusin', function (e) { var a = e.target.closest ? e.target.closest('a') : null, c = a ? a.querySelector('[data-firm]') : null; if (c) showTip(c); }); // a bar's link; the chart itself, focused by its address, shows none
-        viz.addEventListener('focusout', function () { tip.hidden = true; });
-      }
-      var et = $('#exposure-table');
-      if (et && ex.length) {
-        var firms = {}, years = {};
-        ex.forEach(function (r) { (firms[r.firm] = firms[r.firm] || {})[r.fiscalYear] = r; years[r.fiscalYear] = 1; });
-        var ys = Object.keys(years).sort();
-        var meta = {}; ex.forEach(function (r) { meta[r.firm] = r; });
-        var order = Object.keys(firms).sort(function (a, b) { var la = firms[a][ys[ys.length - 1]] || {}, lb = firms[b][ys[ys.length - 1]] || {}; return (lb.chinaShare || 0) - (la.chinaShare || 0); });
-        // how a firm counts China, in a few words (build/build.js reads the basis the same way for the charts)
-        var basisShort = function (b) { b = (b || '').toLowerCase(); if (!b) return ''; if (/ship-to|ship to|destination|fab\)/.test(b)) return 'counted where it ships'; if (/bill|invoice/.test(b)) return 'counted where it is billed'; if (/headquarters/.test(b)) return 'counted by headquarters'; if (/seat|licen/.test(b)) return 'counted by license seats'; if (/used|usage/.test(b)) return 'counted where it is used'; if (/own operating|operating units|own units/.test(b)) return 'counted by own units'; return 'counted by customer location'; };
-        var firstLine = function (b) { var t = String(b || ''), i = t.indexOf('. '); return i > 0 ? t.slice(0, i + 1) : t; }; // the basis itself, without "Share computed from..."
-        et.innerHTML = '<thead><tr><th>Firm</th>' + ys.map(function (y) { return '<th>' + esc(y) + '</th>'; }).join('') + '</tr></thead><tbody>' + order.map(function (f) {
-          var m = meta[f];
-          // a firm can change how it counts China between years (Nvidia: billing location to FY2023, customer headquarters from FY2024):
-          // the row names every basis with its years, each cell names its own, and a dashed rule marks the first year of a new one
-          var segs = [];
-          ys.forEach(function (y) { var r = firms[f][y]; if (!r || r.chinaShare == null || !r.basis) return; var k = basisShort(r.basis), last = segs[segs.length - 1]; if (!last || last.k !== k) segs.push({ k: k, from: y, to: y, text: firstLine(r.basis) }); else last.to = y; });
-          var starts = {}; segs.forEach(function (sg, i) { if (i) starts[sg.from] = 1; });
-          var label = segs.length > 1 ? segs.map(function (sg, i) { var w = i ? sg.k.replace(/^counted /, '') : sg.k; return i === segs.length - 1 ? w + ' from ' + sg.from : (i ? w + ' ' + sg.from + ' to ' + sg.to : w + ' to ' + sg.to); }).join(', ') : (m.basis ? basisShort(m.basis) : '');
-          var rowTitle = segs.length > 1 ? segs.map(function (sg) { return sg.from + (sg.to !== sg.from ? ' to ' + sg.to : '') + ': ' + sg.text; }).join(' ') : (m.basis || '');
-          // the firm's highest year, garnet as in its panel, among the years counted the way it counts now
-          var since = segs.length ? segs[segs.length - 1].from : ys[0], peak = 0;
-          ys.forEach(function (y) { var r = firms[f][y]; if (y >= since && r && r.chinaShare != null) peak = Math.max(peak, r.chinaShare); });
-          return '<tr><td title="' + esc(rowTitle) + '">' + esc(f) + '<small>' + esc(m.category || '') + ' · ' + esc(cname(m.country)) + (label ? ' · ' + esc(label) : '') + '</small></td>' + ys.map(function (y) {
-            var r = firms[f][y]; if (!r || r.chinaShare == null) return '<td><span class="cell zero" title="Not filed for this year" aria-label="Not filed for this year">·</span></td>';
-            var brk = starts[y], basis = r.basis ? 'Counted: ' + firstLine(r.basis) : '';
-            var tip = [r.chinaRevenue != null ? r.chinaRevenue.toLocaleString('en-US') + ' of ' + (r.totalRevenue || 0).toLocaleString('en-US') + ' ' + (r.currency || '') : '', r.note || '', (brk ? 'New basis from this year. ' : '') + basis].filter(Boolean).join(' · ');
-            return '<td' + (brk ? ' style="border-left:2px dashed var(--ink-2)"' : '') + '>' + (brk ? '<span class="sr-only">The firm counts China differently from this year. </span>' : '') + '<a class="cell' + (y >= since && r.chinaShare === peak ? ' is-peak' : '') + '" style="--v:' + Math.round(Math.min(100, r.chinaShare) * 1.6) + '" href="' + safeUrl(r.source) + '" target="_blank" rel="noopener" aria-label="' + esc(f) + ' ' + esc(y) + ': ' + esc(String(r.chinaShare)) + ' percent from China, opens the filing" title="' + esc(tip) + '">' + (r.chinaRevenue != null ? r.chinaShare.toFixed(1) : String(r.chinaShare)) + '%</a></td>'; // a share the filing gives only as a percentage prints as filed (build/exposure.js shareText)
-          }).join('') + '</tr>';
-        }).join('') + '</tbody>';
-      }
-    }
-  };
-
   /* ---------------- research tools: search, permalinks, dataset export, citation ---------------- */
   /* ---------------- keyboard aids: the skip link, Tab clear of the fixed bars, Home on the home page, and the heading a search
      result or a Contents link lands on (started from Tools.init) ---------------- */
@@ -2700,15 +2191,14 @@
     },
     /* after a search result or a Contents link is followed, focus goes to the heading of the place it lands on: a chapter's
        title, a section's heading, a Glossary term, an event, or the view's own title. A place that takes focus itself (a
-       flashcard, a firm's chart) keeps it */
+       flashcard) keeps it */
     land: function (href) {
       var self = this;
       setTimeout(function () {
         var a = document.activeElement; if (a && a !== document.body && a !== document.documentElement) return;
-        var h = href || '', el = null, m;
+        var h = href || '', el = null;
         if (/^#\/walk\/[^?#\/]+$/.test(h)) el = document.getElementById(dec(h.slice(1)));
         else if (/^#\/controls\/./.test(h)) el = $('.timeline .is-target');
-        else if ((m = /^#\/exposure\/([^?#\/]+)/.exec(h))) el = document.getElementById('ex-' + dec(m[1]).toLowerCase());
         else if (/^#[^\/]/.test(h)) el = document.getElementById(dec(h.slice(1)));
         var view = $$('.view').filter(function (v) { return !v.hidden; })[0];
         if (!self.shown(el) || !view || !view.contains(el)) el = self.title(view);
@@ -2812,8 +2302,8 @@
             (hits.map(function (h, k) { return '<li><a href="' + safeUrl(addr(h.href)) + '" data-k="' + k + '"><span class="k">' + esc(h.kind) + '</span><b>' + esc(h.title) + '</b><span class="t">' + esc(clip(h.text, 140)) + '</span></a></li>'; }).join('') || (res.note ? '' : '<li class="none">Nothing matches.</li>'));
           // a result on another page is a link to its address (addr), and what it did after the route there goes with it (go)
           list.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { var h = hits[+a.getAttribute('data-k')];
-            if (away(h.href)) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); self.close(true); go(h.href, { q: h.q, card: h.card, land: h.href }); return; }
-            self.close(true); Keys.land(h.href); if (h.href === location.hash) setTimeout(function () { Router.route(); }, 0); /* the address is already this one, so no hashchange will come: go there anyway */ if (h.q) setTimeout(function () { Suppliers.show({ q: h.q }); }, 60); /* the whole filter, so a country or stage left from an earlier visit cannot hide the firm */ if (h.el) setTimeout(function () { h.el.scrollIntoView({ block: 'center' }); }, 60); if (h.card && self.openCard) setTimeout(function () { self.openCard(h.card.id, h.card.i); }, 60); }); });
+            if (away(h.href)) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); self.close(true); go(h.href, { card: h.card, land: h.href }); return; }
+            self.close(true); Keys.land(h.href); if (h.href === location.hash) setTimeout(function () { Router.route(); }, 0); /* the address is already this one, so no hashchange will come: go there anyway */ if (h.el) setTimeout(function () { h.el.scrollIntoView({ block: 'center' }); }, 60); if (h.card && self.openCard) setTimeout(function () { self.openCard(h.card.id, h.card.i); }, 60); }); });
         });
       }
       if (box.hidden) this.from = document.activeElement; // where the reader was, so closing can put them back
@@ -3180,11 +2670,9 @@
         b[1].addEventListener('click', function () { copy(JSON.stringify(get(), null, 1), b[1], 'Copy as JSON'); });
         place(bar);
       };
-      addExport('#matrix', 'country-share matrix', DATA.matrix, 'before');
       addExport('#cf-side .cf-legend', 'chokepoint board', function () { return Geo.boardRows ? Geo.boardRows() : []; }, 'after', 'board'); // under the board's key, in both modes
       addExport('.tl-bar', 'export-control timeline', function () { return (Geo.visible || DATA.timeline).map(function (e) { var o = {}; Object.keys(e).forEach(function (k) { if (k !== 'detail') o[k] = e[k]; }); return o; }); }, 'append', 'timeline'); // without the rule in detail, which is the page's own HTML
       // on the filter row
-      addExport('[data-sub="exposure"] .matrix-wrap', 'China revenue share by firm and year', DATA.exposure, 'after', 'figures'); // under the table it copies
       // cite-this block in the footer, in the form "Cite this chapter" and the PDFs use (build/build.js citeBlock, src/modules/print.js):
       // on a chapter's page the chapter, its title and its own "Updated" day; elsewhere the site, with the footer's "Updated" day.
       // The access date is the reader's own day, written day first as every date on the site is (28 Oct 2026; it was ISO)
@@ -3408,7 +2896,7 @@
 
   window.CP = { Stage: Stage, Router: Router, Sections: Sections, Tools: Tools, Band: Band, DATA: DATA, $: $, $$: $$, esc: esc, narrow: narrow, safeUrl: safeUrl, cname: cname, reduced: reduced,
     scrollToEl: scrollToEl, landAt: landAt, headerH: headerH, page: PAGE, addr: addr, go: go, need: need,
-    Suppliers: Suppliers, register: function (view, def) { MODULE_VIEWS[view] = def; if (Router.current === view && def.activate) def.activate(); } };
+    Firms: Firms, register: function (view, def) { MODULE_VIEWS[view] = def; if (Router.current === view && def.activate) def.activate(); } };
   function boot() {
     // QA aid: ?only=<chapter-id> shows just that chapter at the top of the page (screenshots in a hidden pane only paint the first frame)
     try {

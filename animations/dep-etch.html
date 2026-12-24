@@ -19,6 +19,13 @@ const STEPS = [
   { k: 'Strip', t0: 15.7, t1: 17.7, cap: 'The leftover resist is removed. The pattern now sits in the film.' },
   { k: 'Repeat', t0: 17.7, t1: 22.8, cap: 'Insulator fills the gaps and the next layer goes on. Making one chip takes 1,000 to 1,500 steps, the Semiconductor Industry Association estimated in 2025.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The first stop is on the whole wafer, whose one label leaves as the zoom begins. animations/phone/dep-etch.js holds the film's time at which Etch begins.
+const HOLDS = [[1.05, 0.8], [10.2, 0.2], [12.65, 0.8], [15.68, 0.3], [17.65, 1.0]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const P = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 
 const W = 760, H = 380, X0 = 20, X1 = 740, SW = X1 - X0, SUB_TOP = 318, SUB_BOT = 372, FILM = 34, RES = 28;
@@ -64,7 +71,12 @@ function zoom(ctx, t) {
   const pulse = 1 + 0.25 * Math.sin(t * 7) * (1 - zp);
   ctx.strokeStyle = PAL.garnet; ctx.lineWidth = 1.6 / sc; ctx.strokeRect(WX + SPOT[0] - 5 * pulse, WY + SPOT[1] - 3 * pulse, 10 * pulse, 6 * pulse);
   ctx.restore();
-  label('One spot on the wafer', WX + SPOT[0] + 12, WY + SPOT[1] - 8, PAL.garnet, { alpha: inA * (1 - ease(clamp((t - 1.1) / 0.3))) });
+  const la = inA * (1 - ease(clamp((t - 1.1) / 0.3))), lx = WX + SPOT[0] + (dark ? 17 : 12), ly = WY + SPOT[1] - 8, words = 'One spot on the wafer';
+  if (dark && A.labels && la > 0) {   // at night the label stands on a patch of the ground: the wafer stays light gray and the night's red fades on it. It stands 5 to the right, clear of the spot
+    ctx.font = '600 10.5px "Instrument Sans"'; ctx.letterSpacing = '1.4px'; const w = ctx.measureText(words.toUpperCase()).width; ctx.letterSpacing = '0px';
+    ctx.save(); ctx.globalAlpha *= la * 0.94; ctx.fillStyle = PAL.bg; ctx.beginPath(); ctx.roundRect(lx - 5, ly - 12, w + 9, 16, 3); ctx.fill(); ctx.restore();
+  }
+  label(words, lx, ly, PAL.garnet, { alpha: la });
 }
 function inset(ctx, a) {
   if (a <= 0) return;
@@ -201,5 +213,5 @@ function render(ctx, t) {
     label('Insulator', X0, base - 10, PAL.muted, { alpha: clamp((pRep - 0.55) / 0.2) });
   }
 }
-A.start({ W, H, duration: 24.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(24.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)) });
 </script></body></html>

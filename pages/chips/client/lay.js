@@ -6,12 +6,12 @@
   // f: { a, b, wafer } in millimetres, or null where the maker has not published the package
   var box = function (f, cx, cy) { var x = KX * (cx - cy), y = KY * (cx + cy), R = f.a / 2 * 1.02, w = f.wafer ? R : KX * (f.a + f.b) / 2, h = f.wafer ? R * KY / KX : KY * (f.a + f.b) / 2; return { x: x, y: y, l: x - w, r: x + w, t: y - h, b: y + h }; };
   /* One table, seen from above at an angle: back edges on one line, GAP apart, the first chip at the upper left. A wafer is a
-     circle 300 mm across. o: { phone, wa, wb, lh, eh } the widths of the two names, their height, the height of the estimate line */
+     circle 300 mm across. o: { phone, wa, wb, lh, eh, most } the widths of the two names, their height, the height of the estimate line, the most pixels to a millimeter */
   WN.LAY = function (A, B, w, h, o) {
     var both = A && B, p = o.phone, one = p ? 92 : 122, res = {}, top = 7, foot = 5, a = A && box(A, A.a / 2, A.b / 2), b = B && box(B, (both ? A.a + GAP : 0) + B.a / 2, B.b / 2), l = Math.min(a ? a.l : 1e9, b ? b.l : 1e9), r = Math.max(a ? a.r : -1e9, b ? b.r : -1e9), t = Math.min(a ? a.t : 1e9, b ? b.t : 1e9), d = Math.max(a ? a.b : -1e9, b ? b.b : -1e9);
     // a chip with no drawing takes a line of its own, above or below the other
     var bare = !A && !B, y0 = 0, est = bare ? 0 : o.eh; if (bare) { res.h = p ? 2 * one + 40 : h; res.na = [0, p ? 12 : 40]; res.nb = p ? [0, one + 32] : [Math.round(w / 2) + 10, 40]; return res; }
-    var room = p ? 1e9 : h - est - 10 - (both ? 0 : one + 20), k = Math.min(w / (r - l), room / (d - t + top + foot), p ? (both ? 3.6 : 2.9) : 6); if (!both && !A) y0 = one + 20;
+    var room = p ? 1e9 : h - est - 10 - (both ? 0 : one + 20), k = Math.min(w / (r - l), room / (d - t + top + foot), p ? (both ? 3.6 : 2.9) : o.most || 6); if (!both && !A) y0 = one + 20;
     var ox, oy, less = 0, put = function () { ox = p && !less ? (w - (l + r) * k) / 2 : both || !A ? w - r * k : -l * k; oy = y0 + (top - t) * k; res.k = k; }; put();
     // how low a chip reaches on the page at x: along its two front edges, or along the wafer's rim. The left edge can be run on past the corner
     var low = function (q, f, x, on) { x = (x - ox) / k; var hw = q.r - q.x, hh = q.b - q.y, fx = q.x + KX * (f.a - f.b) / 2, y; if (x < q.l || x > q.r) return -1e9; if (f.wafer) y = on && x > q.x ? q.b : q.y + hh * Math.sqrt(1 - Math.pow((x - q.x) / hw, 2)); else y = x < fx ? q.b - (fx - x) * KY / KX : on ? q.b : q.b - (x - fx) * KY / KX; return oy + (y + 2.2) * k; };
@@ -33,13 +33,16 @@
   };
   // reads the first screen, puts its chips, names and estimate line where they belong, and sets the height of the picture
   WN.SET = function (pic) {
-    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
+    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, paper = document.documentElement.classList.contains('paper'), big = WN.innerWidth >= 1280 && !paper, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
     var wide = function (n) { var b = n.querySelector('b'); return b ? b.offsetWidth : 0; }, mv = function (x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; };
-    var g = WN.LAY(foot(A), foot(B), pic.clientWidth, Math.max(386, Math.min(515, (WN.innerHeight - 296) * 0.92)), { phone: p, wa: wide(na), wb: wide(nb), lh: p ? 38 : 48, eh: est.textContent ? est.offsetHeight : 0 });
+    // from 1280 px the picture is as high as what the section has left under the question (page.css), and lower in a window too short for it. On paper it has its first height
+    var css = function (n, k) { return parseFloat(WN.getComputedStyle(n)[k]) || 0; }, d = pic.parentNode, high = big ? Math.min(WN.innerHeight * 1.25 - 455, WN.innerHeight - 64 - css(d, 'paddingTop') - css(d, 'paddingBottom') - d.querySelector('.d-q').offsetHeight - css(pic, 'marginTop') - 1) : paper ? 515 : Math.min(515, (WN.innerHeight - 296) * 0.92);
+    var g = WN.LAY(foot(A), foot(B), pic.clientWidth, Math.max(386, high), { phone: p, wa: wide(na), wb: wide(nb), lh: p ? 38 : big && na.querySelector('b') ? 2 * css(na.querySelector('b'), 'fontSize') : 48, most: big ? Math.min(7, 6 * Math.max(1, pic.clientWidth / 723)) : 6 /* past 7 the pictures of small chips turn soft on a sharp screen */, eh: est.textContent ? est.offsetHeight : 0 });
     [[A, g.a], [B, g.b]].forEach(function (z) { if (!z[0]) return; var s = g.k / +z[0].getAttribute('data-ref'), o = z[0].getAttribute('data-o').split(','); z[0].style.transform = mv(z[1][0] - o[0] * s, z[1][1] - o[1] * s) + ' scale(' + s.toFixed(4) + ')'; });
     [[na, g.la, g.na], [nb, g.lb, g.nb]].forEach(function (z) { var bare = !z[1], at = z[1] || z[2]; z[0].classList.toggle('bare', bare); z[0].style.width = !A && !B && !p ? Math.floor(pic.clientWidth / 2 - 20) + 'px' : ''; z[0].classList.toggle('left', bare || !!at[2]); z[0].style.transform = mv(at[0], at[1]); });
     pic.style.height = Math.ceil(g.h) + 'px'; return g;
   };
-  // the question on one line from 1280 px up, in the largest of these sizes that fits. The line keeps its height
-  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280) return; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = l[i] + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
+  // the question on one line from 1280 px up, in the largest of these sizes that fits, each larger by what the page's own size is larger than
+  // the first (page.css). The line keeps its height. On paper the question wraps
+  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i, z; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280 || document.documentElement.classList.contains('paper')) return; z = parseFloat(WN.getComputedStyle(n).fontSize) / 47; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = (l[i] * z).toFixed(2) + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
 })(typeof window === 'undefined' ? module.exports : window);

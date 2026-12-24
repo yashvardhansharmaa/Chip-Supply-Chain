@@ -1,5 +1,5 @@
 {
- "duration": 16.4,
+ "duration": 19.5,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,17 +11,17 @@
   },
   {
    "k": "Small chips",
-   "t0": 3.2,
+   "t0": 5.5,
    "cap": "Of chips 1 centimeter on a side, 49.2 percent miss every speck and come out flawless."
   },
   {
    "k": "Big chips",
-   "t0": 7.2,
+   "t0": 9.5,
    "cap": "Chips 2 centimeters on a side are bigger targets for the same specks. Only 11.3 percent come out flawless."
   },
   {
    "k": "The cost",
-   "t0": 11.2,
+   "t0": 14.3,
    "cap": "The big chip yields less and fits fewer times on a wafer, so it costs 20.1 times as much as the small one."
   }
  ]

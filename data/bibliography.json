@@ -130,12 +130,6 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
-  "https://awavesemi.com/": {
-    "title": "Qualcomm Data Center Products (Qualcomm Dragonfly)",
-    "publisher": "Qualcomm (formerly Alphawave Semi)",
-    "type": "page",
-    "accessed": "2026-10-02"
-  },
   "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/": {
     "title": "Announcing Amazon EC2 Trn3 UltraServers for faster, lower-cost generative AI training",
     "publisher": "Amazon Web Services",
@@ -418,6 +412,12 @@
     "publisher": "Emerging Technology Observatory (ETO)",
     "type": "page",
     "accessed": "2026-09-09"
+  },
+  "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N113": {
+    "title": "Supply Chain Explorer: Advanced Chips",
+    "publisher": "Emerging Technology Observatory (ETO)",
+    "type": "page",
+    "accessed": "2026-12-24"
   },
   "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N109": {
     "title": "Supply Chain Explorer: Advanced Chips",
@@ -1709,13 +1709,6 @@
     "type": "filing",
     "accessed": "2026-10-20"
   },
-  "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai": {
-    "title": "Lenovo NVIDIA GB300 NVL72 Rack Scale AI, Product Guide",
-    "publisher": "Lenovo",
-    "date": "2026-08-30",
-    "type": "page",
-    "accessed": "2026-12-23"
-  },
   "https://lightmatter.co/products/passage/": {
     "title": "3D Photonics for AI Applications",
     "publisher": "Lightmatter",
@@ -2148,13 +2141,6 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
-  "https://pr.fujitsu.com/jp/news/2025/03/en/19-1.pdf": {
-    "title": "(Progress Report on Disclosed Matters) Notice Regarding Completion of JICC-04’s Tender Offer for Shares of a Consolidated Subsidiary of Fujitsu Limited (SHINKO ELECTRIC INDUSTRIES CO., LTD.)",
-    "publisher": "Fujitsu",
-    "date": "2025-03-19",
-    "type": "pdf",
-    "accessed": "2026-09-09"
-  },
   "https://pr.tsmc.com/english/news/3136": {
     "title": "TSMC Celebrates 30th North America Technology Symposium with Innovations Powering AI with Silicon Leadership",
     "publisher": "TSMC",
@@ -2334,13 +2320,6 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
-  "https://semiconductor.samsung.com/news-events/news/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing/": {
-    "title": "Samsung Ships Industry-First Commercial HBM4 With Ultimate Performance for AI Computing",
-    "publisher": "Samsung Electronics",
-    "date": "2026-02-19",
-    "type": "press release",
-    "accessed": "2026-09-09"
-  },
   "https://semiconductor.samsung.com/sas/company/taylor/": {
     "title": "Taylor, US Fab",
     "publisher": "Samsung Electronics",
@@ -2360,12 +2339,6 @@
     "publisher": "SUMCO",
     "date": "2026-03-31",
     "type": "filing",
-    "accessed": "2026-10-20"
-  },
-  "https://ssl4.eir-parts.net/doc/6920/ir_material_for_fiscal_ym9/209785/00.xlsx": {
-    "title": "Lasertec, Financial Highlights [Excel], fiscal year ended June 2026",
-    "publisher": "Lasertec",
-    "type": "dataset",
     "accessed": "2026-10-20"
   },
   "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF": {
@@ -3425,9 +3398,8 @@
   "https://www.d-matrix.ai/product/": {
     "title": "d-Matrix Corsair AI Platform",
     "publisher": "d-Matrix",
-    "date": "2023-08-10",
     "type": "page",
-    "accessed": "2026-09-09"
+    "accessed": "2026-12-22"
   },
   "https://www.dell.com/en-us/dt/solutions/artificial-intelligence/index.htm": {
     "title": "Artificial Intelligence Solutions",
@@ -4817,6 +4789,13 @@
     "type": "page",
     "accessed": "2026-10-20"
   },
+  "https://investor.kns.com/2026-11-18-Kulicke-Soffa-Reports-Fourth-Quarter-2026-Results": {
+    "title": "Kulicke & Soffa Reports Fourth Quarter 2026 Results",
+    "publisher": "Kulicke and Soffa",
+    "date": "2026-11-18",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
   "https://www.kns.com/": {
     "title": "Kulicke & Soffa, company website",
     "publisher": "Kulicke & Soffa",
@@ -5130,12 +5109,6 @@
     "type": "pdf",
     "accessed": "2026-10-02"
   },
-  "https://www.nipponsanso-hd.co.jp/": {
-    "title": "Nippon Sanso Holdings, company website (日本酸素ホールディングス株式会社)",
-    "publisher": "Nippon Sanso Holdings",
-    "type": "page",
-    "accessed": "2026-09-09"
-  },
   "https://www.nist.gov/chips/absolics-georgia-covington": {
     "title": "Absolics (Georgia)",
     "publisher": "NIST",
@@ -5276,12 +5249,6 @@
     "type": "page",
     "accessed": "2026-10-02"
   },
-  "https://www.pfeiffer-vacuum.com/": {
-    "title": "Pfeiffer Vacuum, company website",
-    "publisher": "Pfeiffer Vacuum",
-    "type": "page",
-    "accessed": "2026-09-09"
-  },
   "https://www.phoenix.gov/newsroom/ced-news/tsmc-announces-additional--100-billion-investment-in-arizona.html": {
     "title": "TSMC Announces Additional $100 Billion Investment In Arizona",
     "publisher": "City of Phoenix",
@@ -5309,12 +5276,6 @@
     "date": "2026-07-15",
     "type": "press release",
     "accessed": "2026-10-20"
-  },
-  "http://en.piotech.cn/": {
-    "title": "Piotech, company website (拓荆科技)",
-    "publisher": "Piotech",
-    "type": "page",
-    "accessed": "2026-09-09"
   },
   "https://www.primarius-tech.com/en/": {
     "title": "Primarius Technologies, company website",
@@ -5388,12 +5349,18 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
+  "https://www.rambus.com/blogs/get-ready-for-ddr5-dimm-chipsets/": {
+    "title": "DDR5 vs DDR4 DRAM: All the Advantages & Design Challenges",
+    "publisher": "Rambus",
+    "date": "2024-07-29",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
   "https://www.rambus.com/interface-ip/": {
     "title": "Interface IP",
     "publisher": "Rambus",
-    "date": "2019-07-22",
     "type": "page",
-    "accessed": "2026-09-09"
+    "accessed": "2026-12-22"
   },
   "https://www.rand.org/pubs/perspectives/PEA4012-1.html": {
     "title": "China's Evolving Industrial Policy for AI",
@@ -7848,6 +7815,13 @@
     "type": "article",
     "accessed": "2026-12-01"
   },
+  "https://news.skhynix.com/en/tsmc-technology-symposium-2026/": {
+    "title": "“Overcoming Technological Limits Requires the Integration of Memory and Logic”: SK hynix Presents Vision at TSMC Symposium",
+    "publisher": "SK hynix",
+    "date": "2026-04-23",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
   "https://news.skhynix.com/en/q3-2026-business-results/": {
     "title": "SK hynix Announces 3Q26 Financial Results",
     "publisher": "SK hynix",
@@ -8668,6 +8642,417 @@
     "type": "pdf",
     "accessed": "2026-12-22"
   },
+  "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083088.PDF#page=22": {
+    "title": "Hygon, annual report 2025 (海光信息技术股份有限公司2025年年度报告)",
+    "publisher": "Hygon Information Technology",
+    "date": "2026-04-08",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://investors.broadcom.com/static-files/5868c796-2455-4855-9f02-3410b11e99e1#page=4": {
+    "title": "Broadcom, annual report for fiscal 2025",
+    "publisher": "Broadcom",
+    "date": "2025-12-18",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.aboutamazon.com/news/aws/take-a-look-inside-the-lab-where-aws-makes-custom-chips": {
+    "title": "Take a look inside the lab where AWS makes custom chips",
+    "publisher": "Amazon",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197717.PDF#page=21": {
+    "title": "Moore Threads, annual report 2025 (摩尔线程2025年年度报告)",
+    "publisher": "Moore Threads",
+    "date": "2026-04-27",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.resonac.com/sites/default/files/2026-03/%E6%9C%89%E4%BE%A1%E8%A8%BC%E5%88%B8%E5%A0%B1%E5%91%8A%E6%9B%B8_20260325.pdf#page=45": {
+    "title": "Resonac Holdings, securities report for 2025 (有価証券報告書)",
+    "publisher": "Resonac",
+    "date": "2026-03-25",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.adeka.co.jp/ir/library/pdf/yuhou_164-4.pdf#page=42": {
+    "title": "ADEKA, securities report for the year to March 2026 (有価証券報告書)",
+    "publisher": "Adeka",
+    "date": "2026-06",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114274.PDF#page=20": {
+    "title": "National Silicon Industry Group, annual report 2025 (上海硅产业集团2025年年度报告)",
+    "publisher": "National Silicon Industry Group",
+    "date": "2026-04-17",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.marvell.com/products/custom-asic.html": {
+    "title": "Marvell, custom ASIC page",
+    "publisher": "Marvell",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.mediatek.com/products/data-center": {
+    "title": "MediaTek, data center page",
+    "publisher": "MediaTek",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.qualcomm.com/news/releases/2025/10/qualcomm-unveils-ai200-and-ai250-redefining-rack-scale-data-cent": {
+    "title": "Qualcomm Unveils AI200 and AI250, Redefining Rack-Scale Data Center Inference Performance for the AI Era",
+    "publisher": "Qualcomm",
+    "date": "2025-10-27",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.alchip.com/en/Newsroom": {
+    "title": "Alchip, newsroom",
+    "publisher": "Alchip Technologies",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://reports.emdgroup.com/en/annualreport/2025/_assets/downloads/entire-emd-ar25.pdf#page=24": {
+    "title": "Merck KGaA, annual report 2025",
+    "publisher": "Merck KGaA",
+    "date": "2026-03",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.semes.com/en/product/product/view": {
+    "title": "SEMES, products page",
+    "publisher": "SEMES",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.acmr.com/": {
+    "title": "ACM Research, company website",
+    "publisher": "ACM Research",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.ymtc.com/en/technicalintroduction.html": {
+    "title": "YMTC, Xtacking page",
+    "publisher": "YMTC",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "http://en.piotech.cn/": {
+    "title": "Piotech, company website",
+    "publisher": "Piotech",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://jp.nipponsanso.com/en/": {
+    "title": "Nippon Sanso Holdings, company website",
+    "publisher": "Nippon Sanso Holdings",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.pfeiffervacuum.com/us/en/": {
+    "title": "Pfeiffer Vacuum, company website",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.kinsus.com.tw/en/product/products/technologies/fcbga": {
+    "title": "Kinsus, FC-BGA page",
+    "publisher": "Kinsus Interconnect",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.eaton.com/us/en-us/products/thermal-management-solutions/eaton-and-boyd-thermal.html": {
+    "title": "Eaton and Boyd Thermal",
+    "publisher": "Eaton",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.quantatw.com/Quanta/english/esg/ESG2024/ch01.html": {
+    "title": "Quanta Computer, sustainability report 2024, chapter 1",
+    "publisher": "Quanta Computer",
+    "date": "2025",
+    "type": "report",
+    "accessed": "2026-12-22"
+  },
+  "https://investor.fabrinet.com/static-files/d870bde9-055d-4439-af1a-11170ba3d4b1": {
+    "title": "Fabrinet, annual report for fiscal 2026",
+    "publisher": "Fabrinet",
+    "date": "2026-08",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://credosemi.com/products/zeroflapaec/800g-span-osfp-to-osfp-rhs/": {
+    "title": "Credo, 800G SPAN active electrical cable",
+    "publisher": "Credo",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.technoprobe.com/wp-content/uploads/2025/04/PR-CMD-2025.pdf": {
+    "title": "Technoprobe, press release on its capital markets day",
+    "publisher": "Technoprobe",
+    "date": "2025-04",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.disco.co.jp/eg/products/index.html": {
+    "title": "Disco, products page",
+    "publisher": "Disco",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.nidec.com/en/products/liquid-cooling-line-up/": {
+    "title": "Nidec, liquid cooling line-up",
+    "publisher": "Nidec",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.deltaww.com/en-US/products/data-center": {
+    "title": "Delta Electronics, data center page",
+    "publisher": "Delta Electronics",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-07-04/1225408715.PDF#page=83": {
+    "title": "Tongfu Microelectronics, share sale prospectus (募集说明书)",
+    "publisher": "Tongfu Microelectronics",
+    "date": "2026-07-04",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.nanyapcb.com.tw/nypcb/english/index": {
+    "title": "Nan Ya PCB, company website",
+    "publisher": "Nan Ya PCB",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.luxshare-ict.com/en/solution/data-communicate/data-centers.html": {
+    "title": "Luxshare, data centers page",
+    "publisher": "Luxshare",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.chromaate.com/en/products_list/ic_pick_place_handler": {
+    "title": "Chroma ATE, IC pick and place handlers",
+    "publisher": "Chroma ATE",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.jabil.com/industries/data-center/data-center-infrastructure.html": {
+    "title": "Jabil, data center infrastructure",
+    "publisher": "Jabil",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.se.com/us/en/work/solutions/data-centers-and-networks/liquid-cooling/": {
+    "title": "Schneider Electric, liquid cooling for data centers",
+    "publisher": "Schneider Electric",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.gevernova.com/electrification/": {
+    "title": "GE Vernova, electrification",
+    "publisher": "GE Vernova",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://s205.q4cdn.com/554782763/files/doc_financials/2025/ar/Vertiv-2025-Annual-Report.pdf": {
+    "title": "Vertiv, annual report 2025",
+    "publisher": "Vertiv",
+    "date": "2026",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.omterra.com/global/en/home/press-releases/omterra-brand-announcement.html": {
+    "title": "Siemens Energy and Siemens Gamesa will become Omterra",
+    "publisher": "Omterra",
+    "date": "2026-07-14",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.euvtech.com/press-release-euv-aires-microscope-enhanced": {
+    "title": "EUV Tech, the next generation of its AIRES mask microscope",
+    "publisher": "EUV Tech",
+    "date": "2025-02",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.waferchem.com.tw/index.html": {
+    "title": "WaferChem, company website",
+    "publisher": "WaferChem",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.anjimicro.com/en/": {
+    "title": "Anji Microelectronics, company website",
+    "publisher": "Anji Microelectronics",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf": {
+    "title": "Mineral Commodity Summaries 2026: Helium",
+    "publisher": "U.S. Geological Survey",
+    "date": "2026",
+    "type": "report",
+    "accessed": "2026-12-22"
+  },
+  "https://www.nvidia.com/en-us/networking/products/silicon-photonics/": {
+    "title": "Nvidia, co-packaged silicon photonics",
+    "publisher": "Nvidia",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://about.fb.com/news/2026/04/meta-partners-with-broadcom-to-co-develop-custom-ai-silicon/": {
+    "title": "Meta Partners With Broadcom to Co-Develop Custom AI Silicon",
+    "publisher": "Meta",
+    "date": "2026-04-14",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.intel.com/content/www/us/en/products/details/processors/xeon.html": {
+    "title": "Intel Xeon processors",
+    "publisher": "Intel",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.amd.com/en/products/processors/server/epyc.html": {
+    "title": "AMD EPYC server processors",
+    "publisher": "AMD",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.anthropic.com/news/google-broadcom-partnership-compute": {
+    "title": "Anthropic, on its compute partnership with Google and Broadcom",
+    "publisher": "Anthropic",
+    "date": "2026-04",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/": {
+    "title": "Microsoft to expand Azure Maia system to multi-gigawatt deployments",
+    "publisher": "Microsoft",
+    "date": "2026-10-12",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.guc-asic.com/en/news/all/PR_20260526": {
+    "title": "Global Unichip, press release on the Jotunn8 chip",
+    "publisher": "Global Unichip",
+    "date": "2026-05-26",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://www.fujifilm.com/jp/en/news/hq/13138": {
+    "title": "Fujifilm, press release on its semiconductor materials",
+    "publisher": "Fujifilm",
+    "date": "2025-11",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2025-04-10/1223045054.PDF#page=44": {
+    "title": "Shenzhen Qingyi Photomask, share sale prospectus (募集说明书)",
+    "publisher": "Shenzhen Qingyi Photomask",
+    "date": "2025-04-10",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-06-09/1225356563.PDF#page=31": {
+    "title": "Shenzhen Newway Photomask, share sale prospectus (募集说明书)",
+    "publisher": "Shenzhen Newway Photomask",
+    "date": "2026-06-09",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2023-05-16/1216821050.PDF#page=76": {
+    "title": "Skyverse, listing prospectus (首次公开发行股票招股说明书)",
+    "publisher": "Skyverse Technology",
+    "date": "2023-05-16",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2023-02-28/1215990361.PDF#page=110": {
+    "title": "Wuhan Jingce Electronic, convertible bond prospectus (可转换公司债券募集说明书)",
+    "publisher": "Wuhan Jingce Electronic",
+    "date": "2023-02-28",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062431.PDF#page=239": {
+    "title": "AMEC, annual report 2025 (中微公司2025年年度报告)",
+    "publisher": "AMEC",
+    "date": "2026-03-31",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-05-15/1225307974.PDF#page=183": {
+    "title": "Hua Hong Semiconductor, annual report 2025 (华虹公司2025年年度报告)",
+    "publisher": "Hua Hong Semiconductor",
+    "date": "2026-05-15",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTD8.pdf#page=24": {
+    "title": "Micronics Japan, annual report 2025 (有価証券報告書)",
+    "publisher": "Micronics Japan",
+    "date": "2026-03",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJUA.pdf#page=9": {
+    "title": "Kokusai Electric, securities report for the year to March 2026 (有価証券報告書)",
+    "publisher": "Kokusai Electric",
+    "date": "2026-06",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://kind.krx.co.kr/external/2026/05/15/002008/20260515004450/11013.htm": {
+    "title": "Dongjin Semichem, quarterly report for January to March 2026 (분기보고서)",
+    "publisher": "Dongjin Semichem",
+    "date": "2026-05-15",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-04-16/1225108676.PDF#page=23": {
+    "title": "Primarius, annual report 2025 (概伦电子2025年年度报告)",
+    "publisher": "Primarius Technologies",
+    "date": "2026-04-16",
+    "type": "filing",
+    "accessed": "2026-12-22"
+  },
+  "https://www.ajinomoto.com/aboutus": {
+    "title": "Ajinomoto, about the group",
+    "publisher": "Ajinomoto",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.gce.com.tw/en/product.html": {
+    "title": "Gold Circuit Electronics, products page",
+    "publisher": "Gold Circuit Electronics",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.topsil.com/": {
+    "title": "Topsil GlobalWafers, company website (in Danish)",
+    "publisher": "Topsil GlobalWafers",
+    "type": "page",
+    "accessed": "2026-12-22"
+  },
+  "https://www.lgcorp.com/media/release/24560": {
+    "title": "LG Innotek Makes First Investment in FC-BGA Business",
+    "publisher": "LG Corp",
+    "date": "2022-03-15",
+    "type": "press release",
+    "accessed": "2026-12-22"
+  },
+  "https://pr.fujitsu.com/jp/news/2025/03/en/19-1.pdf": {
+    "title": "(Progress Report on Disclosed Matters) Notice Regarding Completion of JICC-04’s Tender Offer for Shares of a Consolidated Subsidiary of Fujitsu Limited (SHINKO ELECTRIC INDUSTRIES CO., LTD.)",
+    "publisher": "Fujitsu",
+    "date": "2025-03-19",
+    "type": "pdf",
+    "accessed": "2026-09-09"
+  },
   "https://www.rand.org/content/dam/rand/pubs/perspectives/PEA4700/PEA4748-1/RAND_PEA4748-1.pdf#page=8": {
     "title": "High Bandwidth Memory: What It Is and Why It Matters",
     "publisher": "RAND",
@@ -8936,6 +9321,25 @@
     "title": "MPI Corporation, investor presentation, March 2026",
     "publisher": "MPI Corporation",
     "type": "pdf",
+    "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffervacuum.com/global/en/product/hipace-700.html": {
+    "title": "HiPace 700",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffervacuum.com/ie/en/knowledge/vacuum-technology/knowledge-book/4-vacuum-generation/4_9_turbomolecular_pumps/": {
+    "title": "Vacuum Technology Know-How, 4.9 Turbomolecular pumps",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai": {
+    "title": "Lenovo NVIDIA GB300 NVL72 Rack Scale AI, Product Guide",
+    "publisher": "Lenovo",
+    "date": "2026-08-30",
+    "type": "page",
     "accessed": "2026-12-23"
   },
   "https://news.skhynix.com/en/sk-hynix-announces-development-of-hbm3-dram/": {

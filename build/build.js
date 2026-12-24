@@ -97,10 +97,13 @@ function parseChapter(src, file) {
 
 /* ---------------- inline markdown ---------------- */
 const DATE_WORDS = /^\d{1,2} [A-Z][a-z]+ \d{4}$/;
-// a figure's note may hold one link to a page of the site, [words](#/route), and nothing else of markdown (30 Nov 2026:
-// figure 04.7's note opens ASML's chart on Export Controls); noteText is the note without it, for the figure's CSV
-const noteHTML = (t) => esc(t).replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (_, w, id) => `<a href="#${id}">${w}</a>`);
-const noteText = (t) => String(t || '').replace(/\[([^\]]+)\]\(#[^)\s]+\)/g, '$1');
+// a link to a place on the site: an anchor or a view's route (#lithography, #/controls), or a page made in pages/ and a place on
+// it, from the site's root (china/#ex-asml)
+const SITE_LINK = '\\[([^\\]]+)\\]\\((#[^)\\s]+|[a-z][a-z0-9-]*/(?:#[^)\\s]*)?)\\)';
+// a figure's note may hold one such link and nothing else of markdown (30 Nov 2026: figure 04.7's note opens ASML's chart, on the
+// China page since 22 Dec 2026); noteText is the note without it, for the figure's CSV
+const noteHTML = (t) => esc(t).replace(new RegExp(SITE_LINK, 'g'), (_, w, to) => `<a href="${to}">${w}</a>`);
+const noteText = (t) => String(t || '').replace(new RegExp(SITE_LINK, 'g'), '$1');
 function inline(text, ctx) {
   let s = esc(text);
   // code spans
@@ -113,9 +116,9 @@ function inline(text, ctx) {
   s = s.replace(/<\/sup>(?=<sup class="cite">)/g, '</sup><sup class="cite-sep" aria-hidden="true">,</sup>');
   // links
   s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, t, url) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`);
-  // internal anchors [text](#id); a link whose words are a date ("1 September 2023", to its rule on Export Controls) never
+  // places on the site, [text](#id) or [text](china/#id); a link whose words are a date ("1 September 2023", to its rule on Export Controls) never
   // breaks across lines (owner, 30 Nov 2026: the links in the sentence; design review, 28 Nov: a lone underlined "1" at 390)
-  s = s.replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (_, t, id) => `<a${DATE_WORDS.test(t) ? ' class="nw"' : ''} href="#${id}">${t}</a>`);
+  s = s.replace(new RegExp(SITE_LINK, 'g'), (_, t, to) => `<a${DATE_WORDS.test(t) ? ' class="nw"' : ''} href="${to}">${t}</a>`);
   // bold / italic, with every tag made so far held aside: a URL's underscore must never open an italic
   const held = [];
   s = s.replace(/<[^>]+>/g, (m) => { held.push(m); return '\u0001' + (held.length - 1) + '\u0001'; });
@@ -927,7 +930,7 @@ function nameplate(card, title, gl, ctx, where) {
   const g = gl || ((s) => s), plain = (s) => s;
   const F = {}; cardFields(card).forEach((f) => { F[f.what] = f.urls; });
   // a leader's share with its mark (the firm's China share of revenue is not repeated here, decision 13 of 21 Oct 2026: it stays
-  // in the Suppliers drawer, the Glossary's firm card and the Export Controls chart)
+  // on the Glossary's firm card and the China page)
   const leaders = (card.leaders || []).map((l) => `<li><span class="chip">${esc(l.country || '')}</span><span class="who">${esc(l.name)}${l.parentCC ? `<small class="who-par">parent ${esc(l.parentCC)}</small>` : ''}</span>${l.share ? ` <span class="note">${cardText(l.share, l.source ? [String(l.source)] : [], ctx, plain)}</span>` : ''}</li>`).join('');
   const countries = (card.countries || []).map((c) => `<li><span class="chip">${esc(c.code)}</span><span class="who">${esc(COUNTRY[c.code] || c.code)}</span>${c.note ? ` <span class="note">${esc(c.note)}</span>` : ''}</li>`).join('');
   const sub = card.substitution || {};
@@ -1788,90 +1791,51 @@ const controls = readJSON(path.join(root, 'data', 'control-thresholds.json'), []
 const flows = readJSON(path.join(root, 'data', 'control-flows.json'), null); // the nine things that move across the chokepoint, with dated states (may not exist yet)
 const exposure = readJSON(path.join(root, 'data', 'exposure.json'), []);
 const controlsNotes = unmarked(read(path.join(root, 'data', 'control-thresholds-notes.md')));
-const exposureNotes = unmarked(read(path.join(root, 'data', 'exposure-notes.md')));
-// the China revenue panel joined to the supplier list by build/exposure.js (aliases, divisions, slugs, labels), so src/app.js needs no name logic
-const exposureJoin = require('./exposure.js').exposureIndex(exposure), exSlug = require('./exposure.js').slug;
-/* ---------------- China exposure: one bar chart per firm, China's share of revenue by fiscal year (static SVG; app.js adds the tooltips) ---------------- */
-function exposureViz(rows) {
-  const ok = rows.filter((r) => r.chinaShare != null && r.fyEnd);
-  if (!ok.length) return '';
-  const byFirm = {};
-  ok.forEach((r) => { (byFirm[r.firm] = byFirm[r.firm] || []).push(r); });
+// the firms' China revenue joined to the supplier list by build/exposure.js (aliases, divisions, slugs, labels), so src/app.js needs no name logic
+const EXPOSURE = require('./exposure.js'), exposureJoin = EXPOSURE.exposureIndex(exposure);
+/* ---------------- a firm's China revenue, small, for its Glossary entry (src/app.js Firms.exMini): bars of China's share of its
+   revenue by fiscal year, on one time axis and one 0 to 60 percent scale for every firm, as an SVG by the firm's slug. The page that
+   explains them, with every figure, basis, note and filing, is China (pages/china/figs2.js all24), at china/#ex-<slug>. The highest
+   year is in garnet, among the years counted the way the firm counts now (EXPOSURE.peakOf), a dashed line marks a change in the
+   counting, and hairlines mark the US rules of October 2022, October 2023 and December 2024 ---------------- */
+function chinaMinis(byFirm) {
+  const out = {}, all = [].concat(...Object.values(byFirm));
+  if (!all.length) return out;
+  const WORD = { ship: 'ship-to', bill: 'billing', hq: 'headquarters', seats: 'seats', use: 'use', own: 'own units', customer: 'customer' };
   const tx = (fy) => { const [y, m] = fy.split('-').map(Number); return y + (m - 0.5) / 12; };
-  // the toolmakers first, front end to back end, then materials, the chipmakers and design software; a category the data adds
-  // later goes after these in alphabetical order, and the sort keeps each category's firms together under its one heading
-  const CAT_ORDER = ['Lithography', 'Deposition', 'Etch', 'Process Control', 'Metrology', 'Packaging', 'Assembly', 'Test', 'Photomask', 'Materials', 'Chemicals', 'Foundry', 'Memory', 'AI Accelerator Vendor', 'EDA'];
-  const catRank = (c) => { const i = CAT_ORDER.findIndex((k) => String(c || '').toLowerCase().includes(k.toLowerCase())); return i < 0 ? CAT_ORDER.length : i; };
-  // a long name squeezes its caption into four lines; the chart shows the firm's own short name, and the full one on hover
-  const SHOWN = { 'BE Semiconductor Industries': 'Besi' };
-  // how a firm counts China, as one word for the chart; the same reading as the table's labels in src/app.js (basisShort)
-  const basisWord = (b) => { b = String(b || '').toLowerCase(); if (!b) return ''; if (/ship-to|ship to|destination|fab\)/.test(b)) return 'ship-to'; if (/bill|invoice/.test(b)) return 'billing'; if (/headquarters/.test(b)) return 'headquarters'; if (/seat|licen/.test(b)) return 'seats'; if (/used|usage/.test(b)) return 'use'; if (/own operating|operating units|own units/.test(b)) return 'own units'; return 'customer'; };
-  const firms = Object.keys(byFirm).map((f) => {
-    const rs = byFirm[f].slice().sort((a, b) => tx(a.fyEnd) - tx(b.fyEnd));
-    // a firm can change how it counts China between years (Nvidia: billing location to FY2023, customer headquarters from FY2024);
-    // the dashed line marks where the counting changed; the garnet bar is the highest year counted the way the firm counts now, since
-    // years counted two ways cannot be ranked against each other (21 Dec 2026)
-    const breaks = rs.map((r, i) => i).filter((i) => i && basisWord(rs[i].basis) !== basisWord(rs[i - 1].basis));
-    const same = rs.slice(breaks.length ? breaks[breaks.length - 1] : 0);
-    const peak = same.reduce((m, r) => (r.chinaShare > m.chinaShare ? r : m), same[0]);
-    // a line under the chart saying what the share measures, where a firm's other published share counts differently (final QA B10: ASML)
-    const pnote = (rs.slice().reverse().find((r) => r.panelNote) || {}).panelNote || '';
-    return { firm: f, rows: rs, first: rs[0], last: rs[rs.length - 1], peak, breaks, meta: rs[0], pnote, hasMoney: rs.every((r) => r.chinaRevenue != null) };
-  }).sort((a, b) => catRank(a.meta.category) - catRank(b.meta.category) || String(a.meta.category || '').localeCompare(String(b.meta.category || '')) || b.last.chinaShare - a.last.chinaShare || a.firm.localeCompare(b.firm));
-  const anyBreak = firms.some((f) => f.breaks.length);
   // a bar stands for a whole fiscal year, so it is centered on the middle of that year (six months before it ends); the rule lines
   // then fall inside the year in which each rule came
-  const mid = (fy) => tx(fy) - 0.5;
-  // one time axis for every panel, widened only when a firm files a year outside it, so no bar falls off the edge
-  const mids = ok.map((r) => mid(r.fyEnd));
+  const mid = (r) => tx(r.fyEnd) - 0.5, mids = all.map(mid);
+  // one time axis for every firm, widened only when a firm files a year outside it, so no bar falls off the edge; the scale runs
+  // higher, in steps of 20, only if a share on file passes 60 percent
   const T0 = Math.min(2020.2, Math.min(...mids) - 0.34), T1 = Math.max(2026.3, Math.max(...mids) + 0.34);
-  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  // a fiscal year that does not end in December is named by its end month, so firms whose years end in March are not read as calendar years
-  const fyName = (r) => { const [y, m] = String(r.fyEnd).split('-').map(Number); return m === 12 ? r.fiscalYear : `year to ${MON[m - 1]} ${y}`; };
-  const rules = [[tx('2022-10'), 'Oct 2022'], [tx('2023-10'), 'Oct 2023'], [tx('2024-12'), 'Dec 2024']];
-  const pct = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%';
-  const unit = (cur) => { const c = String(cur || '').toUpperCase(); if (c.startsWith('USD')) return ['$', 'bn', 1000]; if (c.startsWith('EUR')) return ['€', 'bn', 1000]; if (c.startsWith('JPY')) return ['¥', 'bn', 1000]; if (c.startsWith('KRW')) return ['₩', 'tn', 1000000]; return [c.split(' ')[0] + ' ', 'm', 1]; };
-  const money = (v, cur) => { const [sym, suf, div] = unit(cur); const n = v / div; return sym + (n >= 100 ? Math.round(n) : n >= 10 ? Math.round(n * 10) / 10 : Math.round(n * 100) / 100) + suf; };
-  const attrs = (r) => `data-firm="${esc(r.firm)}" data-fy="${esc(r.fiscalYear)}" data-share="${r.chinaShare}" data-china="${r.chinaRevenue != null ? r.chinaRevenue : ''}" data-total="${r.totalRevenue != null ? r.totalRevenue : ''}" data-cur="${esc(r.currency || '')}" data-basis="${esc(r.basis || '')}"`;
-  // one panel per firm: bars of China's share of revenue by fiscal year on a shared 0 to 60% scale, the peak year in garnet
-  // (the scale runs higher, in steps of 20, only if a share on file passes 60%)
-  const YMAX = Math.max(60, Math.ceil(Math.max(...ok.map((r) => r.chinaShare)) / 20) * 20);
+  const YMAX = Math.max(60, Math.ceil(Math.max(...all.map((r) => r.chinaShare)) / 20) * 20);
   const PW = 240, PH = 122, px0 = 10, px1 = 232, py0 = 18, py1 = 98;
   const X = (t) => px0 + ((t - T0) / (T1 - T0)) * (px1 - px0), Y = (v) => py1 - (Math.min(v, YMAX) / YMAX) * (py1 - py0);
-  let d = `<div class="ex-legend"><span><i class="lg-bar"></i>China's share of the firm's revenue, by fiscal year</span><span><i class="lg-top"></i>The year it peaked${anyBreak ? ", by the firm's current way of counting" : ''}</span><span><i class="lg-rule"></i>US export rules of Oct 2022, Oct 2023 and Dec 2024</span>${anyBreak ? `<span><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" style="vertical-align:middle;margin-right:7px"><line x1="4" y1="0" x2="4" y2="12" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/></svg>The firm changed how it counts China</span>` : ''}<span>Same scale on every panel, 0 to ${YMAX}%</span></div><div class="ex-grid">`;
-  // each category is a group as wide as its panels (--n), so the grid can set small categories side by side (src/styles.css);
-  // every bar prints its value, so the panels carry no gridlines
-  const nIn = {}; firms.forEach((f) => { const c = f.meta.category || ''; nIn[c] = (nIn[c] || 0) + 1; });
-  let lastCat = null;
-  firms.forEach((f) => {
-    const cat = f.meta.category || '';
-    if (cat !== lastCat) { d += `${lastCat === null ? '' : '</div>'}<div class="ex-group" style="--n:${nIn[cat]}"><h4 class="ex-cat">${esc(cat)}</h4>`; lastCat = cat; }
-    const changes = f.breaks.map((i) => `${basisWord(f.rows[i - 1].basis)} to ${f.rows[i - 1].fiscalYear}, ${basisWord(f.rows[i].basis)} from ${f.rows[i].fiscalYear}`).join('; ');
-    // each chart has its own address, #/exposure/<slug> (build/exposure.js names the slug); the router scrolls to the id and focuses the figure
-    let s = `<figure class="ex-panel" id="ex-${esc(exSlug(f.firm))}" tabindex="-1"><figcaption><b${SHOWN[f.firm] ? ` title="${esc(f.firm)}"` : ''}>${esc(SHOWN[f.firm] || f.firm)}</b><span${changes ? ` title="Counted by ${esc(changes)}."` : ''}>${f.meta.country ? esc(f.meta.country) + ' · ' : ''}peak ${pct(f.peak.chinaShare)} in ${esc(fyName(f.peak))}</span></figcaption>`;
-    s += `<svg viewBox="0 0 ${PW} ${PH}" role="group" aria-label="${esc(f.firm)}: China share of revenue by fiscal year, ${esc(f.first.fiscalYear)} to ${esc(f.last.fiscalYear)}${changes ? `, counted by ${esc(changes)}` : ''}">`;
-    rules.forEach((r) => { s += `<line x1="${X(r[0]).toFixed(1)}" y1="${py0 - 8}" x2="${X(r[0]).toFixed(1)}" y2="${py1}" class="rule"/>`; });
+  const pct = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%';
+  Object.keys(byFirm).forEach((firm) => {
+    const rows = byFirm[firm], peak = EXPOSURE.peakOf(rows), slot = (px1 - px0) / Math.max(rows.length, 5), bw = Math.min(26, slot * 0.62);
+    let s = `<svg viewBox="0 0 ${PW} ${PH}" focusable="false">`;
+    ['2022-10', '2023-10', '2024-12'].map(tx).forEach((t) => { s += `<line x1="${X(t).toFixed(1)}" y1="${py0 - 8}" x2="${X(t).toFixed(1)}" y2="${py1}" class="rule"/>`; });
     s += `<line x1="${px0}" y1="${py1}" x2="${px1}" y2="${py1}" class="axis"/>`;
-    const n = f.rows.length, slot = (px1 - px0) / Math.max(n, 5), bw = Math.min(26, slot * 0.62);
-    f.rows.forEach((r) => {
-      const cx = X(mid(r.fyEnd)), y = Y(r.chinaShare), h = py1 - y, isTop = r === f.peak;
-      s += `<a href="${safeUrl(r.source || '#')}" target="_blank" rel="noopener" aria-label="${esc(f.firm)} ${esc(r.fiscalYear)}: ${pct(r.chinaShare)} of revenue from China, opens the filing"><rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" class="bar${isTop ? ' top' : ''}" ${attrs(r)}/></a>`;
-      s += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" class="share${isTop ? ' top' : ''}" text-anchor="middle">${pct(r.chinaShare)}</text>`;
+    rows.forEach((r) => {
+      const cx = X(mid(r)), y = Y(r.chinaShare), top = r === peak ? ' top' : '';
+      s += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(py1 - y).toFixed(1)}" class="bar${top}"/>`;
+      s += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" class="share${top}" text-anchor="middle">${pct(r.chinaShare)}</text>`;
     });
-    // a change of counting basis: a dashed line between the two years, the old basis named to its left and the new to its right
-    f.breaks.forEach((i) => {
-      const bx = (X(mid(f.rows[i - 1].fyEnd)) + X(mid(f.rows[i].fyEnd))) / 2, was = basisWord(f.rows[i - 1].basis), now = basisWord(f.rows[i].basis), cw = 6.1;
-      s += `<line x1="${bx.toFixed(1)}" y1="${py0 - 8}" x2="${bx.toFixed(1)}" y2="${py1}" class="line basis" stroke-dasharray="3 2"/>`;
+    // the old basis named to the left of the dashed line and the new one to its right
+    EXPOSURE.breaksOf(rows).forEach((i) => {
+      const bx = (X(mid(rows[i - 1])) + X(mid(rows[i]))) / 2, was = WORD[EXPOSURE.basisOf(rows[i - 1])], now = WORD[EXPOSURE.basisOf(rows[i])], cw = 6.1;
+      s += `<line x1="${bx.toFixed(1)}" y1="${py0 - 8}" x2="${bx.toFixed(1)}" y2="${py1}" class="basis" stroke-dasharray="3 2"/>`;
       s += `<text x="${Math.max(2 + was.length * cw, bx - 3).toFixed(1)}" y="${py0 - 10}" class="tick" text-anchor="end">${esc(was)}</text>`;
       s += `<text x="${Math.min(PW - 2 - now.length * cw, bx + 3).toFixed(1)}" y="${py0 - 10}" class="tick">${esc(now)}</text>`;
     });
     // the first and last fiscal years sit under their own bars, so a label never claims the empty years at the axis ends
     // (design10 data P1.2, 29 Oct 2026). Every firm has three bars or more, so the two never meet
-    const fx = Math.max(22, X(mid(f.first.fyEnd))), lx = Math.min(PW - 22, X(mid(f.last.fyEnd)));
-    s += `<text x="${fx.toFixed(1)}" y="${PH - 4}" class="tick" text-anchor="middle">${esc(f.first.fiscalYear)}</text><text x="${lx.toFixed(1)}" y="${PH - 4}" class="tick" text-anchor="middle">${esc(f.last.fiscalYear)}</text></svg>${f.pnote ? `<p class="ex-pnote">${esc(f.pnote)}</p>` : ''}</figure>`;
-    d += s;
+    const first = rows[0], last = rows[rows.length - 1], fx = Math.max(22, X(mid(first))), lx = Math.min(PW - 22, X(mid(last)));
+    out[EXPOSURE.slug(firm)] = `${s}<text x="${fx.toFixed(1)}" y="${PH - 4}" class="tick" text-anchor="middle">${esc(first.fiscalYear)}</text><text x="${lx.toFixed(1)}" y="${PH - 4}" class="tick" text-anchor="middle">${esc(last.fiscalYear)}</text></svg>`;
   });
-  return d + (lastCat === null ? '' : '</div>') + '</div>';
+  return out;
 }
 
 
@@ -1972,25 +1936,9 @@ const pageDate = (key, content, file) => {
 // the source-tier key sits at the top of each chapter's Sources list (SOURCE_KEY), where the A and B marks are; the footer no longer
 // repeats it (owner, 11 Nov 2026: "i'd like for it to be shorter"). The name stays for the pages that take the footer from here
 const footerKey = footer;
-const suppliersIntro = suppliers.length ? `What each of the ${suppliers.length} firms makes, where it is based, and its position in its market.` : 'The supplier list is not compiled yet.';
-// each firm's market position as readers see it (owner, 23 Nov 2026), read from src/app.js Suppliers.POSITION so the page and
-// the app use the same words: the data keeps Critical, Important, Contested and Diversified, and readers see these
-const POSITION = (() => { const m = /\bPOSITION: (\{[^}]*\})/.exec(read(path.join(root, 'src', 'app.js')) || ''); try { if (m) return new Function('return ' + m[1])(); } catch (e) { /* reported below */ } warn('suppliers: src/app.js Suppliers.POSITION could not be read, so the data\'s level names show'); return { Critical: 'Critical', Important: 'Important', Contested: 'Contested', Diversified: 'Diversified' }; })();
-// the four counts beside the Suppliers title, from the list itself: firms, the countries they are based in, the segments (the
-// list's 20 categories) and the dominant firms (data "Critical"), whose mark is the page's one red wine
-const suppliersFacts = suppliers.length ? `<dl class="sup-facts-row">${[
-  // "home countries": where the firms are based (the Glossary counts its country entries, a different number; 28 Oct 2026)
-  [suppliers.length, 'firms'], [new Set(suppliers.map((r) => r.country)).size, 'home countries'], [new Set(suppliers.map((r) => r.category)).size, 'segments'],
-  [suppliers.filter((r) => r.chokepoint === 'Critical').length, POSITION.Critical]
-].map(([n, k], i) => `<div><dt>${i === 3 ? '<i class="sup-mk" aria-hidden="true"></i>' : ''}${esc(k)}</dt><dd>${n}</dd></div>`).join('')}</dl>` : '';
-// the firm filter's market positions (the values stay the data's, which the app matches on) and the key to the names' colors
-// under the tab row: red wine for dominant, ink for major or challenger, gray for one of many (src/modules/suppliers.css)
-const suppliersPositionOptions = `<option value="">All market positions</option>${['Critical', 'Important', 'Contested', 'Diversified'].map((lv) => `<option value="${lv}">${esc(POSITION[lv])}</option>`).join('')}`;
-const suppliersKey = `<p class="sup-key" id="sup-key" aria-hidden="true"><b class="k-crit">${esc(POSITION.Critical)}</b><b>${esc(POSITION.Important)} or ${esc(POSITION.Contested.toLowerCase())}</b><b class="k-div">${esc(POSITION.Diversified)}</b></p>`;
-// the Export Controls dek and the note under the China revenue charts, printed by the main page and by /export-controls/ (build/modules/reference-pages.js)
-const exposureFirms = new Set(exposure.map((r) => r.firm)).size;
-const controlsDek = `The main rules since 2018, what can still be sold to and from China, and China's share of revenue at ${exposureFirms} firms, from their filings.`;
-const exposureNote = exposure.length ? `The charts cover ${exposureFirms} firms, each of which gives a figure for China in its own filings. Other firms are not shown, and some, such as Lasertec, AGC and Axcelis, give no China figure. Each share is computed from the revenue amounts the firm filed, except Nova's, which its filings give only as a rounded percentage. Firms count China differently, for example by where the goods ship, where they are billed, or where the customer is based. Fiscal years are labeled by the calendar year in which they end.` : '';
+// the Export Controls dek, printed by the main page, by /export-controls/ (build/modules/reference-pages.js), by its share card
+// (build/modules/social.js) and on the Introduction's list of pages (build/modules/walk.js)
+const controlsDek = 'The main rules since 2018, and what can still be sold to and from China.';
 
 const specNames = new Set(platesKit.names);
 all.forEach((ch) => { const s = ch.meta.specimen; if (s && !specNames.has(s)) warn(`${ch.id}: specimen "${s}" has no plate in plates/`); });
@@ -2041,21 +1989,15 @@ suppliers.forEach((r) => {
   r.revenueShown = { amount: t, filed: (CUR_SIGN[code] || code + ' ') + groupDigits(t) + (v.unit && v.unit !== 'one' ? ' ' + v.unit : ''), year: fyShown(v), about: code !== 'USD' && out ? fxConv.label(out.usd) : '', href: v.source || '', note: readerNote(v.note), group: v.scope === 'group' };
 });
 if (revenueOld.length) warn(`revenue: ${revenueOld.length} suppliers have no filed revenue yet and show their earlier dollar figure: ${revenueOld.join(', ')}`);
-// the method note under the Suppliers list: the first paragraph of data/suppliers-revenue-notes.md
-const revNotePara = (unmarked(read(path.join(root, 'data', 'suppliers-revenue-notes.md'))) || '').split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith('#')) || '';
-const suppliersRevenueNote = revNotePara ? inline(revNotePara.replace(/\s+/g, ' '), { id: 'suppliers-revenue', cites: [], figures: [] }) : '';
-
-// each supplier the China revenue panel covers carries its latest China share, ready to print: label for its detail ("China 29.1% of
-// revenue, FY2025"), short for its line in the list ("China 29.1%", or "China 14.2% of Samsung Electronics" for a division, whose
-// figure is its parent's) and href for its chart. A supplier the panel does not cover goes in unchanged.
+// each supplier whose filings give a China figure carries its latest China share, ready to print: label for its Glossary entry ("China
+// 29.1% of revenue, FY2025"), short for one line ("China 29.1%", or "China 14.2% of Samsung Electronics" for a division, whose
+// figure is its parent's) and href for its chart on the China page. Any other supplier goes in unchanged.
 const suppliersData = suppliers.map((r) => {
   const href = exposureJoin.href(r.name); if (!href) return r;
-  const firm = exposureJoin.firmOf(r.name), share = require('./exposure.js').shareText(exposureJoin.latest(r.name)); // "33%" where only a percentage was filed
-  return Object.assign({}, r, { china: { label: exposureJoin.label(r.name), short: 'China ' + share + (require('./exposure.js').PARENTS[r.name] ? ' of ' + firm : ''), href } });
+  const firm = exposureJoin.firmOf(r.name), share = EXPOSURE.shareText(exposureJoin.latest(r.name)); // "33%" where only a percentage was filed
+  return Object.assign({}, r, { china: { label: exposureJoin.label(r.name), short: 'China ' + share + (EXPOSURE.PARENTS[r.name] ? ' of ' + firm : ''), href } });
 });
-// each firm's chart address, for the search entries of the China revenue rows (the rows themselves stay as filed, since the page exports them)
-const exposureLinks = {}; Object.keys(exposureJoin.byFirm).forEach((f) => { exposureLinks[f] = exposureJoin.href(f); });
-const data = { specimenNames: SPECIMEN_NAME, landscape, suppliers: suppliersData, timeline, matrix, flows, exposure, exposureLinks, chapters: all.map((c) => { const card = c.meta.card || {}; return { id: c.id, number: c.number, stage: isStage(c), title: c.title, specimen: c.meta.specimen, oneLiner: c.meta.oneLiner || '', plain: String(c.meta.plain || '').replace(/\s*\(\[source\]\([^)\s]*\)\)/g, ''), score: +card.chokepointScore || 0, concentration: card.concentration || '', band: card.concentration || '', bandRank: BANDS[card.concentration] || 0, chokepoint: isChoke(card.concentration), substitutability: card.substitutability || null, leaders: card.leaders || [], countries: card.countries || [], substitution: card.substitution || {}, chinaStatus: card.chinaStatus || '', usStatus: card.usStatus || '' }; }) };
+const data = { specimenNames: SPECIMEN_NAME, landscape, suppliers: suppliersData, timeline, matrix, flows, chapters: all.map((c) => { const card = c.meta.card || {}; return { id: c.id, number: c.number, stage: isStage(c), title: c.title, specimen: c.meta.specimen, oneLiner: c.meta.oneLiner || '', plain: String(c.meta.plain || '').replace(/\s*\(\[source\]\([^)\s]*\)\)/g, ''), score: +card.chokepointScore || 0, concentration: card.concentration || '', band: card.concentration || '', bandRank: BANDS[card.concentration] || 0, chokepoint: isChoke(card.concentration), substitutability: card.substitutability || null, leaders: card.leaders || [], countries: card.countries || [], substitution: card.substitution || {}, chinaStatus: card.chinaStatus || '', usStatus: card.usStatus || '' }; }) };
 let html = read(path.join(root, 'src', 'template.html'));
 const fill = (k, v) => { html = html.split(`{{${k}}}`).join(v); };
 // the route before boot, inlined in <head>: it shows the routed view while the rest of the page arrives (src/preroute.js),
@@ -2106,13 +2048,12 @@ const ctx = { ruleDetail, root, fs, path, all, chapters, geo, stages, data, esc,
   // the numbered parts of a specimen and the stills of the others, which social.js copies to dist/media
   specimenParts,
   // for the reference pages (build/modules/reference-pages.js): the views' own words and helpers, as the main page uses them
-  suppliersIntro, suppliersRevenueNote, controlsDek, exposureNote, safeUrl, COUNTRY };
+  controlsDek, safeUrl, COUNTRY };
 for (const f of modDir(path.join(root, 'build', 'modules')).filter((x) => x.endsWith('.js'))) {
   try { const out = require(path.join(root, 'build', 'modules', f))(ctx) || {}; Object.keys(out).forEach((k) => fill(k, String(out[k]))); }
   catch (e) { warn(`build module ${f} failed: ${e.message}`); fatal.push(`build/modules/${f} threw: ${e.message}`); }
 }
-// the pages that are files of their own (pages/: AI Chips and China), made here so the search can list what they hold, and written below. The
-// pages the reference pages give their head (ctx.refs) are made first
+// the pages that are files of their own (pages/: AI Chips and Suppliers), made here so the search can list what they hold, and written below
 let ownPages = [];
 try { ownPages = require('../pages/index.js')(ctx); } catch (e) { warn(`pages/ failed: ${e.message}`); fatal.push(`pages/ threw: ${e.stack || e.message}`); }
 fill('SITE_URL', SITE.url); fill('SITE_HOST', SITE.host);
@@ -2125,7 +2066,7 @@ fill('N_STAGES', String(stages.length)); fill('STAGES_WORD', word(stages.length)
 fill('ANALYTICS', SITE.analytics ? `<script>window.goatcounter={path:function(){var p=location.pathname.replace(/index\\.html$/,'');if(p!=='/')return p;return (location.hash||'').replace(/^#\\/?/,'/').replace(/\\?.*$/,'').replace(/^\\/walk\\/.*$/,'/')||'/';}};</script>\n<script async src="https://gc.zgo.at/count.js" data-goatcounter="${esc(SITE.analytics)}"></script>` : ''); fill('THESIS', thesisHTML); fill('SUBTITLE', subtitleHTML);
 // the pages, as the masthead names them (owner, 23 Nov 2026): the Introduction first, as "Intro", and no Home, since the
 // wordmark is the way home
-const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['chips/', 'AI Chips'], ['#/suppliers', 'Suppliers'], ['#/controls', 'Export Controls']].concat(ownPages.some((p) => p.slug === 'china') ? [['china/', 'China']] : [], [['#/glossary', 'Glossary']]).map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
+const sheetPages = [['#/intro', 'Intro'], ['#/chain', 'Supply Chain'], ['chips/', 'AI Chips'], ['suppliers/', 'Suppliers'], ['#/controls', 'Export Controls']].concat(ownPages.some((p) => p.slug === 'china') ? [['china/', 'China']] : [], [['#/glossary', 'Glossary']]).map((p) => `<a href="${p[0]}">${p[1]}</a>`).join('');
 const sheetItem = (ch) => `<li><a href="${ch.id === 'geopolitics' ? '#geopolitics' : '#' + esc(ch.id)}"><span class="n">${pad(ch.number)}</span><span class="t">${esc(ch.title)}</span></a></li>`;
 const sheetChapters = stages.map(sheetItem).join('') + (acrossChapters.length ? `<li class="sheet-k" aria-hidden="true">Across the chain</li>` + acrossChapters.map(sheetItem).join('') : '');
 fill('CONTROLS_LABEL', require('./masthead.js').CONTROLS_LABEL);
@@ -2138,7 +2079,7 @@ fill('CONTENTS', contentsHTML); fill('CHAIN_STANDFIRST', chainStandfirst); fill(
 const ftMark = (html.match(/<svg class="wm-tile"[\s\S]*?<\/svg>/) || [])[0] || '';
 const ftLead = ftMark ? `<span class="ft-mark" aria-hidden="true">${ftMark}</span>` : '';
 fill('FOOTER', ftLead + footer); fill('FOOTER_KEY', ftLead + footerKey);
-fill('SUPPLIERS_INTRO', suppliersIntro); fill('SUPPLIERS_FACTS', suppliersFacts); fill('SUPPLIERS_POSITION_OPTIONS', suppliersPositionOptions); fill('SUPPLIERS_KEY', suppliersKey); fill('SUPPLIERS_REVENUE_NOTE', suppliersRevenueNote); fill('BUILT', builtStr);
+fill('BUILT', builtStr);
 // the PDF title page's art ships beside the page
 // explainer animations: the rendered videos and stills go to dist/media, and so do the pictures of build/machine-parts.js
 { const md = path.join(root, 'media'); if (fs.existsSync(md)) { fs.mkdirSync(path.join(root, 'dist', 'media'), { recursive: true }); fs.readdirSync(md).filter((f) => /\.(mp4|jpg|webp)$/.test(f) && [...USED_MEDIA].some((u) => f.startsWith(u + '-') && (!f.startsWith(u + '-nolabels-') || u in PHONE_TRACKS))).forEach((f) => fs.copyFileSync(path.join(md, f), path.join(root, 'dist', 'media', f)));
@@ -2152,34 +2093,29 @@ fill('BRIEFING', briefingHTML); fill('GLOSSARY_COUNT', String(glossary.length));
 // the Look up page: one list of every term, firm and chip, alphabetical, each with the kind a reader would call it
 const lkSlug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const lkItems = [];
-// the list's labels sit on one line in sentence case: a firm's stage by the short name the Suppliers ribbons print
-// (Suppliers.SHORT in src/app.js), any other stage name with its later words in lower case unless they are acronyms
-// ("Optics & photonics", "Substrates & PCBs"); data-text keeps the full category, so search still finds it
-const LK_SHORT = {
-  'Equipment subsystems and components': 'Equipment subsystems', 'Advanced packaging and OSAT': 'Advanced packaging',
-  'Interconnect and networking': 'Interconnect', 'AI accelerator vendors': 'Accelerator vendors',
-  'Photoresist and materials': 'Photoresist', 'Metrology and inspection': 'Metrology',
-  'Deposition and etch': 'Deposition and etch', 'Chemicals and gases': 'Chemicals and gases',
-  'Systems and servers': 'Systems and servers', 'Power and cooling': 'Power and cooling',
-  'Silicon and wafers': 'Silicon wafers', 'IP and architecture': 'IP and architecture'
-};
-const lkStage = (c) => LK_SHORT[c] || String(c || 'Firm').split(' ').map((w, i) => (i && !/[A-Z].*[A-Z]/.test(w) ? w.toLowerCase() : w)).join(' ');
+// a firm's entry is the short version of its screen on Suppliers, which pages/suppliers/ gives (glossary.js there, 24 Dec 2026): its name there,
+// what it makes in a few words, its text, and the screen's own sentences, which "Where it appears" quotes. data/suppliers.json keeps its longer
+// "role" for the search and the download, and no page prints it
+const onFirm = (r) => { const p = ownPages.find((x) => x.slug === 'suppliers'); return p && p.entry ? p.entry(r.name) : { name: r.name, what: 'Firm', text: r.role || '', says: '' }; };
 // what the prose calls each entry: the name minus its corporate tail, a known nickname, a chip's model code and codename, a term's acronyms
 const LK_SUFFIX = /\s+(Holdings?|Inc\.?|Incorporated|Corporation|Corp\.?|Co\.?|Ltd\.?|Limited|Group|Technologies|Technology|Electronics|Semiconductors?|Industries|International|Systems|Design|Precision|Information|Chemical|Semi)$/i;
 const LK_NICK = { 'Hon Hai Precision': 'Foxconn', 'Carl Zeiss SMT': 'Zeiss', 'Hewlett Packard Enterprise': 'HPE', 'Tokyo Ohka Kogyo': 'TOK', 'Samsung Electronics': 'Samsung', 'Taiwan Semiconductor Manufacturing': 'TSMC', 'Semiconductor Manufacturing International': 'SMIC', 'Advanced Micro Devices': 'AMD', 'BE Semiconductor Industries': 'Besi', 'Yangtze Memory Technologies': 'YMTC', 'ChangXin Memory Technologies': 'CXMT', 'Shanghai Micro Electronics Equipment': 'SMEE', 'Alphawave Semi': 'Alphawave', 'Nippon Sanso Holdings': 'Nippon Sanso', 'Shin-Etsu Chemical': 'Shin-Etsu', 'Super Micro Computer': 'Supermicro' };
-const lkAliases = (name) => { const out = []; let n = name; for (let i = 0; i < 3; i++) { const m = n.replace(LK_SUFFIX, ''); if (m === n) break; n = m; if (n.length >= 3 && n !== name) out.push(n); } if (LK_NICK[name]) out.push(LK_NICK[name]); return out; };
+// a firm's other name that readers type or a chapter prints
+const LK_ALSO = { Nittobo: ['Nitto Boseki'], SMEE: ['Shanghai Micro Electronics Equipment', 'Shanghai Micro Electronics'], 'Shin-Etsu Chemical': ['Shin-Etsu Handotai'] };
+const lkAliases = (name) => { const out = []; let n = name; for (let i = 0; i < 3; i++) { const m = n.replace(LK_SUFFIX, ''); if (m === n) break; n = m; if (n.length >= 3 && n !== name) out.push(n); } if (LK_NICK[name]) out.push(LK_NICK[name]); return out.concat(LK_ALSO[name] || []); };
 glossary.forEach((g) => { const akas = String(g.aka || '').split(/[;,]/).map((x) => x.trim()).filter((x) => x.length >= 3 && x.toLowerCase() !== g.term.toLowerCase() && !/^[a-z]+$/.test(x)); lkItems.push({ kind: 'term', id: 'lk-term-' + lkSlug(g.term), key: 'gl-' + lkSlug(g.term), name: g.term, alias: akas, label: g.label || 'Term', find: String(g.find || '').split(/,\s*/).filter(Boolean), g, text: [g.term, g.aka || '', g.plain].join(' ') }); });
-suppliers.forEach((r) => lkItems.push({ kind: 'firm', id: 'lk-firm-' + lkSlug(r.name), name: r.name, alias: lkAliases(r.name).concat(r.nativeName ? [r.nativeName] : [], r.folded || []), label: lkStage(r.category), key: r.name, native: r.nativeName || '', def: r.role || '', text: [r.name, r.nativeName || '', r.city || '', COUNTRY[r.country] || r.country || '', r.ticker || '', r.category || '', r.subcategory || '', LK_NICK[r.name] || ''].join(' ') })); // and its role, which its row holds under its link (lkWords, below)
+suppliers.forEach((r) => { const e = onFirm(r); lkItems.push({ kind: 'firm', id: 'lk-firm-' + lkSlug(r.name), name: e.name, alias: (e.name === r.name ? [] : [r.name]).concat(lkAliases(r.name), r.nativeName ? [r.nativeName] : [], r.folded || []).filter((x) => x !== e.name), label: e.what, key: r.name, native: r.nativeName || '', def: e.text, text: [e.name, e.name === r.name ? '' : r.name, r.nativeName || '', r.city || '', COUNTRY[r.country] || r.country || '', r.ticker || '', r.category || '', r.subcategory || '', LK_NICK[r.name] || '', e.what].filter(Boolean).join(' ') }); }); // and its text, which its row holds under its link (lkWords, below), and its role, which the search reads from the data (src/modules/lookup.js)
 landscape.forEach((c) => { const al = []; const bare = c.name.replace(/\s*\(.*\)$/, ''); al.push(bare); bare.split(/\s+/).forEach((t) => { if (/\d/.test(t) && t.length >= 3 && t !== bare) al.push(t); }); const paren = (c.name.match(/\(([^)]*)\)/) || [])[1] || ''; paren.split(/[\s,]+/).forEach((t) => { if ((/^[A-Z][a-z]{3,}$/.test(t) && !/variant|configuration|China|licensed|of|the/i.test(t)) || (/\d/.test(t) && t.length >= 4)) al.push(t); }); if (c.family && c.family.length >= 5 && !/^(TPU|Ascend|Siyuan|Pinghu)\b/.test(c.family) && !/\(/.test(c.family)) al.push(c.family); lkItems.push({ kind: 'chip', id: 'lk-chip-' + lkSlug(c.id), name: `${c.vendor} ${c.name}`, alias: al.filter((x, i, arr) => arr.indexOf(x) === i), label: 'AI chip', key: c.id, def: c.notes || '', text: [c.vendor, c.name, c.family || '', (c.process || {}).node || '', (c.memory || {}).type || ''].join(' ') }); });
+// where a firm or a country stands on Suppliers (pages/suppliers/), from the site's root
+const onSuppliers = (kind, k) => { const p = ownPages.find((x) => x.slug === 'suppliers'), at = p && p.at ? p.at[kind](k) : ''; return 'suppliers/' + (at ? '#' + at : ''); };
 // countries: any with three or more firms in the supplier list, a share in the country-share matrix, or a line on the home page's leverage table.
-// The role line is the home page's own (build/modules/summary-a.js exports ROLE), never retyped here; the card reads it from DATA.countries.
+// The role line is build/country-roles.js's, never retyped here; the card reads it from DATA.countries.
 const LK_CC_ALIAS = { US: ['US', 'USA', 'American'], CN: ['CN', 'PRC', 'Chinese'], TW: ['TW', 'Taiwanese'], KR: ['KR', 'ROK', 'Korea', 'Korean', 'South Korean'], JP: ['JP', 'Japanese'], NL: ['NL', 'Dutch', 'Holland'], DE: ['DE', 'German'], GB: ['GB', 'UK', 'Britain', 'British'], CA: ['CA', 'Canadian'], FR: ['FR', 'French'], CH: ['CH', 'Swiss'], AT: ['AT', 'Austrian'], IL: ['IL', 'Israeli'], SG: ['SG', 'Singaporean'], MY: ['MY', 'Malaysian'], IN: ['IN', 'Indian'], TH: ['TH', 'Thai'], IT: ['IT', 'Italian'], IE: ['IE', 'Irish'], DK: ['DK', 'Danish'] };
-let LK_ROLE = {}; try { LK_ROLE = require(path.join(root, 'build', 'modules', 'summary-a.js')).ROLE || {}; } catch (e) { }
-if (!Object.keys(LK_ROLE).length) warn('lookup: the home page does not export its ROLE table, so the country cards carry no role line');
+const LK_ROLE = require('./country-roles.js');
 const lkSupByCC = {}; suppliers.forEach((r) => { lkSupByCC[r.country] = (lkSupByCC[r.country] || 0) + 1; });
 const lkMatrixCC = new Set(); matrix.forEach((r) => Object.keys(r.shares || {}).forEach((c) => { if (/^[A-Z]{2}$/.test(c)) lkMatrixCC.add(c); }));
 data.countries = Object.keys(COUNTRY).filter((cc) => /^[A-Z]{2}$/.test(cc) && ((lkSupByCC[cc] || 0) >= 3 || lkMatrixCC.has(cc) || LK_ROLE[cc]))
-  .map((cc) => ({ code: cc, name: COUNTRY[cc], role: LK_ROLE[cc] || '', panel: html.indexOf(`class="sa-panel" data-cc="${cc}"`) >= 0, aliases: LK_CC_ALIAS[cc] || [cc] }));
+  .map((cc) => ({ code: cc, name: COUNTRY[cc], role: LK_ROLE[cc] || '', at: onSuppliers('country', cc), aliases: LK_CC_ALIAS[cc] || [cc] }));
 data.countries.forEach((c) => lkItems.push({ kind: 'country', id: 'lk-country-' + c.code.toLowerCase(), key: c.code, name: c.name, alias: c.aliases, label: 'Country', def: c.role || '', text: [c.name, c.code, c.aliases.join(' '), 'country'].join(' ') })); // and its role, as a firm's
 lkItems.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 /* the Glossary's Browse A to Z ("Kinds and letters", the owner's choice of 30 Oct 2026; src/modules/lookup.js): every entry
@@ -2189,9 +2125,9 @@ lkItems.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' 
    Under its link, hidden until the entry opens, each row holds the entry's own words, which the Glossary reads them from
    (30 Oct 2026), so every name and definition is in the page as delivered, for search engines: its kind; a term's other
    names, definition, reason and the chapter it is read in, as data/glossary.json gives them; a firm's own name in its own
-   script and its role, a chip's notes, a country's role, as DATA has them. A term's search words are its name, other names
-   and definition, which the Glossary reads from these, so its row carries no data-text; a firm's and a country's are its
-   data-text and its role. A letter's head takes focus when a letter is chosen */
+   script and its text from Suppliers, a chip's notes, a country's role, as DATA has them. A term's search words are its name, other names
+   and definition, which the Glossary reads from these, so its row carries no data-text; a firm's are its data-text, its
+   text and its longer role in the data, and a country's its data-text and its role. A letter's head takes focus when a letter is chosen */
 const LK_LETTERS = ['0-9'].concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
 const lkLetter = (n) => { const c = String(n).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '0-9'; };
 const lkPara = (cls, t) => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
@@ -2199,7 +2135,7 @@ const lkPara = (cls, t) => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
 const LK_PAGES = { 'export-controls': 'Export Controls', china: 'the China page', chips: 'AI Chips', suppliers: 'Suppliers' };
 const lkWords = (i) => {
   if (i.kind === 'term') { const g = i.g, t = g.chapter ? chapterTitle(g.chapter) : null; return lkPara('gl-rk', i.label) + lkPara('gl-ra', g.aka) + lkPara('gl-rp', g.plain) + lkPara('gl-rw', g.why) + (t ? `<p class="gl-rc">Read it in <a href="${esc(g.chapter)}/" data-ch="${esc(g.chapter)}">${esc(t)}</a></p>` : LK_PAGES[g.page] ? `<p class="gl-rc">Read it in <a href="${esc(g.page)}/">${esc(LK_PAGES[g.page])}</a></p>` : ''); }
-  return lkPara('gl-rk', i.kind === 'firm' ? 'Firm · ' + i.label : i.label) + lkPara('gl-ra', i.native) + lkPara('gl-rp', i.def);
+  return lkPara('gl-rk', i.kind === 'firm' ? 'Firm · ' + i.label : i.label) + lkPara('gl-ra', [i.kind === 'firm' && i.key !== i.name ? i.key : '', i.native].filter(Boolean).join(', ')) + lkPara('gl-rp', i.def);
 };
 const lkRow = (i) => `<li class="gl-r" id="${esc(i.id)}" data-kind="${i.kind}" data-key="${esc(i.key || i.name)}"${i.alias && i.alias.length ? ` data-alias="${esc(i.alias.join('|'))}"` : ''}${i.find && i.find.length ? ` data-find="${esc(i.find.join('|'))}"` : ''}${i.g && i.g.mark === false ? ' data-nolink' : ''} data-label="${esc(i.label)}"${i.kind === 'term' ? '' : ` data-text="${esc(i.text.toLowerCase().replace(/\s+/g, ' '))}"`}><a href="#${esc(i.kind === 'term' ? i.key : i.id)}"${i.kind === 'term' ? ` id="${esc(i.key)}"` : ''}>${esc(i.name)}</a><div class="gl-rd" hidden>${lkWords(i)}</div></li>`;
 const lookupListHTML = LK_LETTERS.map((L) => { const rows = lkItems.filter((i) => lkLetter(i.name) === L); return rows.length ? `<li class="gl-g" data-l="${L}"><h3 class="gl-lh" id="gl-lh-${L}" tabindex="-1">${L === '0-9' ? '0–9' : L}</h3><ul class="gl-rows">${rows.map(lkRow).join('')}</ul></li>` : ''; }).join('');
@@ -2233,9 +2169,6 @@ const ecStripHTML = EC_STRIP.html(data, { esc, warn, href: (e) => (e.id ? esc('#
 const ecStripJS = read(path.join(root, 'src', 'modules', EC_STRIP_JS)) || '';
 if (ecStripHTML && !ecStripJS) warn('history strip: src/modules/ec-strip.js is missing, so the strip stays a list on the board');
 fill('CONTROLS_STRIP', ecStripHTML + (ecStripHTML && ecStripJS ? `<script>${ecStripJS.replace(/<\/script/gi, '<\\/script')}</script>` : ''));
-const exposureVizHTML = exposureViz(exposure); // the China revenue panels, on Export Controls and, for its firms' entries, in glossary.js (below)
-fill('EXPOSURE_VIZ', exposureVizHTML);
-fill('EXPOSURE_NOTE', exposureNote);
 /* ---------------- search, the glossary's terms and its passages, as shared data ----------------
    While the home page held every chapter, the app read these from the page: the search index from the chapters, the
    Glossary and the data (src/app.js Tools.buildIndex), the pop-ups' definitions from the Glossary's list (Tip.def), and the
@@ -2243,9 +2176,8 @@ fill('EXPOSURE_NOTE', exposureNote);
    page, so the build reads the same parts of the same markup by the same rules (build/page-text.js) and ships them:
    - search.js, the whole index, in the order and words the app made it, fetched when the search opens (Tools.need);
    - terms.js, every glossary term's definition and the names the empty search suggests, on every page;
-   - glossary.js, every chapter's paragraphs, fetched when the Glossary opens (src/modules/lookup.js), and the China revenue
-     panels its firms' entries copy their small charts from (src/app.js Suppliers.exMini), which on the home page are Export
-     Controls'. Its rows and its entries' words are in its own page's HTML since 30 Oct 2026, so they no longer come with it. */
+   - glossary.js, every chapter's paragraphs, fetched when the Glossary opens (src/modules/lookup.js), and its firms' small
+     China revenue charts (chinaMinis; src/app.js Firms.exMini). Its rows and its entries' words are in its own page's HTML since 30 Oct 2026, so they no longer come with it. */
 const PT = require('./page-text.js');
 // the app's own country names (src/app.js COUNTRY, "United Arab Emirates" where the build says "UAE"), as the index wrote them
 const APP_COUNTRY = (() => { const m = /var COUNTRY = (\{[^;]*\});/.exec(read(path.join(root, 'src', 'app.js')) || ''); try { return m ? new Function('return ' + m[1])() : COUNTRY; } catch (e) { warn('search: src/app.js COUNTRY could not be read, so the build\'s country names stand in'); return COUNTRY; } })();
@@ -2292,10 +2224,9 @@ const searchData = (() => {
     });
   });
   glEntries.forEach((g) => idx.push({ kind: 'Term', title: g.term, text: g.plain, href: '#' + g.id }));
-  (data.suppliers || []).forEach((r) => idx.push({ kind: 'Supplier', title: r.name, text: r.category + ' · ' + (APP_COUNTRY[r.country] || r.country) + (r.role ? ' · ' + r.role : ''), href: '#/suppliers', q: r.name }));
-  ownPages.forEach((p) => (p.search || []).forEach((e) => idx.push(e))); // each chip at its own place on AI Chips, with that page's questions, and China's sections (pages/)
+  ownPages.forEach((p) => (p.search || []).forEach((e) => idx.push(e))); // each chip at its own place on AI Chips, with that page's questions, and each firm, part and country on Suppliers (pages/)
   (data.timeline || []).forEach((e) => idx.push({ kind: 'Event ' + e.date, title: e.title, text: e.summary || '', href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }));
-  (data.exposure || []).forEach((r) => { if (r.chinaShare != null) idx.push({ kind: 'China revenue', title: r.firm + ' ' + r.fiscalYear, text: 'China was ' + r.chinaShare + '% of revenue' + (r.basis ? ' · ' + r.basis : ''), href: (data.exposureLinks || {})[r.firm] || '#/exposure' }); });
+  exposure.forEach((r) => { if (r.chinaShare != null) idx.push({ kind: 'China revenue', title: r.firm + ' ' + r.fiscalYear, text: 'China was ' + r.chinaShare + '% of revenue' + (r.basis ? ' · ' + r.basis : ''), href: exposureJoin.href(r.firm) }); }); // each year, at the firm's chart on the China page
   // each flashcard: Start here's deck (the Introduction's walk, the template's intro part), then each chapter's
   const walkDoc = PT.parse(html.slice(html.indexOf('<!--intro-->'), html.indexOf('<!--/intro-->')));
   const decks = PT.all(walkDoc).filter((n) => PT.hasClass(n, 'fc') && n.attrs.id).map((fc) => [fc, fc.attrs['data-name'] || ''])
@@ -2356,13 +2287,15 @@ const writeAsset = (name, text) => { fs.mkdirSync(ASSET_DIR, { recursive: true }
 const tryPart = (name, code) => `/* ${name} */\ntry {\n${code}\n} catch (e) { console.warn('${name} failed', e); }\n`;
 writeAsset('site.css', siteCSS);
 writeAsset('kit.js', platesKit.code);
-// the chips are the Glossary's entries alone (AI Chips has its own data, pages/chips/): the parts of each record an entry prints
-const homeData = Object.assign({}, data); delete homeData.landscape;
+// the chips and the firms are the Glossary's entries alone (AI Chips and Suppliers have their own data, pages/): the parts of each
+// record an entry prints
+const homeData = Object.assign({}, data); delete homeData.landscape; delete homeData.suppliers;
 const entryChips = landscape.map((c) => { const k = c.compute || {}, m = c.memory || {}, p = c.process || {}; return { id: c.id, slug: c.slug, name: c.name, vendor: c.vendor, vendorCountry: c.vendorCountry, announced: c.announced, shipping: c.shipping, shippingKind: c.shippingKind, shippingAlso: c.shippingAlso, shippingChina: c.shippingChina, status: c.status, target: c.target, process: p, memory: { type: m.type, stacks: m.stacks, capacityGB: m.capacityGB, bandwidthTBs: m.bandwidthTBs }, compute: { fp16TFLOPS: k.fp16TFLOPS, fp8TFLOPS: k.fp8TFLOPS, fp4TFLOPS: k.fp4TFLOPS }, tdpW: c.tdpW, exportStatus: c.exportStatus, notes: c.notes }; });
 writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(homeData)};\n`);
+const entryFirms = suppliersData.map((r) => { const e = onFirm(r), o = Object.assign({}, r, { at: onSuppliers('firm', r.name), what: e.what, says: e.says }); ['revenue', 'revenueUSD', 'revenueUSDBasis', 'moreSources', 'shareNote', 'aiRelevance'].forEach((k) => delete o[k]); return o; });
 // (and the line that tells two names apart, for "EUV vs DUV": the pairs whose two names have entries)
 const glNames = new Set(glossary.map((g) => g.term)), glPairs = readJSON(path.join(root, 'data', 'glossary-pairs.json'), []).filter((p) => p.slice(0, 2).every((k) => k.split('|').some((n) => glNames.has(n))));
-writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\nwindow.CP_PAIRS = ${JSON.stringify(glPairs)};\n`);
+writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\nwindow.CP_DATA.suppliers = ${JSON.stringify(entryFirms)};\nwindow.CP_PAIRS = ${JSON.stringify(glPairs)};\n`);
 writeAsset('terms.js', `window.CP_TERMS = ${JSON.stringify(termsData)};\n`);
 writeAsset('search.js', `window.CP_SEARCH = ${JSON.stringify(searchData)};\n`);
 writeAsset('app.js', read(path.join(root, 'src', 'app.js')) + moduleJS + '\n' + tryPart('cite line', CITE_JS) + tryPart('figure actions', FIG_JS) + tryPart('rail toggle', RAIL_TOGGLE_JS));
@@ -2387,7 +2320,7 @@ fill('STYLESHEET', `<link rel="stylesheet" href="${assetURL['site.css']}">`);
    Each page's preroute line says which page it is (src/preroute.js PAGE), and relink settles its links for where it sits.
    Until 28 Oct 2026 dist/index.html held every chapter and dist/<id>/ a static readable copy of it. */
 const pre = require(path.join(root, 'src', 'preroute.js'));
-const unmark = (h) => h.replace(/[ \t]*<!--\/?(head|home|intro|chain|book|cover|suppliers|glossary)-->\n?/g, '');
+const unmark = (h) => h.replace(/[ \t]*<!--\/?(head|home|intro|chain|book|cover|glossary)-->\n?/g, '');
 const cutOut = (h, mark) => h.replace(new RegExp(`[ \\t]*<!--${mark}-->[\\s\\S]*?<!--/${mark}-->\\n?`, 'g'), '');
 // the page's scripts, in order, after the addresses of the two the app fetches when it needs them (src/app.js need())
 const scriptTags = (names, up) => `<script>window.CP_ASSETS = ${JSON.stringify({ 'search.js': up + assetURL['search.js'], 'glossary.js': up + assetURL['glossary.js'] })};</script>\n`
@@ -2413,7 +2346,6 @@ function relink(h, page) {
       if (!to && page.kind === 'contents' && v.charAt(1) === '/') return page.root + pre.CONTENTS + '/'; // its own route (the Supply Chain tab): its own address
       if (!to && page.kind === pre.GLOSSARY && /^#\/glossary\b/.test(v)) return page.root + pre.GLOSSARY + '/'; // and the Glossary's (its tab, its name)
       if (!to && page.kind === pre.INTRO && /^#\/(intro|walk)$/.test(v)) return page.root + pre.INTRO + '/'; // and the Introduction's (its tab)
-      if (!to && page.kind === pre.SUPPLIERS && v === '#/suppliers') return page.root + pre.SUPPLIERS + '/'; // and Suppliers' (its tab)
       return to ? esc(to) : v;
     }
     if (routed && page.chapter && v === page.chapter + '/') return '#' + page.chapter; // the chapter's own page: its top, in place
@@ -2428,16 +2360,15 @@ function relink(h, page) {
   });
   return h.replace(/\u0000(\d+)\u0000/g, (m, i) => held[+i]);
 }
-// the chapters' passages (the shared data, above) and the China revenue panels; the Glossary's rows and its entries' words are in its page
-writeAsset('glossary.js', `window.CP_GLOSSARY = ${JSON.stringify({ passages: passagesData, charts: exposureVizHTML })};\n`);
+// the chapters' passages (the shared data, above) and the firms' small China revenue charts; the Glossary's rows and its entries' words are in its page
+writeAsset('glossary.js', `window.CP_GLOSSARY = ${JSON.stringify({ passages: passagesData, charts: chinaMinis(exposureJoin.byFirm) })};\n`);
 // the page from the template: the parts it does not hold cut, its own head, preroute line, chapters and scripts in
 function makePage(kind, o) {
   let h = html;
   const put = (k, v) => { h = h.split(`{{${k}}}`).join(v); };
   if (kind !== 'home') h = cutOut(h, 'home');
   if (kind !== pre.INTRO) h = cutOut(h, 'intro'); // the Introduction's walk is its own page's alone (23 Nov 2026)
-  if (kind !== pre.SUPPLIERS) h = cutOut(h, 'suppliers'); // and Suppliers its own page's (23 Nov 2026)
-  if (kind === 'home' || kind === 'glossary' || kind === pre.INTRO || kind === pre.SUPPLIERS) h = cutOut(h, 'chain'); // the home page holds no part of The Chain: its contents have their own page
+  if (kind === 'home' || kind === 'glossary' || kind === pre.INTRO) h = cutOut(h, 'chain'); // the home page holds no part of The Chain: its contents have their own page
   if (kind !== 'glossary') h = cutOut(h, 'glossary'); // the Glossary is its own page's alone
   if (kind === 'chapter') h = cutOut(h, 'book');
   if (kind === 'contents') h = cutOut(h, 'cover'); // the cover is the book's
@@ -2487,6 +2418,8 @@ let glossaryPageHTML = '';
 // the Introduction's page, /introduction/ (23 Nov 2026; until then the home page's walk, under its hero, at #/intro): the walk
 // through the stages with their specimens, the flashcards and Other pages, dated by its text, headed by social.js. Its view is
 // the walk, so the router, the stage and src/modules/walk.js serve it as they served the home's
+// the old addresses of the firms' China revenue (src/preroute.js away(), and /export-controls/#ex-<slug>) lead to places on the China page
+{ const cn = ownPages.find((p) => p.slug === pre.CHINA), lost = [pre.FIRMS].concat(Object.keys(exposureJoin.byFirm).map((f) => 'ex-' + EXPOSURE.slug(f))).filter((id) => !cn || !cn.main.includes(` id="${id}"`)); if (lost.length) { warn(`preroute: /${pre.CHINA}/ has no place for ${lost.slice(0, 4).join(', ')}, where old links to the firms' China revenue lead`); fatal.push(`/${pre.CHINA}/ has no #${lost[0]}`); } }
 if (pre.INTRO !== 'introduction') warn(`preroute: src/preroute.js names the Introduction's page ${pre.INTRO}/, but the build writes introduction/`);
 let introPageHTML = '';
 {
@@ -2498,21 +2431,6 @@ let introPageHTML = '';
   introPageHTML = relink(citeDays(x.split(DAY_TOKEN).join(dayStr(dates.modified)).replace('<!--intro-head-->', () => head)), page);
   writePage('introduction/index.html', introPageHTML);
 }
-// Suppliers' page, /suppliers/ (23 Nov 2026; until then the home page's #/suppliers, with a static reference page at this address
-// whose button opened it): the interactive page itself, the route map first under the title (owner: "when somebody clicks on
-// supplier, the map to be the actual first thing which they see. It should not be optional"), with every firm in its HTML after
-// the interactive parts, dated by its text, headed by reference-pages.js
-if (pre.SUPPLIERS !== 'suppliers') warn(`preroute: src/preroute.js names Suppliers' page ${pre.SUPPLIERS}/, but the build writes suppliers/`);
-let suppliersPageHTML = '';
-{
-  const { h, page } = makePage(pre.SUPPLIERS, { root: '../', chapters: '', ids: [], scripts: ['kit.js', 'data.js', 'terms.js', 'app.js'], head: '<!--suppliers-head-->' });
-  const x = h.split(`Updated ${builtStr}`).join(`Updated ${DAY_TOKEN}`);
-  const dates = pageDate('/suppliers/', x.slice(x.indexOf('<main'), x.indexOf('</main>')));
-  const head = ctx.suppliersHead ? ctx.suppliersHead(dates) : '';
-  if (!head) warn('suppliers page: reference-pages.js gave it no head');
-  suppliersPageHTML = relink(citeDays(x.split(DAY_TOKEN).join(dayStr(dates.modified)).replace('<!--suppliers-head-->', () => head)), page);
-  writePage('suppliers/index.html', suppliersPageHTML);
-}
 // the pages in pages/ (AI Chips, Suppliers): each written whole, in the frame pages/shell.js gives it, dated by its main part, with its
 // downloads and pictures beside it. What an earlier build left in its folder goes
 const ownSizes = [];
@@ -2522,16 +2440,16 @@ ownPages.forEach((p) => {
   const dir = path.join(root, 'dist', p.slug), kept = new Set(['index.html']);
   const f = require('../pages/shell.js')(ctx, p, assetURL), h = f.html(pageDate(`/${p.slug}/`, f.main));
   writePage(`${p.slug}/index.html`, h); ownSizes.push(`${p.slug} ${(Buffer.byteLength(h) / 1024).toFixed(0)} KB`);
-  Object.keys(p.files || {}).forEach((n) => { fs.writeFileSync(path.join(dir, n), p.files[n]); kept.add(n); });
+  Object.keys(p.files || {}).forEach((n) => { fs.mkdirSync(path.dirname(path.join(dir, n)), { recursive: true }); fs.writeFileSync(path.join(dir, n), p.files[n]); kept.add(n); });
   Object.keys(p.pictures || {}).forEach((n) => { const to = path.join(dir, n); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(p.pictures[n], to); kept.add(n); });
   (function sweep(d) { fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const at = path.join(d, e.name); if (e.isDirectory()) { sweep(at); if (!fs.readdirSync(at).length) fs.rmdirSync(at); } else if (!kept.has(path.relative(dir, at))) fs.unlinkSync(at); }); })(dir);
   // every picture the page's HTML and its sheet name is there. A page and its pictures are brought in together (pages/importer.js)
   const named = [...h.matchAll(/\s(?:src|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0]))
     .concat(Object.keys(p.assets || {}).filter((n) => /\.css$/.test(n)).flatMap((n) => [...p.assets[n].matchAll(/url\(["']?([^"')]+)/g)].map((m) => m[1]))).filter((u) => /\.(webp|avif|png|jpg|svg)$/.test(u) && !/^(https?:|data:|\/)/.test(u));
+  const gone = [...new Set(named)].filter((u) => !fs.existsSync(path.join(dir, u))); if (gone.length) { warn(`/${p.slug}/ names ${gone.length} picture(s) that did not come with it: ${gone.slice(0, 4).join(', ')}`); fatal.push(`/${p.slug}/ is missing pictures`); }
   // and every gradient, filter or clip its sheet or its HTML names by url(#id) is in the page: a missing one leaves a shape with no fill
   const lost = [...new Set((h + Object.keys(p.assets || {}).filter((n) => /\.css$/.test(n)).map((n) => p.assets[n]).join('\n')).match(/url\(["']?#[\w-]+/g) || [])].map((u) => u.replace(/^.*#/, '')).filter((id) => !h.includes(` id="${id}"`));
   if (lost.length) { warn(`/${p.slug}/ names what it does not define: ${lost.join(', ')}`); fatal.push(`/${p.slug}/ is missing url(#${lost[0]})`); }
-  const gone = [...new Set(named)].filter((u) => !fs.existsSync(path.join(dir, u))); if (gone.length) { warn(`/${p.slug}/ names ${gone.length} picture(s) that did not come with it: ${gone.slice(0, 4).join(', ')}`); fatal.push(`/${p.slug}/ is missing pictures`); }
 });
 // the home page: dated by its text and DATA, the data its views draw from
 let homeHTML;
@@ -2588,7 +2506,7 @@ for (const ch of all) {
       if (got !== want) strays.push(`#${m[1]} (in ${want || 'the contents'}, shows ${got || 'none'})`);
     }
   });
-  if (cuts.length < 6) warn(`preroute: found ${cuts.length} views on the page, expected 6`);
+  if (cuts.length < 5) warn(`preroute: found ${cuts.length} views on the page, expected 5`);
   if (wrong.length) warn(`preroute: ${wrong.length} ids would show the wrong view while the page loads, so add their prefix to OWN in src/preroute.js: ${wrong.slice(0, 8).join(', ')}`);
   if (strays.length) warn(`preroute: ${strays.length} ids in The Chain would show the wrong chapter while the page loads, so start them with their chapter's id (src/preroute.js chapterOf): ${strays.slice(0, 8).join(', ')}`);
 }
@@ -2638,6 +2556,14 @@ dataFiles.forEach((f) => { // the notes are published without the keepers' {{che
 });
 // and a shared file this build did not write (renamed or retired) leaves dist/assets/
 fs.readdirSync(ASSET_DIR).forEach((f) => { if (!assetURL[f]) fs.unlinkSync(path.join(ASSET_DIR, f)); });
+// the menu's link to Export Controls. The view itself opens at /#/controls, which a search engine reads as the home page, so the link gives
+// the real address, /export-controls/, and a click still opens the view (22 Dec 2026, from the search report)
+{
+  const GO = `<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-to]');if(a&&!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.href=a.getAttribute('data-to');}});</script>`;
+  let n = 0; const D = path.join(root, 'dist'), at = [path.join(D, 'index.html')].concat(fs.readdirSync(D).filter((d) => !/^(export-controls|book)$/.test(d)).map((d) => path.join(D, d, 'index.html'))).filter((f) => fs.existsSync(f));
+  at.forEach((f) => { const h = read(f); let k = 0; const o = h.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/g, (nav) => nav.replace(/<a href="(\.\.\/|)#\/controls"/g, (m, up) => { k++; return `<a href="${up}export-controls/" data-to="${up}#/controls"`; })); if (!k) return; n++; fs.writeFileSync(f, o.replace(/<\/body>/, () => GO + '</body>')); });
+  if (n < 20) fatal.push(`only ${n} pages have the menu's link to Export Controls`);
+}
 const tierTotal = tierCounts([].concat(...all.map((c) => c.cites)));
 // sentences that look forward to a period that has ended by the build date (build/forward-dates.js): listed under their own
 // heading at the foot of the report, with file and line. Warnings only: they never stop the build
@@ -2645,7 +2571,7 @@ let forwardLines = [];
 try { const FD = require('./forward-dates.js'); forwardLines = FD.report(FD(root, today), today); } catch (e) { warn(`forward dates: the check did not run: ${e.message}`); }
 const report = [`built ${new Date().toISOString()}`, `source tiers: A ${tierTotal.A} · B ${tierTotal.B} · disallowed ${tierTotal.C + tierTotal.D} · unclassified ${tierTotal['?']}`, `chapters: ${chapters.length}${geo ? ' + geopolitics' : ''}`, `words: ${totalWords}`, `sources: ${all.reduce((a, c) => a + c.cites.length, 0)}`,
   `landscape: ${landscape.length} chips · suppliers: ${suppliers.length} · timeline: ${timeline.length} · matrix: ${matrix.length} · glossary: ${glossary.length} · controls: ${controls.length} · exposure: ${exposure.length}`, `specimens: ${[...specNames].join(', ')}`,
-  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · suppliers ${(Buffer.byteLength(suppliersPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB${ownSizes.map((x) => ' · ' + x).join('')}`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w), ...forwardLines].join('\n');
+  `size: home ${(homeHTML.length / 1024).toFixed(0)} KB · introduction ${(Buffer.byteLength(introPageHTML) / 1024).toFixed(0)} KB · glossary ${(Buffer.byteLength(glossaryPageHTML) / 1024).toFixed(0)} KB${ownSizes.map((x) => ' · ' + x).join('')}`, ...all.map((c) => { const tc = tierCounts(c.cites); return `  ${pad(c.number)} ${c.id}: ${c.words} words, ${c.cites.length} sources (D ${tc.D}, ? ${tc['?']}), ${(c.meta.figures || []).length} figures`; }), ...warnings.map((w) => 'WARN ' + w), ...forwardLines].join('\n');
 fs.writeFileSync(path.join(root, 'dist', 'build-report.txt'), report);
 console.log(report);
 if (fatal.length) { console.error(`build failed: ${fatal.length} problem${fatal.length === 1 ? '' : 's'}; dist/ is incomplete, do not deploy it`); fatal.forEach((p) => console.error('  ' + p)); process.exit(1); }

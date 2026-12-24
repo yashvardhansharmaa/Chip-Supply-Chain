@@ -1,0 +1,1544 @@
+[
+ {
+  "id": "plant-01",
+  "firm": "ASM International",
+  "product": "atomic layer deposition tools",
+  "hq_country": "NL",
+  "hq_place": "Almere",
+  "main": true,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Singapore",
+    "extent": "most",
+    "note": "about 80 percent of ASM's total volume, all products together"
+   },
+   {
+    "country": "KR",
+    "place": "Dongtan, Hwaseong",
+    "extent": "some",
+    "note": "ASM's center for plasma-enhanced ALD"
+   }
+  ],
+  "being_built": [],
+  "claim": "ASM International is based in the Netherlands, but its Singapore plant makes about 80 percent of its tools by volume.",
+  "quote": "Singapore, our global operation hub, will continue to produce ~80% of ASM's total volume with high efficiency",
+  "url": "https://www.asm.com/media/3skhiimk/asm-2025-annual-report.pdf#page=61",
+  "publisher": "ASM International",
+  "title": "Annual Report 2025, section 13.1 Manufacturing operations",
+  "date": "2026-03-12",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025, and expected to continue"
+ },
+ {
+  "id": "plant-02",
+  "firm": "ASM International",
+  "product": "atomic layer deposition tools",
+  "hq_country": "NL",
+  "hq_place": "Almere",
+  "main": false,
+  "made_in": [
+   {
+    "country": "KR",
+    "place": "Dongtan, Hwaseong",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "ASM finished a larger plant in Hwaseong, South Korea, in 2025, which gives it about three times its earlier capacity there.",
+  "quote": "In Korea, the expansion of our footprint in 2025 will enable roughly a three-fold increase in manufacturing capacity.",
+  "url": "https://www.asm.com/media/3skhiimk/asm-2025-annual-report.pdf#page=61",
+  "publisher": "ASM International",
+  "title": "Annual Report 2025, section 13.1",
+  "date": "2026-03-12",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025"
+ },
+ {
+  "id": "plant-03",
+  "firm": "Hoya",
+  "product": "EUV mask blanks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Tampines, Singapore",
+    "extent": "most",
+    "note": "the source says 'a large share' and gives no figure"
+   }
+  ],
+  "being_built": [],
+  "claim": "Hoya is based in Tokyo, but Singapore makes a large share of its EUV mask blanks.",
+  "quote": "現在、HOYAのEUVマスクブランクスの生産はシンガポールが多くの割合を占めている",
+  "url": "https://www.edb.gov.sg/ja/news-and-insights/success-stories/hoya-electronics-singapore",
+  "publisher": "Singapore Economic Development Board",
+  "title": "Case study on HOYA Electronics Singapore, with a statement by the head of Hoya's LSI division",
+  "date": "2025-06-18",
+  "tier": "not listed (Singapore government agency)",
+  "primary": false,
+  "kind": "fact",
+  "period": "June 2025"
+ },
+ {
+  "id": "plant-04",
+  "firm": "Hoya",
+  "product": "EUV mask blanks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "next to the existing plant, Singapore",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "Hoya will build a second EUV mask blank plant beside its existing one in Singapore, to open in fiscal 2028.",
+  "quote": "Given expected medium-term growth exceeding 10% for EUV mask blanks, HOYA has decided to construct a new plant adjacent to its existing facility in Singapore. The new plant is scheduled to commence operations in FY28",
+  "url": "https://www.hoya.com/ir/2026/en/review/it.html",
+  "publisher": "Hoya",
+  "title": "HOYA Report 2026, Information Technology Business",
+  "date": "2026-12-21",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "announced for fiscal 2028"
+ },
+ {
+  "id": "plant-05",
+  "firm": "Hoya",
+  "product": "EUV mask blanks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Tampines Industrial Crescent, Singapore",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "Hoya's Singapore company, in Tampines, makes and sells mask blanks for semiconductors.",
+  "quote": "HOYA ELECTRONICS 半導体用マス Industrial SINGAPORE PTE. 900 〃 100 − クブランクス",
+  "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y90T.pdf#page=10",
+  "publisher": "Hoya",
+  "title": "Annual securities report for the year to March 2026",
+  "date": "2026-06-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "31 March 2026"
+ },
+ {
+  "id": "plant-06",
+  "firm": "Hoya",
+  "product": "EUV mask blanks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Singapore",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "Hoya did its EUV mask blank research at Nagasaka in Japan and chose Singapore for mass production.",
+  "quote": "in addition to the Nagasaka site (Yamanashi Prefecture), which has been conducting R&D, we plan to install a production line in Singapore to handle EUV mass production",
+  "url": "https://www.hoya.com/wp-content/uploads/2018/08/24.pdf#page=19",
+  "publisher": "Hoya",
+  "title": "Financial results for the first quarter of fiscal 2018",
+  "date": "2018-08-03",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "plan of August 2018; the line was installed by May 2020"
+ },
+ {
+  "id": "plant-07",
+  "firm": "VAT Group",
+  "product": "vacuum valves for chipmaking and related industries",
+  "hq_country": "CH",
+  "hq_place": "Haag",
+  "main": true,
+  "made_in": [
+   {
+    "country": "CH",
+    "place": "Haag",
+    "extent": "some"
+   },
+   {
+    "country": "MY",
+    "place": "Penang",
+    "extent": "some"
+   },
+   {
+    "country": "RO",
+    "place": "Arad",
+    "extent": "some",
+    "note": "parts for the other two plants, not finished valves"
+   }
+  ],
+  "being_built": [],
+  "claim": "VAT, based in Switzerland, makes its valves at two main plants, in Haag in Switzerland and Penang in Malaysia, and either one can build the full range.",
+  "quote": "production capacity of over CHF 2 billion at its two main production hubs in Switzerland and Malaysia",
+  "url": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/strategy-business-model.pdf#page=9",
+  "publisher": "VAT Group",
+  "title": "Annual Report 2025, Strategy and business model",
+  "date": "2026-03-03",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025"
+ },
+ {
+  "id": "plant-08",
+  "firm": "VAT Group",
+  "product": "vacuum valves for chipmaking and related industries",
+  "hq_country": "CH",
+  "hq_place": "Haag",
+  "main": false,
+  "made_in": [
+   {
+    "country": "MY",
+    "place": "Penang",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "VAT's Malaysian plant reached a record output of CHF 400 million in 2025, and VAT is doubling its capacity.",
+  "quote": "With over 1,000 people working in Malaysia, a doubling of capacity to reach the target output of around CHF 1.2 billion is on track",
+  "url": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/group-results.pdf#page=5",
+  "publisher": "VAT Group",
+  "title": "Annual Report 2025, Group results",
+  "date": "2026-03-03",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025"
+ },
+ {
+  "id": "plant-09",
+  "firm": "KLA",
+  "product": "process control tools",
+  "hq_country": "US",
+  "hq_place": "Milpitas, California",
+  "main": true,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Ang Mo Kio, Singapore",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "KLA, based in California, opened its second new building at Ang Mo Kio in Singapore in November 2026 to make process control equipment.",
+  "quote": "all engineered to meet stringent requirements for manufacturing advanced process control equipment",
+  "url": "https://ir.kla.com/news-events/press-releases/detail/526/kla-celebrates-building-22b-opening-in-singapore-and",
+  "publisher": "KLA",
+  "title": "KLA celebrates Building 22B opening in Singapore and outlines plans for further expansion",
+  "date": "2026-11-20",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "November 2026"
+ },
+ {
+  "id": "plant-10",
+  "firm": "KLA",
+  "product": "process control tools",
+  "hq_country": "US",
+  "hq_place": "Milpitas, California",
+  "main": false,
+  "made_in": [
+   {
+    "country": "US",
+    "place": "not named",
+    "extent": "not stated"
+   },
+   {
+    "country": "SG",
+    "place": "not named",
+    "extent": "not stated"
+   },
+   {
+    "country": "IL",
+    "place": "not named",
+    "extent": "not stated"
+   },
+   {
+    "country": "CN",
+    "place": "not named",
+    "extent": "not stated"
+   },
+   {
+    "country": "Europe",
+    "place": "various",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "KLA makes its products in the United States, Singapore, Israel, China and Europe.",
+  "quote": "Our principal manufacturing activities occur in the U.S., Singapore, Israel, China and various locations throughout Europe.",
+  "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf#page=9",
+  "publisher": "KLA",
+  "title": "Annual report on Form 10-K for the year to June 2026",
+  "date": "2026-08-06",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "year to 30 June 2026"
+ },
+ {
+  "id": "plant-11",
+  "firm": "KLA",
+  "product": "process control tools",
+  "hq_country": "US",
+  "hq_place": "Milpitas, California",
+  "main": false,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Singapore",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "KLA's newest Singapore plant was planned to make wafer geometry, optical inspection and electron-beam inspection tools.",
+  "quote": "complex and sophisticated wafer geometry, optical defect inspection, and eBeam defect inspection and review tools",
+  "url": "https://www.edb.gov.sg/en/news-and-insights/semiconductor-firm-kla-opens-new-singapore-plant-that-will-create-400-new-jobs",
+  "publisher": "Singapore Economic Development Board, reprinting The Straits Times",
+  "title": "Semiconductor firm KLA opens new Singapore plant that will create 400 new jobs",
+  "date": "2024-10-04",
+  "tier": "not listed (Singapore government agency)",
+  "primary": false,
+  "kind": "fact",
+  "period": "October 2024"
+ },
+ {
+  "id": "plant-12",
+  "firm": "Nvidia",
+  "product": "high-end AI accelerators",
+  "hq_country": "US",
+  "hq_place": "Santa Clara, California",
+  "main": true,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "not named by Nvidia",
+    "extent": "not stated",
+    "note": "made by TSMC and other firms, not by Nvidia"
+   },
+   {
+    "country": "KR",
+    "place": "not named by Nvidia",
+    "extent": "not stated",
+    "note": "made by other firms"
+   },
+   {
+    "country": "US",
+    "place": "Phoenix, Arizona",
+    "extent": "some",
+    "note": "Blackwell wafers only, made by TSMC"
+   }
+  ],
+  "being_built": [],
+  "claim": "Nvidia, based in California, does not make its own chips: other firms make, package and test them, mainly in Asia.",
+  "quote": "While currently our supply chain is mainly concentrated in Asia, we are expanding into the U.S. and Latin America.",
+  "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/10K-NVDA.pdf#page=8",
+  "publisher": "Nvidia",
+  "title": "Annual report on Form 10-K for fiscal 2026",
+  "date": "2026-02-25",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "January 2026"
+ },
+ {
+  "id": "plant-13",
+  "firm": "Nvidia",
+  "product": "high-end AI accelerators",
+  "hq_country": "US",
+  "hq_place": "Santa Clara, California",
+  "main": false,
+  "made_in": [],
+  "being_built": [],
+  "claim": "In February 2026 Nvidia told investors that its wafers were made, packaged and tested by other firms outside the United States.",
+  "quote": "Our semiconductor wafers are manufactured, assembled, tested and packaged by third parties located outside of the United States",
+  "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/10K-NVDA.pdf#page=19",
+  "publisher": "Nvidia",
+  "title": "Annual report on Form 10-K for fiscal 2026",
+  "date": "2026-02-25",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "January 2026"
+ },
+ {
+  "id": "plant-14",
+  "firm": "Nvidia",
+  "product": "high-end AI accelerators",
+  "hq_country": "US",
+  "hq_place": "Santa Clara, California",
+  "main": false,
+  "made_in": [
+   {
+    "country": "US",
+    "place": "Phoenix, Arizona",
+    "extent": "some",
+    "note": "wafers, made by TSMC"
+   }
+  ],
+  "being_built": [],
+  "claim": "TSMC makes wafers of Nvidia's Blackwell chips in volume in Phoenix, Arizona.",
+  "quote": "The new TSMC factory in Phoenix, Arizona, is manufacturing NVIDIA Blackwell wafers in volume.",
+  "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/",
+  "publisher": "Nvidia",
+  "title": "NVIDIA and Partners Build in America, for America",
+  "date": "2026-08-05",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "August 2026"
+ },
+ {
+  "id": "plant-15",
+  "firm": "Nvidia",
+  "product": "high-end AI accelerators",
+  "hq_country": "US",
+  "hq_place": "Santa Clara, California",
+  "main": false,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "not named",
+    "extent": "some",
+    "note": "packaging, by SPIL"
+   }
+  ],
+  "being_built": [],
+  "claim": "Nvidia pays packaging firms to add capacity for its chips in Taiwan, Arizona and South Korea.",
+  "quote": "NVIDIA is supporting Amkor’s expansion of advanced packaging capacity in Arizona and South Korea through multiyear agreements",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+  "publisher": "Nvidia",
+  "title": "NVIDIA Expands Commitments With Supply Chain Partners",
+  "date": "2026-11-17",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "November 2026"
+ },
+ {
+  "id": "plant-16",
+  "firm": "Micron Technology",
+  "product": "HBM",
+  "hq_country": "US",
+  "hq_place": "Boise, Idaho",
+  "main": true,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "Taichung (packaging and test)",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "SG",
+    "place": "Singapore",
+    "extent": "some",
+    "start": "first output expected early in calendar 2027",
+    "note": "HBM packaging"
+   },
+   {
+    "country": "US",
+    "place": "not named for HBM",
+    "extent": "not stated",
+    "start": "none given",
+    "note": "Micron says it intends to bring HBM packaging to the US"
+   }
+  ],
+  "claim": "Micron, based in Idaho, makes HBM in Taiwan.",
+  "quote": "In Taiwan, we are modernizing our production capacity for DRAM and HBM products to meet rising market demand.",
+  "url": "https://www.micron.com/content/dam/micron/global/public/programs/sustainability/documents/micron-technology-2026-sustainability-report.pdf#page=44",
+  "publisher": "Micron",
+  "title": "2026 sustainability report, letter from the executive vice president of global operations",
+  "date": "2026-04-23",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "early 2026"
+ },
+ {
+  "id": "plant-17",
+  "firm": "Micron Technology",
+  "product": "HBM",
+  "hq_country": "US",
+  "hq_place": "Boise, Idaho",
+  "main": false,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "Taichung",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "Micron's plant in Taichung, opened in November 2023, tests and packages HBM.",
+  "quote": "整合了先進探測、封裝和測試功能，將進一步推動美光高頻寬記憶體（HBM3E）與其他 DRAM 產品的量產能力",
+  "url": "https://tw.micron.com/about/blog/company/events/taiwan-new-facility-supports-hbm3e-ramp-dram-tech-deployment",
+  "publisher": "Micron",
+  "title": "台灣美光全新先進封裝測試廠（台中四廠）支援 HBM3E 產能、DRAM 技術部署",
+  "date": "2023-11-05",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "November 2023"
+ },
+ {
+  "id": "plant-18",
+  "firm": "Micron Technology",
+  "product": "HBM",
+  "hq_country": "US",
+  "hq_place": "Boise, Idaho",
+  "main": false,
+  "made_in": [],
+  "being_built": [
+   {
+    "country": "SG",
+    "place": "Singapore",
+    "extent": "some",
+    "start": "first output expected early in calendar 2027"
+   }
+  ],
+  "claim": "Micron expects first output from an HBM packaging plant in Singapore early in 2027.",
+  "quote": "In Singapore, cleanroom preparation is ahead of plan at our HBM advanced packaging facility, with initial output expected in early calendar 2027.",
+  "url": "https://investors.micron.com/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=3",
+  "publisher": "Micron",
+  "title": "Fiscal fourth quarter 2026 prepared remarks",
+  "date": "2026-09-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "forecast",
+  "period": "September 2026"
+ },
+ {
+  "id": "plant-19",
+  "firm": "Micron Technology",
+  "product": "HBM",
+  "hq_country": "US",
+  "hq_place": "Boise, Idaho",
+  "main": false,
+  "made_in": [],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "not named",
+    "extent": "not stated",
+    "start": "none given"
+   }
+  ],
+  "claim": "Micron has said it intends to bring HBM packaging to the United States, without giving a start date.",
+  "quote": "FY25 we announced our intention to bring advanced packaging capabilities to the U.S. to enable long-term growth in high-bandwidth memory (HBM).",
+  "url": "https://www.micron.com/content/dam/micron/global/public/programs/sustainability/documents/micron-technology-2026-sustainability-report.pdf#page=44",
+  "publisher": "Micron",
+  "title": "2026 sustainability report",
+  "date": "2026-04-23",
+  "tier": "A",
+  "primary": true,
+  "kind": "forecast",
+  "period": "fiscal 2025 announcement"
+ },
+ {
+  "id": "plant-20",
+  "firm": "JX Advanced Metals",
+  "product": "sputtering targets for semiconductors",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Isohara (Kitaibaraki) and Hitachi, Ibaraki",
+    "extent": "all",
+    "stage": "melting to heat treatment"
+   },
+   {
+    "country": "JP",
+    "place": "Isohara and Hitachinaka, Ibaraki",
+    "extent": "some",
+    "stage": "machining and bonding"
+   },
+   {
+    "country": "US",
+    "place": "Mesa, Arizona (and Chandler in the 2025 report)",
+    "extent": "some",
+    "stage": "machining and bonding"
+   },
+   {
+    "country": "KR",
+    "place": "Pyeongtaek",
+    "extent": "some",
+    "stage": "machining and bonding"
+   },
+   {
+    "country": "TW",
+    "place": "Longtan, Taoyuan, by the address of its Taiwan company",
+    "extent": "some",
+    "stage": "machining and bonding"
+   }
+  ],
+  "being_built": [],
+  "claim": "JX melts and forges the metal for its sputtering targets only in Japan, then machines and bonds them in Japan, the United States, South Korea and Taiwan.",
+  "quote": "We operate factories in regions where major semiconductor manufacturers operate manufacturing facilities, including Mesa, Arizona, Taiwan, and South Korea.",
+  "url": "https://www.jx-nmm.com/english/ir/integrated/pdf/report2025_e_full_interactive.pdf#page=27",
+  "publisher": "JX Advanced Metals",
+  "title": "Integrated Report 2025",
+  "date": "2025-12-15",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "fiscal 2025"
+ },
+ {
+  "id": "plant-21",
+  "firm": "JX Advanced Metals",
+  "product": "sputtering targets for semiconductors",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Isohara Works, Ibaraki",
+    "extent": "all",
+    "stage": "upstream processes"
+   },
+   {
+    "country": "US",
+    "place": "not named",
+    "extent": "some",
+    "stage": "machining"
+   },
+   {
+    "country": "KR",
+    "place": "not named",
+    "extent": "some",
+    "stage": "machining"
+   },
+   {
+    "country": "TW",
+    "place": "not named",
+    "extent": "some",
+    "stage": "machining"
+   }
+  ],
+  "being_built": [],
+  "claim": "JX's product page names one works in Japan for the early steps and four countries for machining.",
+  "quote": "Upstream processes and machining: Isohara Works (Ibaraki Prefecture) Machining: USA, South Korea, Taiwan",
+  "url": "https://www.jx-nmm.com/english/products/sputtering/semiconductor_st/",
+  "publisher": "JX Advanced Metals",
+  "title": "Sputtering Target (PVD) for Semiconductor",
+  "date": "2026-12-21",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "undated page, read 21 December 2026"
+ },
+ {
+  "id": "plant-22",
+  "firm": "JX Advanced Metals",
+  "product": "sputtering targets for semiconductors",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "KR",
+    "place": "Pyeongtaek",
+    "extent": "some",
+    "stage": "machining"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "KR",
+    "place": "Pyeongtaek",
+    "extent": "some",
+    "start": "in phases from the second half of fiscal 2027"
+   }
+  ],
+  "claim": "JX is spending about 4 billion yen to expand machining of its targets in South Korea.",
+  "quote": "JX Advanced Metals Korea is responsible for the downstream (processing) stage of semiconductor sputtering targets in South Korea",
+  "url": "https://www.jx-nmm.com/english/newsrelease/fy2026/20260723_02.html",
+  "publisher": "JX Advanced Metals",
+  "title": "Expansion of Processing Capacity for Semiconductor Sputtering Targets at JX Advanced Metals Korea",
+  "date": "2026-07-23",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "July 2026"
+ },
+ {
+  "id": "plant-23",
+  "firm": "Ibiden",
+  "product": "FC-BGA package substrates",
+  "hq_country": "JP",
+  "hq_place": "Ogaki, Gifu",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Ogaki (Ogaki, Ogaki Central, Gama and Aoyanagi plants) and Ono, Gifu",
+    "extent": "some"
+   },
+   {
+    "country": "PH",
+    "place": "Batangas",
+    "extent": "some"
+   },
+   {
+    "country": "MY",
+    "place": "Penang",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "Ibiden, based in Ogaki in Japan, makes package substrates at five plants in Gifu Prefecture and at one each in the Philippines and Malaysia.",
+  "quote": "Overseas: IBIDEN Philippines, Inc, IBIDEN Electronics Malaysia Sdn. Bhd.",
+  "url": "https://www.ibiden.com/ir/items/IntegratedReport2025_en.pdf#page=24",
+  "publisher": "Ibiden",
+  "title": "Integrated Report 2025, Electronics Operation: production bases",
+  "date": "2025-10-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "fiscal 2024"
+ },
+ {
+  "id": "plant-24",
+  "firm": "Ibiden",
+  "product": "FC-BGA package substrates",
+  "hq_country": "JP",
+  "hq_place": "Ogaki, Gifu",
+  "main": false,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Gama Plant, Ogaki, and Ono Plant, Ono-cho, Gifu",
+    "extent": "some"
+   }
+  ],
+  "being_built": [],
+  "claim": "Ibiden is adding capacity for AI server substrates mainly at its Gama plant in Ogaki, and also at plants abroad.",
+  "quote": "Gama Plant (3-200 Gama-cho, Ogaki City, Gifu Prefecture) and other existing plants, including those overseas",
+  "url": "https://www.ibiden.com/ir/items/icpkggcapitalinvestment2026.pdf",
+  "publisher": "Ibiden",
+  "title": "Notice Regarding Capital Investment for High-Performance IC Package Substrates",
+  "date": "2026-02-03",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "fiscal 2026 to fiscal 2028"
+ },
+ {
+  "id": "plant-25",
+  "firm": "Ibiden",
+  "product": "FC-BGA package substrates",
+  "hq_country": "JP",
+  "hq_place": "Ogaki, Gifu",
+  "main": false,
+  "made_in": [],
+  "being_built": [
+   {
+    "country": "MY",
+    "place": "Penang",
+    "extent": "some",
+    "start": "equipment to be complete June 2029"
+   }
+  ],
+  "claim": "Ibiden plans to spend 122.7 billion yen on its plant in Penang, Malaysia, between February 2026 and June 2029.",
+  "quote": "マレーシア工場 クトロニクス (Penang, 電子 生産設備 122,700",
+  "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YC4B.pdf#page=30",
+  "publisher": "Ibiden",
+  "title": "Annual securities report for the year to March 2026",
+  "date": "2026-06-18",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "plan at 31 March 2026"
+ },
+ {
+  "id": "plant-26",
+  "firm": "Advantest",
+  "product": "chip test tools",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Gunma Factory, Ora-machi, Gunma",
+    "extent": "some"
+   },
+   {
+    "country": "KR",
+    "place": "Cheonan",
+    "extent": "some"
+   },
+   {
+    "country": "MY",
+    "place": "not named",
+    "extent": "not stated",
+    "note": "the firm names a production site there but not what it makes"
+   }
+  ],
+  "being_built": [],
+  "claim": "Advantest, based in Tokyo, lists plants for its test systems business in Gunma in Japan and Cheonan in South Korea, and has other firms build some of its testers.",
+  "quote": "The production activities of this segment are handled by the Company, several outsourced companies, and others.",
+  "url": "https://www.advantest.com/document/en/investors/ir-library/report/IR_SecuritiesandBusinessReport_84th_en.pdf#page=57",
+  "publisher": "Advantest",
+  "title": "Securities and business report for the 84th fiscal year",
+  "date": "2026-06-24",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "year to March 2026"
+ },
+ {
+  "id": "plant-27",
+  "firm": "Advantest",
+  "product": "chip test tools",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [],
+  "being_built": [],
+  "claim": "Advantest has electronics manufacturers build its high-volume testers and makes the complex, low-volume ones itself.",
+  "quote": "For high-volume, low-mix or highly configurable products, we utilize fully outsourced manufacturing through Electronics Manufacturing Services (EMS) partners",
+  "url": "https://www.advantest.com/document/en/investors/ir-library/annual/E_all_IAR2026.pdf#page=31",
+  "publisher": "Advantest",
+  "title": "Integrated Annual Report 2026",
+  "date": "2026-09-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2026"
+ },
+ {
+  "id": "plant-28",
+  "firm": "Samsung Electronics",
+  "product": "HBM",
+  "hq_country": "KR",
+  "hq_place": "Suwon",
+  "main": true,
+  "made_in": [],
+  "being_built": [],
+  "claim": "Samsung's reports do not say which plants make its HBM.",
+  "quote": "memory output in 1Gb equivalents was 2,000,437 million (major production sites: Korea [Hwaseong, Pyeongtaek, etc.] and China)",
+  "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=8",
+  "publisher": "Samsung Electronics",
+  "title": "Business report for the third quarter of 2026",
+  "date": "2026-11-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "July to September 2026"
+ },
+ {
+  "id": "plant-29",
+  "firm": "Samsung Electronics",
+  "product": "advanced logic chips (foundry)",
+  "hq_country": "KR",
+  "hq_place": "Suwon",
+  "main": true,
+  "made_in": [
+   {
+    "country": "KR",
+    "place": "Hwaseong and Pyeongtaek",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "Taylor, Texas",
+    "extent": "some",
+    "start": "mass production targeted for 2027; second plant 2030"
+   }
+  ],
+  "claim": "Samsung's first plant in Taylor, Texas, is running, with mass production planned for 2027.",
+  "quote": "Samsung’s first fab in Taylor is now in operation, with mass production targeted for 2027. The second fab is under construction, with production targeted to begin in 2030.",
+  "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+  "publisher": "Samsung",
+  "title": "Samsung Electronics to Expand Advanced Semiconductor Manufacturing Investment in Texas to US$133 Billion",
+  "date": "2026-12-17",
+  "tier": "A",
+  "primary": true,
+  "kind": "forecast",
+  "period": "December 2026"
+ },
+ {
+  "id": "plant-30",
+  "firm": "Lasertec",
+  "product": "EUV mask and mask blank inspection tools",
+  "hq_country": "JP",
+  "hq_place": "Yokohama",
+  "main": true,
+  "made_in": [],
+  "being_built": [],
+  "claim": "Lasertec has other firms build much of what it sells and does not say where its EUV inspection tools are made.",
+  "quote": "製品製造の多くを協力会社に委 託しています",
+  "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z32V.pdf#page=7",
+  "publisher": "Lasertec",
+  "title": "Annual securities report for the year to June 2026",
+  "date": "2026-09-24",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "year to June 2026"
+ },
+ {
+  "id": "plant-31",
+  "firm": "ASML",
+  "product": "EUV lithography scanners",
+  "hq_country": "NL",
+  "hq_place": "Veldhoven",
+  "main": true,
+  "made_in": [
+   {
+    "country": "NL",
+    "place": "Veldhoven",
+    "extent": "not stated",
+    "stage": "final assembly",
+    "note": "the only site ASML names for assembling EUV scanners"
+   },
+   {
+    "country": "US",
+    "place": "Wilton, Connecticut",
+    "extent": "some",
+    "stage": "top module (reticle stage and handler)"
+   },
+   {
+    "country": "US",
+    "place": "San Diego, California",
+    "extent": "some",
+    "stage": "droplet generator in the light source"
+   }
+  ],
+  "being_built": [],
+  "claim": "ASML assembles its EUV scanners at its headquarters in Veldhoven, the Netherlands.",
+  "quote": "Almost 3,000 employees work in the two factories on site, assembling our EUV and DUV lithography systems.",
+  "url": "https://www.asml.com/en/careers/teams/manufacturing",
+  "publisher": "ASML",
+  "title": "Manufacturing (careers)",
+  "date": "2026-12-21",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "undated page, read 21 December 2026"
+ },
+ {
+  "id": "plant-32",
+  "firm": "ASML",
+  "product": "EUV lithography scanners",
+  "hq_country": "NL",
+  "hq_place": "Veldhoven",
+  "main": false,
+  "made_in": [
+   {
+    "country": "NL",
+    "place": "Veldhoven, Eindhoven, Oirschot",
+    "extent": "not stated"
+   },
+   {
+    "country": "DE",
+    "place": "Berlin",
+    "extent": "not stated"
+   },
+   {
+    "country": "US",
+    "place": "Wilton and San Diego",
+    "extent": "not stated"
+   },
+   {
+    "country": "KR",
+    "place": "Pyeongtaek",
+    "extent": "not stated"
+   },
+   {
+    "country": "TW",
+    "place": "Linkou and Tainan",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "ASML's own plants are in the Netherlands, Germany, the United States, South Korea and Taiwan.",
+  "quote": "All of our manufacturing activities, including subassembly, final assembly and system testing, take place in (cleanroom) facilities in Veldhoven, Eindhoven, Oirschot (the Netherlands), Berlin (Germany), Wilton, San Diego (US), Pyeongtaek (South Korea) and Linkou and Tainan (Taiwan).",
+  "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=68",
+  "publisher": "ASML",
+  "title": "Annual Report 2025, Strategic report",
+  "date": "2026-02-25",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025"
+ },
+ {
+  "id": "plant-33",
+  "firm": "ASML",
+  "product": "EUV lithography scanners",
+  "hq_country": "NL",
+  "hq_place": "Veldhoven",
+  "main": false,
+  "made_in": [
+   {
+    "country": "US",
+    "place": "Wilton, Connecticut",
+    "extent": "some",
+    "stage": "top module"
+   }
+  ],
+  "being_built": [],
+  "claim": "The top part of ASML's newest EUV scanners is built in Wilton, Connecticut, and shipped to Veldhoven.",
+  "quote": "Today, the top modules of ASML’s next-gen EUV machines are built in Wilton.",
+  "url": "https://www.asml.com/en/company/stories/2023/seven-things-about-our-wilton-history",
+  "publisher": "ASML",
+  "title": "7 things you didn't know about ASML's history in Wilton, Connecticut",
+  "date": "2023-10-11",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "October 2023"
+ },
+ {
+  "id": "plant-34",
+  "firm": "Cymer",
+  "product": "the light sources in EUV scanners",
+  "hq_country": "US",
+  "hq_place": "San Diego, California (parent ASML, NL)",
+  "main": true,
+  "made_in": [
+   {
+    "country": "US",
+    "place": "San Diego, California",
+    "extent": "some",
+    "note": "the droplet generator; ASML does not say where the rest of the source is assembled"
+   }
+  ],
+  "being_built": [],
+  "claim": "ASML's San Diego site designs the light source for EUV scanners and makes one of its critical parts, the droplet generator.",
+  "quote": "designs, develops and qualifies the EUV (extreme ultraviolet) laser-produced plasma light source, and manufactures a critical system component called the droplet generator",
+  "url": "https://www.asml.com/en/company/about-asml/locations/san-diego",
+  "publisher": "ASML",
+  "title": "San Diego, California",
+  "date": "2026-12-21",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "undated page, read 21 December 2026"
+ },
+ {
+  "id": "plant-35",
+  "firm": "Carl Zeiss SMT",
+  "product": "the optics in ASML's EUV scanners",
+  "hq_country": "DE",
+  "hq_place": "Oberkochen",
+  "main": true,
+  "made_in": [
+   {
+    "country": "DE",
+    "place": "Oberkochen",
+    "extent": "all",
+    "note": "an unqualified statement; Zeiss does not use the word 'all'"
+   }
+  ],
+  "being_built": [],
+  "claim": "Zeiss develops and makes the optics for EUV scanners in Oberkochen, Germany.",
+  "quote": "Optics is the key element to such appliances and ZEISS develops and manufactures them in Oberkochen.",
+  "url": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2022/kretschmann.html",
+  "publisher": "Zeiss",
+  "title": "Governor Kretschmann visits ZEISS",
+  "date": "2022-06-24",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "June 2022"
+ },
+ {
+  "id": "plant-36",
+  "firm": "Carl Zeiss SMT",
+  "product": "the optics in ASML's EUV scanners",
+  "hq_country": "DE",
+  "hq_place": "Oberkochen",
+  "main": false,
+  "made_in": [
+   {
+    "country": "DE",
+    "place": "Oberkochen",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "Zeiss is adding about 25,000 square meters of production space in Oberkochen.",
+  "quote": "In total, ZEISS SMT is creating around 25,000 square meters of additional space there for production and production-related areas.",
+  "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/smt-capacity-expansion.html",
+  "publisher": "Zeiss",
+  "title": "ZEISS SMT expands capacity for the future of the semiconductor industry",
+  "date": "2026-07-24",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "July 2026"
+ },
+ {
+  "id": "plant-37",
+  "firm": "Trumpf",
+  "product": "the drive lasers for the light sources in EUV scanners",
+  "hq_country": "DE",
+  "hq_place": "Ditzingen",
+  "main": true,
+  "made_in": [
+   {
+    "country": "DE",
+    "place": "Ditzingen",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "The Trumpf company that develops and makes the drive lasers for EUV light sources is in Ditzingen, Germany.",
+  "quote": "TRUMPF now has over 500 employees working in the development and production of the high-power laser",
+  "url": "https://www.deutscher-zukunftspreis.de/en/team-1-2020",
+  "publisher": "Deutscher Zukunftspreis (German Future Prize)",
+  "title": "Team 1, 2020",
+  "date": "2020-11-25",
+  "tier": "not listed",
+  "primary": false,
+  "kind": "fact",
+  "period": "2020"
+ },
+ {
+  "id": "plant-38",
+  "firm": "Hitachi High-Tech",
+  "product": "critical dimension metrology tools (CD-SEMs)",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Naka-Marine Site, Hitachinaka, Ibaraki",
+    "extent": "not stated",
+    "note": "the only site named"
+   }
+  ],
+  "being_built": [],
+  "claim": "Hitachi High-Tech built its Naka-Marine factory in Hitachinaka, Japan, to make CD-SEMs.",
+  "quote": "Our original plan was to build a production facility for critical dimension-scanning electron microscopes (CD-SEMs) on our Naka site.",
+  "url": "https://www.hitachi.com/content/dam/hitachi/global/en/insights/media/hitachihyoron/2022/r2022_04/activities.pdf#page=4",
+  "publisher": "Hitachi",
+  "title": "Becoming a \"Digital and Clean\" Factory Capable of Ongoing Growth, Hitachi Review vol. 71 no. 4",
+  "date": "2022-04-30",
+  "tier": "proposed A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2022"
+ },
+ {
+  "id": "plant-39",
+  "firm": "Tokyo Electron",
+  "product": "coater/developer tracks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Koshi and Ozu, Kumamoto",
+    "extent": "all",
+    "note": "TEL's list of group companies gives this product to one company; it does not use the word 'all'"
+   }
+  ],
+  "being_built": [],
+  "claim": "One Tokyo Electron company makes its coater/developers, at Koshi and Ozu in Kumamoto, Japan.",
+  "quote": "",
+  "url": "https://www.tel.com/news/ir/2026/20260522_001.html",
+  "publisher": "Tokyo Electron",
+  "title": "Release on its coater/developer plants in Koshi and Ozu",
+  "date": "2026-05-22",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "undated page, read 21 December 2026"
+ },
+ {
+  "id": "plant-40",
+  "firm": "Tokyo Electron",
+  "product": "coater/developer tracks",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Koshi, Kumamoto",
+    "extent": "not stated"
+   }
+  ],
+  "being_built": [],
+  "claim": "Tokyo Electron will build a logistics center in Koshi by spring 2028 to speed up production of coater/developers.",
+  "quote": "This will accelerate and expand the development and production of coater/developers, cleaning systems, and emerging 3D packaging systems",
+  "url": "https://www.tel.com/news/ir/2026/20260522_001.html",
+  "publisher": "Tokyo Electron",
+  "title": "Tokyo Electron to Construct New Building in Kyushu",
+  "date": "2026-05-22",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "spring 2027 to spring 2028"
+ },
+ {
+  "id": "plant-41",
+  "firm": "TSMC",
+  "product": "CoWoS packaging",
+  "hq_country": "TW",
+  "hq_place": "Hsinchu",
+  "main": true,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "several locations, not named for CoWoS",
+    "extent": "not stated",
+    "note": "the only country named"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "Arizona",
+    "extent": "not stated",
+    "start": "none given in the annual report",
+    "note": "two advanced packaging plants planned; CoWoS not named"
+   }
+  ],
+  "claim": "TSMC does its CoWoS packaging at several sites in Taiwan.",
+  "quote": "In Taiwan, we continue to invest in and expand our advanced technology and packaging capacities, including 3nm, 2nm and CoWoS® technology capacities, across several locations.",
+  "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2330&filename=2024_2330_20250603FE4.pdf#page=5",
+  "publisher": "TSMC",
+  "title": "Annual Report 2024, letter to shareholders (as filed with the Taiwan Stock Exchange)",
+  "date": "2025-03-12",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2024"
+ },
+ {
+  "id": "plant-42",
+  "firm": "TSMC",
+  "product": "CoWoS packaging",
+  "hq_country": "TW",
+  "hq_place": "Hsinchu",
+  "main": false,
+  "made_in": [],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "Arizona",
+    "extent": "not stated",
+    "start": "none given"
+   }
+  ],
+  "claim": "TSMC plans two advanced packaging plants in the United States and gave no start date for them in its 2025 annual report.",
+  "quote": "announced its intention to expand its investment in advanced semiconductor manufacturing in the United States, including",
+  "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2330&filename=2025_2330_20260604FE4.pdf#page=10",
+  "publisher": "TSMC",
+  "title": "Annual Report 2025 (as filed with the Taiwan Stock Exchange)",
+  "date": "2026-03-12",
+  "tier": "A",
+  "primary": true,
+  "kind": "forecast",
+  "period": "2025"
+ },
+ {
+  "id": "plant-43",
+  "firm": "TSMC",
+  "product": "advanced logic wafers",
+  "hq_country": "TW",
+  "hq_place": "Hsinchu",
+  "main": true,
+  "made_in": [
+   {
+    "country": "TW",
+    "place": "Hsinchu and Kaohsiung (2 nm)",
+    "extent": "not stated"
+   },
+   {
+    "country": "US",
+    "place": "Phoenix, Arizona",
+    "extent": "some",
+    "note": "4 nm since late 2024"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "Phoenix, Arizona, second plant",
+    "extent": "some",
+    "start": "second half of 2027"
+   },
+   {
+    "country": "JP",
+    "place": "Kumamoto, second plant",
+    "extent": "some",
+    "start": "none given"
+   }
+  ],
+  "claim": "TSMC has made 4 nm chips in Arizona since the end of 2024 and is preparing its 2 nm plants in Taiwan.",
+  "quote": "TSMC Arizona’s first facility began volume production of 4nm technology in fourth quarter of 2024.",
+  "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2330&filename=2025_2330_20260604FE4.pdf#page=10",
+  "publisher": "TSMC",
+  "title": "Annual Report 2025 (as filed with the Taiwan Stock Exchange)",
+  "date": "2026-03-12",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "2025"
+ },
+ {
+  "id": "plant-44",
+  "firm": "SK hynix",
+  "product": "HBM",
+  "hq_country": "KR",
+  "hq_place": "Icheon",
+  "main": true,
+  "made_in": [
+   {
+    "country": "KR",
+    "place": "Cheongju (M15X)",
+    "extent": "not stated",
+    "note": "the site named for HBM; no other country is named as making it today"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "West Lafayette, Indiana",
+    "extent": "some",
+    "start": "second half of 2029",
+    "note": "packaging and test of wafers made in Korea"
+   },
+   {
+    "country": "KR",
+    "place": "Cheongju (P&T7)",
+    "extent": "some",
+    "start": "to be completed by the end of 2027",
+    "note": "packaging"
+   }
+  ],
+  "claim": "SK hynix is raising HBM4 output at its M15X plant in Cheongju, South Korea.",
+  "quote": "To respond to surging HBM demand, the company will ramp up M15X to maximum capacity by the end of the year to increase HBM4 production.",
+  "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+  "publisher": "SK hynix",
+  "title": "SK hynix Announces 3Q26 Financial Results",
+  "date": "2026-10-28",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "October 2026"
+ },
+ {
+  "id": "plant-45",
+  "firm": "SK hynix",
+  "product": "HBM",
+  "hq_country": "KR",
+  "hq_place": "Icheon",
+  "main": false,
+  "made_in": [],
+  "being_built": [
+   {
+    "country": "US",
+    "place": "West Lafayette, Indiana",
+    "extent": "some",
+    "start": "second half of 2029"
+   }
+  ],
+  "claim": "SK hynix plans to package HBM in Indiana from the second half of 2029, using wafers made in South Korea.",
+  "quote": "Cutting edge wafers produced by SK hynix in Korea will be delivered to Indiana, where they will undergo advanced packaging and testing",
+  "url": "https://news.skhynix.com/en/groundbreaking-ceremony-in-indiana/",
+  "publisher": "SK hynix",
+  "title": "SK hynix Holds Groundbreaking Ceremony for HBM Production Base in Indiana",
+  "date": "2026-08-28",
+  "tier": "A",
+  "primary": true,
+  "kind": "forecast",
+  "period": "cleanroom by October 2028, mass production second half of 2029"
+ },
+ {
+  "id": "plant-46",
+  "firm": "Disco Corporation",
+  "product": "dicing saws and grinders",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Kuwabata Plant, Kure, Hiroshima, and Chino Plant, Chino, Nagano",
+    "extent": "all"
+   }
+  ],
+  "being_built": [],
+  "claim": "All of Disco's production sites are in Japan: three in Kure, Hiroshima, and one in Chino, Nagano.",
+  "quote": "DISCO works out of four different production sites including three in its city of inception, Kure, and one in Chino City in Nagano Prefecture.",
+  "url": "https://disco.co.jp/eg/ir/mginfo/bg_business.html",
+  "publisher": "Disco",
+  "title": "Business: Manufacturing",
+  "date": "2026-12-21",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "undated page, read 21 December 2026"
+ },
+ {
+  "id": "plant-47",
+  "firm": "Disco Corporation",
+  "product": "dicing saws and grinders",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": false,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Kuwabata Plant, Kure",
+    "extent": "most"
+   }
+  ],
+  "being_built": [],
+  "claim": "In 2019 Disco said it made its machines mainly at the Kuwabata plant in Kure.",
+  "quote": "Precision processing equipment and precision processing tools are mainly produced in Kuwabata Plant and Kure Plant, respectively.",
+  "url": "https://disco.co.jp/eg/news/press/20190131.html",
+  "publisher": "Disco",
+  "title": "Completion of Building Construction at Kuwabata Plant (Zone C, A-Building)",
+  "date": "2019-01-31",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "January 2019"
+ },
+ {
+  "id": "plant-48",
+  "firm": "Kulicke and Soffa",
+  "product": "wire bonding tools",
+  "hq_country": "SG",
+  "hq_place": "Singapore (and Fort Washington, Pennsylvania)",
+  "main": true,
+  "made_in": [
+   {
+    "country": "SG",
+    "place": "Serangoon, Singapore",
+    "extent": "all"
+   }
+  ],
+  "being_built": [],
+  "claim": "Kulicke and Soffa makes its wire bonders in Singapore.",
+  "quote": "We currently manufacture our ball, wedge, APAMATM and APTURATM bonders in Singapore",
+  "url": "https://investor.kns.com/download/KulickeSoffa_2025_AR.pdf#page=24",
+  "publisher": "Kulicke and Soffa",
+  "title": "2025 Annual Report",
+  "date": "2026-01-06",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "October 2025"
+ },
+ {
+  "id": "plant-49",
+  "firm": "Ajinomoto",
+  "product": "build-up film (ABF) for package substrates",
+  "hq_country": "JP",
+  "hq_place": "Tokyo",
+  "main": true,
+  "made_in": [
+   {
+    "country": "JP",
+    "place": "Gunma Prefecture (main) and Kawasaki",
+    "extent": "all",
+    "stage": "the resin varnish"
+   },
+   {
+    "country": "JP",
+    "place": "sites near the Gunma plant and to its north, not named",
+    "extent": "all",
+    "stage": "coating onto film, by outside firms",
+    "note": "read from the map; every coating site it marks is in Japan"
+   }
+  ],
+  "being_built": [
+   {
+    "country": "JP",
+    "place": "Kani, Gifu",
+    "extent": "some",
+    "start": "scheduled for 2032"
+   }
+  ],
+  "claim": "Ajinomoto makes the resin for its build-up film in Gunma and Kawasaki in Japan, and pays other firms to coat it onto film.",
+  "quote": "Currently, we manufacture varnish for ABFTM at sites in Kawasaki City and Gunma Prefecture.",
+  "url": "https://www.ajinomoto.co.jp/company/en/ir/event/business_briefing/main/011117/teaserItems1/01/linkList/03/link/20260630_presentation_E.pdf#page=20",
+  "publisher": "Ajinomoto",
+  "title": "Growth Strategy for the Electronic Materials Business",
+  "date": "2026-06-30",
+  "tier": "A",
+  "primary": true,
+  "kind": "fact",
+  "period": "June 2026"
+ },
+ {
+  "id": "plant-50",
+  "firm": "Synopsys",
+  "product": "timing signoff software at advanced nodes",
+  "hq_country": "US",
+  "hq_place": "Sunnyvale, California",
+  "main": true,
+  "made_in": [],
+  "being_built": [],
+  "claim": "Synopsys's product here is software, so there is no factory to name.",
+  "quote": "",
+  "url": "",
+  "publisher": "",
+  "title": "",
+  "date": "2026-12-21",
+  "tier": "",
+  "primary": false,
+  "kind": "fact",
+  "period": ""
+ },
+ {
+  "id": "plant-51",
+  "firm": "Siemens EDA",
+  "product": "physical verification software, the final layout check, at advanced nodes",
+  "hq_country": "US",
+  "hq_place": "Wilsonville, Oregon (parent Siemens, DE)",
+  "main": true,
+  "made_in": [],
+  "being_built": [],
+  "claim": "Siemens EDA's product here is software, so there is no factory to name.",
+  "quote": "",
+  "url": "",
+  "publisher": "",
+  "title": "",
+  "date": "2026-12-21",
+  "tier": "",
+  "primary": false,
+  "kind": "fact",
+  "period": ""
+ }
+]

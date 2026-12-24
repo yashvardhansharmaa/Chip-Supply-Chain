@@ -14,12 +14,21 @@ const { PAL, clamp, ease, easeOut, mix, rng, label, text } = A, dark = A.theme =
 // chapter's GPU-die specimen (26 by 33 mm; compute tiles either side of a cache band, memory links on the long edges).
 // The close view is simplified: cells in rows, two registers per path, one tick slowed to a couple of seconds.
 const STEPS = [
-  { k: 'A blueprint', t0: 0.4, t1: 6.2, cap: 'Making a chip starts with design, which turns an idea into a complete blueprint. The blueprint fixes where each of the chip’s billions of switches sits and how each one is wired to the others.' },
-  { k: 'One tick', t0: 6.2, t1: 10.4, cap: 'The chip works in ticks, each less than a billionth of a second. On every tick a signal leaves a register, a small store that holds one number, and it has to cross its wire to the next register before the next tick.' },
-  { k: 'Too far', t0: 10.4, t1: 14.2, cap: 'If the next register sits far away, the wire is long. The signal is still on its way when the next tick comes, so it arrives too late.' },
+  { k: 'A blueprint', t0: 0.4, t1: 6.2, cap: 'Making a chip starts with design, which turns an idea into a blueprint. The blueprint fixes where each of the chip’s billions of switches sits and how each is wired to the others.' },
+  { k: 'One tick', t0: 6.2, t1: 10.4, cap: 'The chip works in ticks. On every tick a signal leaves a register, a small store that holds one number, and has to cross its wire to the next register before the next tick.' },
+  { k: 'Too far', t0: 10.4, t1: 14.2, cap: 'If the next register sits far away, the wire is long, and the signal arrives too late, after the next tick.' },
   { k: 'Placed closer', t0: 14.2, t1: 18.4, cap: 'Design software from three companies, Synopsys, Cadence and Siemens, places the parts and wires them together. Here it moves the register closer, and the signal arrives in time.' },
   { k: 'Checked', t0: 18.4, t1: 22.4, cap: 'The software checks that every signal arrives in time and that every shape can be printed, and a chip factory accepts only designs that pass the printing checks. The factory then prints the blueprint onto silicon through stencils, and changing it after that costs new stencils and a few months.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The first stop is on the whole blueprint, whose labels leave as it moves to the corner. In the second the next tick starts, and the signal crosses
+// the same wire again: again() gives the seconds into that stop, NEXT the moment at which the tick starts.
+const HOLDS = [[3.65, 2.4], [10.15, 4.2], [13.87, 1.4], [18.2, 2.8]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
+const NEXT = 0.9, again = (t) => clamp(t - film(HOLDS[1][0]), 0, HOLDS[1][1]);
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
   { t0: 0.4, t1: 4.4, h: 'Making a chip starts with design', s: 'An idea becomes a blueprint' },
@@ -202,7 +211,7 @@ function readout(ctx, n, unit, name, a, y = 200) {
 }
 
 const INSET = { x: 520, y: 296, s: 0.3 };
-function render(ctx, t) {
+function render(ctx, t, x) {   // x: seconds into the second stop
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
   const q = pr(0, t), p = [1, 2, 3, 4].map((i) => pr(i, t));
 
@@ -262,18 +271,21 @@ function render(ctx, t) {
   const dim1 = 1 - 0.6 * ease((t - 10.5) / 0.4);
   const pa = ease((t - 5.6) / 0.6) * dim1;
   line(ctx, route1, PAL.ink2, 1.6, pa * 0.8);
-  const r1 = race(t, 7.0, route1);
-  reg(ctx, REG.A1, pa, t > 7.0 ? 1 - ease((t - 7.0) / 0.5) : 0);
-  reg(ctx, REG.B1, pa, r1.done ? 1 - 0.5 * ease((t - 7.0 - r1.need) / 1.2) : 0);
+  const t1 = x > NEXT ? 7.0 + x - NEXT : t, r1 = race(t1, 7.0, route1);   // the second crossing has settled where the first did before the stop ends
+  const fresh = x <= NEXT ? ease((x - 0.3) / 0.4) : 0;   // before the next tick the ring fills up and the last crossing's blue goes
+  reg(ctx, REG.A1, pa, t1 > 7.0 ? 1 - ease((t1 - 7.0) / 0.5) : 0);
+  reg(ctx, REG.B1, pa, r1.done ? (1 - 0.5 * ease((t1 - 7.0 - r1.need) / 1.2)) * (1 - fresh) : 0);
   if (r1.el > 0) {
-    line(ctx, sub(route1, r1.d), C.blue, 2.2, dim1 * (r1.done ? 1 - 0.6 * ease((r1.el - r1.need) / 1.0) : 1));
+    line(ctx, sub(route1, r1.d), C.blue, 2.2, dim1 * (r1.done ? 1 - 0.6 * ease((r1.el - r1.need) / 1.0) : 1) * (1 - fresh));
     if (!r1.done) dot(ctx, ...at(route1, r1.d), 1);
   }
   const ring1 = ease((t - 6.6) / 0.4) * (1 - ease((t - 10.2) / 0.4));
   ring(ctx, REG.B1, ring1, t < 7.0 ? 1 : r1.left, r1.done ? 'ok' : '');
+  if (fresh > 0) ring(ctx, REG.B1, ring1 * fresh, 1, '');
   tag(ctx, 'Register', 98, 165, PAL.ink2, ease((t - 6.0) / 0.4) * (1 - ease((t - 10.2) / 0.3)));
   tag(ctx, 'Register', 214, 197, PAL.ink2, ease((t - 6.0) / 0.4) * (1 - ease((t - 7.6) / 0.3)));
-  tag(ctx, 'In time', 214, 197, C.blue, ease((t - 7.0 - r1.need) / 0.3) * (1 - ease((t - 10.2) / 0.3)));
+  // it goes for the second crossing and comes back. A trace of it stays between, so that the phone's label track keeps it as one label
+  tag(ctx, 'In time', 214, 197, C.blue, Math.max(ease((t1 - 7.0 - r1.need) / 0.3) * (1 - fresh) * (1 - ease((t - 10.2) / 0.3)), x > 0 && x < HOLDS[1][1] ? 0.0001 : 0));
 
   // path 2: far away, misses the tick (step 3); then the software moves the register closer (step 4)
   const p2a = ease((t - 10.5) / 0.5);
@@ -312,5 +324,5 @@ function render(ctx, t) {
   const lg = ease((t - 6.9) / 0.4) * (1 - ease((t - 18.4) / 0.4));
   if (lg > 0) { ring(ctx, dial, lg * 0.9, 0.7, '', 7); label('Time left in the tick', 548, 252, PAL.muted, { base: 'middle', alpha: lg }); }
 }
-A.start({ W, H, duration: 23.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(23.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t), again(t)) });
 </script></body></html>

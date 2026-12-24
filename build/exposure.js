@@ -58,7 +58,7 @@ function exposureIndex(rows) {
     firmOf,
     // the newest year on file for a name, or null
     latest(name) { const f = firmOf(name); return f ? byFirm[f][byFirm[f].length - 1] : null; },
-    href(name) { const f = firmOf(name); return f ? '#/exposure/' + slug(f) : null; },
+    href(name) { const f = firmOf(name); return f ? 'china/#ex-' + slug(f) : null; },
     // "China 29.1% of revenue, FY2025", or "China 24.0% of Samsung Electronics revenue, FY2025" for a division
     label(name) {
       const f = firmOf(name); if (!f) return '';

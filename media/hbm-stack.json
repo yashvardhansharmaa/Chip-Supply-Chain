@@ -1,5 +1,5 @@
 {
- "duration": 28.7,
+ "duration": 43.3,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -7,27 +7,32 @@
   {
    "k": "Base chip",
    "t0": 0.4,
-   "cap": "Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip controls the memory stacked above it."
+   "cap": "Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip links the memory stacked above it to that wiring."
   },
   {
    "k": "Thin",
-   "t0": 6.9,
-   "cap": "Each memory chip but the top one is ground until the copper in its holes shows."
+   "t0": 7.6,
+   "cap": "Every memory chip but the top one has holes filled with copper. Its wafer is ground until the copper shows."
   },
   {
    "k": "Stack",
-   "t0": 10.9,
-   "cap": "Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one."
+   "t0": 14,
+   "cap": "The memory maker joins twelve chips with dots of solder before the stack goes beside the GPU. Copper-filled holes carry data between the memory chips and the base chip."
   },
   {
    "k": "Height",
-   "t0": 15.9,
-   "cap": "The stack must fit under the cooling plate. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips."
+   "t0": 21.5,
+   "cap": "A finished stack has a height limit. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips."
   },
   {
-   "k": "Width",
-   "t0": 21.9,
-   "cap": "An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048."
+   "k": "Wires",
+   "t0": 28.7,
+   "cap": "Copper wires in the interposer carry data between the memory and the GPU. More wires carry more data at once, so the GPU waits less."
+  },
+  {
+   "k": "Count",
+   "t0": 37.7,
+   "cap": "An HBM4 stack exchanges data over 2,048 wires at once, so the GPU waits less than with HBM3E, the generation before it. HBM3E has 1,024, sixteen times as many as a PC memory module."
   }
  ]
 }

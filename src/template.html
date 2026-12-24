@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the title and description come from build/page-titles.json (filled by build/modules/social.js), as every static page's do.
-     The markers below (head, home, intro, chain, book, cover, suppliers, glossary) mark the parts that differ by page (build/build.js, 28 Oct
+     The markers below (head, home, intro, chain, book, cover, glossary) mark the parts that differ by page (build/build.js, 28 Oct
      2026). The head is the home page's own: the other pages take their own in its place. The views marked home are the home
      page's alone, and The Chain (marked chain) is the chapter pages', the contents page's and the book's: the contents page,
      /supply-chain/, holds its title and contents (marked book); a chapter's page holds its one chapter; the book holds the
      cover (marked cover), the contents and every chapter. The Glossary (marked glossary) is its own page's alone,
-     /glossary/ (30 Oct 2026), the walk marked intro the Introduction's, /introduction/, and Suppliers (marked suppliers)
-     its own page's, /suppliers/ (23 Nov 2026) -->
+     /glossary/ (30 Oct 2026), and the walk marked intro the Introduction's, /introduction/. AI Chips and Suppliers are files of
+     their own (pages/, 22 Dec 2026) -->
 <meta name="cp-titles" content="{{VIEW_TITLES}}">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -69,22 +69,16 @@
 <script>{{PREROUTE}}</script>
 <style>
 /* Before boot only the routed view shows, so it paints as soon as its own markup has arrived (src/preroute.js sets
-   data-route and data-sub on <html>). From boot the router's hidden attributes decide, and html.booted ends these rules. */
+   data-route on <html>). From boot the router's hidden attributes decide, and html.booted ends these rules. */
 html:not(.booted)[data-route="walk"] .view:not([data-view="walk"]),
 html:not(.booted)[data-route="stack"] .view:not([data-view="stack"]),
-html:not(.booted)[data-route="suppliers"] .view:not([data-view="suppliers"]),
 html:not(.booted)[data-route="controls"] .view:not([data-view="controls"]),
 html:not(.booted)[data-route="glossary"] .view:not([data-view="glossary"]),
-html:not(.booted)[data-route="pending"] .view,
-html:not(.booted) .view[data-view="controls"] .sub[data-sub="exposure"],
-html:not(.booted)[data-sub="exposure"] .view[data-view="controls"] .sub[data-sub="timeline"],
-html:not(.booted)[data-sub="country"] .view[data-view="suppliers"] #sup-ladder { display: none !important; }
-html:not(.booted)[data-sub="exposure"] .view[data-view="controls"] .sub[data-sub="exposure"] { display: block !important; }
+html:not(.booted)[data-route="pending"] .view { display: none !important; }
 /* the views whose bodies boot() builds show only their heads until then, so nothing painted early moves when it does:
-   the Export Controls board and timeline, and the Suppliers atlas when the address picks a country. The Glossary paints its index head at once and keeps the parts its list fills hidden
+   the Export Controls board and timeline. The Glossary paints its index head at once and keeps the parts its list fills hidden
    until the list is in (src/modules/lookup.css, .gl-wait) */
-html:not(.booted)[data-route="controls"]:not([data-sub="exposure"]) .view[data-view="controls"] > :not(.view-head):not(#controls-subtabs),
-html:not(.booted)[data-pick] .view[data-view="suppliers"] > :not(.view-head) { display: none !important; }
+html:not(.booted)[data-route="controls"] .view[data-view="controls"] > :not(.view-head) { display: none !important; }
 /* The home's drawing (26 Nov 2026; the owner saw the old list design for half a second before the V, in a private window
    too). The hero's markup is the page without scripts: the title, the chain at a glance as a list, the key. With scripts,
    src/modules/frontispiece.js draws the sheet over it as app.js runs, before boot, and takes the title and its intro into the
@@ -148,7 +142,7 @@ html:not(.booted) .stage .stage-tag { visibility: hidden; }
       <a href="#/intro" data-view="walk">Intro</a>
       <a href="#/chain" data-view="stack">Supply Chain</a>
       <a href="chips/">AI Chips</a>
-      <a href="#/suppliers" data-view="suppliers">Suppliers</a>
+      <a href="suppliers/">Suppliers</a>
       <a href="#/controls" data-view="controls">{{CONTROLS_LABEL}}</a>
       {{CHINA_TAB}}<a href="#/glossary" data-view="glossary">Glossary</a>
       <button class="search-btn" type="button" aria-label="Search" title="Search (Ctrl+K, or press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -199,10 +193,6 @@ html:not(.booted) .stage .stage-tag { visibility: hidden; }
         {{CONTROLS_STRIP}}
         {{CONTROLS_LATEST}}
       </div>
-      <nav class="subtabs" id="controls-subtabs" aria-label="Controls sections"><a href="#/controls" data-sub="timeline" aria-current="true">What the rules did</a><a href="#/exposure" data-sub="exposure">China revenue share</a></nav>
-      <script>/* before boot, #/exposure marks its own tab (Router.route keeps the marks from then on) */
-      (function(n){if(!n||document.documentElement.getAttribute('data-sub')!=='exposure')return;[].forEach.call(n.querySelectorAll('a[data-sub]'),function(a){if(a.getAttribute('data-sub')==='exposure')a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});})(document.currentScript&&document.currentScript.previousElementSibling);</script>
-      <div class="sub" data-sub="timeline">
       <!-- chips built just under the line (build/modules/under-line.js, src/modules/underline.js) would sit first, and is held
            back for now (29 Oct 2026); then the timeline, with its order switch -->
       {{UNDER_LINE}}
@@ -230,13 +220,6 @@ html:not(.booted) .stage .stage-tag { visibility: hidden; }
           <div class="tl-bar"><div id="tl-filters" class="chips tl-filters" role="group" aria-label="Filter events"></div><button type="button" class="btn ghost tl-all" id="tl-all" aria-pressed="false">Show full summaries</button></div>
           <ol class="timeline" id="timeline"></ol>
         </div>
-      </div>
-      </div>
-      <div class="sub" data-sub="exposure">
-      <h2 class="cf-up-h ex-h">China share of revenue, from company filings</h2>
-      <div id="exposure-viz">{{EXPOSURE_VIZ}}</div>
-      <details class="table-view"><summary>The same figures as a table</summary><div class="matrix-wrap"><table class="matrix" id="exposure-table"></table></div></details>
-      <p class="matrix-note" id="exposure-note">{{EXPOSURE_NOTE}}</p>
       </div>
       <footer class="site-footer ft-row">{{FOOTER}}</footer>
     </section>
@@ -295,48 +278,6 @@ html:not(.booted) .stage .stage-tag { visibility: hidden; }
     </section>
     <!--/chain-->
 
-    <!--suppliers-->
-    <section class="view column wide" data-view="suppliers">
-      <!-- Suppliers (redesign stage 3): the title and its four counts, the route of one chip, the ribbons open on the page,
-           then every firm under three tabs: by segment (the ladder), by country, and as a table. Its own page, /suppliers/,
-           since 23 Nov 2026, with the route map first under the title (owner: "It should not be optional") -->
-      <div class="view-head vh sup-head">
-        <p class="vt" role="heading" aria-level="1">Suppliers</p>
-        <p class="dek">{{SUPPLIERS_INTRO}}</p>
-        {{SUPPLIERS_FACTS}}
-      </div>
-      {{HOME_MAP}}
-      <!-- the ribbons by share (build/modules/supplier-shares.js, src/modules/supshares.js; 29 Oct 2026) -->
-      {{SUPPLIER_SHARES}}
-      <section class="sup-reg" id="sup-reg" aria-labelledby="sup-tab-segment">
-      <div class="sup-reg-h">
-        <nav class="sup-tabs" aria-label="Firms by segment, by country or in a table"><a href="#/suppliers" id="sup-tab-segment" data-tab="segment" aria-current="true">By segment</a><a href="#/suppliers?tab=country" data-tab="country">By country</a><a href="#/suppliers?tab=table" data-tab="table">Table</a></nav>
-        <div class="filters">
-          <input id="sup-search" type="search" placeholder="Search suppliers, cities, tickers…" aria-label="Search suppliers">
-          <select id="sup-country" aria-label="Filter by country"><option value="">All countries</option></select>
-          <select id="sup-chk" aria-label="Filter by market position">{{SUPPLIERS_POSITION_OPTIONS}}</select>
-        </div>
-      </div>
-      <div class="sup-toolbar" id="sup-toolbar">
-        <span class="count" id="sup-count"></span>
-        <button class="btn ghost sup-allstages" id="sup-allstages" type="button" hidden>All segments</button>
-        <button class="btn ghost" id="sup-copy" type="button">Copy table</button>
-      </div>
-      <div class="sup-lv"><h3 class="label sup-ladder-h" id="sup-ladder-h">Segments from chip design to power</h3>
-      {{SUPPLIERS_KEY}}</div>
-      <!-- the four market positions and what each means (build/modules/reference-pages.js SUPPLIERS_DEFS) -->
-      {{SUPPLIERS_DEFS}}
-      <div class="sup-ladder" id="sup-ladder" aria-labelledby="sup-ladder-h"></div>
-      <div class="sup-ladder sup-ladder-cc" id="sup-ladder-cc" aria-labelledby="sup-ladder-h" hidden></div>
-      <div class="sup-wrap" id="sup-wrap" hidden><table class="sup" id="sup-table"></table></div>
-      <p class="sup-note sup-rev-note" id="sup-rev-note">{{SUPPLIERS_REVENUE_NOTE}}</p>
-      </section>
-      <!-- every firm in the page's HTML, for search engines and reading without scripts, after the interactive parts; hidden
-           once the app has built its own list (build/modules/reference-pages.js SUPPLIERS_STATIC) -->
-      {{SUPPLIERS_STATIC}}
-      <footer class="site-footer ft-row">{{FOOTER}}</footer>
-    </section>
-    <!--/suppliers-->
 
     <!--glossary-->
     <section class="view column wide" data-view="glossary">

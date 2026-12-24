@@ -5,7 +5,7 @@
    load() runs the same code in Node, where build/build.js draws the stills from it: the phone strip's thumbnail, the door's
    still and The Chain's contents (SVG, light and dark), the print still's size and each chapter's slot height.
    The globe's coast (LAND, ANT, HOLES) and its towns (SITES, SUBS) are read from specimens/globe.js, the file the summary's
-   map reads too (build/modules/summary-a.js), so the two never drift. */
+   map read too, until that map left on 22 Dec 2026. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
