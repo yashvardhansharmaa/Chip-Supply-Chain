@@ -101,7 +101,7 @@ More (chips shipped in China): Nvidia supplied 55 percent of the AI chips shippe
 
 ## How well do Huawei's chips work?
 
-**In two hours of DeepSeek's own service, each Huawei chip wrote less than half as many tokens as an Nvidia B200.** [perf-70]
+**In two hours of DeepSeek's own service, each Huawei 950DT wrote less than half as many tokens as an Nvidia B200.** [perf-70]
 
 *Figure 6. Tokens a second from each chip writing answers, for all its users together, 1 December 2026.* "Huawei Ascend 950DT, 7,409. Nvidia B200, 17,840." "DeepSeek did not name the second chip. Its technical notes point to Nvidia's B200 generation, of late 2024." [perf-70, perf-x70]
 
