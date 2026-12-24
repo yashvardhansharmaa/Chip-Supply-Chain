@@ -350,24 +350,25 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .ct-tip a:hover { text-decoration: underline; }
 .ct-tip.is-sheet { left: 10px; right: 10px; top: auto; width: auto; max-width: none; }
 
-/* tables */
+/* tables (.ch-first: the section that stands before In plain terms. Both names are written out, since Paged.js, which lays out
+   the PDFs, stops at an "is()" list) */
 .table-wrap { overflow-x: auto; margin: 1.3em 0 1.6em; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); border-radius: 0; }
-.prose table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); line-height: 1.4; font-variant-numeric: tabular-nums; }
-.prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.prose th { font-family: var(--font-mono); font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); background: none; font-weight: 500; }
-.prose tr:last-child td { border-bottom: 0; }
-.prose td:first-child { font-weight: 500; }
-.prose th .gl-term { text-transform: inherit; letter-spacing: inherit; } /* a glossary term in a column head reads as the head does */
+.prose table, .ch-first table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.prose th, .prose td, .ch-first th, .ch-first td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th, .ch-first th { font-family: var(--font-mono); font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); background: none; font-weight: 500; }
+.prose tr:last-child td, .ch-first tr:last-child td { border-bottom: 0; }
+.prose td:first-child, .ch-first td:first-child { font-weight: 500; }
+.prose th .gl-term, .ch-first th .gl-term { text-transform: inherit; letter-spacing: inherit; } /* a glossary term in a column head reads as the head does */
 /* a figure column (class "n", set by the table renderer in build.js): right-aligned so magnitudes line up, on tabular digits */
-.prose td.n, .prose th.n { text-align: right; white-space: nowrap; padding-left: 18px; padding-right: 0; font-variant-numeric: tabular-nums lining-nums; }
-.prose th:not(.n):last-child, .prose td:not(.n):last-child { padding-right: 0; }
-@media (max-width: 480px) { .prose td.n, .prose th.n { white-space: normal; } } /* a phone lets a long range wrap at its dash so the table fits its box */
-.prose td.n + td:not(.n), .prose th.n + th:not(.n) { padding-left: 18px; } /* a text column after a figure column keeps a gap: the figure is flush right, so "100.0%" ran into "revenue, 2025" (final QA B9) */
+.prose td.n, .prose th.n, .ch-first td.n, .ch-first th.n { text-align: right; white-space: nowrap; padding-left: 18px; padding-right: 0; font-variant-numeric: tabular-nums lining-nums; }
+.prose th:not(.n):last-child, .prose td:not(.n):last-child, .ch-first th:not(.n):last-child, .ch-first td:not(.n):last-child { padding-right: 0; }
+@media (max-width: 480px) { .prose td.n, .prose th.n, .ch-first td.n, .ch-first th.n { white-space: normal; } } /* a phone lets a long range wrap at its dash so the table fits its box */
+.prose td.n + td:not(.n), .prose th.n + th:not(.n), .ch-first td.n + td:not(.n), .ch-first th.n + th:not(.n) { padding-left: 18px; } /* a text column after a figure column keeps a gap: the figure is flush right, so "100.0%" ran into "revenue, 2025" (final QA B9) */
 /* a phone (28 Oct 2026): a table in the note step, so a long name ("Blackwell") fits its column, and a soft shadow at an edge
    while more of the table lies past it, so a table wider than the screen says it scrolls */
 @media screen and (max-width: 480px) {
-  .prose table { font-size: var(--t-note); }
-  .prose th, .prose td, .prose td.n:not(:last-child), .prose th.n:not(:last-child) { padding-right: 10px; }
+  .prose table, .ch-first table { font-size: var(--t-note); }
+  .prose th, .prose td, .prose td.n:not(:last-child), .prose th.n:not(:last-child), .ch-first th, .ch-first td, .ch-first td.n:not(:last-child), .ch-first th.n:not(:last-child) { padding-right: 10px; }
   .table-wrap {
     --sh: color-mix(in srgb, var(--ink) 16%, transparent);
     background: linear-gradient(to right, var(--bg) 40%, transparent) left / 28px 100% no-repeat local,

@@ -64,7 +64,7 @@
       "HPE",
       "Lenovo"
     ],
-    "priceEstimate": "$30,000 to $40,000 per GPU, the range Nvidia's CEO gave in March 2024. Epoch AI's chip sales model, with data through October 2025, puts Nvidia's compute revenue per GPU in GB200 rack systems at $33,000 to $42,000, leaving out the networking gear. SemiAnalysis's cloud cost model measures the hourly cost of owning or renting one, counting server, power, data center space and financing. As of October 2026 it rates the B200 at about $1.73 per GPU-hour owned at large hyperscaler volume and $3.70 per GPU-hour at the retail tier",
+    "priceEstimate": "$30,000 to $40,000 per GPU, the range Jensen Huang, then Nvidia's chief executive, gave in March 2024, before the chip went on sale. Epoch AI's chip sales model, with data through October 2025, puts Nvidia's compute revenue per GPU in GB200 rack systems at $33,000 to $42,000, leaving out the networking gear. SemiAnalysis's cloud cost model measures the hourly cost of owning or renting one, counting server, power, data center space and financing. As of October 2026 it rates the B200 at about $1.73 per GPU-hour owned at large hyperscaler volume and $3.70 per GPU-hour at the retail tier",
     "bomEstimate": "Epoch AI estimated in December 2025 about $6,400 to build ($5,700 to $7,300): memory $2,900, packaging $1,100, packaging yield loss $1,000, the two logic dies $900, and auxiliary parts (power delivery, board, module assembly and test) $480",
     "exportStatus": "Controlled. Its total processing performance (TPP) is 36,000, from either its dense FP8 rate (8 × 4,500) or its dense FP4 rate (4 × 9,000). At the rates of the GB200 rack it is 40,000. Both are far above the 21,000 TPP ceiling for case-by-case review in the BIS rule effective 15 January 2026, and its 8 TB/s of memory bandwidth is above that rule's 6,500 GB/s. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). An application may still be filed.",
     "notes": "The first Nvidia data center GPU larger than the reticle limit, the biggest area a lithography tool can print in one exposure. It joins two dies, made on TSMC's 4NP process, with a 10 TB/s NV-HBI link, and software sees the pair as one GPU. Epoch AI's cost model puts the package on TSMC's CoWoS-L process. Nvidia publishes no die area, no package dimensions and no list price for the part, and it names no memory supplier. SemiAnalysis reported in March 2024 that SK hynix and Micron supply the HBM3E, most of it from SK hynix. Micron said in March 2025 that its 8-high HBM3E is available for the HGX B200. The figures shown are for the version sold in eight-GPU servers. Nvidia's DGX B200 table gives 1,440 GB and 64 TB/s across eight GPUs, or 180 GB and 8 TB/s each. Epoch AI records 7.7 TB/s, and the 1,000 W shown is its figure. In the GB200 NVL72 rack, the setting of the B300 and Rubin figures, the same chip is rated at 2,500, 5,000 and 10,000 TFLOPS, with 186 GB and up to 1,200 W. Nvidia's Blackwell Ultra post gives the Blackwell GPU up to 192 GB.",
@@ -504,7 +504,7 @@
       "Supermicro",
       "Dell"
     ],
-    "priceEstimate": "Nvidia publishes no price. In July 2026 SemiAnalysis’s total cost of ownership model put a Vera Rubin NVL72 at $3.57 per GPU-hour for an operator that owns it, counting capital, electricity and data center costs, against $2.36 for a GB300. Its February 2026 figure of $3.28 per GPU-hour counts a hyperscaler’s capital cost alone, over a four-year life",
+    "priceEstimate": "Nvidia publishes no price. Morgan Stanley estimates about $55,000 for one GPU in a Vera Rubin NVL72 rack, as cited by Epoch AI. In July 2026 SemiAnalysis’s total cost of ownership model put a Vera Rubin NVL72 at $3.57 per GPU-hour for an operator that owns it, counting capital, electricity and data center costs, against $2.36 for a GB300. Its February 2026 figure of $3.28 per GPU-hour counts a hyperscaler’s capital cost alone, over a four-year life",
     "bomEstimate": null,
     "exportStatus": "Controlled. Its performance is an order of magnitude above the January 2026 licensing thresholds. So an export to China or Macau needs a license, which BIS reviews with a presumption of denial under 15 CFR 742.6(b)(10). Applications may be filed.",
     "notes": "Nvidia’s first HBM4 GPU, at 288 GB per GPU in the shipping specification. SemiAnalysis reported in March 2026 that SK hynix and Samsung were closer than Micron to the roughly 11 Gb/s HBM4 pin speed Nvidia targets. SemiAnalysis had written in February 2026 that Micron was effectively out of the picture for Rubin HBM4, so the supplier field lists SK hynix and Samsung. Nvidia first gave each Rubin up to 22 TB/s of memory bandwidth, in January 2026, and later lowered the figure for the rack to 19.2 TB/s. Its HGX table still gives 22 TB/s for the single chip. The spec panel carries the rack figure, the basis of all its Rubin figures. NVLink, Nvidia's link between GPUs, follows the rack table too, at 3 TB/s per GPU against the 3.6 TB/s Nvidia gives elsewhere. Nvidia publishes 336 billion transistors, 224 streaming multiprocessors and 896 Tensor Cores. It publishes no node, die area, package dimensions or board power. The node and power shown come from SemiAnalysis: 3NP, and 2,300 W at the maximum power setting, with an 1,800 W efficiency profile on the same hardware. Nvidia's spec table gives 4,000 TFLOPS of dense FP16 per GPU, under a quarter of the 17,500 TFLOPS FP8 rate.",
@@ -614,7 +614,7 @@
       "basis": "4",
       "c2c": "1, 7, 8",
       "scale": "1",
-      "price": "9, 4",
+      "price": "13, 9, 4",
       "export": "3",
       "suppliers": {
         "SK hynix": "4, 5",
@@ -670,6 +670,10 @@
       {
         "label": "Nvidia earnings call transcript, second quarter of fiscal 2027 (26 August 2026)",
         "url": "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf"
+      },
+      {
+        "label": "Epoch AI: AI chip sales methodology, chip price and cost estimates",
+        "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
       }
     ]
   },
@@ -737,7 +741,7 @@
       "Supermicro",
       "Dell"
     ],
-    "priceEstimate": null,
+    "priceEstimate": "About $25,000 on average across Hopper GPUs, H100s and H200s together. Epoch AI divides the totals in a statement by Jensen Huang, then Nvidia's chief executive: 4 million Hopper GPUs, sold outside China through October 2025, for $100 billion. Epoch AI estimates $25,000 to $32,000 for the pair in 2024 and $22,000 to $30,000 in 2025",
     "bomEstimate": null,
     "exportStatus": "Licensable to China and Macau, case by case, since the BIS final rule effective 15 January 2026. That rule names the H200 and the AMD MI325X. It sets the ceilings at a total processing performance (TPP) below 21,000 and a total DRAM bandwidth below 6,500 GB/s. The H200's 4,800 GB/s and 15,832 TPP (8 × 1,979 dense FP8) fall under both. The rule caps aggregate TPP shipped to China at 50 percent of aggregate TPP shipped to US customers. A presidential proclamation issued at the same time adds a 25 percent tariff. Reexports and in-country transfers remain under presumption of denial. In its filing for the quarter ended 26 July 2026, Nvidia said China's government had restricted these sales and that its H200 shipments under the licenses came to less than 1 percent of that quarter's data center revenue.",
     "notes": "The standard H200, with no China-specific changes, allowed back into China under a licensing carve-out. The Institute for Progress (IFP) reported in October 2025 that Washington was weighing the B30A, a chip built for the China market, and that Chinese regulators had banned purchases of the H20 and the RTX Pro 6000D. Nvidia names no memory supplier for the part. Micron said in February 2024 that its 24 GB 8-high HBM3E would be part of the H200. SK hynix showed its own HBM3E beside the H200 at a trade show in October 2024 and did not say whether it supplies the chip.",
@@ -800,7 +804,7 @@
     },
     "cite": {
       "vendor": "1",
-      "status": "12, 6, 8, 9, 10",
+      "status": "13, 6, 8, 9, 10",
       "process": "4",
       "memtype": "1",
       "fp16": "1",
@@ -813,7 +817,8 @@
       "export": "2, 5, 6",
       "suppliers": {
         "Micron": "7"
-      }
+      },
+      "price": "12"
     },
     "sources": [
       {
@@ -859,6 +864,10 @@
       {
         "label": "SK hynix, October 2024: HBM3E shown beside the Nvidia H200 at the OCP Global Summit",
         "url": "https://news.skhynix.com/en/2024-ocp-global-summit-advancing-ai-and-data-center-memory/"
+      },
+      {
+        "label": "Epoch AI: AI chip sales methodology, chip price and cost estimates",
+        "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
       },
       {
         "label": "Nvidia: financial results for the second quarter of fiscal 2025 (August 2024)",
@@ -1453,7 +1462,7 @@
       "scaleOut": "Quantum-2 InfiniBand or 400 Gb/s Ethernet, with PCIe Gen5 at 128 GB/s to the host"
     },
     "systemIntegrators": [],
-    "priceEstimate": "About $25,000 on average across Hopper GPUs, H100s and H200s together. Epoch AI divides the totals in a statement by Nvidia's CEO: 4 million Hopper GPUs, sold outside China through October 2025, for $100 billion. Epoch AI estimates $27,000 to $35,000 in 2023, falling to $22,000 to $30,000 in 2025",
+    "priceEstimate": "About $25,000 on average across Hopper GPUs, H100s and H200s together. Epoch AI divides the totals in a statement by Jensen Huang, then Nvidia's chief executive: 4 million Hopper GPUs, sold outside China through October 2025, for $100 billion. Epoch AI estimates $27,000 to $35,000 in 2023, falling to $22,000 to $30,000 in 2025",
     "bomEstimate": null,
     "exportStatus": "Since the BIS rule effective 15 January 2026 (91 FR 1684), an export to China or Macau can be reviewed case by case, because the H100’s total processing performance (TPP) of 15,832 and its 3.35 TB/s of memory bandwidth are under that rule’s ceilings of 21,000 TPP and 6,500 GB/s. BIS’s summary of the rule limits it to chips on sale in the United States when it was published, and each license needs certifications of US supply, customer screening and third-party testing in the United States. Before that rule, BIS reviewed licenses for the H100 to China with a presumption of denial under 15 CFR 742.6(b)(10). The US government told Nvidia on 26 August 2022, before the chip shipped, that it would need a license. Its TPP (8 × 1,979 dense FP8 TFLOPS) is more than three times the 4,800 threshold in 3A090.a, and its performance density, TPP divided by die area, is about 19.4. NVLink 4 at 900 GB/s also exceeded the 600 GB/s interconnect limit in the original October 2022 rule, so both halves of that rule caught the H100.",
     "notes": "The chip the AI build-out of 2023 and 2024 ran on, and the one every China variant is measured against. Nvidia states that the full GH100 die carries six HBM3 or HBM2e stack sites and that the SXM5 part uses five of them for 80 GB. The H200 that follows it is the same die with 141 GB of HBM3E. Nvidia’s 8-K filing of 31 August 2022 still calls the H100 forthcoming. Nvidia announced on 20 September 2022 that the H100 was in full production and that partners planned to roll out the first products in October. Epoch AI dates the SXM5 part to September 2022. SK hynix said in June 2022 that its HBM3 would be used in the H100, and SemiAnalysis wrote in March 2024 that SK hynix had been the only supplier while H100 production ramped up. Nvidia's product page names no server makers for it and points to a catalog of qualified systems instead, so no system integrators are listed.",
@@ -6307,7 +6316,7 @@
       "Huawei",
       "xFusion"
     ],
-    "priceEstimate": "No published per-card price. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
+    "priceEstimate": "More than 110,000 yuan for a 910C board in September 2026, up from about 90,000 yuan at the start of the year, as Reuters reported from unnamed sources. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. SMIC has been on the list since 18 December 2020. Since December 2024 license applications for any item under US export rules have met a presumption of denial, except for items used to make 200 mm wafers.",
     "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. It has two dies of about 666 square millimeters each, as SemiAnalysis reports. Huawei publishes no datasheet for the part. The 752 TFLOPS above is Huawei's own figure for the chip, from a paper of June 2025. Its racks work out at 626 to 800 TFLOPS per chip, depending on the model. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
@@ -6463,7 +6472,8 @@
         "SK hynix": "10"
       },
       "status": "4, 8",
-      "int8": "11"
+      "int8": "11",
+      "price": "13"
     },
     "sources": [
       {
@@ -6513,6 +6523,10 @@
       {
         "label": "SemiAnalysis: Huawei Ascend production ramp (its table of chips and stacks)",
         "url": "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp"
+      },
+      {
+        "label": "Reuters, 10 September 2026: China's AI chipmakers raise prices",
+        "url": "https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/"
       }
     ]
   },

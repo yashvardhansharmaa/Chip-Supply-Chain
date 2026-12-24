@@ -1228,11 +1228,10 @@
     "accessed": "2026-09-09"
   },
   "https://epoch.ai/data/ai-chip-sales-documentation/methodology": {
-    "title": "AI chip sales documentation",
+    "title": "AI chip sales documentation: Methodology",
     "publisher": "Epoch AI",
-    "date": "2026-01-08",
     "type": "page",
-    "accessed": "2026-12-17"
+    "accessed": "2026-12-24"
   },
   "https://epoch.ai/data/ai-chip-sales-documentation/methodology#nvidia": {
     "title": "AI chip sales documentation",
@@ -9459,6 +9458,25 @@
     "publisher": "TRUMPF",
     "date": "2018-12-06",
     "type": "page",
+    "accessed": "2026-12-24"
+  },
+  "https://store.supermicro.com/us_en/8u-gpu-superserver-sys-822gs-nb3rt.html": {
+    "title": "Supermicro 8U GPU SuperServer (SYS-822GS-NB3RT), US online store",
+    "publisher": "Supermicro",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
+  "https://store.supermicro.com/us_en/10u-gpu-superserver-as-a126gs-tnbr.html": {
+    "title": "Supermicro 10U GPU SuperServer (AS -A126GS-TNBR), US online store",
+    "publisher": "Supermicro",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
+  "https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/": {
+    "title": "China's AI chipmakers raise prices as high-bandwidth memory shortage bites",
+    "publisher": "Reuters",
+    "date": "2026-09-10",
+    "type": "article",
     "accessed": "2026-12-24"
   }
 }

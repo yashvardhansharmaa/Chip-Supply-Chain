@@ -6433,7 +6433,9 @@ try {
      a chapter's own words for it (data/section-headings.json, 29 Oct 2026) stay out of the head; every other source gives
      its own text, as the head read it until then. Once the source list and the questions are in place. */
   function runningHeads() {
-    each('.prose > h2', document, function (h) { h.setAttribute('data-cp-run', h.getAttribute('data-k') || h.textContent); });
+    // the line in the head that opens prints open, as a section of its own before In plain terms
+    each('details.ch-first', document, function (d) { var s = document.createElement('section'), p = d.closest('.chapter').querySelector('.plain'); s.className = 'ch-first'; s.id = d.id; s.innerHTML = d.querySelector('summary h2').outerHTML + d.querySelector('.ch-first-b').innerHTML; d.remove(); if (p) p.parentNode.insertBefore(s, p); });
+    each('.prose > h2, .ch-first > h2', document, function (h) { h.setAttribute('data-cp-run', h.getAttribute('data-k') || h.textContent); });
     each('.plain > h2.label, .plate-head .label, .cp-sources .cp-sources-h, .review .cp-quiz h3.label, .review .rv-keep h3.label', document, function (el) { el.setAttribute('data-cp-run', el.textContent.trim()); });
   }
 

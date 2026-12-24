@@ -350,24 +350,25 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .ct-tip a:hover { text-decoration: underline; }
 .ct-tip.is-sheet { left: 10px; right: 10px; top: auto; width: auto; max-width: none; }
 
-/* tables */
+/* tables (.ch-first: the section that stands before In plain terms. Both names are written out, since Paged.js, which lays out
+   the PDFs, stops at an "is()" list) */
 .table-wrap { overflow-x: auto; margin: 1.3em 0 1.6em; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); border-radius: 0; }
-.prose table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); line-height: 1.4; font-variant-numeric: tabular-nums; }
-.prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.prose th { font-family: var(--font-mono); font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); background: none; font-weight: 500; }
-.prose tr:last-child td { border-bottom: 0; }
-.prose td:first-child { font-weight: 500; }
-.prose th .gl-term { text-transform: inherit; letter-spacing: inherit; } /* a glossary term in a column head reads as the head does */
+.prose table, .ch-first table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.prose th, .prose td, .ch-first th, .ch-first td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th, .ch-first th { font-family: var(--font-mono); font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); background: none; font-weight: 500; }
+.prose tr:last-child td, .ch-first tr:last-child td { border-bottom: 0; }
+.prose td:first-child, .ch-first td:first-child { font-weight: 500; }
+.prose th .gl-term, .ch-first th .gl-term { text-transform: inherit; letter-spacing: inherit; } /* a glossary term in a column head reads as the head does */
 /* a figure column (class "n", set by the table renderer in build.js): right-aligned so magnitudes line up, on tabular digits */
-.prose td.n, .prose th.n { text-align: right; white-space: nowrap; padding-left: 18px; padding-right: 0; font-variant-numeric: tabular-nums lining-nums; }
-.prose th:not(.n):last-child, .prose td:not(.n):last-child { padding-right: 0; }
-@media (max-width: 480px) { .prose td.n, .prose th.n { white-space: normal; } } /* a phone lets a long range wrap at its dash so the table fits its box */
-.prose td.n + td:not(.n), .prose th.n + th:not(.n) { padding-left: 18px; } /* a text column after a figure column keeps a gap: the figure is flush right, so "100.0%" ran into "revenue, 2025" (final QA B9) */
+.prose td.n, .prose th.n, .ch-first td.n, .ch-first th.n { text-align: right; white-space: nowrap; padding-left: 18px; padding-right: 0; font-variant-numeric: tabular-nums lining-nums; }
+.prose th:not(.n):last-child, .prose td:not(.n):last-child, .ch-first th:not(.n):last-child, .ch-first td:not(.n):last-child { padding-right: 0; }
+@media (max-width: 480px) { .prose td.n, .prose th.n, .ch-first td.n, .ch-first th.n { white-space: normal; } } /* a phone lets a long range wrap at its dash so the table fits its box */
+.prose td.n + td:not(.n), .prose th.n + th:not(.n), .ch-first td.n + td:not(.n), .ch-first th.n + th:not(.n) { padding-left: 18px; } /* a text column after a figure column keeps a gap: the figure is flush right, so "100.0%" ran into "revenue, 2025" (final QA B9) */
 /* a phone (28 Oct 2026): a table in the note step, so a long name ("Blackwell") fits its column, and a soft shadow at an edge
    while more of the table lies past it, so a table wider than the screen says it scrolls */
 @media screen and (max-width: 480px) {
-  .prose table { font-size: var(--t-note); }
-  .prose th, .prose td, .prose td.n:not(:last-child), .prose th.n:not(:last-child) { padding-right: 10px; }
+  .prose table, .ch-first table { font-size: var(--t-note); }
+  .prose th, .prose td, .prose td.n:not(:last-child), .prose th.n:not(:last-child), .ch-first th, .ch-first td, .ch-first td.n:not(:last-child), .ch-first th.n:not(:last-child) { padding-right: 10px; }
   .table-wrap {
     --sh: color-mix(in srgb, var(--ink) 16%, transparent);
     background: linear-gradient(to right, var(--bg) 40%, transparent) left / 28px 100% no-repeat local,
@@ -1523,6 +1524,23 @@ html.no-stage .chapter .ch-spec-cap { margin-top: 0; }
 article.chapter[data-open] .inshort { grid-row: 5; }
 article.chapter[data-open] > .prose { grid-row: 6; }
 article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
+/* a question many readers arrive with, as one line in the head that opens (build/build.js firstFold; chapter 15's prices, 24 Dec 2026) */
+.chapter .ch-first { max-width: 666px; margin: 22px 0 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); scroll-margin-top: calc(var(--masthead) + 16px); }
+.ch-first > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px 13px 0; list-style: none; cursor: pointer; } .ch-first > summary::-webkit-details-marker { display: none; }
+.chapter .ch-first > summary h2 { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); } .ch-first > summary:hover h2 { color: var(--accent-ink); }
+.ch-first > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .15s; } .ch-first[open] > summary svg { transform: rotate(180deg); }
+.ch-first > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ch-first-b { padding: 6px 0 22px; } .chapter .ch-first-b > p { margin: 0; max-width: none; font-family: var(--font-body); font-size: var(--t-text); line-height: 1.55; color: var(--ink); }
+:root[data-theme="dark"] .chapter .ch-first-b > p { color: var(--read-ink); }
+.chapter .ch-first-b > .table-wrap { margin: 22px 0 18px; }
+/* a table in groups (build/build.js markdown()): a line of its own names each group, with the source its rows share at the end */
+.tw-groups thead th:nth-child(1) { width: 26%; } .tw-groups thead th:nth-child(2) { width: 30%; }
+.tw-groups .tg th { padding-top: 18px; font-family: var(--font-ui); font-size: var(--ui-s); font-weight: 600; line-height: 18px; color: var(--ink); }
+.tw-groups .tg td { padding-top: 18px; }
+.tw-groups .tg-1 th, .tw-groups .tg-1 td { padding-top: 14px; }
+.tw-groups tbody td:last-child { font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--muted); text-wrap: pretty; }
+.tw-groups tbody tr:not(.tg) td:last-child { padding-top: 11px; } /* its smaller type sits on the name's line */
+.tw-groups .tg:not(.tg-1) th, .tw-groups .tg:not(.tg-1) td { border-top: 1px solid var(--line-2); }
 /* the measure: 33.3 em of the 20 px text, 666 px, the width of the figures. Written out rather than var(--measure), since the
    readable pages set --measure for their own narrower page (build/assets/chapter-page.css) */
 .chapter > .prose > * { max-width: calc(36em / var(--text-scale)); }
@@ -2144,6 +2162,21 @@ article.ch-page { padding-top: 56px; border-top: 0; }
   .prose .tw-when td:nth-child(2) { grid-column: 1; grid-row: 2; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); white-space: nowrap; }
   .prose .tw-when td:nth-child(3), .prose .tw-when th:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
   .prose .tw-when td:nth-child(4), .prose .tw-when th:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; padding-right: 1px; }
+}
+/* a table in groups on a phone: the name and the price share a line, and whose figure it is runs under them at full width */
+@media screen and (max-width: 480px) {
+  .table-wrap.tw-groups { overflow: visible; background: none; } /* it fits the screen, so it needs no shadow that says it scrolls */
+  .tw-groups table, .tw-groups tbody { display: block; }
+  .tw-groups table { font-size: var(--t-small); }
+  .tw-groups thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tw-groups tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .tw-groups tbody tr:last-child { border-bottom: 0; }
+  .tw-groups tbody tr > * { padding: 0 !important; border: 0 !important; }
+  .tw-groups tbody td:nth-child(2) { text-align: right; }
+  .tw-groups tbody td:last-child, .tw-groups .tg th { grid-column: 1 / -1; font-size: 13.5px; line-height: 18px; text-align: left; }
+  .tw-groups tbody td:empty { display: none; }
+  .tw-groups tbody .tg { padding-top: 16px; }
+  .tw-groups .tg:not(.tg-1) { border-top: 1px solid var(--line-2); }
 }
 
 
@@ -3996,7 +4029,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   article.chapter[data-split-from] { padding-top: 0; padding-left: 0; --pcol: 150mm; }
   .cp-alone article.chapter { padding-top: 0; }
   article.chapter > .chapter-head { display: block; margin: 0; }
-  .chapter .ch-open, .chapter .ch-spec, .chapter .plain, .chapter .inshort, .chapter > .prose, .chapter .fig-open { grid-column: auto; grid-row: auto; }
+  .chapter .ch-open, .chapter .ch-spec, .chapter .plain, .chapter .inshort, .chapter > .prose, .chapter .fig-open, .chapter .ch-first { grid-column: auto; grid-row: auto; }
   /* a chapter that opens on its explainer prints it where the screen shows it, after In plain terms, as any figure prints */
 
   /* the margin column: print.js moves the rail to the head of the chapter, where it floats beside the opener. Its screen
@@ -4054,6 +4087,17 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .chapter .plain, .chapter .ch-page .plain { max-width: var(--pcol, 128mm); margin: 6mm 0 0; padding: 2.6mm 0 0; border: 0; border-top: 0.6pt solid var(--ink); background: none; }
   .chapter .plain h2.label, .chapter .plain .label { display: block; margin: 0 0 2.4mm; padding: 0; font-family: var(--font-display); font-weight: 400; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; color: var(--ink); }
   .chapter .plain p { margin: 0; max-width: var(--pcol, 128mm); font-family: var(--font-body); font-size: calc(10.2pt * var(--text-scale)); line-height: 1.5; color: var(--ink); }
+  /* the section that stands before In plain terms (chapter.css .ch-first) prints under the same head, its table in the text's column */
+  .chapter .ch-first { max-width: var(--pcol, 128mm); margin: 6mm 0 0; padding: 2.6mm 0 0; border-top: 0.6pt solid var(--ink); }
+  .chapter .ch-first > h2 { break-after: avoid; margin: 0 0 2.4mm; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; }
+  .chapter .ch-first > p { margin: 0; font-size: calc(9.8pt * var(--text-scale)); line-height: 1.5; }
+  .chapter .ch-first > .table-wrap { margin: 3.4mm 0; }
+  .ch-first table { font-family: var(--font-ui); font-size: 8pt; line-height: 1.32; }
+  .ch-first th, .ch-first td { padding: 1.1mm 2.4mm 1.1mm 0; }
+  .ch-first th { font-family: var(--font-ui); font-size: 7pt; font-weight: 600; }
+  .ch-first td sup.cite { font-size: 6.2pt; }
+  .tw-groups .tg th { padding-top: 2.2mm; font-size: 8pt; line-height: 1.32; } .tw-groups .tg td { padding-top: 2.2mm; }
+  .tw-groups tbody td:last-child { font-size: 7.6pt; line-height: 1.32; } .tw-groups tbody tr:not(.tg) td:last-child { padding-top: 1.1mm; }
   .chapter .inshort { max-width: var(--pcol, 128mm); margin: 5mm 0 0; padding: 0; border: 0; }
   .chapter .inshort h2.label { margin: 0 0 1.2mm; font-family: var(--font-ui); font-weight: 600; font-size: 8pt; line-height: 1.3; color: var(--ink); }
   /* each paragraph stands 1.8 mm below the one before. No "a + b" or ":first-of-type" selectors in this file: Paged.js
@@ -4451,7 +4495,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   .cf-latest-row { break-inside: avoid; }
   .plate, .figure, .brief-card, .gl-entry, .mt-note, .mt-log li, .ch-spec .cp-still { break-inside: avoid; }
   /* a box that runs on to the next page has its top rule on its first part only */
-  .plain[data-split-from], .cp-sources[data-split-from] { border-top: 0; padding-top: 0; margin-top: 0; }
+  .plain[data-split-from], .ch-first[data-split-from], .cp-sources[data-split-from] { border-top: 0; padding-top: 0; margin-top: 0; }
   p, li, blockquote, dd { orphans: 2; widows: 2; }
   /* the screen's "pretty" wrap moves a paragraph's line ends once Paged.js has cut it at a page's foot, and the lines it
      measured for the first page then overran it and were lost: on paper every paragraph wraps the plain way */
@@ -4529,7 +4573,7 @@ html.kb:has(.view[data-view="glossary"]:not([hidden]) .gl:not([data-state="home"
   /* "In plain terms" is a source too (26 Nov 2026): a chapter's second page that holds only the rest of that box had no
      source of its own, and in the book its head carried the chapter before's "Sources (31)" over. Over the opening page
      the head is hidden, so the box names a page only when it runs past the first */
-  .plain > h2.label, .prose > h2, .plate-head .label, .cp-sources .cp-sources-h, .review .cp-quiz h3.label, .review .rv-keep h3.label { string-set: section attr(data-cp-run); }
+  .plain > h2.label, .ch-first > h2, .prose > h2, .plate-head .label, .cp-sources .cp-sources-h, .review .cp-quiz h3.label, .review .rv-keep h3.label { string-set: section attr(data-cp-run); }
   /* no running head over a chapter's opening page or the colophon (print.js finish() marks those pages) */
   .cp-opener .pagedjs_margin-top-left, .cp-opener .pagedjs_margin-top-right,
   .cp-colophon .pagedjs_margin-top-left, .cp-colophon .pagedjs_margin-top-right { visibility: hidden; }

@@ -739,6 +739,9 @@ function markdown(src, ctx) {
       // are at least 60 percent figures (footnote marks aside), or that the Markdown aligns right (---:), is a figure column,
       // class "n": right-aligned on tabular digits, and a number range in its cells takes an en dash, $2,800–3,100 (decision 11)
       const head = cells(rows[0]).map((h) => inline(h, ctx));
+      // a row whose first cell is bold and whose second is empty heads the rows under it ("| **One Nvidia chip** | | |", chapter 15's
+      // prices, 24 Dec 2026); a last cell it fills is the source and date they share, so their own last cells stand empty
+      const groupRow = rows.slice(2).map((r) => { const c = cells(r); return c.length > 2 && /^\*\*[^*]+\*\*$/.test(c[0]) && !c[1]; }), grouped = groupRow.includes(true);
       const body = rows.slice(2).map((r) => cells(r).map((c) => inline(c, ctx)));
       const align = cells(rows[1]);
       const plainCell = (h) => h.replace(/<sup class="cite[^"]*">[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
@@ -750,10 +753,13 @@ function markdown(src, ctx) {
         return filled.length > 0 && filled.filter(isFig).length / filled.length >= 0.6;
       });
       const dashRanges = (h) => h.split(/(<[^>]+>)/).map((part, k) => (k % 2 ? part : part.replace(/(\d)-(?=[$€£¥]?\d)/g, '$1\u2013'))).join('');
-      let html = `<div class="table-wrap${plainCell(head[1] || '') === 'When' ? ' tw-when' : ''}" tabindex="0"><table><thead><tr>${head.map((h, c) => `<th${numCol[c] ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap${plainCell(head[1] || '') === 'When' ? ' tw-when' : ''}${grouped ? ' tw-groups' : ''}" tabindex="0"><table><thead><tr>${head.map((h, c) => `<th${numCol[c] ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>`;
       // a short name with a hyphen ("CoWoS-S") stays whole on a narrow screen: it broke at its hyphen (28 Oct 2026)
       const keepNames = (h) => h.split(/(<[^>]+>)/).map((part, k) => (k % 2 ? part : part.replace(/(^|[\s(])([A-Za-z0-9]+-[A-Za-z0-9]{1,3})(?=$|[\s,.;:)])/g, '$1<span class="nw">$2</span>'))).join('');
-      body.forEach((cs) => { html += `<tr>${cs.map((h, c) => (numCol[c] ? `<td class="n">${dashRanges(h)}</td>` : `<td>${keepNames(h)}</td>`)).join('')}</tr>`; });
+      body.forEach((cs, k) => {
+        if (groupRow[k]) { html += `${k ? '</tbody><tbody>' : ''}<tr class="tg${k ? '' : ' tg-1'}"><th scope="rowgroup" colspan="${cs.length - 1}">${cs[0].replace(/<\/?strong>/g, '')}</th><td>${keepNames(cs[cs.length - 1])}</td></tr>`; return; }
+        html += `<tr>${cs.map((h, c) => (numCol[c] ? `<td class="n">${dashRanges(h)}</td>` : `<td>${keepNames(h)}</td>`)).join('')}</tr>`;
+      });
       out.push(html + '</tbody></table></div>');
       continue;
     }
@@ -832,7 +838,7 @@ const SUB_NOTE = { 'Very hard': 'No second supplier exists at the leading node, 
 // each plate's one name (22 Nov 2026, plates critique system 8): the subject its caption opens with, on the chapter's meta line,
 // the phone strip's tag and the canvas's accessible name alike (src/app.js Stage.a11y). A caption that changes its subject
 // changes its name here
-const SPECIMEN_NAME = { 'boule-and-wafer': 'silicon ingot', 'cowos-exploded': 'CoWoS-L package', 'die-floorplan': 'GPU die', 'euv-scanner': 'EUV scanner', foup: 'wafer carrier (FOUP)', 'gaa-transistor': 'gate-all-around transistor', 'gas-cabinet': 'specialty gas cabinet', globe: 'globe', 'gpu-baseboard': 'eight-GPU baseboard', 'hbm-stack': 'HBM stack', package: 'chip package', photomask: 'EUV photomask', 'probe-card': 'vertical probe card', 'process-chamber': 'plasma etch chamber', rack: 'liquid-cooled rack', 'sem-column': 'electron-beam inspection column', 'substrate-layers': 'build-up substrate', 'wafer-cost': 'cost of one B200', wafer: 'wafer' };
+const SPECIMEN_NAME = { 'boule-and-wafer': 'silicon ingot', 'cowos-exploded': 'CoWoS-L package', 'die-floorplan': 'GPU die', 'euv-scanner': 'EUV scanner', foup: 'wafer carrier (FOUP)', 'gaa-transistor': 'gate-all-around transistor', 'gas-cabinet': 'specialty gas cabinet', globe: 'globe', 'gpu-baseboard': 'eight-GPU baseboard', 'hbm-stack': 'HBM stack', package: 'chip package', photomask: 'EUV photomask', 'probe-card': 'vertical probe card', 'process-chamber': 'plasma etch chamber', rack: 'liquid-cooled rack', 'sem-column': 'electron-beam inspection column', 'substrate-layers': 'build-up substrate', 'wafer-cost': 'B200 build cost', wafer: 'wafer' };
 /* The card's footnote marks (qa/round2/SCHEMA.md §1). The card's text carries no citations. Beside each text sits a list of
    urls, one per sentence, each one also cited in the chapter's body, so a mark is the chapter's own footnote number and a
    url cited on the card and in the body has one number. The chapter loop numbers sources in the order a reader meets them
@@ -871,6 +877,7 @@ function cardCites(card, ctx) {
 // A chapter that opens on its explainer (openingExplainer, below) shows that figure right after In plain terms: afterPlain
 // draws it there, so its number and any source it cites come next in reading order.
 function readingOrderCites(meta, body, ctx, hasCard, afterPlain) {
+  if (meta.openSection) inline(sectionSource(body, meta.openSection), ctx); // the section that stands before In plain terms (openingSection)
   if (meta.plain) inline(String(meta.plain), ctx);
   if (afterPlain) afterPlain();
   const lines = String(body || '').replace(/\r/g, '').split('\n');
@@ -884,6 +891,25 @@ function readingOrderCites(meta, body, ctx, hasCard, afterPlain) {
   const first = lines.findIndex((l) => /^##\s/.test(l.trim()));
   inline((first < 0 ? [] : lines.slice(0, first)).filter((l) => !/^#\s/.test(l.trim())).join('\n'), ctx);
   cardCites(meta.card, ctx);
+}
+/* A question many readers of a chapter arrive with, answered in one line that opens, in the head under Link, Cite and PDF ("openSection" in
+   the front matter: the heading of one of the text's "##" sections; chapter 15's prices, 24 Dec 2026, a toggle on the owner's word, so that the
+   chapter still opens on its whole subject). It leaves the text for the head, stands in no list and carries no number, so the numbers of the
+   sections and figures stay as they were. Its sources are numbered first (readingOrderCites). A link to it opens it. The PDF prints it open,
+   before In plain terms (src/modules/print.js) */
+const firstFold = (html, id) => { const m = /^<h2 id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>/.exec(html), h = m[2].replace(/<a class="permalink"[\s\S]*?<\/a>/, ''); return `<details class="ch-first" id="${m[1]}"><summary><h2>${h}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary><div class="ch-first-b">${glossaryWrap(html.slice(m[0].length))}</div></details><script>(function(){var d=document.getElementById('${m[1]}'),o=function(){if(location.hash==='#'+d.id)d.open=true;};addEventListener('hashchange',o);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#'+d.id+'"]');if(a)d.open=true;},true);o();})();</script>`; };
+function sectionSource(body, heading) {
+  const lines = String(body || '').replace(/\r/g, '').split('\n'), at = lines.findIndex((l) => l.trim() === '## ' + heading);
+  if (at < 0) return '';
+  const rest = lines.slice(at + 1), end = rest.findIndex((l) => /^#{1,2}\s/.test(l.trim()));
+  return (end < 0 ? rest : rest.slice(0, end)).join('\n');
+}
+function openingSection(html, meta, id) {
+  if (!meta.openSection) return { html, first: '' };
+  const at = html.indexOf(`<h2 id="${id}--${slug(meta.openSection)}"`);
+  if (at < 0) { warn(`${id}: openSection "${meta.openSection}" is no section of the chapter, so the chapter keeps its order`); return { html, first: '' }; }
+  const end = html.slice(at + 3).search(/<h2 |<div class="takeaways">/), to = end < 0 ? html.length : at + 3 + end;
+  return { html: html.slice(0, at) + html.slice(to), first: html.slice(at, to).trim() };
 }
 /* The chapters that open on their first explainer (the owner's choice of 21 Nov 2026, from round two of the ideas,
    MAIN/qa/ideas-nov2/chapter-open "rule", in its simpler layout): seven chapters whose In plain terms already tells the
@@ -980,11 +1006,12 @@ for (const f of files) {
   const open = openingExplainer(meta, body, id);
   let openFig = '';
   readingOrderCites(meta, body, ctx, STAGES.isStage({ id, number: meta.number }), open ? () => { openFig = figure(open, ctx).replace(/^<figure class="figure/, '<figure class="figure fig-open'); ctx.openFig = open.id; } : null);
-  const { html, headings, named, subs } = markdown(body, ctx);
+  const { html: text, headings, named, subs } = markdown(body, ctx);
   headingsOf.set(id, named);
+  const { html, first } = openingSection(text, meta, id);
   const words = wordCount(body);
   // figList: the figures in the order the page shows them, numbered "04.1" on, for the contents rail (chapterHTML)
-  const ch = { file: f, id, meta, html, openFig, headings, subHeadings: subs, words, cites: ctx.cites, figList: ctx.figList, number: meta.number || chapters.length + 1, title: meta.title || id };
+  const ch = { file: f, id, meta, html, first, openFig, headings, subHeadings: subs, words, cites: ctx.cites, figList: ctx.figList, number: meta.number || chapters.length + 1, title: meta.title || id };
   (meta.figures || []).forEach((fig) => { if (!body.includes(`{{figure:${fig.id}}}`)) warn(`${id}: figure ${fig.id} defined but never placed`); });
   if (id === 'geopolitics') geo = ch; else chapters.push(ch);
 }
@@ -1673,7 +1700,7 @@ function chapterHTML(ch) {
   const plate = isStage(ch) ? cardId(nameplate(m.card, ch.title, null, cardCtx, where)) : '';
   // the same pieces, kept on the chapter (its minutes for the chapter page's JSON-LD, build/modules/social.js); the prose is the
   // copy before glossary buttons, with the card in its place after the lead
-  ch.rendered = { plain: pb.box, inShort: parts.inShort, plate, prose: withCard(pb.html, plate), mins, parts: partsHTML(ch) };
+  ch.rendered = { first: ch.first, plain: pb.box, inShort: parts.inShort, plate, prose: withCard(pb.html, plate), mins, parts: partsHTML(ch) };
   // the main page's blocks (In plain terms, In short, the card's prose) each mark the first use of each glossary term in them
   const cardUsed = new Set();
   const plateGl = isStage(ch) ? cardId(nameplate(m.card, ch.title, (h) => glossaryWrap(h, cardUsed), cardCtx, where)) : '';
@@ -1691,12 +1718,14 @@ function chapterHTML(ch) {
   // as its heading prints it (data/section-headings.json), not by the short key its id keeps (UX test, 24 Nov 2026: "The shape of the
   // contest" opened "How chip export controls work"); the ids stay as they were, so old links land
   const fc = flashcards[ch.id], hasDeck = fc && Array.isArray(fc.cards) && fc.cards.length;
-  const toc = (m.plain ? [[`${ch.id}--plain`, 'In plain terms']] : []).concat(plate ? [[`${ch.id}--card`, 'Stage card']] : []).concat((ch.headings || []).map((h) => [h.id, inline(h.shown || h.text, { id: ch.id, cites: [], figures: [] }).replace(/<sup[\s\S]*?<\/sup>/g, '')]))
+  const firstId = ch.first ? `${ch.id}--${slug(m.openSection)}` : '';
+  const tocLine = (h) => [h.id, inline(h.shown || h.text, { id: ch.id, cites: [], figures: [] }).replace(/<sup[\s\S]*?<\/sup>/g, '')];
+  const toc = (m.plain ? [[`${ch.id}--plain`, 'In plain terms']] : []).concat(plate ? [[`${ch.id}--card`, 'Stage card']] : []).concat((ch.headings || []).filter((h) => h.id !== firstId).map(tocLine))
     .concat(hasDeck ? [[`${ch.id}--flashcards`, 'Flashcards']] : []).concat(ch.cites.length ? [[`${ch.id}--sources`, 'Sources']] : []);
   // data-open: the chapter opens on its explainer (openingExplainer), which follows In plain terms in the head (.fig-open)
   return `<article class="chapter" id="${esc(ch.id)}" data-specimen="${esc(specimen)}" data-number="${pad(ch.number)}" data-title="${esc(ch.title)}" data-caption="${esc(m.specimenCaption || '')}"${ch.openFig ? ' data-open="explainer"' : ''}>
 <header class="chapter-head">
-<div class="ch-open">${kick}<h1 class="ch-title${ch.title.length > 16 ? ' is-long' : ''}"><span class="sr-only">Chapter ${ch.number}: </span>${esc(ch.title)}</h1>${m.oneLiner ? `<p class="ch-lede">${esc(m.oneLiner)}</p>` : ''}<div class="ch-omet">${facts}${citeBlock(ch, CITE_DAY(ch.id), copyLink(ch.id))}</div></div>
+<div class="ch-open">${kick}<h1 class="ch-title${ch.title.length > 16 ? ' is-long' : ''}"><span class="sr-only">Chapter ${ch.number}: </span>${esc(ch.title)}</h1>${m.oneLiner ? `<p class="ch-lede">${esc(m.oneLiner)}</p>` : ''}<div class="ch-omet">${facts}${citeBlock(ch, CITE_DAY(ch.id), copyLink(ch.id))}</div>${ch.first ? firstFold(ch.first, ch.id) : ''}</div>
 ${spec}
 ${glPlain(pb.box)}
 ${ch.openFig ? ch.openFig + '\n' : ''}${parts.inShort ? `<section class="inshort"><h2 class="label">In short</h2>${glossaryWrap(parts.inShort)}</section>` : ''}
@@ -2199,7 +2228,7 @@ const searchData = (() => {
     const title = chTitle(art), lede = ptFind(art, (n) => PT.hasClass(n, 'ch-lede'));
     idx.push({ kind: 'Chapter', title, text: lede ? PT.textContent(lede) : '', href: '#' + art.attrs.id });
     // each section (h2) and subsection (h3, until 29 Oct 2026 h3 and h4), by the words its heading shows
-    PT.all(art).filter((h) => (h.tag === 'h2' || h.tag === 'h3') && h.attrs.id && PT.closest(h.parent, (x) => PT.hasClass(x, 'prose'))).forEach((h) => {
+    PT.all(art).filter((h) => (h.tag === 'h2' || h.tag === 'h3') && h.attrs.id && PT.closest(h.parent, (x) => PT.hasClass(x, 'prose') || PT.hasClass(x, 'ch-first'))).forEach((h) => {
       // the snippet is the reading text: each block after the heading, to the next, without its footnote marks
       // a table reads row by row, its cells joined by " · " and its rows by "; ". A header row goes to `more`, which the search
       // matches but never shows, so a snippet never runs the column names together (design10 frame P1-1, 29 Oct 2026)

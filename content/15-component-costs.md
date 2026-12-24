@@ -5,6 +5,7 @@
   "title": "The Economics of the AI Buildout",
   "oneLiner": "Money paid for AI passes from labs such as Anthropic and OpenAI to cloud companies, then to Nvidia and its suppliers. Nvidia's data center revenue was $107.6 billion in the three months to October 2026. Anthropic's annualized run-rate revenue was about $81 billion at the end of October.",
   "plain": "Customers pay AI labs such as Anthropic to use their models. A lab pays mostly cloud companies for computing power, which is its largest operating cost ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=163)) ([source](https://www.anthropic.com/document/prospectus-financial-statements#page=16)) ([source](https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth)). The cloud companies buy servers built around AI chips designed by firms such as Nvidia ([source](https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf#page=2)). The designers buy memory for the chips and pay manufacturing partners to make them ([source](https://epoch.ai/data-insights/chip-performance-per-dollar)) ([source](https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf#page=3)). Much of the spending comes before the revenue, because labs contract for computing power and cloud companies buy chips and buildings in advance ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=162)) ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=165)). Some suppliers also invest in or lend to their customers ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=169)) ([source](https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf#page=3)).",
+  "openSection": "What an Nvidia AI chip costs to buy",
   "bridge": "The physical chain ends in a powered data center. The money that pays for it runs the other way, from the customer down to the parts makers.",
   "specimen": "wafer-cost",
   "specimenCaption": "Epoch AI’s December 2025 estimate of what it cost to build one Nvidia B200, about $6,400, drawn as a display drawer of the chip’s parts. The parts are drawn at the same scale, and each compartment’s floor area matches the part’s share of the cost. Epoch AI puts memory, 192 GB of HBM3E at $14 to $17 a gigabyte, at half the cost. The packages that fail testing add $1,000, since their dies and memory are lost. The parts’ sizes are estimated for the drawing, and the board and its power parts are drawn for illustration.",
@@ -415,7 +416,7 @@
     {
       "id": "b200-price",
       "type": "scale-rows",
-      "title": "Epoch AI's December 2025 estimate of what one Nvidia B200 cost to make, and the price per chip in a March 2024 CNBC report it cites",
+      "title": "Epoch AI's December 2025 estimate of what one Nvidia B200 cost to make, and the price Jensen Huang gave for it in March 2024",
       "finding": "Epoch AI says the B200's reported price implies a chip‑level gross margin of around 82 percent for Nvidia",
       "scale": "$40,000",
       "mark": "Reported price per chip",
@@ -435,7 +436,7 @@
           "shown": "$30,000 to $40,000",
           "at": 0.75,
           "to": 1,
-          "words": "A March 2024 CNBC report, as cited by Epoch AI."
+          "words": "Jensen Huang, then Nvidia's chief executive, to CNBC in March 2024, as cited by Epoch AI."
         }
       ],
       "data": [
@@ -444,14 +445,20 @@
           "about $6,400, within a range of $5,700 to $7,300"
         ],
         [
-          "Reported price per chip, a March 2024 CNBC report, as cited by Epoch AI",
+          "Reported price per chip, Jensen Huang to CNBC in March 2024, as cited by Epoch AI",
           "$30,000 to $40,000"
         ]
       ],
       "source": {
-        "label": "Epoch AI B200 cost model, December 2025, and the March 2024 CNBC report of its price, as cited by Epoch AI",
+        "label": "Epoch AI, B200 cost model, December 2025, which cites the March 2024 CNBC report of its price",
         "url": "https://epoch.ai/data-insights/b200-cost-breakdown"
       },
+      "sources": [
+        {
+          "label": "its method for AI chip sales",
+          "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
+        }
+      ],
       "note": "Epoch AI says Nvidia's realized margin on Blackwell is likely lower than the chip-level estimate, since most Blackwell revenue comes from servers and rack systems, which may carry lower margins."
     }
   ]
@@ -460,6 +467,29 @@
 # The Economics of the AI Buildout
 
 Anthropic, the company that makes the Claude AI models, published its accounts in the prospectus for its November 2026 share sale ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=161)). Anthropic's unaudited revenue in the first nine months of 2026 was $33,242 million ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=174)). Its compute and infrastructure expense, the cost of the computing power that trains and runs its models, was $18,808 million ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=174)). The same prospectus put its committed spending under purchase agreements and leases at about $900.9 billion ([source](https://investor.anthropic.com/files/doc_downloads/EU-Prospectus.pdf#page=165)).
+
+## What an Nvidia AI chip costs to buy
+
+A flagship Nvidia AI chip costs tens of thousands of dollars. The H100 and H200 sold for about $25,000 on average outside China through October 2025, by round totals from Jensen Huang, then Nvidia's chief executive ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). In March 2024, before the next generation, Blackwell, went on sale, he had put its B200 at $30,000 to $40,000 ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Morgan Stanley estimates that Rubin, the generation first sold in 2026, costs about $55,000 as part of a rack ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Making a chip [costs far less](#component-costs--one-chips-bill), about $6,400 for a B200 by the December 2025 estimate of Epoch AI, a research nonprofit ([source](https://epoch.ai/data-insights/b200-cost-breakdown)).
+
+| Chip | Price | Whose figure, and when |
+|---|---|---|
+| **One Nvidia chip** | | |
+| Rubin | about $55,000 | Morgan Stanley's estimate for a chip in a Vera Rubin rack, cited by Epoch AI ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| Blackwell B300 | $38,000 to $49,000 | Epoch AI's estimate for a chip in a rack, made by adding 10 to 20 percent to its B200 estimate ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| Blackwell B200 | $30,000 to $40,000 | Jensen Huang in March 2024, before the chip went on sale. Epoch AI later estimated $33,000 to $42,000 for a B200 in a rack ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| H100 and H200 | about $25,000 on average | Huang's round totals for sales outside China through October 2025, divided by Epoch AI, which estimates $22,000 to $30,000 for 2025 alone ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| **A server with eight Nvidia chips** | | Starting prices in Supermicro's US online store, 24 December 2026 |
+| B300 | $572,376.34 ([source](https://store.supermicro.com/us_en/8u-gpu-superserver-sys-822gs-nb3rt.html)) | |
+| B200 | $461,239.42 ([source](https://store.supermicro.com/us_en/10u-gpu-superserver-as-a126gs-tnbr.html)) | |
+| **A rack with 72 Nvidia chips** | | |
+| Vera Rubin NVL72 | $7 million to $8 million | Epoch AI's estimate for late 2026. Major cloud companies likely pay less than Morgan Stanley's estimate of $7.8 million, says SemiAnalysis, a research firm ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| GB200 NVL72 | $3.1 million | SemiAnalysis's estimate for a rack of B200s at a typical hyperscaler, August 2025. Networking, storage and other items bring it to about $3.9 million ([source](https://newsletter.semianalysis.com/p/h100-vs-gb200-nvl72-training-benchmarks)) |
+| **From Google and Huawei** | | |
+| Google TPU v7 | $9,800 to $14,700 | Epoch AI's estimate of what Google pays Broadcom for the chip, which entered production in the second half of 2025 ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)) |
+| Huawei Ascend 910C board | more than 110,000 yuan | Reuters, from unnamed sources, September 2026 ([source](https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/)) |
+
+Most Nvidia AI chips go into servers, which are needed to train a model or run one at commercial scale ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Buyers therefore pay for a server's other components as well, though the chips are most of its cost ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Nvidia said in August 2026 that price increases it had already set would take effect in its first fiscal quarter after January 2027 ([source](https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf#page=7)). {{checked:2026-12-24}}
 
 ## How it works
 
@@ -575,7 +605,7 @@ Epoch AI has modeled the cost of building an AI data center with one gigawatt of
 
 These per-gigawatt figures measure different things. Epoch AI counts one gigawatt of power for IT equipment and prices the servers using SemiAnalysis estimates ([source](https://epoch.ai/data-insights/ai-datacenter-cost-breakdown)). Kress said the $40 billion with Vera Rubin spans the Vera CPU, the Rubin GPU, NVLink and InfiniBand or Ethernet networking, and the Groq LPU, or language processing unit, a chip built to generate tokens at high speed ([source](https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf#page=4)). Nvidia did not say on the call how it measures a gigawatt ([source](https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf#page=4)). On the same call Jensen Huang, then Nvidia's chief executive, put the investment in a gigawatt of data center at $60 billion, without saying what it includes ([source](https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf#page=9)). Oracle's $37 billion of capital spending per gigawatt is mainly equipment, and Oracle does not buy land or buildings ([source](https://s23.q4cdn.com/440135859/files/doc_downloads/2026/10/Oracle-Investor-Day-Meeting/vFinal/2026-Investor-Day-CFO-presentation.pdf#page=14)).
 
-Google and Amazon design AI chips of their own and buy them from partners, paying the cost of making them plus the partner's margin ([source](https://epoch.ai/data-insights/chip-performance-per-dollar)). Google draws up the high-level design of its TPU, and Broadcom handles the physical design (the chip's detailed layout) and places the manufacturing orders with TSMC ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Google buys its TPUs from Broadcom ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Epoch AI estimates that Google's TPU v7 chip costs $4,600 to $5,500 to make and that Google pays $9,800 to $14,700 for each, with a median of $12,000 ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)).
+Google and Amazon design AI chips of their own and buy them from partners, paying the cost of making them plus the partner's margin ([source](https://epoch.ai/data-insights/chip-performance-per-dollar)). Google draws up the high-level design of its TPU, and Broadcom handles the physical design (the chip's detailed layout) and places the manufacturing orders with TSMC ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Google buys its TPUs from Broadcom ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)). Epoch AI estimates that Google's TPU v7 chip costs $4,600 to $5,500 to make and that [Google pays](#component-costs--what-an-nvidia-ai-chip-costs-to-buy) a median of $12,000 for each ([source](https://epoch.ai/data/ai-chip-sales-documentation/methodology)).
 
 ## The parts makers
 
@@ -593,7 +623,7 @@ Server makers keep a smaller share. Dell's gross margin was 21.0 percent in its 
 
 Epoch AI estimated in December 2025 that an Nvidia B200, a Blackwell-generation AI chip, cost about $6,400 to make, within a range of $5,700 to $7,300 ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). The estimate counts only variable costs, those that come with each chip made, and leaves out fixed costs such as research and development ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). The largest cost was memory, at $2,900 for 192 gigabytes (GB) of HBM3E, a kind of high-bandwidth memory ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). Some packages, the finished units of chip and memory, fail testing, and their chips and memory are lost ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). Spreading that loss over the good units added $1,000 ([source](https://epoch.ai/data-insights/b200-cost-breakdown)).
 
-Epoch AI cites a March 2024 CNBC report for a sale price of $30,000 to $40,000 per chip, which Epoch AI says implies a chip-level gross margin of around 82 percent for Nvidia ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). Epoch AI notes that most Blackwell revenue comes from servers and rack systems, which may carry lower margins. So Nvidia's realized margin on Blackwell, the margin it earns on sales, is likely lower than the chip-level estimate, Epoch AI says ([source](https://epoch.ai/data-insights/b200-cost-breakdown)).
+Set against [the price Jensen Huang gave](#component-costs--what-an-nvidia-ai-chip-costs-to-buy) in March 2024, the estimate implies a chip-level gross margin of around 82 percent for Nvidia, Epoch AI says ([source](https://epoch.ai/data-insights/b200-cost-breakdown)). Epoch AI notes that most Blackwell revenue comes from servers and rack systems, which may carry lower margins. So Nvidia's realized margin on Blackwell, the margin it earns on sales, is likely lower than the chip-level estimate, Epoch AI says ([source](https://epoch.ai/data-insights/b200-cost-breakdown)).
 
 {{figure:b200-price}}
 

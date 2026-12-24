@@ -315,6 +315,23 @@ html.no-stage .chapter .ch-spec-cap { margin-top: 0; }
 article.chapter[data-open] .inshort { grid-row: 5; }
 article.chapter[data-open] > .prose { grid-row: 6; }
 article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
+/* a question many readers arrive with, as one line in the head that opens (build/build.js firstFold; chapter 15's prices, 24 Dec 2026) */
+.chapter .ch-first { max-width: 666px; margin: 22px 0 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); scroll-margin-top: calc(var(--masthead) + 16px); }
+.ch-first > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px 13px 0; list-style: none; cursor: pointer; } .ch-first > summary::-webkit-details-marker { display: none; }
+.chapter .ch-first > summary h2 { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); } .ch-first > summary:hover h2 { color: var(--accent-ink); }
+.ch-first > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .15s; } .ch-first[open] > summary svg { transform: rotate(180deg); }
+.ch-first > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ch-first-b { padding: 6px 0 22px; } .chapter .ch-first-b > p { margin: 0; max-width: none; font-family: var(--font-body); font-size: var(--t-text); line-height: 1.55; color: var(--ink); }
+:root[data-theme="dark"] .chapter .ch-first-b > p { color: var(--read-ink); }
+.chapter .ch-first-b > .table-wrap { margin: 22px 0 18px; }
+/* a table in groups (build/build.js markdown()): a line of its own names each group, with the source its rows share at the end */
+.tw-groups thead th:nth-child(1) { width: 26%; } .tw-groups thead th:nth-child(2) { width: 30%; }
+.tw-groups .tg th { padding-top: 18px; font-family: var(--font-ui); font-size: var(--ui-s); font-weight: 600; line-height: 18px; color: var(--ink); }
+.tw-groups .tg td { padding-top: 18px; }
+.tw-groups .tg-1 th, .tw-groups .tg-1 td { padding-top: 14px; }
+.tw-groups tbody td:last-child { font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--muted); text-wrap: pretty; }
+.tw-groups tbody tr:not(.tg) td:last-child { padding-top: 11px; } /* its smaller type sits on the name's line */
+.tw-groups .tg:not(.tg-1) th, .tw-groups .tg:not(.tg-1) td { border-top: 1px solid var(--line-2); }
 /* the measure: 33.3 em of the 20 px text, 666 px, the width of the figures. Written out rather than var(--measure), since the
    readable pages set --measure for their own narrower page (build/assets/chapter-page.css) */
 .chapter > .prose > * { max-width: calc(36em / var(--text-scale)); }
@@ -936,4 +953,19 @@ article.ch-page { padding-top: 56px; border-top: 0; }
   .prose .tw-when td:nth-child(2) { grid-column: 1; grid-row: 2; font-family: var(--font-ui); font-size: 12.5px; line-height: 17px; color: var(--muted); white-space: nowrap; }
   .prose .tw-when td:nth-child(3), .prose .tw-when th:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
   .prose .tw-when td:nth-child(4), .prose .tw-when th:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; padding-right: 1px; }
+}
+/* a table in groups on a phone: the name and the price share a line, and whose figure it is runs under them at full width */
+@media screen and (max-width: 480px) {
+  .table-wrap.tw-groups { overflow: visible; background: none; } /* it fits the screen, so it needs no shadow that says it scrolls */
+  .tw-groups table, .tw-groups tbody { display: block; }
+  .tw-groups table { font-size: var(--t-small); }
+  .tw-groups thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tw-groups tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .tw-groups tbody tr:last-child { border-bottom: 0; }
+  .tw-groups tbody tr > * { padding: 0 !important; border: 0 !important; }
+  .tw-groups tbody td:nth-child(2) { text-align: right; }
+  .tw-groups tbody td:last-child, .tw-groups .tg th { grid-column: 1 / -1; font-size: 13.5px; line-height: 18px; text-align: left; }
+  .tw-groups tbody td:empty { display: none; }
+  .tw-groups tbody .tg { padding-top: 16px; }
+  .tw-groups .tg:not(.tg-1) { border-top: 1px solid var(--line-2); }
 }

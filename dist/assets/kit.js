@@ -4506,7 +4506,7 @@ try{(function(PLATE){'use strict';var R = PLATE.register, D = PLATE.D, H = PLATE
      packaging yield loss: nothing. No lining, its floor an outline only (the expert: outline, no material colour).
    - The drawer in pale oak with a quiet grain, a brass label holder with a blank card on its front.
    - Labels: the five lines in the caption's words, the figure first, large (15.5 px at the slot), memory's in wine; in a row over
-     and under the drawer at every width; "about $6,400 in all" on a bracket under the row, across the drawer.
+     and under the drawer at every width; "about $6,400 to build" on a bracket under the row, across the drawer.
    - No loupe. A loupe on the stacks ("192 GB of HBM3E in eight stacks") was tried: its disc covered part of the memory
      compartment, whose area is the figure, and the plate's point is that the stacks are small. So it is left out.
    Layout hooks (wrappers round the kit's methods, installed once, each switched on by a spec flag that no other plate sets; kit
@@ -4674,7 +4674,7 @@ R('wafer-cost', function (m) {
   m.callout([[cpx - 20, felt + iH, zI + 10, parts.pack.idx]], '$1,100 of packaging', { n: 4, row: 'b', tag: 'pack' });
   m.callout([[(cells.yld[0] + cells.yld[2]) / 2, 0.05, cells.yld[3] - 40, parts.yld.idx]], '$1,000 of packaging yield loss', { n: 5, row: 'b', tag: 'yield' });
   return {
-    rows: true, rowGap: { b: 28 }, labelFs: 15.5, wrapW: 210, foot: { text: 'about $6,400 in all', from: [Xo, 0, Ze], to: [Xe, 0, Ze], room: 16 },
+    rows: true, rowGap: { b: 28 }, labelFs: 15.5, wrapW: 210, foot: { text: 'about $6,400 to build', from: [Xo, 0, Ze], to: [Xe, 0, Ze], room: 16 },
     elev: 0.9, yaw: -0.16, sortAxis: [0, 1, 0], start: 1, rest: 0, noPolish: false,
     accent: [122, 31, 43], accentDark: [201, 83, 106], accent2: [154, 152, 143], accent2Dark: [138, 136, 128]
   };
