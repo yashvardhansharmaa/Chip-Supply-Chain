@@ -12,9 +12,9 @@
     var hc = function (c) { return '#' + D.L['c:' + c]; }, hp = function (p) { return '#' + p; }, hf = function (f) { return '#' + D.L['f:' + f]; }, ho = function (m) { return '#firm/' + encodeURIComponent(m.split(', ')[0]); };
     /* a source is a small number right after the words it carries, and opens in place. The numbers run through a screen in reading order,
        and one document keeps one number. r: [[documents], its name, where in the sentence], ...] */
-    var num = {}, seq = 0, fresh = V.fresh = function () { num = {}; seq = 0; met = {}; late = []; };
+    var num = {}, seq = 0, docs = [], fresh = V.fresh = function () { num = {}; seq = 0; docs = []; met = {}; late = []; };
     var doc = function (i) { var s = S[i], m = String(s[2]).match(/\brow (N\d+)/); return m ? 'CSET ' + m[1] : s[3].split('#')[0] + '|' + s[2]; };
-    var one = function (x) { var k = x[0].map(doc).join(' '), n = num[k] || (num[k] = ++seq); return '<button type="button" class="src" data-s="' + x[0].join(',') + '" title="' + esc(x[1]) + '" aria-haspopup="dialog"><span class="vh">Source ' + n + ': ' + esc(x[1]) + '</span><i aria-hidden="true">' + n + '</i></button>'; };
+    var one = function (x) { var k = x[0].map(doc).join(' '), n = num[k] || (num[k] = ++seq); docs[n] = docs[n] || x[0]; return '<button type="button" class="src" data-s="' + x[0].join(',') + '" title="' + esc(x[1]) + '" aria-haspopup="dialog"><span class="vh">Source ' + n + ': ' + esc(x[1]) + '</span><i aria-hidden="true">' + n + '</i></button>'; };
     var src = V.src = function (r) { return (r || []).map(one).join(''); };
     // text with its numbers in place: marks go in as single characters, so that links and terms do not see them
     var put = function (s, r, html) { var a = (r || []).map(function (x, k) { return [x[2] === undefined ? s.length : x[2], k]; }).sort(function (x, y) { return y[0] - x[0] || y[1] - x[1]; }); a.forEach(function (x) { s = s.slice(0, x[0]) + String.fromCharCode(57344 + x[1]) + s.slice(x[0]); }); return html(s).replace(/[\uE000-\uE0FF]/g, function (m) { return one(r[m.charCodeAt(0) - 57344]); }); };
@@ -32,9 +32,9 @@
     /* every firm a sentence names, linked once each. Two firms can share a short name (Samsung): the one the sentence is about goes first,
        then a maker of the same part */
     var SH = {}; Object.keys(D.F).forEach(function (f) { (SH[D.F[f].sh] = SH[D.F[f].sh] || []).push(f); }); var NS = Object.keys(SH).sort(function (a, b) { return b.length - a.length; });
-    var link = function (s, fs, p) { var at = [], own = fs.concat(p ? D.P[p].f : []), free = function (i, j) { return !at.some(function (x) { return i < x[1] && j > x[0]; }); };
-      var find = function (n, to) { var i = -1; while ((i = s.indexOf(n, i + 1)) >= 0) { if (!/[A-Za-z]/.test(s.charAt(i - 1)) && !/[A-Za-z0-9]/.test(s.charAt(i + n.length)) && free(i, i + n.length)) { at.push([i, i + n.length, to]); return; } } };
-      fs.forEach(function (f) { if (!D.F[f]) find(f.split(',')[0], ho(f)); }); NS.forEach(function (n) { if (s.indexOf(n) >= 0) find(n, hf(own.filter(function (f) { return SH[n].indexOf(f) >= 0; })[0] || SH[n][0])); });
+    var link = function (s, fs, p, seen) { var at = [], own = fs.concat(p ? D.P[p].f : []), free = function (i, j) { return !at.some(function (x) { return i < x[1] && j > x[0]; }); };
+      var find = function (n, to) { var i = -1; while ((i = s.indexOf(n, i + 1)) >= 0) { if (!/[A-Za-z]/.test(s.charAt(i - 1)) && !/[A-Za-z0-9]/.test(s.charAt(i + n.length)) && free(i, i + n.length)) { at.push([i, i + n.length, to]); if (seen) seen[n] = 1; return; } } };
+      fs.forEach(function (f) { if (!D.F[f]) find(f.split(',')[0], ho(f)); }); NS.forEach(function (n) { if (s.indexOf(n) >= 0 && !(seen && seen[n])) find(n, hf(own.filter(function (f) { return SH[n].indexOf(f) >= 0; })[0] || SH[n][0])); });
       at.sort(function (a, b) { return a[0] - b[0]; }); var o = '', k = 0; at.forEach(function (x) { o += esc(s.slice(k, x[0])) + '<a href="' + x[2] + '">' + esc(s.slice(x[0], x[1])) + '</a>'; k = x[1]; }); return o + esc(s.slice(k)); };
     /* the sentence, its source, and what is one tap away from it. o: s sentence, r sources, p part, f the firms a country's sentence is
        about, why 0 to leave the question out, all a link to a country's full list, [words, address] */
@@ -122,18 +122,36 @@
       return { h1: p.h, html: wrap(h, fig, l, p.d ? 'pt' : 'tx'), rest: sh };
     };
 
+    /* a leading firm (profiles.js): who it is, what it does, why it leads, what limits it, then its parts and its buyers. A firm that a sentence
+       names is a link the first time. The documents behind the numbers stand at the end for paper, where a number opens nothing (site.css) */
+    var profile = function (id, all) {
+      var f = D.F[id], q = f.pr, seen = {}, named = function (t) { seen[f.sh] = 1; return terms(link(t, [], '', seen)); }, para = function (a) { return '<p>' + a.map(function (x) { return named(x[0]) + src(x[1]); }).join(' ') + '</p>'; };
+      var t = '<div class="t">' + h1(f.n) + '<p class="s">' + put(f.s, f.r, function (x) { return terms(esc(x), 0, 3); }) + '</p><p class="wh">' + seg(q.do) + '</p></div>';
+      var fig = f.d ? '<figure>' + pan(f.d, 1, null, f.cap ? '<p>' + terms(esc(f.cap)) + src(f.cr) + '</p>' : '') + '</figure>' : '';
+      var fa = '<dl class="pf">' + q.fa.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + named(x[1]) + src(x[2]) + '</dd></div>'; }).join('') + '</dl>';
+      var why = '<section class="pw"><h2>Why ' + esc(f.sh) + ' leads</h2><div class="n' + q.why.length + '">' + q.why.map(function (w) { return '<div><h3>' + esc(w[0]) + '</h3>' + para(w[1]) + '</div>'; }).join('') + '</div><p class="so"><a href="' + esc(q.ch[1]) + '">More in the ' + esc(q.ch[0]) + ' chapter</a></p></section>';
+      var lim = '<section class="pl"><h2>What limits it</h2>' + para(q.li) + (q.lk.length ? '<p class="so">' + q.lk.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }).join('') + '</p>' : '') + '</section>', pm = makes(id, f.p, all ? f.p.length : 2), buy = sells(f); // in reading order, for the numbers
+      late.push(function () { return docs.slice(1).map(function (k, n) { return '<span>' + (n + 1) + ' ' + k.map(function (i) { return '<a href="' + esc(S[i][3]) + '">' + esc(S[i][1] + (S[i][2] ? ', ' + S[i][2] : '')) + '</a>'; }).join('; ') + '</span>'; }).join(''); });
+      return { h1: f.n, html: '<div class="g pr' + (buy ? '' : ' ns') + '">' + t + fig + fa + why + '<div class="l">' + lim + '<section class="pm">' + pm + '</section></div>' + buy + '<p class="so pc"><button type="button" class="cp" data-t="' + esc(q.tx) + '">Copy with sources</button></p><div class="pr-so">' + '\uF8F0' + (late.length - 1) + ';</div></div>', rest: '' };
+    };
     V.firm = function (id, all) {
+      if (D.F[id].pr) return profile(id, all);
       var f = D.F[id], p0 = f.p[0], q0 = D.P[p0],  counted = q0.n && q0.m.slice(0, q0.n).some(function (m) { return m[0] === id; }), about = q0.y && q0.y.q.some(function (x) { return x[0].indexOf(f.sh) >= 0; }) || id === 'Lasertec';
       var h = '<div class="t">' + h1(f.n) + '<div class="st"><div class="sx on">' + say({ s: f.s, r: f.r, p: f.p.length === 1 || counted || about ? p0 : '', u: 'f', e: f.e || '', why: counted || about ? 1 : 0 }) + '</div></div>';
       if (!f.d && f.cap) h += '<p class="wh">' + terms(esc(f.cap)) + src(f.cr) + '</p>';
       if (f.a.length) h += '<p class="fa">' + put(f.a.join('. ') + '.', f.ar, function (x) { return terms(esc(x)); }) + '</p>'; h += '</div>';
       var fig = f.d ? '<figure>' + pan(f.d, 1, null, f.cap ? '<p>' + terms(esc(f.cap)) + src(f.cr) + '</p>' : '') + '</figure>' : '';
-      // a figure the sentence has just given is not said again
-      var mine = function (p) { var m = D.P[p].m.filter(function (x) { return x[0] === id; })[0], n = m && (m[2].match(/[\d.]+/) || [''])[0]; return m && !(n && f.s.indexOf(n + ' percent') >= 0) && !(/^began /.test(m[2]) && / began /.test(f.s)) && !(m[2] && f.s.toLowerCase().indexOf(m[2].toLowerCase().replace(/, it says$/, '')) >= 0) ? m : null; };
-      var ps = all || f.p.length <= 2 ? f.p : f.p.slice(0, 2), ds = f.p.filter(function (p) { return D.P[p].vb === 'design'; }).length;
-      var l = (f.p.length + f.x.length > 1 ? '<h2>' + (ds === f.p.length ? 'What it designs' : ds ? 'What it makes or designs' : 'What it makes') + '</h2>' : '') + '<ul>' + f.x.map(function (x) { return card('#' + x[1], x[0], x[2], []); }).join('') + ps.map(function (p) { var m = mine(p); return card(hp(p), kind(p, id) || D.P[p].h, m ? up(m[2]) : '', m ? m[3] : [], others(p, id)); }).join('') + '</ul>' + (f.p.length > 2 && !all ? '<p class="more"><a href="' + hf(id) + '/all">' + up(word(f.p.length)) + ' parts</a></p>' : '');
+      var l = makes(id, all || f.p.length <= 2 ? f.p : f.p.slice(0, 2));
       return { h1: f.n, html: '<div class="g ' + (f.d ? 'fm' : 'tx') + '">' + h + '<div class="l">' + l + '</div>' + fig + sells(f) + '</div>', rest: '' };
     };
+    /* a firm's parts, each with its share. ps: those to show. cap: on a leading firm's screen, how many show before a tap on "Six parts" */
+    function makes(id, ps, cap) {
+      var f = D.F[id], lead = function (p) { return D.P[p].fo && D.P[p].m[0][0] === id ? 'Others: ' + list(D.P[p].fo) + '.' : ''; };
+      // a figure the sentence has just given is not said again
+      var mine = function (p) { var m = D.P[p].m.filter(function (x) { return x[0] === id; })[0], n = m && (m[2].match(/[\d.]+/) || [''])[0]; return m && !(n && f.s.indexOf(n + ' percent') >= 0) && !(/^began /.test(m[2]) && / began /.test(f.s)) && !(m[2] && f.s.toLowerCase().indexOf(m[2].toLowerCase().replace(/, it says$/, '')) >= 0) && !(cap && /^makes it for /.test(m[2]) && f.s.indexOf(m[2].slice(13)) >= 0) ? m : null; };
+      var ds = f.p.filter(function (p) { return D.P[p].vb === 'design'; }).length;
+      return (cap || f.p.length + f.x.length > 1 ? '<h2>' + (ds === f.p.length ? 'What it designs' : ds ? 'What it makes or designs' : 'What it makes') + '</h2>' : '') + '<ul>' + f.x.map(function (x) { return card('#' + x[1], x[0], x[2], []); }).join('') + ps.map(function (p, i) { var it = function () { var m = mine(p); return card(hp(p), kind(p, id) || D.P[p].h, m ? up(m[2]) : '', m ? m[3] : [], others(p, id) || (cap ? lead(p) : '')); }; return cap && i >= cap ? '\uF8F0' + (late.push(function () { return it().replace('<li ', '<li hidden '); }) - 1) + ';' : it(); }).join('') + '</ul>' + ((cap || ps.length) < f.p.length ? '<p class="more"><a href="' + hf(id) + '/all">' + up(word(f.p.length)) + ' parts</a></p>' : '');
+    }
     /* who a firm sells to: the buyer, what it bought, and the source. A sale and an award stand apart. Where every line shown starts with
        the same words, they are left out, or one sentence says them. Nothing at all where no buyer is sourced */
     function sells(f) {
@@ -223,6 +241,7 @@
   // what the reader opened on a screen, so that Back finds it open
   var opened = {}, keep = function () { var h = location.hash; return opened[h] = opened[h] || { g: {} }; };
   function group(b, on) { var u = D.getElementById(b.getAttribute('aria-controls')); u.hidden = !on; b.closest('.gp').classList.toggle('op', on); b.setAttribute('aria-expanded', String(on)); keep().g[u.id] = on; }
+  function parts(go) { var li = $$('.pm li[hidden]', box), m = $('.pm .more', box); li.forEach(function (e) { e.hidden = false; }); if (m) m.hidden = true; if (go && li[0]) $('a', li[0]).focus({ preventScroll: true }); }
   function show(first, back) {
     var hash = location.hash.slice(1), st = V.state(hash), r, lost = hash && !st.k && !/^main$/.test(hash) ? decodeURIComponent(hash).replace(/[\/-]+/g, ' ') : '';
     if (lost) { var near = V.search(lost)[0]; if (near && near.s >= 82) { history.replaceState(history.state, '', '#' + near.to); return show(first, back); } } // #disco finds Disco Corporation
@@ -233,9 +252,9 @@
     var h1 = $('h1', SCR[scr]); D.title = scr === 'home' ? TITLE : h1.textContent + ' · Suppliers · Chip Supply Chain'; last = { hash: hash, id: id, all: st.all, scr: scr };
     if (scr !== 'home') way(scr, st);
     miss(lost); // or an empty search box
-    if (back && opened[location.hash]) { $$('.gb', box).forEach(function (b) { if (opened[location.hash].g[b.getAttribute('aria-controls')]) group(b, true); }); if (opened[location.hash].all && $('.ab', box)) { $$('.sell li[hidden], .by li[hidden]', box).forEach(function (e) { e.hidden = false; }); $('.ab', box).parentNode.hidden = true; } }
+    if (back && opened[location.hash]) { $$('.gb', box).forEach(function (b) { if (opened[location.hash].g[b.getAttribute('aria-controls')]) group(b, true); }); if (opened[location.hash].all && $('.ab', box)) { $$('.sell li[hidden], .by li[hidden]', box).forEach(function (e) { e.hidden = false; }); $('.ab', box).parentNode.hidden = true; } if (opened[location.hash].pm) parts(); }
     if (back) { var was = left[hash] && links(left[hash][0], scr)[Math.max(0, left[hash][1])]; (was || h1).focus({ preventScroll: true }); W.scrollTo(0, seen[hash] || 0); }
-    else if (st.all && st.k === 'f') { var t = $('.l', box); to(t, !first); var f = $('h2', t); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+    else if (st.all && st.k === 'f') { var t = $('.pm', box) || $('.l', box); to(t, !first); var f = $('h2', t); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
     else if (!first && !same) { W.scrollTo(0, 0); h1.focus({ preventScroll: true }); }
   }
   /* the link back names the screen the reader came from, and goes there, to the same place. The history entry holds that address, so a
@@ -254,6 +273,8 @@
     if ((b = q('.back a, .masthead .tabs a[aria-current="page"]'))) { ev.preventDefault(); clicked = false; if (location.hash) { history.pushState(null, '', location.pathname + location.search); show(false, true); $('h1', SCR.home).focus({ preventScroll: true }); } return; }
     if ((b = q('.yb'))) { var w = D.getElementById(b.getAttribute('aria-controls')), op = w.hidden; w.hidden = !op; b.setAttribute('aria-expanded', String(op)); return; }
     if ((b = q('.gn'))) b = $('.gb', b.parentNode); if (b || (b = q('.gb'))) { group(b, b.getAttribute('aria-expanded') !== 'true'); return; }
+    // a leading firm's other parts open in place. The link's address (#asml/all) opens the same screen with all of them
+    if ((b = q('.pm .more a')) && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); clicked = false; keep().pm = 1; parts(true); return; }
     if ((b = q('.ab'))) { keep().all = 1; var li = $$('.sell li[hidden], .by li[hidden]', box); li.forEach(function (e) { e.hidden = false; }); b.parentNode.remove(); if (li[0]) { li[0].tabIndex = -1; li[0].focus({ preventScroll: true }); } return; }
     if ((b = q('.az a'))) { ev.preventDefault(); clicked = false; var z = D.getElementById('z-' + b.getAttribute('data-z')); W.scrollTo(0, z.getBoundingClientRect().top + W.scrollY - bar() - $('.az').offsetHeight); var h = $('a', z); if (h) h.focus({ preventScroll: true }); return; }
     if ((b = q('.cp'))) { b._w = b._w || b.textContent; var tx = b.getAttribute('data-t'), txt = tx + (/\n$/.test(tx) ? '' : ' ') + location.href.replace(/\?[^#]*/, ''), done = function () { var l = b._l || (b._l = D.createElement('span')); l.className = 'cpd'; l.setAttribute('role', 'status'); l.textContent = txt.replace(/\s+/g, ' '); b.parentNode.appendChild(l); b.textContent = 'Copied'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = b._w; l.remove(); }, 6000); }, old = function () { var a = D.createElement('textarea'); a.value = txt; a.style.cssText = 'position:fixed;opacity:0'; D.body.appendChild(a); a.select(); try { D.execCommand('copy'); } catch (e) { } a.remove(); done(); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, old); else old(); return; }

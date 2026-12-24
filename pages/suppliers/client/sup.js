@@ -10,6 +10,7 @@
   // what the reader opened on a screen, so that Back finds it open
   var opened = {}, keep = function () { var h = location.hash; return opened[h] = opened[h] || { g: {} }; };
   function group(b, on) { var u = D.getElementById(b.getAttribute('aria-controls')); u.hidden = !on; b.closest('.gp').classList.toggle('op', on); b.setAttribute('aria-expanded', String(on)); keep().g[u.id] = on; }
+  function parts(go) { var li = $$('.pm li[hidden]', box), m = $('.pm .more', box); li.forEach(function (e) { e.hidden = false; }); if (m) m.hidden = true; if (go && li[0]) $('a', li[0]).focus({ preventScroll: true }); }
   function show(first, back) {
     var hash = location.hash.slice(1), st = V.state(hash), r, lost = hash && !st.k && !/^main$/.test(hash) ? decodeURIComponent(hash).replace(/[\/-]+/g, ' ') : '';
     if (lost) { var near = V.search(lost)[0]; if (near && near.s >= 82) { history.replaceState(history.state, '', '#' + near.to); return show(first, back); } } // #disco finds Disco Corporation
@@ -20,9 +21,9 @@
     var h1 = $('h1', SCR[scr]); D.title = scr === 'home' ? TITLE : h1.textContent + ' · Suppliers · Chip Supply Chain'; last = { hash: hash, id: id, all: st.all, scr: scr };
     if (scr !== 'home') way(scr, st);
     miss(lost); // or an empty search box
-    if (back && opened[location.hash]) { $$('.gb', box).forEach(function (b) { if (opened[location.hash].g[b.getAttribute('aria-controls')]) group(b, true); }); if (opened[location.hash].all && $('.ab', box)) { $$('.sell li[hidden], .by li[hidden]', box).forEach(function (e) { e.hidden = false; }); $('.ab', box).parentNode.hidden = true; } }
+    if (back && opened[location.hash]) { $$('.gb', box).forEach(function (b) { if (opened[location.hash].g[b.getAttribute('aria-controls')]) group(b, true); }); if (opened[location.hash].all && $('.ab', box)) { $$('.sell li[hidden], .by li[hidden]', box).forEach(function (e) { e.hidden = false; }); $('.ab', box).parentNode.hidden = true; } if (opened[location.hash].pm) parts(); }
     if (back) { var was = left[hash] && links(left[hash][0], scr)[Math.max(0, left[hash][1])]; (was || h1).focus({ preventScroll: true }); W.scrollTo(0, seen[hash] || 0); }
-    else if (st.all && st.k === 'f') { var t = $('.l', box); to(t, !first); var f = $('h2', t); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+    else if (st.all && st.k === 'f') { var t = $('.pm', box) || $('.l', box); to(t, !first); var f = $('h2', t); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
     else if (!first && !same) { W.scrollTo(0, 0); h1.focus({ preventScroll: true }); }
   }
   /* the link back names the screen the reader came from, and goes there, to the same place. The history entry holds that address, so a
@@ -41,6 +42,8 @@
     if ((b = q('.back a, .masthead .tabs a[aria-current="page"]'))) { ev.preventDefault(); clicked = false; if (location.hash) { history.pushState(null, '', location.pathname + location.search); show(false, true); $('h1', SCR.home).focus({ preventScroll: true }); } return; }
     if ((b = q('.yb'))) { var w = D.getElementById(b.getAttribute('aria-controls')), op = w.hidden; w.hidden = !op; b.setAttribute('aria-expanded', String(op)); return; }
     if ((b = q('.gn'))) b = $('.gb', b.parentNode); if (b || (b = q('.gb'))) { group(b, b.getAttribute('aria-expanded') !== 'true'); return; }
+    // a leading firm's other parts open in place. The link's address (#asml/all) opens the same screen with all of them
+    if ((b = q('.pm .more a')) && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) { ev.preventDefault(); clicked = false; keep().pm = 1; parts(true); return; }
     if ((b = q('.ab'))) { keep().all = 1; var li = $$('.sell li[hidden], .by li[hidden]', box); li.forEach(function (e) { e.hidden = false; }); b.parentNode.remove(); if (li[0]) { li[0].tabIndex = -1; li[0].focus({ preventScroll: true }); } return; }
     if ((b = q('.az a'))) { ev.preventDefault(); clicked = false; var z = D.getElementById('z-' + b.getAttribute('data-z')); W.scrollTo(0, z.getBoundingClientRect().top + W.scrollY - bar() - $('.az').offsetHeight); var h = $('a', z); if (h) h.focus({ preventScroll: true }); return; }
     if ((b = q('.cp'))) { b._w = b._w || b.textContent; var tx = b.getAttribute('data-t'), txt = tx + (/\n$/.test(tx) ? '' : ' ') + location.href.replace(/\?[^#]*/, ''), done = function () { var l = b._l || (b._l = D.createElement('span')); l.className = 'cpd'; l.setAttribute('role', 'status'); l.textContent = txt.replace(/\s+/g, ' '); b.parentNode.appendChild(l); b.textContent = 'Copied'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = b._w; l.remove(); }, 6000); }, old = function () { var a = D.createElement('textarea'); a.value = txt; a.style.cssText = 'position:fixed;opacity:0'; D.body.appendChild(a); a.select(); try { D.execCommand('copy'); } catch (e) { } a.remove(); done(); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, old); else old(); return; }

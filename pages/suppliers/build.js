@@ -34,7 +34,7 @@ module.exports = function (ctx) {
     },
     pictures,
     // for the site's search: each firm, part and country, at its own screen, by the sentence that screen opens with
-    search: firms.map((n) => { const f = D.F[n], r = live.get(n) || {}; return { kind: 'Supplier', title: n, text: f.s, more: [f.sh, r.nativeName, r.city, r.category, r.subcategory].concat(r.folded || []).filter(Boolean).join(' '), href: 'suppliers/#' + D.L['f:' + n] }; })
+    search: firms.map((n) => { const f = D.F[n], r = live.get(n) || {}; return { kind: 'Supplier', title: n, text: f.s, more: [f.sh, r.nativeName, r.city, r.category, r.subcategory].concat(f.pr ? f.pr.do.concat(...f.pr.why.map((w) => [[w[0] + '.']].concat(w[1])), f.pr.li).map((x) => x[0]) : []).concat(r.folded || []).filter(Boolean).join(' '), href: 'suppliers/#' + D.L['f:' + n] }; })
       .concat(parts.map((p) => ({ kind: 'Part', title: D.P[p].h, text: D.P[p].s, more: D.P[p].k, href: 'suppliers/#' + p })),
         countries.map((c) => ({ kind: 'Country', title: D.N[c], text: (D.C[c].it[0] || {}).s || '', href: 'suppliers/#' + D.L['c:' + c] }))),
     // where the Glossary's firms and countries stand on this page
