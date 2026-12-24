@@ -1327,7 +1327,7 @@
      drawings below were still being made. The place is measured again at every step, a reader's own wheel, touch or key stops it,
      and after 0.7 seconds the page is put there if it has not arrived */
   var run = 0, top = function (n, smooth) {
-    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
+    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.id === 'duel' || !$('.ix').offsetHeight ? 0 : $('.ix').offsetHeight - 1) + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
     if (!smooth || STILL) { go(at()); return; }
     var step = function (t) { if (id !== run) return; t0 = t0 || t; var q = Math.min(1, (t - t0) / 460), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; go(y0 + (at() - y0) * e); if (q < 1) WN.requestAnimationFrame(step); else run++; }; WN.requestAnimationFrame(step);
     WN.setTimeout(function () { if (id === run) { run++; go(at()); } }, 700);
@@ -1364,7 +1364,7 @@
     // the list of chips
     if ((x = t.closest('.nmb'))) { e.preventDefault(); id = x.closest('tr').id.slice(5); if (S.chip === id) show({ chip: '' }, 'all'); else show({ q: 'all', chip: id }, 'all/' + id, { keep: x }); return; }
     if (t.closest('[data-shut]')) { n = D.getElementById('chip-' + S.chip); show({ chip: '' }, 'all', { to: n }); return; }
-    if ((x = t.closest('a[href^="#"]')) && !x.closest('.src5, .skip')) { e.preventDefault(); var h = x.getAttribute('href').slice(1), o = parse(h); o.alias = ''; show(o, h, { to: o.a ? (o.part ? '#panel' : '#duel') : o.q && !o.chip ? '#' + o.q : null }); }
+    if ((x = t.closest('a[href^="#"]')) && !x.closest('.src5, .skip')) { e.preventDefault(); var h = x.getAttribute('href').slice(1), o = parse(h); if (h === 'duel') { show({ part: '' }, '', { to: '#duel' }); return; } o.alias = ''; show(o, h, { to: o.a ? (o.part ? '#panel' : '#duel') : o.q && !o.chip ? '#' + o.q : o.at && o.at !== 'sources' ? '#' + o.at : null }); }
   });
   PAGE.start = function () {
     try { WN.history.scrollRestoration = 'manual'; } catch (e) { }
@@ -1375,7 +1375,7 @@
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
     // from 1280 px the sections follow the window's height. The one under the masthead, and how far into it the reader is, are kept, so that a
     // window made shorter or taller leaves the reader at the same place: at once, and again when the drawings have followed
-    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78)) hold = [n, t.top]; }); };
+    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78 + $('.ix').offsetHeight)) hold = [n, t.top]; }); };
     var stay = function () { var y = hold && WN.innerWidth >= 1280 && WN.scrollY > 0 ? hold[0].getBoundingClientRect().top - hold[1] : 0; if (Math.abs(y) >= 0.5) WN.scrollBy({ top: y, behavior: 'instant' }); };
     WN.addEventListener('scroll', note, { passive: true }); if (WN.ResizeObserver) new WN.ResizeObserver(note).observe($('#main') || D.body);
     // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
@@ -1406,6 +1406,37 @@
   var play = function (part) { line.length = 0; W.clearTimeout(busy); busy = 0; each(part, function (n) { W.clearTimeout(n._t); n.classList.remove('go', 'done'); n.classList.add('wait'); eye.unobserve(n); eye.observe(n); }); };
   each(box, function (n) { var b = D.createElement('button'); b.type = 'button'; b.className = 'rp'; b.textContent = 'Replay'; b.setAttribute('aria-label', 'Replay the animation: ' + n.querySelector('.d-cap').textContent); b.addEventListener('click', function () { run(n); }); n.appendChild(b); n.classList.add('done'); });
   W.HOW = { play: play }; var first = box.querySelector('.hw:not([hidden])'); if (first && first.getBoundingClientRect().top > W.innerHeight * 0.4) play(first);
+})();
+
+/* The page's sections in a list, as on the China page: "All sections" beside the drawing on the first screen, and in the bar that stays
+   under the masthead from the second section on. The list is one, and stands where it was asked for. The bar names the section the
+   reader is in once that section's own heading has gone by. rest.js answers the links */
+(function () {
+  'use strict';
+  var D = document, W = window, H = D.documentElement, bar = D.querySelector('.ix'), list = D.getElementById('ix-l'), name = D.querySelector('.ix-h'), btns = [].slice.call(D.querySelectorAll('.ix-b')), duel = D.getElementById('duel'); if (!bar || !list) return;
+  var links = [].slice.call(list.querySelectorAll('a')), secs = ['job', 'how', 'asks'].map(function (id) { return D.getElementById(id); }), from = null, phone = function () { return W.innerWidth < 720; };
+  function shut(back) { if (!from) return; from.setAttribute('aria-expanded', 'false'); list.hidden = true; if (back) from.focus({ preventScroll: true }); from = null; }
+  btns.forEach(function (b) { b.addEventListener('click', function () { if (from === b) return shut(); shut(); from = b; b.parentNode.appendChild(list); list.hidden = false; b.setAttribute('aria-expanded', 'true'); }); });
+  // a click elsewhere, a chosen section, Escape, or the focus leaving the list closes it
+  D.addEventListener('click', function (e) { if (from && !from.contains(e.target) && (!list.contains(e.target) || e.target.closest('a'))) shut(); });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && from) shut(true); });
+  D.addEventListener('focusin', function (e) { if (from && !from.parentNode.contains(e.target)) shut(); });
+  function where() {
+    var line = bar.offsetHeight + D.querySelector('.masthead').offsetHeight, c = null, q = D.querySelector('details.q[open]'), at = '#duel', h, say = '';
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < W.innerHeight * 0.4) c = s; });
+    if (c) { at = c.id === 'how' ? '#job/how' : '#' + c.id; h = c.querySelector('h2'); if (c.id === 'asks' && q && q.getBoundingClientRect().top < W.innerHeight * 0.4 && q.getBoundingClientRect().bottom > line) { at = '#' + q.id; h = q.querySelector('h3'); } if (h.getBoundingClientRect().bottom < line) say = h.textContent; }
+    if (name.textContent !== say) name.textContent = say; links.forEach(function (a) { if (a.getAttribute('href') === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (from && from.closest('.duel') && duel.getBoundingClientRect().bottom < line) shut();
+  }
+  // on a phone the masthead steps aside on the way down, as on the China page. It is back on the way up, and after every jump
+  var last = W.scrollY, hold = 0;
+  function mast() {
+    if (!phone()) { H.classList.remove('away'); return; } var y = W.scrollY; if (Math.abs(y - last) <= 6) return;
+    H.classList.toggle('away', y > last && Date.now() > hold && bar.getBoundingClientRect().top < 80); last = y;
+  }
+  D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"], summary')) { hold = Date.now() + 1400; H.classList.remove('away'); } }, true); W.addEventListener('popstate', function () { hold = Date.now() + 1400; H.classList.remove('away'); });
+  var tick = 0, on = function () { if (!tick) tick = W.requestAnimationFrame(function () { tick = 0; mast(); where(); }); };
+  W.addEventListener('scroll', on, { passive: true }); W.addEventListener('resize', on); D.addEventListener('toggle', on, true); where();
 })();
 
 /* parts.js is fetched once the page has loaded, has been painted and has nothing left to do, so it cannot slow the first paint. */

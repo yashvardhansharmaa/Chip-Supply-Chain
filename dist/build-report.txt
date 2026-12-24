@@ -1,11 +1,11 @@
-built 2026-12-24T04:34:02.243Z
+built 2026-12-24T16:51:43.056Z
 source tiers: A 867 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 44961
 sources: 910
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 240 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB · chips 96 KB · china 209 KB
+size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB · chips 98 KB · china 209 KB
   01 design-and-eda: 2502 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3462 words, 77 sources (D 0, ? 0), 3 figures
@@ -23,4 +23,4 @@ size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 597 KB 
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4303 words, 101 sources (D 0, ? 0), 4 figures
 WARN reference page /export-controls/ weighs 457 KB, over the 400 KB budget
-forward dates that have passed: none by 2026-12-23
+forward dates that have passed: none by 2026-12-24

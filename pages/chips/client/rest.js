@@ -166,7 +166,7 @@
      drawings below were still being made. The place is measured again at every step, a reader's own wheel, touch or key stops it,
      and after 0.7 seconds the page is put there if it has not arrived */
   var run = 0, top = function (n, smooth) {
-    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
+    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.id === 'duel' || !$('.ix').offsetHeight ? 0 : $('.ix').offsetHeight - 1) + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
     if (!smooth || STILL) { go(at()); return; }
     var step = function (t) { if (id !== run) return; t0 = t0 || t; var q = Math.min(1, (t - t0) / 460), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; go(y0 + (at() - y0) * e); if (q < 1) WN.requestAnimationFrame(step); else run++; }; WN.requestAnimationFrame(step);
     WN.setTimeout(function () { if (id === run) { run++; go(at()); } }, 700);
@@ -203,7 +203,7 @@
     // the list of chips
     if ((x = t.closest('.nmb'))) { e.preventDefault(); id = x.closest('tr').id.slice(5); if (S.chip === id) show({ chip: '' }, 'all'); else show({ q: 'all', chip: id }, 'all/' + id, { keep: x }); return; }
     if (t.closest('[data-shut]')) { n = D.getElementById('chip-' + S.chip); show({ chip: '' }, 'all', { to: n }); return; }
-    if ((x = t.closest('a[href^="#"]')) && !x.closest('.src5, .skip')) { e.preventDefault(); var h = x.getAttribute('href').slice(1), o = parse(h); o.alias = ''; show(o, h, { to: o.a ? (o.part ? '#panel' : '#duel') : o.q && !o.chip ? '#' + o.q : null }); }
+    if ((x = t.closest('a[href^="#"]')) && !x.closest('.src5, .skip')) { e.preventDefault(); var h = x.getAttribute('href').slice(1), o = parse(h); if (h === 'duel') { show({ part: '' }, '', { to: '#duel' }); return; } o.alias = ''; show(o, h, { to: o.a ? (o.part ? '#panel' : '#duel') : o.q && !o.chip ? '#' + o.q : o.at && o.at !== 'sources' ? '#' + o.at : null }); }
   });
   PAGE.start = function () {
     try { WN.history.scrollRestoration = 'manual'; } catch (e) { }
@@ -214,7 +214,7 @@
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
     // from 1280 px the sections follow the window's height. The one under the masthead, and how far into it the reader is, are kept, so that a
     // window made shorter or taller leaves the reader at the same place: at once, and again when the drawings have followed
-    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78)) hold = [n, t.top]; }); };
+    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78 + $('.ix').offsetHeight)) hold = [n, t.top]; }); };
     var stay = function () { var y = hold && WN.innerWidth >= 1280 && WN.scrollY > 0 ? hold[0].getBoundingClientRect().top - hold[1] : 0; if (Math.abs(y) >= 0.5) WN.scrollBy({ top: y, behavior: 'instant' }); };
     WN.addEventListener('scroll', note, { passive: true }); if (WN.ResizeObserver) new WN.ResizeObserver(note).observe($('#main') || D.body);
     // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
