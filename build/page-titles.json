@@ -6,7 +6,8 @@
   },
   {
     "path": "/introduction/",
-    "title": "Introduction",
+    "title": "The AI chip supply chain explained in {stages} stages",
+    "site": false,
     "description": "The {stages} stages of making an AI chip, one plain paragraph each, from chip design to the data center, with the firms that lead each stage."
   },
   {
@@ -47,12 +48,14 @@
   },
   {
     "path": "/metrology-and-inspection/",
-    "title": "How wafer metrology and inspection work",
+    "title": "Wafer inspection and metrology: how chips are checked",
+    "site": false,
     "description": "How chip factories measure wafers and find defects between steps. KLA held 56.8 percent of the market for these tools in 2025, by CSET's count."
   },
   {
     "path": "/foundries-and-fabs/",
-    "title": "How TSMC and other foundries make chips",
+    "title": "Semiconductor fabs: how TSMC and others make chips",
+    "site": false,
     "description": "How fabs build gate-all-around transistors, and why only TSMC, Intel and Samsung can make the newest chips. TSMC's six largest plants are all in Taiwan."
   },
   {
@@ -82,7 +85,8 @@
   },
   {
     "path": "/data-centers-and-power/",
-    "title": "Hyperscalers, neoclouds and power for AI compute",
+    "title": "AI data center power, and who owns the chips inside",
+    "site": false,
     "description": "Who owns the chips AI labs rent, and why new sites wait years for power. Epoch AI estimates five firms held 71 percent of AI computing power at the end of 2025."
   },
   {
