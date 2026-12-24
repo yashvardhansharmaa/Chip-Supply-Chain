@@ -1334,7 +1334,7 @@
     "term": "token",
     "aka": "tokens",
     "plain": "A word or a piece of a word, the unit in which an AI model reads and writes.",
-    "why": "Chips that run models are compared by the tokens they write in a second. In DeepSeek's own service on 1 December 2026, each Huawei Ascend 950DT wrote 7,409 a second, and each Nvidia chip wrote 17,840.",
+    "why": "Chips that run models are compared by the tokens they write in a second. In DeepSeek's own service on 1 December 2026, each Huawei Ascend 950DT wrote 7,409 a second, and each Nvidia B200 wrote 17,840.",
     "chapter": "memory-and-hbm"
   },
   {

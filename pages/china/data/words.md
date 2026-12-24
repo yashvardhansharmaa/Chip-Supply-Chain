@@ -101,9 +101,9 @@ More (chips shipped in China): Nvidia supplied 55 percent of the AI chips shippe
 
 ## How well do Huawei's chips work?
 
-**In two hours of DeepSeek's own service, each Huawei chip wrote less than half as many tokens as an Nvidia chip.** [perf-70]
+**In two hours of DeepSeek's own service, each Huawei chip wrote less than half as many tokens as an Nvidia B200.** [perf-70]
 
-*Figure 6. Tokens a second from each chip writing answers, for all its users together, 1 December 2026.* "Huawei Ascend 950DT, 7,409. Nvidia chip, 17,840." "DeepSeek did not name the second chip. Its technical notes point to Nvidia's B200 generation, of late 2024." [perf-70, perf-x70]
+*Figure 6. Tokens a second from each chip writing answers, for all its users together, 1 December 2026.* "Huawei Ascend 950DT, 7,409. Nvidia B200, 17,840." "DeepSeek did not name the second chip. Its technical notes point to Nvidia's B200 generation, of late 2024." [perf-70, perf-x70]
 
 DeepSeek ran one model on both kinds of chip. [perf-70]
 
@@ -156,8 +156,6 @@ More (SMIC's capacity): SMIC had capacity for 26,000 wafers a month at 7 nm and 
 More (yields): In early 2025 SMIC's yield on the large Ascend 910B die was about 20 percent, reported CSIS, a Washington research group, disputing a Financial Times report of about 40 percent. [ascend-x02] When Nvidia moved to TSMC's 7 nm process in 2020, its defect-free yield was about 41.5 percent, CSIS says. [d6-23] In December 2026 Morgan Stanley put SMIC's yield on smaller AI dies above 40 percent, Reuters reported. [smic-process-58]
 
 ## What do suppliers outside China sell there?
-
-**Chipmaking tools and AI chips. Five big toolmakers earn a smaller share of their revenue there than in fiscal 2024.** [revenue-foreign-lead]
 
 *Figure 9. Five makers of chipmaking tools: sales in China, and China's share of revenue.* For each: name, country, what it makes, sales in China in its latest year, and bars for China's share of its revenue in fiscal 2023, 2024, 2025 and 2026, each number with a percent sign, with the month each year ended (ASML's latest is 2025). The amounts for all four years behind one plus sign. [revenue-foreign-lead]
 
