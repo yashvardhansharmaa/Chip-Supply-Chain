@@ -382,7 +382,7 @@
      ]
     },
     {
-     "t": "Immersion scanners were listed at 45 nm resolution and 2.4 nm overlay, or less. Above 1.50 nm, tools for advanced logic had no de minimis level unless the country of first export controlled them.",
+     "t": "Immersion scanners were listed at 45 nm resolution and 2.4 nm single-machine overlay, or less. Above 1.50 nm, tools for advanced logic had no de minimis level unless the country of first export controlled them.",
      "s": "§ 734.4(a)(3)",
      "c": [
       {
@@ -1904,7 +1904,7 @@
      ]
     },
     {
-     "t": "Immersion scanners with overlay above 1.50 and up to 2.40 nm moved to 3B993, where a license depends on the buyer (footnote 5) or the use (§ 744.23).",
+     "t": "Immersion scanners with a single-machine overlay above 1.50 and up to 2.40 nm moved to 3B993, where a license depends on the buyer (footnote 5) or the use (§ 744.23).",
      "s": "§ 742.6(a)(11)",
      "c": [
       {
@@ -2609,6 +2609,30 @@
        "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734/section-734.4"
       }
      ]
+    },
+    {
+     "t": "No Dutch or EU item covers immersion scanners with a single-machine overlay above 2.40 nm.",
+     "s": "3B801.f.6, 3B501.f.1.b",
+     "c": [
+      {
+       "label": "Staatscourant 2025, 38653, p. 4",
+       "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf#page=4"
+      },
+      {
+       "label": "OJ L, 2026/2288, p. 143",
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288#page=143"
+      }
+     ]
+    },
+    {
+     "t": "US persons need a license to service foreign-made tools outside US rules at advanced-node plants in Macau or D:5 of companies headquartered there. They also need one for tools on the control list at such companies’ chip plants when they do not know whether advanced nodes are made there. Individuals working for a company headquartered in the United States, A:5 or A:6 do not, unless a firm headquartered in Macau or D:5 majority-owns it.",
+     "s": "§ 744.6(c)(2), (d)(4)",
+     "c": [
+      {
+       "label": "15 CFR 744.6",
+       "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744/section-744.6"
+      }
+     ]
     }
    ]
   },
@@ -2695,12 +2719,34 @@
      ]
     },
     {
-     "t": "BIS would have to bar every item it can bring under its rules from three kinds of site in countries of concern, owned or run by companies from there: advanced-node plants, other chip plants under US restrictions on 1 October 2026, and restricted toolmakers. Servicing would need a license.",
+     "t": "BIS would have to bar every item it can bring under its rules from three kinds of site in countries of concern, owned or run by companies from there: advanced-node plants, other chip plants under US restrictions on 1 October 2026, and restricted toolmakers.",
      "s": "§ 3(c)(1), (k)(3), (k)(8)",
      "c": [
       {
        "label": "S. 6088, p. 8",
        "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=8"
+      },
+      {
+       "label": "11",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=11"
+      },
+      {
+       "label": "12",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "t": "Servicing would need a license for key tools anywhere in a country of concern, except at plants that exist at enactment and stay owned and run by companies from elsewhere, and for any item US rules can reach at the three kinds of site. The bill names no review policy for it. BIS could hold back the servicing rule for an ally whose own controls cover substantial aspects of it.",
+     "s": "§ 3(c)(1)(B), (g)(1), (k)(7)",
+     "c": [
+      {
+       "label": "S. 6088, p. 8",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=8"
+      },
+      {
+       "label": "10",
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/pdf/BILLS-119s6088enr.pdf#page=10"
       },
       {
        "label": "11",
@@ -2837,7 +2883,7 @@
    "k": "Status",
    "p": [
     {
-     "t": "The Congress status file, updated on 22 December 2026, showed no signature.",
+     "t": "The Congress status file, updated on 23 December 2026, showed no signature.",
      "c": [
       {
        "label": "Bill status",
@@ -3179,7 +3225,7 @@
    "k": "Amended",
    "p": [
     {
-     "t": "The annex was replaced and its items renumbered. Scanners with an overlay above 1.50 and up to 2.40 nm were added. Equipment to make pellicles and light sources shorter than 193 nm were left out.",
+     "t": "The annex was replaced and its items renumbered. Scanners with a single-machine overlay above 1.50 and up to 2.40 nm were added. Equipment to make pellicles and light sources shorter than 193 nm were left out.",
      "d": "7 Sep 2024",
      "e": "2024-09-06-dutch-extension",
      "c": [
@@ -3276,7 +3322,7 @@
    "k": "Before",
    "p": [
     {
-     "t": "For scanners of 193 nm or longer, Dutch licensing stopped at an overlay of 1.50 nm.",
+     "t": "For scanners of 193 nm or longer, Dutch licensing stopped at a single-machine overlay of 1.50 nm.",
      "s": "3B001.f.4",
      "c": [
       {
@@ -3450,7 +3496,7 @@
      ]
     },
     {
-     "t": "Scanners with an overlay up to 1.50 nm moved to the EU list. Those above 1.50 and up to 2.40 nm stayed under the Dutch order.",
+     "t": "Scanners with a single-machine overlay up to 1.50 nm moved to the EU list. Those above 1.50 and up to 2.40 nm stayed under the Dutch order.",
      "d": "15 Nov 2025",
      "e": "2025-11-22-eu-control-list",
      "c": [

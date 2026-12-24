@@ -33,9 +33,8 @@ const want = (part) => !ONLY.length || ONLY.includes(part);
 
 /* ---------- the approved links: [chapter, the sentence as it reads (its citations left out), the linked words, the address] ---------- */
 const LINKS = [
-  ['lithography', 'Dutch national licensing of advanced DUV took effect on 1 September 2023.', '1 September 2023', '#/controls/2023-09-01-dutch-licence'],
-  ['lithography', 'lithography equipment from 7 September 2024.', '7 September 2024', '#/controls/2024-09-06-dutch-extension'],
-  ['lithography', 'listed entities from 29 September 2025.', '29 September 2025', '#/controls/2025-09-29-affiliates-rule'],
+  ['lithography', 'Dutch licensing of immersion scanners with a single-machine overlay of 1.5 nm or less, for every destination outside the EU, took effect on 1 September 2023.', '1 September 2023', '#/controls/2023-09-01-dutch-licence'],
+  ['lithography', 'The Netherlands widened its licensing on 7 September 2024 to immersion scanners with a single-machine overlay above 1.5 nm and up to 2.4 nm.', '7 September 2024', '#/controls/2024-09-06-dutch-extension'],
   ['lithography', "The Export Controls page measures China's share against total net sales.", 'Export Controls page', '#/exposure/asml'],
   // three December 2026 rules, added with their entries on 21 December 2026
   ['foundries-and-fabs', 'On 15 December 2026 it added a worldwide license requirement', '15 December 2026', '#/controls/2026-12-15-backside-power'],

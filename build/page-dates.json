@@ -1,8 +1,8 @@
 {
   "/": {
     "published": "2026-10-01",
-    "modified": "2026-12-23",
-    "content": "4c756d4ccfae715d"
+    "modified": "2026-12-24",
+    "content": "49410a77bad9045c"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -36,8 +36,8 @@
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "746e43c962a8f6b1"
+    "modified": "2026-12-24",
+    "content": "645ae2fece7a1241"
   },
   "/design-and-eda/": {
     "published": "2026-09-09",
@@ -46,8 +46,8 @@
   },
   "/export-controls/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "f8fe34e3d2424149"
+    "modified": "2026-12-24",
+    "content": "69a132594da0c3a8"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
@@ -56,23 +56,23 @@
   },
   "/geopolitics/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "6a9cba8db43ad308"
+    "modified": "2026-12-24",
+    "content": "60d1c17079f30c25"
   },
   "/glossary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "975a33f9c2155dca"
+    "modified": "2026-12-24",
+    "content": "bc9db6a64f820b1c"
   },
   "/introduction/": {
     "published": "2026-11-23",
-    "modified": "2026-12-23",
-    "content": "34e33eca721acdc3"
+    "modified": "2026-12-24",
+    "content": "cb6a8417547da07d"
   },
   "/lithography/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "406aeddc7e1f488b"
+    "modified": "2026-12-24",
+    "content": "de348b6c67266d81"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
@@ -191,8 +191,8 @@
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "10257a885dc4d696"
+    "modified": "2026-12-24",
+    "content": "b80026ee53adad51"
   },
   "/suppliers/": {
     "published": "2026-10-21",
