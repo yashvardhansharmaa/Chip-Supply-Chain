@@ -1,9 +1,10 @@
-/* A machine and who makes its parts (23 Dec 2026: "The parts of an EUV scanner" in chapter 4). Two things, both from the
-   chapter's front matter and both drawn here for build/build.js:
+/* A machine and who makes its parts (23 Dec 2026: "The parts of an EUV scanner" in chapter 4). The machine itself is the chapter's
+   specimen since 24 Dec 2026 (plates/euv-scanner.js; it was figure 04.6 here). Two things, both from the chapter's front matter
+   and both drawn here for build/build.js:
    - a figure of type "picture": a rendered picture with its labels set over it as page text, each on a leader. Its id names
      the drawing in PICTURES;
    - "machineParts": [{ "of", "by", "in", "picture" }], one row for each "###" heading it names. "by" is the part's maker and
-     "in" the maker's town and country, one line under the heading. "picture" names a drawing in PICTURES, which floats beside
+     "in" the maker's town and country, with its sources as in the text, one line under the heading. "picture" names a drawing in PICTURES, which floats beside
      the text, so the text runs on under a picture that ends before it. A part is its heading and the paragraph under it, or as many as "paragraphs" says.
    A drawing's files are media/<file>-light.webp and -dark.webp, copied to dist/media/ with the films. Coordinates of the
    leaders are the drawing's own ("box"). The styles are in src/styles.css (.lp-). */
@@ -22,17 +23,6 @@ const pic = (p) => `<div class="lp-pic${p.cls ? ' ' + p.cls : ''}">${two(p)}`
   + (p.leads ? `<svg viewBox="0 0 ${p.box[0]} ${p.box[1]}" aria-hidden="true">${p.leads.map(lead).join('')}</svg>${p.labels.map(label).join('')}` : '') + '</div>';
 
 const PICTURES = {
-  'euv-parts': {
-    file: 'euv-parts-scanner', size: [1600, 1103], box: [1084, 747], cls: 'lp-scan',
-    alt: 'A long white machine with part of its front removed. Inside, a violet line runs from a steel light source over ten small mirrors down to a wafer',
-    leads: [[[522, 0], [522, 274]], [[597, 0], [597, 376]], [[505, 747], [505, 497]], [[668, 747], [668, 598]]],
-    labels: [
-      { at: 'up end', side: `right:${pc(1084 - 527, 1084)}`, part: 'Mask stage', by: 'ASML' },
-      { at: 'up', side: `left:${pc(592, 1084)}`, part: 'Mirrors', by: 'Zeiss SMT' },
-      { at: 'dn end', side: `right:${pc(1084 - 510, 1084)}`, part: 'Wafer stage', by: 'clamps by ASML' },
-      { at: 'dn', side: `left:${pc(663, 1084)}`, part: 'Light source', by: 'ASML, with <span>Trumpf’s laser</span>' },
-    ],
-  },
   source: {
     file: 'euv-parts-source', size: [1494, 1327], box: [1494, 1327], cls: 'lp-src',
     alt: 'An EUV light source cut open from top to bottom. A red laser comes up through a hole in a bowl-shaped mirror and meets a drop of tin, and a violet cone of light narrows to the exit at the top',
@@ -69,9 +59,9 @@ module.exports = {
   // the body of a figure of type "picture"
   figure: (id) => pic(PICTURES[id]),
   // the row a part opens with: its picture, then its heading (html) and its maker's line. The build adds the paragraph and </div>
-  open: (part, heading, esc) => `<div class="lp-r">`
+  open: (part, heading, esc, inline) => `<div class="lp-r">`
     + (part.picture ? `<figure class="lp-p">${pic(PICTURES[part.picture])}<figcaption>${PICTURES[part.picture].caption}</figcaption></figure>` : '')
-    + heading + `<p class="lp-m"><b>${esc(part.by)}</b>${part.in ? ` ${esc(part.in)}` : ''}</p>`,
+    + heading + `<p class="lp-m"><b>${esc(part.by)}</b>${part.in ? ` ${inline(part.in)}` : ''}</p>`,
   // what is wrong with a chapter's "machineParts", for the content check. heads: its "###" headings as written
   problems: (parts, heads) => {
     if (parts === undefined) return [];

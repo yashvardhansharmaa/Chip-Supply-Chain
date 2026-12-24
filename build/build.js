@@ -147,7 +147,7 @@ function fmtNum(v) { if (typeof v !== 'number') return esc(v); return Math.abs(v
 const USED_MEDIA = new Set(); // animations placed in a chapter; only their files are copied to dist/media
 const FS = require('./figsteps.js')(esc); // a bars figure that steps, 13.2 and 16.2 (29 Oct 2026): build/figsteps.js, src/modules/figsteps.js
 const XP = require('./explore.js')(esc, safeUrl); // an explorable figure, 10.3 and 04.2 (21 Nov 2026): build/explore.js, src/modules/live-reticle.js and live-light.js
-const MP = require('./machine-parts.js'); // a rendered picture with its labels, 04.6, and the rows of a machine's parts under it (23 Dec 2026): build/machine-parts.js
+const MP = require('./machine-parts.js'); // a rendered picture with its labels, and the rows of a machine's parts (chapter 4, 23 Dec 2026): build/machine-parts.js
 /* A figure's unit (decision 11, 21 Oct 2026). A unit of eight characters or fewer travels with every value, and the tag after
    the title goes: "%" gives 56.8%, a currency unit puts its sign before the figure and the rest after it ($60M, $2,900,
    $1,187/kg), and a word follows the figure (48 tools, 1,200 GB/s). A longer unit ("million 8-inch-equivalent wafers per
@@ -711,7 +711,7 @@ function markdown(src, ctx) {
       } else if (level === 3) {
         named.push(text); subs.push(id);
         const h = `<h${top + 1} id="${id}">${inline(shown, ctx)}${perma(id)}</h${top + 1}>`, part = (ctx.machineParts || []).find((p) => p.of === text);
-        if (part) { if (part.picture) USED_MEDIA.add(MP.file(part.picture)); out.push(MP.open(part, h, esc)); inPart = part.paragraphs || 1; } else out.push(h);
+        if (part) { if (part.picture) USED_MEDIA.add(MP.file(part.picture)); out.push(MP.open(part, h, esc, (t) => inline(t, ctx))); inPart = part.paragraphs || 1; } else out.push(h);
       }
       else { named.push(text); out.push(`<h${top + 2} id="${id}">${inline(shown, ctx)}</h${top + 2}>`); }
       i++; continue;

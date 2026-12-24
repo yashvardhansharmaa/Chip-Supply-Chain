@@ -1,4 +1,4 @@
-built 2026-12-24T21:43:42.631Z
+built 2026-12-24T21:53:08.068Z
 source tiers: A 898 · B 45 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 46194
@@ -9,7 +9,7 @@ size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · sup
   01 design-and-eda: 2503 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3504 words, 78 sources (D 0, ? 0), 3 figures
-  04 lithography: 3502 words, 87 sources (D 0, ? 0), 8 figures
+  04 lithography: 3502 words, 87 sources (D 0, ? 0), 7 figures
   05 photomasks-and-pellicles: 2263 words, 35 sources (D 0, ? 0), 1 figures
   06 deposition-and-etch: 2597 words, 63 sources (D 0, ? 0), 4 figures
   07 metrology-and-inspection: 2276 words, 38 sources (D 0, ? 0), 4 figures
@@ -22,4 +22,5 @@ size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · sup
   14 data-centers-and-power: 2737 words, 65 sources (D 0, ? 0), 5 figures
   15 component-costs: 5294 words, 118 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4327 words, 102 sources (D 0, ? 0), 4 figures
+WARN plate stills: the plate of lithography changed since its stills were drawn (run node build/plate-stills.js)
 forward dates that have passed: none by 2026-12-24

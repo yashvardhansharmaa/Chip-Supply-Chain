@@ -7,7 +7,7 @@
  "plain": "Lithography prints the pattern of a circuit onto the wafer. A machine holds a stencil of one layer of the circuit up to a light source and projects the image, four times smaller, onto the silicon. The shorter the wavelength of the light, the finer the lines a machine can print. Even so, a machine can print lines narrower than its light's wavelength. Immersion scanners, for example, shine the light through a layer of water between lens and wafer, which lets them print smaller features with the same light ([source](https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors)). ASML rates one of its immersion scanners, the NXT:2150i, at features of 38 nanometers or less, printed with argon fluoride laser light at 193 nanometers ([source](https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt-2150i)). Air soaks up extreme ultraviolet light, the shortest used to print chips, so machines that print with it keep the air out and work in a vacuum. Only ASML, a Dutch company, makes them. Export controls are government rules on who a company may sell to. Every advanced chip passes through ASML's machines, so export controls on ASML affect all advanced chipmaking.",
  "bridge": "Coated and still blank, the wafer goes to the machine that sets how small the circuit can be.",
  "specimen": "euv-scanner",
- "specimenCaption": "An extreme ultraviolet scanner cut open along its light path, its layout simplified, with the mask and the wafer drawn larger than they are. In ASML's latest commercial light sources a laser turns 60,000 droplets of molten tin a second into plasma, which gives off the 13.5 nm light, ASML says.",
+ "specimenCaption": "An extreme ultraviolet scanner with part of its front and roof left out. The violet line marks the path of the light from its source, over mirrors, to the mask and on to the wafer. The mask and the wafers are drawn larger than they are, and the laser is left out.",
  "card": {
  "concentration": "Extreme",
  "chokepointScore": 5,
@@ -46,16 +46,13 @@
  {"fact": "Reuters puts tools in the DUV segment at roughly $60 million each, a standard EUV tool at around $200 million and a High-NA system at an estimated $350 million to $400 million. It puts ASML's share of DUV above 80 percent", "source": "https://www.reuters.com/world/asia-pacific/250-million-asml-printer-behind-nvidias-chips-2026-07-28/"}
  ],
  "machineParts": [
-    {"of": "The light source", "by": "ASML", "in": "Designed in San Diego, United States", "picture": "source"},
-    {"of": "The laser", "by": "Trumpf", "in": "Ditzingen, Germany", "picture": "laser", "paragraphs": 2},
-    {"of": "The mirrors", "by": "Zeiss SMT", "in": "Oberkochen, Germany", "picture": "mirror"},
-    {"of": "The stages", "by": "ASML", "in": "Mask stage assembled in Wilton, United States, and wafer clamps made in Berlin, Germany", "picture": "stage"}
+    {"of": "The light source", "by": "ASML", "in": "Designed in San Diego, United States ([source](https://www.asml.com/en/company/about-asml/locations/san-diego))", "picture": "source"},
+    {"of": "The laser", "by": "Trumpf", "in": "Ditzingen, Germany ([source](https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Annual_report/Current/TRUMPF-Annual-Report-2025-26.pdf#page=12))", "picture": "laser", "paragraphs": 2},
+    {"of": "The mirrors", "by": "Zeiss SMT", "in": "Oberkochen, Germany ([source](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=68))", "picture": "mirror"},
+    {"of": "The stages", "by": "ASML", "in": "Mask stage assembled in Wilton, United States ([source](https://www.asml.com/en/company/about-asml/locations/wilton-ct)), and wafer clamps made in Berlin, Germany ([source](https://www.asml.com/de-de/berlin))", "picture": "stage"}
  ],
  "figures": [
     {"id": "litho-print", "type": "animation", "src": "litho", "title": "How lithography prints a chip", "note": "Simplified. The newest machines, which use extreme ultraviolet light, carry the image with mirrors in place of a lens."},
-    {"id": "euv-parts", "type": "picture", "title": "An EUV scanner and who makes its main parts", "note": "Part of the front and the roof are left out, and so is the laser. The mask stage hangs out of sight under its cover. The violet line marks the path of the light.",
-      "source": {"label": "ASML's 2025 annual report for the mirrors", "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=68"},
-      "sources": [{"label": "ASML San Diego for the light source", "url": "https://www.asml.com/en/company/about-asml/locations/san-diego"}, {"label": "Trumpf's 2025/26 annual report for the laser", "url": "https://www.trumpf.com/filestorage/TRUMPF_Master/Corporate/Annual_report/Current/TRUMPF-Annual-Report-2025-26.pdf#page=12"}, {"label": "ASML Wilton for the mask stage", "url": "https://www.asml.com/en/company/about-asml/locations/wilton-ct"}, {"label": "ASML Berlin for the clamps of the wafer stage", "url": "https://www.asml.com/de-de/berlin"}]},
     {"id": "pick-the-light", "type": "explore", "live": "light",
       "title": "The light each kind of scanner uses, and the finest line it prints. Six lights, drawn to one scale in nanometers",
       "print": 4,
@@ -203,8 +200,6 @@ On 8 September 2026 ASML and TSMC announced a move from 6-inch photomasks to 12-
 ## The parts of an EUV scanner
 
 Extreme ultraviolet (EUV) light has the shortest wavelength used to print chips, so EUV scanners print the finest lines ([source](https://www.asml.com/en/technology/lithography-principles/light-and-lasers)). Finer lines fit more transistors on a chip, which makes it more powerful ([source](https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab)). The most advanced AI chips are made with EUV, and only ASML makes the scanners ([source](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=24)) ([source](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=16)). The parts are so complex and unique that buying each from more than one supplier often makes no economic sense, ASML says ([source](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf#page=68)).
-
-{{figure:euv-parts}}
 
 ### The light source
 

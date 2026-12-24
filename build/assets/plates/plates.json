@@ -73,26 +73,26 @@
  },
  "lithography": {
   "specimen": "euv-scanner",
-  "src": "96384cd6df6ae85f",
+  "src": "f1181d96b8b8de65",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.262,
-   "line": 0.253
+   "thumb": 0.287,
+   "line": 0.279
   },
   "line": [
-   110,
-   132
+   182,
+   112
   ],
   "door": [
-   274,
-   338
+   600,
+   342
   ],
   "lineart": [
-   110,
-   132
+   182,
+   112
   ]
  },
  "photomasks-and-pellicles": {
