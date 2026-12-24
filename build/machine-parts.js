@@ -47,7 +47,7 @@ const PICTURES = {
   mirror: {
     file: 'euv-parts-mirror', size: [1085, 778],
     alt: 'A round, slightly hollow mirror on a block of brown glass-ceramic',
-    caption: 'One mirror of a standard scanner’s projection optics.',
+    caption: 'One of the mirrors that shrink the mask’s image onto the wafer, in a standard scanner.',
   },
   stage: {
     file: 'euv-parts-stage', size: [521, 358], cls: 'lp-crop',

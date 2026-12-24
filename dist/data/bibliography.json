@@ -9056,5 +9056,12 @@
     "date": "2017",
     "type": "pdf",
     "accessed": "2026-12-24"
+  },
+  "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/so-does-euv-lithography-work.html": {
+    "title": "Light of the future: How does EUV lithography work?",
+    "publisher": "Carl Zeiss",
+    "date": "2022-12-06",
+    "type": "page",
+    "accessed": "2026-12-23"
   }
 }
