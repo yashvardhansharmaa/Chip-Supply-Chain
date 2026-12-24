@@ -9016,5 +9016,24 @@
     "date": "2026-11-19",
     "type": "regulation",
     "accessed": "2026-12-23"
+  },
+  "https://www.asml.com/en/company/stories/2023/novel-lens-manipulator": {
+    "title": "A new lens manipulator aligns microchip layers with unprecedented precision",
+    "publisher": "ASML",
+    "date": "2023-03-29",
+    "type": "article",
+    "accessed": "2026-12-24"
+  },
+  "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made": {
+    "title": "How microchips are made",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
+  "https://www.trumpf.com/en_US/newsroom/stories/euv-techology-beakthrough-thanks-to-master-laser-builder/": {
+    "title": "EUV technology breakthrough thanks to master laser builder",
+    "publisher": "TRUMPF",
+    "type": "page",
+    "accessed": "2026-12-23"
   }
 }
