@@ -25,9 +25,9 @@
  * title, description and canonical; the share tags with its card (Start here's until its own is drawn); a WebPage at its
  * address; the walk's steps in the HTML before any script runs; its sitemap entry and date. /intro/ and /summary/ forward to it
  * with its canonical, /home/ to the home page.
- * Suppliers' page, /suppliers/ (the interactive Suppliers since 23 Nov 2026, with the route map first): one level-one heading,
- * Suppliers; its title, description and canonical; the share tags with the Suppliers card; a Dataset at its address; every
- * firm in the HTML before any script runs, after the route map; no "Open the interactive page"; its sitemap entry and date.
+ * Suppliers' page, /suppliers/ (22 Dec 2026, pages/suppliers/): Suppliers as the one level-one heading that shows; its title,
+ * description and canonical; the share tags with the Suppliers card; a Dataset at its address; a line for every firm in the HTML
+ * before any script runs; its sitemap entry and date.
  * AI Chips' page, /chips/ (22 Dec 2026, pages/chips/): its question as the one level-one heading, the first answer and a row for every
  * chip in the HTML before any script runs; its title, description and canonical; the share tags with its card; a Dataset at its
  * address; its sitemap entry and date.
@@ -313,17 +313,15 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   if (!html) fail(page, 'missing; run node build/build.js');
   else {
     const head = pageHead(html), body = pageBody(html);
-    if (!/<section class="view[^"]*" data-view="suppliers"/.test(body)) fail(page, 'is not the interactive Suppliers page');
-    if (level1(body).join() !== 'Suppliers') fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
-    if (/interactive page/i.test(text(body))) fail(page, 'still offers an "interactive page"');
+    // its lists are screens of their own, hidden until they are asked for, each with its title; the one that shows is Suppliers
+    if (level1(body.replace(/<section\b[^>]*\shidden>[\s\S]*?<\/section>\n(?=<section class=|<\/main>)/g, '')).join() !== 'The suppliers behind AI chips') fail(page, `the level-one headings that show are ${JSON.stringify(level1(body))}`);
     headCheck(page, url, head, /\/cards\/suppliers\.png(\?v=\d+)?$/, [120, 160]);
     const ds = ldNodes(page, head).find((x) => x['@type'] === 'Dataset');
     if (!ds || ds.url !== url) fail(page, 'JSON-LD has no Dataset at its address');
     const firms = JSON.parse(read(path.join(root, 'data', 'suppliers.json')) || '[]').length;
-    const rows = (body.match(/<li class="sx-row"/g) || []).length;
-    if (rows !== firms) fail(page, `its HTML holds ${rows} of the ${firms} firms`);
-    const map = body.search(/class="atlas\b/), list = body.indexOf('class="sup-static"');
-    if (map < 0 || list < 0 || list < map) fail(page, 'the route map does not come first, before the firm list');
+    const PRINTED = { 'Hon Hai Precision': 'Foxconn' }; // the page prints the name most readers know
+    const missing = JSON.parse(read(path.join(root, 'data', 'suppliers.json')) || '[]').filter((r) => !body.includes(`>${PRINTED[r.name]}</a>`) && !body.includes(`>${r.name.replace(/&/g, '&amp;').replace(/'/g, '’')}</a>`) && !body.includes(`>${r.name.replace(/&/g, '&amp;')}</a>`));
+    if (missing.length) fail(page, `its HTML has no line for ${missing.length} of the ${firms} firms: ${missing.slice(0, 5).map((r) => r.name).join(', ')}`);
     dated(page, url);
   }
   const home = read(path.join(dist, 'index.html')) || '';
@@ -347,6 +345,7 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   }
   if (/data-view="landscape"/.test(read(path.join(dist, 'index.html')) || '')) fail('/', 'holds AI Chips, which belongs on its own page');
 }
+
 // China's page (22 Dec 2026, pages/china/), once pages/index.js lists it: one h1, its two answers, its sections and every source in the
 // HTML before any script runs, and an Article at its address
 if (require('../../pages/index.js').PAGES.includes('china')) {

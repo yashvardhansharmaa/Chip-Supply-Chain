@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-24",
-    "content": "49410a77bad9045c"
+    "content": "bdb2e3c0fc2c779f"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -12,7 +12,7 @@
   "/chemicals-gases-and-photoresist/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "ef773bdf2013fdb5"
+    "content": "afa597a7741684b5"
   },
   "/china/": {
     "published": "2026-12-22",
@@ -27,32 +27,32 @@
   "/component-costs/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "67a6767da2237116"
+    "content": "07aecaa4d5c35d02"
   },
   "/data-centers-and-power/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "1042740706456436"
+    "modified": "2026-12-24",
+    "content": "a94e8fa16dc62ad9"
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "b4d3a4b4c345148a"
+    "content": "45fab1b696643058"
   },
   "/design-and-eda/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "879ba9f5ae63a762"
+    "content": "80b75cb477f513c2"
   },
   "/export-controls/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "69a132594da0c3a8"
+    "content": "277d180ce1cf11bc"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "5cf412f0c6eead1c"
+    "content": "f9ed84642798e4e4"
   },
   "/geopolitics/": {
     "published": "2026-09-09",
@@ -62,22 +62,22 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "f103932b6848a813"
+    "content": "bcc80f1f944bb9cd"
   },
   "/introduction/": {
     "published": "2026-11-23",
     "modified": "2026-12-24",
-    "content": "cb6a8417547da07d"
+    "content": "e56fbeeb0fecd359"
   },
   "/lithography/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "de348b6c67266d81"
+    "content": "94a6fd8ef623d14c"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "ac46efb88288d043"
+    "content": "1f75beef187e8825"
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
@@ -177,41 +177,41 @@
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "227c9f33aee31c16"
+    "content": "ad23ec0ce323ce2f"
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "bcd2f738d9a37c47"
+    "content": "57fd8e349c8f0354"
   },
   "/substrates-and-pcbs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "e114f66858f69506"
+    "modified": "2026-12-24",
+    "content": "1f549ffa8bcad488"
   },
   "/summary/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "b80026ee53adad51"
+    "content": "36db4746f4913227"
   },
   "/suppliers/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "9384f8088ef9dd81"
+    "modified": "2026-12-24",
+    "content": "c5117fe823245007"
   },
   "/supply-chain/": {
     "published": "2026-10-28",
-    "modified": "2026-12-15",
-    "content": "66f6bb71a6aed2a6"
+    "modified": "2026-12-24",
+    "content": "7b512b1b38546908"
   },
   "/systems-and-networking/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "3818b9d0c9fca0aa"
+    "modified": "2026-12-24",
+    "content": "e3ebcb0b91d65c2d"
   },
   "/test-and-assembly/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "f8f83a3543b750d8"
+    "content": "28882472e55e0c39"
   }
 }

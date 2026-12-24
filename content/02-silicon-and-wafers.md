@@ -13,7 +13,7 @@
  "concentration": "High",
  "chokepointScore": 4,
  "leaders": [
- {"name": "Shin-Etsu Handotai", "country": "JP", "share": "Its parent's electronics materials segment, wafers included, had ¥1,015.7 billion of sales in the year to March 2026", "source": "https://www.shinetsu.co.jp/wp-content/uploads/2025/07/20260428_con_E.pdf#page=6"},
+ {"name": "Shin-Etsu Chemical", "country": "JP", "share": "Its electronics materials segment, wafers included, had ¥1,015.7 billion of sales in the year to March 2026", "source": "https://www.shinetsu.co.jp/wp-content/uploads/2025/07/20260428_con_E.pdf#page=6"},
  {"name": "SUMCO", "country": "JP", "share": "¥409,670 million of net sales in 2025", "source": "https://www.sumcosi.com/english/pdf/ir/library/shareholders/27/pdf/nc_e_27.pdf#page=24"},
  {"name": "GlobalWafers", "country": "TW", "share": "NT$60.6 billion revenue in 2025", "source": "https://www.sas-globalwafers.com/en/gwc_news_en_20260303/"},
  {"name": "SK Siltron", "country": "KR", "share": "One of the top five wafer makers by revenue in the first three quarters of 2025", "source": "https://www.siltronic.com/fileadmin/investorrelations/2026/Q1/20260429_Siltronic_InvestorPresentation__.pdf#page=6"},

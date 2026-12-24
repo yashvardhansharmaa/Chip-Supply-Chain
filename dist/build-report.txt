@@ -1,26 +1,25 @@
-built 2026-12-24T17:20:15.364Z
-source tiers: A 891 · B 43 · disallowed 0 · unclassified 0
+built 2026-12-24T17:47:30.176Z
+source tiers: A 896 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 45665
-sources: 934
-landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 240 · controls: 42 · exposure: 127
+words: 45762
+sources: 939
+landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 267 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 189 KB · introduction 129 KB · suppliers 461 KB · glossary 598 KB · chips 98 KB · china 207 KB
-  01 design-and-eda: 2502 words, 33 sources (D 0, ? 0), 4 figures
+size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · suppliers 164 KB · china 207 KB
+  01 design-and-eda: 2503 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
-  03 chemicals-gases-and-photoresist: 3462 words, 77 sources (D 0, ? 0), 3 figures
-  04 lithography: 3501 words, 86 sources (D 0, ? 0), 8 figures
-  05 photomasks-and-pellicles: 2230 words, 34 sources (D 0, ? 0), 1 figures
-  06 deposition-and-etch: 2581 words, 62 sources (D 0, ? 0), 4 figures
+  03 chemicals-gases-and-photoresist: 3504 words, 78 sources (D 0, ? 0), 3 figures
+  04 lithography: 3501 words, 87 sources (D 0, ? 0), 8 figures
+  05 photomasks-and-pellicles: 2263 words, 35 sources (D 0, ? 0), 1 figures
+  06 deposition-and-etch: 2597 words, 63 sources (D 0, ? 0), 4 figures
   07 metrology-and-inspection: 2276 words, 38 sources (D 0, ? 0), 4 figures
-  08 foundries-and-fabs: 3818 words, 68 sources (D 0, ? 0), 5 figures
-  09 memory-and-hbm: 2587 words, 43 sources (D 0, ? 0), 4 figures
+  08 foundries-and-fabs: 3823 words, 68 sources (D 0, ? 0), 5 figures
+  09 memory-and-hbm: 2589 words, 44 sources (D 0, ? 0), 4 figures
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
-  11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
-  12 test-and-assembly: 1826 words, 44 sources (D 0, ? 0), 4 figures
-  13 systems-and-networking: 2157 words, 48 sources (D 0, ? 0), 2 figures
-  14 data-centers-and-power: 2736 words, 65 sources (D 0, ? 0), 5 figures
+  11 substrates-and-pcbs: 2193 words, 52 sources (D 0, ? 0), 3 figures
+  12 test-and-assembly: 1830 words, 44 sources (D 0, ? 0), 4 figures
+  13 systems-and-networking: 2156 words, 48 sources (D 0, ? 0), 2 figures
+  14 data-centers-and-power: 2737 words, 65 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4327 words, 102 sources (D 0, ? 0), 4 figures
-WARN reference page /export-controls/ weighs 460 KB, over the 400 KB budget
 forward dates that have passed: none by 2026-12-24

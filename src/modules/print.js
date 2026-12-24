@@ -11,7 +11,7 @@
   if (typeof window === 'undefined' || !window.document) return;
 
   /* screen furniture, and the machinery that would fight the paginator for the CPU */
-  var GONE = ['.masthead', '.rail', '.to-top', '.stage', '.sheet', '#cp-search', '.ex-tip', '.ct-tip',
+  var GONE = ['.masthead', '.rail', '.to-top', '.stage', '.sheet', '#cp-search', '.ct-tip',
     '.gl-tip', '.export-bar', '.permalink', '.howto-dl', '.prevnext', '.ch-meta', '.chain--compact',
     '.chain-foot', '.skip', '.stage-actions', '.stage-tag', 'canvas', 'iframe',
     '#contents .ln']; /* The Chain's contents drawn as a picture (design round six): the book's contents are the list under it */

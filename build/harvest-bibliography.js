@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+require('../qa/scripts/never.js').guard(); // hosts that no script here opens
 
 /*
  * harvest-bibliography.js
@@ -3486,7 +3487,7 @@ const MANUAL = {
   'https://www.pfeiffer-vacuum.com/': {
     title: 'Pfeiffer Vacuum, company website',
   },
-  'https://www.piotech.cn/': {
+  'http://en.piotech.cn/': {
     title: 'Piotech, company website (拓荆科技)',
   },
   'https://www.qualcomm.com/': {

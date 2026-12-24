@@ -395,12 +395,14 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
   .cf-latest-t { grid-column: 1; grid-row: auto; }
   .cf-latest-go { display: table; margin: 6px 0 0; padding: 4px 0; }
 }
-/* the timeline starts at once under the tabs: the order switch on the right, above the board */
-.view[data-view="controls"] .sub[data-sub="timeline"] > .cf-top { justify-content: flex-end; margin: 18px 0 0; }
-@media (min-width: 900px) { .view[data-view="controls"] .sub[data-sub="timeline"] > .cf-top { position: relative; z-index: 2; height: 0; margin: 0; top: -42px; } .view[data-view="controls"] .sub[data-sub="timeline"] > .cf-top .cf-modes { margin: 0; } .view[data-view="controls"] .sub[data-sub="timeline"] > .cf { margin-top: 22px; } }
-@media (max-width: 899px) { .view[data-view="controls"] .sub[data-sub="timeline"] > .cf-top { justify-content: flex-start; margin-top: 16px; } }
+/* the timeline starts at once under the latest rule and the next date, with its order switch first (the row of tabs it shared a
+   line with left on 22 Dec 2026, when China's share of revenue went to the China page) */
+.view[data-view="controls"] > .cf-top { margin: 32px 0 0; }
+.view[data-view="controls"] > .cf-top .cf-modes { margin: 0; }
+.view[data-view="controls"] > .cf { margin-top: 20px; }
+@media (max-width: 899px) { .view[data-view="controls"] > .cf-top { margin-top: 24px; } }
 
-/* the section heading that the countdown used, kept for the China revenue share and the held-back chips under the line */
+/* the section heading that the countdown used, kept for the held-back chips under the line */
 .cf-up-h { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); font-size: var(--t-block); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
 @media (max-width: 760px) { .cf-up-h { font-size: var(--t-lead); } }
 
@@ -454,14 +456,6 @@ a.cf-latest-row:hover .cf-latest-go { color: var(--accent-ink); text-decoration-
 @media (min-width: 900px) {
   .cf[data-mode="date"] .cf-side { border-left-color: var(--line-2); }
 }
-
-/* China revenue share: the section head as the countdown's, the key in Hanken at a readable size */
-.ex-h { margin-top: 40px; }
-.ex-legend { font-family: var(--font-ui); font-weight: 400; font-size: 12.5px; color: var(--ink-2); margin-top: 16px; }
-.ex-cat { font-family: var(--font-ui); font-size: 13px; color: var(--ink); }
-.ex-panel figcaption span { font-family: var(--font-ui); font-size: 12px; }
-.table-view > summary { font-family: var(--font-ui); font-size: 13.5px; color: var(--ink-2); }
-@media (max-width: 760px) { .ex-h { margin-top: 28px; } }
 
 /* final QA B1 and B3 (28 Oct 2026). A stay that holds up a row's own outcome draws its pill back in every state alike: the
    denial pill's 1.5 px ink outline above (line 417) no longer outranks it, and the ramp's dashed dot wins over the closed fill.
