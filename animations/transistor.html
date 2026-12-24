@@ -16,6 +16,13 @@ const STEPS = [
   { k: 'Fin', t0: 13.0, t1: 17.2, cap: 'Stand the channel on edge as a fin, and the gate covers three sides. Much less gets through.' },
   { k: 'All around', t0: 17.2, t1: 22.2, cap: 'Split it into thin sheets and wrap the gate around every side, and it shuts far tighter. That lets the switches keep shrinking, so each new chip can pack in more of them.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The points of current go on shimmering while the drawing stands, so they take the film's time (now).
+const HOLDS = [[5.5, 4.8], [8.7, 2.6], [12.9, 2.1], [17.1, 0.3]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
   { t0: 0.4, t1: 3.0, h: 'An AI chip', s: 'Seen from above' },
@@ -134,12 +141,12 @@ function readout(ctx, n, unit, name, a) {
   label(name, 520, 219, PAL.muted, { alpha: a });
 }
 
-function render(ctx, t) {
+function render(ctx, t, now) {
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
   const q = pr(0, t), p = [1, 2, 3, 4].map((i) => pr(i, t)), out = ease(p[0] / 0.2);
   // the chip, then its place in the corner
   const m = ease((q - 0.36) / 0.26);
-  field(ctx, t, ease((q - 0.48) / 0.2) * (1 - out));
+  field(ctx, now, ease((q - 0.48) / 0.2) * (1 - out));
   drawDie(ctx, m, ease(q / 0.15), ease((q - 0.2) / 0.12));
   label('The whole chip', INSET.x, 382, PAL.muted, { alpha: ease((q - 0.62) / 0.2) });
   readout(ctx, '208', 'billion', 'In one Blackwell GPU', ease((q - 0.62) / 0.2) * (1 - out));
@@ -148,14 +155,14 @@ function render(ctx, t) {
   // the squeeze switches on in step 2 and stays; its reach grows from the gate into the channel
   const squeeze = ease((p[1] - 0.15) / 0.2), reach = 40 * ease((p[1] - 0.15) / 0.45);
   const fa = ease((p[0] - 0.1) / 0.2);
-  drawShape(ctx, t, 'flat', fa * (1 - toFin), squeeze, reach);
-  drawShape(ctx, t, 'fin', toFin * (1 - toSheets), 1, 40);
-  drawShape(ctx, t, 'sheets', toSheets, 1, 40);
+  drawShape(ctx, now, 'flat', fa * (1 - toFin), squeeze, reach);
+  drawShape(ctx, now, 'fin', toFin * (1 - toSheets), 1, 40);
+  drawShape(ctx, now, 'sheets', toSheets, 1, 40);
   label('Channel', CX, 336, PAL.ink2, { align: 'center', alpha: fa * (1 - ease(p[1] / 0.2)) });
   heads(ctx, t);
   // readout: how many sides of the channel the gate covers
   const n = p[3] > 0.2 ? '4' : p[2] > 0.2 ? '3' : '1';
   readout(ctx, n, n === '1' ? 'side' : 'sides', 'Covered by the gate', ease((p[1] - 0.3) / 0.2));
 }
-A.start({ W, H, duration: 23.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(23.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t), t) });
 </script></body></html>

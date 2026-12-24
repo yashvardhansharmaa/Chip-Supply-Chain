@@ -11,6 +11,12 @@ const STEPS = [
   { k: 'Big chips', t0: 7.2, t1: 11.2, cap: 'Chips 2 centimeters on a side are bigger targets for the same specks. Only 11.3 percent come out flawless.' },
   { k: 'The cost', t0: 11.2, t1: 15.2, cap: 'The big chip yields less and fits fewer times on a wafer, so it costs 20.1 times as much as the small one.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+const HOLDS = [[3.19, 2.3], [11.15, 0.8]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 
 // ---- the simulation, in millimeters, built on the textbook example chapter 7 cites (Parhami, Dependable Computing,
@@ -142,7 +148,7 @@ function render(ctx, t) {
   row(215, SHOW[1], 'percent flawless', 'Big chips, 2 × 2 cm', cur === 1, ease((pB - 0.55) / 0.3));
   row(320, SHOW[2], 'times the cost', 'Big chip against small', cur === 2, ease((pC - 0.2) / 0.3));
 }
-A.start({ W, H, duration: 16.4, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(16.4), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)) });
 // self-check: the formula and the die counts give back the source's three numbers, and the drawn wafer hits the targets
 window.INFO = { NSPECK, SEED, small: SMALL.length, big: BIG.length, good: [good(SMALL, SPECKS), good(BIG, SPECKS)], TARGET, SHOW, clear: [clear(SMALL, SPECKS), clear(BIG, SPECKS)],
   check: [(100 * model(1, D0)).toFixed(1), (100 * model(4, D0)).toFixed(1), (SMALL.length / BIG.length * (0.492 / 0.113)).toFixed(1)] };

@@ -1,5 +1,5 @@
 {
- "duration": 19.8,
+ "duration": 22.4,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,17 +11,17 @@
   },
   {
    "k": "Grow",
-   "t0": 3.8,
+   "t0": 6.4,
    "cap": "The rods are melted. A seed crystal touches the melt and is drawn slowly up, turning, and the silicon freezes onto it as one long crystal."
   },
   {
    "k": "Slice",
-   "t0": 11.4,
+   "t0": 14,
    "cap": "A wire saw slices the crystal, called an ingot, into thin discs."
   },
   {
    "k": "Polish",
-   "t0": 15,
+   "t0": 17.6,
    "cap": "Each disc is ground, etched and polished to a mirror finish, flat right out to the edge."
   }
  ]

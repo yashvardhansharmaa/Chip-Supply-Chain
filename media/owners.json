@@ -1,5 +1,5 @@
 {
- "duration": 20.8,
+ "duration": 21,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -21,7 +21,7 @@
   },
   {
    "k": "The money",
-   "t0": 14.6,
+   "t0": 14.8,
    "cap": "The lab pays for all the time it booked, used or not. The cloud company pays the developer rent."
   }
  ]

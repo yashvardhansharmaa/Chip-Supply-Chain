@@ -1,5 +1,5 @@
 {
- "duration": 24.2,
+ "duration": 27.3,
  "fade": 0.8,
  "width": 760,
  "height": 380,
@@ -11,37 +11,37 @@
   },
   {
    "k": "Deposit",
-   "t0": 2.8,
+   "t0": 3.6,
    "cap": "A thin film is laid over the whole wafer."
   },
   {
    "k": "Coat",
-   "t0": 5.4,
+   "t0": 6.2,
    "cap": "A light-sensitive coating, the resist, is spun on top."
   },
   {
    "k": "Expose",
-   "t0": 7.7,
+   "t0": 8.5,
    "cap": "Light shines through a stencil and changes the resist wherever it lands."
   },
   {
    "k": "Develop",
-   "t0": 10.5,
+   "t0": 11.5,
    "cap": "A wash removes the resist the light reached, leaving the stencil\u2019s pattern."
   },
   {
    "k": "Etch",
-   "t0": 12.7,
+   "t0": 14.5,
    "cap": "A plasma cuts straight down through the film wherever the resist is gone."
   },
   {
    "k": "Strip",
-   "t0": 15.7,
+   "t0": 17.8,
    "cap": "The leftover resist is removed. The pattern now sits in the film."
   },
   {
    "k": "Repeat",
-   "t0": 17.7,
+   "t0": 20.8,
    "cap": "Insulator fills the gaps and the next layer goes on. Making one chip takes 1,000 to 1,500 steps, the Semiconductor Industry Association estimated in 2025."
   }
  ]
