@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-23",
-    "content": "6ab41a8df03b2707"
+    "content": "f63cf00c54fa2c92"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -46,8 +46,8 @@
   },
   "/export-controls/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "3cbd9bd9abd5fb1c"
+    "modified": "2026-12-24",
+    "content": "69a132594da0c3a8"
   },
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
@@ -57,7 +57,7 @@
   "/geopolitics/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "aabf25084e6140b9"
+    "content": "ce8b07b9ef5e57e3"
   },
   "/glossary/": {
     "published": "2026-10-21",
@@ -71,8 +71,8 @@
   },
   "/lithography/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "6d2b7f1149614ec1"
+    "modified": "2026-12-24",
+    "content": "95aca0d3f1e6e8f7"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
@@ -192,7 +192,7 @@
   "/summary/": {
     "published": "2026-10-21",
     "modified": "2026-12-23",
-    "content": "29af539f3af25ed5"
+    "content": "b80026ee53adad51"
   },
   "/suppliers/": {
     "published": "2026-10-21",

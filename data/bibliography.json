@@ -8977,5 +8977,43 @@
     "date": "2026-11-05",
     "type": "page",
     "accessed": "2026-12-23"
+  },
+  "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab": {
+    "title": "Making EUV: from lab to fab",
+    "publisher": "ASML",
+    "date": "2022-03-30",
+    "type": "article",
+    "accessed": "2026-12-23"
+  },
+  "https://www.asml.com/de-de/berlin": {
+    "title": "ASML Deutschland: Standort Berlin (in German)",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics": {
+    "title": "Mechanics & mechatronics",
+    "publisher": "ASML",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.screen.co.jp/spe/en/products/dt-3000": {
+    "title": "Coat/Develop Track: DT-3000",
+    "publisher": "SCREEN Semiconductor Solutions",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://cset.georgetown.edu/article/inside-beijings-chipmaking-offensive-one-year-on/": {
+    "title": "Inside Beijing’s Chipmaking Offensive, One Year On",
+    "publisher": "Center for Security and Emerging Technology (CSET)",
+    "date": "2026-09-15",
+    "type": "article",
+    "accessed": "2026-12-23"
+  },
+  "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf": {
+    "title": "Staatscourant 2025, 38653: amended annex to the Regeling geavanceerde productieapparatuur voor halfgeleiders",
+    "publisher": "Ministry of Foreign Affairs of the Netherlands (Staatscourant)",
+    "type": "regulation",
+    "accessed": "2026-12-23"
   }
 }
