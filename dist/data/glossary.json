@@ -578,7 +578,7 @@
     "term": "rack",
     "aka": "cabinet, racks, cabinets, rack-scale",
     "plain": "The standard steel frame that computing equipment is bolted into in a data center, roughly the size of a wardrobe. For AI, a whole rack is wired and sold as one machine, so the rack itself is the product.",
-    "why": "A GB300 NVL72 rack draws up to 142 kilowatts, and the newer Vera Rubin NVL72 needs up to 227 kilowatts. Nvidia said in May 2025 that its 800-volt power design would serve racks from 100 kilowatts to more than a megawatt, starting in 2027.",
+    "why": "A GB300 NVL72 rack draws up to 142 kilowatts, and the newer Vera Rubin NVL72 needs up to 227 kilowatts. Both distribute that power at 54 volts. Nvidia said in May 2025 that its 800-volt power design would serve racks from 100 kilowatts to more than a megawatt, starting in 2027.",
     "chapter": "data-centers-and-power"
   },
   {

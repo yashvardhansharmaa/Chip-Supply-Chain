@@ -1,5 +1,5 @@
 {
- "duration": 21.8,
+ "duration": 24.9,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,22 +11,22 @@
   },
   {
    "k": "Stencil",
-   "t0": 3.2,
+   "t0": 3.9,
    "cap": "A stencil, called a mask, holds one layer\u2019s pattern, drawn four times larger than it prints."
   },
   {
    "k": "Shrink",
-   "t0": 6.2,
+   "t0": 7.9,
    "cap": "Light shines through the stencil, and a lens shrinks the image four times and lands it on the film."
   },
   {
    "k": "Repeat",
-   "t0": 9.6,
+   "t0": 12.7,
    "cap": "The wafer moves under the light, and the machine prints one patch at a time, each about the size of a postage stamp."
   },
   {
    "k": "Wash",
-   "t0": 16.8,
+   "t0": 19.9,
    "cap": "Then the whole wafer is washed at once. The film comes off wherever the light landed, and the pattern is left."
   }
  ]

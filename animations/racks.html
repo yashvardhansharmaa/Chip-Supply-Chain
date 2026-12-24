@@ -11,11 +11,12 @@ const { PAL, clamp, ease, easeOut, mix, label, text } = A, dark = A.theme === 'd
 // (the rack's cables stand in four cartridges at its rear, inside the cabinet: Nvidia, GB200 NVL72 designs for the Open
 // Compute Project, so no copper is drawn outside it; corrected 23 Dec 2026); beyond the rack every link runs on glass fiber with an optical transceiver at each end, where a laser turns the
 // electrical signal into pulses of light (a detector at the far end turns them back).
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'One rack', t0: 0.4, t1: 4.6, cap: 'One AI chip is not enough to train a model. So 72 of them are wired together in one rack, a cabinet the size of a wardrobe, and run as one computer.' },
-  { k: 'Copper inside', t0: 4.6, t1: 9.0, cap: 'Inside the rack, copper wires link each tray of chips to the switch trays, which pass data between any two chips. Copper carries a signal only a few meters.' },
-  { k: 'Light between', t0: 9.0, t1: 13.4, cap: 'Training a large model takes many racks, most of them too far apart for copper. The links between them carry the signal as flashes of light in glass fiber.' },
-  { k: 'Lasers', t0: 13.4, t1: 18.4, cap: 'At each end of a fiber, a laser turns the electrical signal into flashes of light, and a detector turns them back. That lets thousands of chips in many racks work on one model.' },
+  { k: 'One rack', t0: 0.4, t1: 8.4, cap: 'One AI chip is not enough to train a model. So 72 of them are wired together in one rack, a cabinet the size of a wardrobe, and run as one computer.' },
+  { k: 'Copper inside', t0: 8.4, t1: 15.7, cap: 'Inside the rack, copper wires link each tray of chips to the switch trays, which pass data between any two chips. Copper carries a signal only a few meters.' },
+  { k: 'Light between', t0: 15.7, t1: 23.0, cap: 'Training a large model takes many racks, most of them too far apart for copper. The links between them carry the signal as flashes of light in glass fiber.' },
+  { k: 'Lasers', t0: 23.0, t1: 28.0, cap: 'At each end of a fiber, a laser turns the electrical signal into flashes of light, and a detector turns them back. That lets thousands of chips in many racks work on one model.' },
 ];
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 const W = 760, H = 420;
@@ -173,5 +174,5 @@ function render(ctx, t) {
   key(A.labels ? 282 : 316, (x, y) => { ctx.strokeStyle = LIGHT(0.55); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22, y); ctx.stroke(); const g = ctx.createRadialGradient(x + 11, y, 0, x + 11, y, 7); g.addColorStop(0, LIGHT(0.95)); g.addColorStop(1, LIGHT(0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + 11, y, 7, 0, 7); ctx.fill(); },
     'Light in glass fiber', 'Between racks', 'Reaches much farther', cur >= 2, ease((p[2] - 0.5) / 0.25));
 }
-A.start({ W, H, duration: 19.6, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 29.2, fade: 0.8, steps: STEPS, render });
 </script></body></html>

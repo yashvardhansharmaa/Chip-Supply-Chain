@@ -2380,7 +2380,7 @@ fill('STYLESHEET', `<link rel="stylesheet" href="${assetURL['site.css']}">`);
    - each chapter's own page, dist/<id>/index.html: The Chain with that chapter alone, under the chapter's own head
      (social.js chapterHead), so it is the full chapter at its own address, and the one page that carries its text;
    - the book, dist/book/index.html: The Chain's cover, contents and every chapter, which build/pdf.py prints. It is for
-     print only: noindex, linked from nowhere and disallowed in robots.txt;
+     print only: noindex, linked from nowhere;
    - the Glossary's page, dist/glossary/index.html (30 Oct 2026): the Glossary alone, with its rows and every entry's words
      in the HTML, under its own head (reference-pages.js glossaryHead). Until 30 Oct 2026 the Glossary was the home page's,
      and dist/glossary/ a static copy of it for search engines.
@@ -2606,7 +2606,7 @@ if (fs.existsSync(pdfFile)) pageDate('/' + pdfName, fs.readFileSync(pdfFile)); e
 const summaryPdf = 'pdf/summary.pdf', summaryPdfFile = path.join(root, 'dist', summaryPdf);
 if (fs.existsSync(summaryPdfFile)) pageDate('/' + summaryPdf, fs.readFileSync(summaryPdfFile));
 // the two PDFs' first addresses (until 26 Oct 2026) keep working for links already shared: each is a copy of the renamed
-// file, and robots.txt below asks search engines to skip them, so only the new addresses are found. A chapter merged away
+// file, so search engines take the two as one document. A chapter merged away
 // (build/retired-chapters.js) keeps its PDF address the same way, as a copy of the merged chapter's PDF
 const OLD_PDFS = { 'chip-supply-chain-the-chain.pdf': pdfFile, 'chip-supply-chain-summary.pdf': summaryPdfFile };
 Object.entries(RETIRED.chapters || {}).forEach(([old, e]) => { OLD_PDFS[`pdf/${old}.pdf`] = path.join(root, 'dist', 'pdf', e.to + '.pdf'); });
@@ -2615,8 +2615,9 @@ Object.entries(OLD_PDFS).forEach(([old, now]) => { if (fs.existsSync(now)) fs.co
 const chapterPdfs = all.filter((c) => chapterPDF(c.id)).map((c) => { const p = chapterPDF(c.id); pageDate('/' + p.href, p.bytes); return '/' + p.href; });
 if (chapterPdfs.length < all.length) warn(`chapter PDFs: ${all.length - chapterPdfs.length} of ${all.length} are not in dist/pdf/ yet (python3 build/chapter_pdfs.py), so their cite lines carry no PDF link: ${all.filter((c) => !chapterPDF(c.id)).map((c) => c.id).join(', ')}`);
 const lastmod = (key) => (pageDates[key] || {}).modified || today;
-// the book (dist/book/, the pages above) is for print alone, so it is kept from search engines too
-fs.writeFileSync(path.join(root, 'dist', 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /book/\n${Object.keys(OLD_PDFS).map((o) => `Disallow: /${o}\n`).join('')}\nSitemap: ${SITE.url}sitemap.xml\n`);
+// nothing is disallowed (23 Dec 2026): a blocked address can still be listed, without its text, because the crawler never
+// sees its noindex. The book (dist/book/) carries noindex, and the old PDF addresses are exact copies of the new ones
+fs.writeFileSync(path.join(root, 'dist', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
 fs.writeFileSync(path.join(root, 'dist', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   // HTML pages only (the owner, 21 Oct 2026): the PDFs stay on the site and are linked from their pages, but are not listed
   ['/', '/introduction/', '/supply-chain/', ...chapterPages, ...(ctx.referencePages || [])].map((k) => `  <url><loc>${SITE.url}${k.slice(1)}</loc><lastmod>${lastmod(k)}</lastmod></url>`).join('\n') + `\n</urlset>\n`);

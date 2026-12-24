@@ -5,7 +5,7 @@
    stays, top left: no caption says it. A name over its line is in the ink, as in the other films. */
 module.exports = { heads: 'hide', labels: {
   4: { is: 'THE WHOLE PACKAGE', y: 384 },                                          // clear of the inset above it
-  5: { is: 'CHIPS ON THEIR SILICON BASE', dy: -20, tone: 'ink' }, 6: { is: 'Connections packed tight', dy: -7 }, // a full line apart
+  5: { is: 'CHIPS ON THEIR INTERPOSER', dy: -20, tone: 'ink' }, 6: { is: 'Connections packed tight', dy: -7 }, // a full line apart
   7: { is: 'CIRCUIT BOARD', x: 14, tone: 'ink' },
   8: { is: 'Wired in millimeters', x: 174 },                                       // right of "Circuit board", which is wider on a phone
   10: { is: 'Seen from the side', keep: true, y: 62 },
