@@ -4,7 +4,7 @@
      the drawing in PICTURES;
    - "machineParts": [{ "of", "by", "in", "picture" }], one row for each "###" heading it names. "by" is the part's maker and
      "in" the maker's town and country, one line under the heading. "picture" names a drawing in PICTURES, which floats beside
-     the text, so the text runs on under a picture that ends before it. A part is its heading and the one paragraph under it.
+     the text, so the text runs on under a picture that ends before it. A part is its heading and the paragraph under it, or as many as "paragraphs" says.
    A drawing's files are media/<file>-light.webp and -dark.webp, copied to dist/media/ with the films. Coordinates of the
    leaders are the drawing's own ("box"). The styles are in src/styles.css (.lp-). */
 'use strict';
@@ -43,6 +43,13 @@ const PICTURES = {
       { at: 'dn end', side: 'right:0', part: 'Droplet generator', by: 'ASML' },
     ],
     caption: 'The light source cut open. The droplets are drawn far larger than they are, and most pipes and pumps are left out.',
+  },
+  laser: {
+    file: 'euv-parts-laser', size: [1042, 901], box: [1042, 901], cls: 'lp-las',
+    alt: 'Four large gray blocks with round fans on top stand below a stone floor. A red laser beam rises from them through the floor to a steel light source',
+    leads: [[[180, 901], [180, 706]]],
+    labels: [{ at: 'dn', side: 'left:0', part: 'Amplifiers', by: 'Trumpf' }],
+    caption: 'Trumpf’s laser and, on the floor above it, the light source. The beam, drawn in red, is invisible. Not to scale.',
   },
   mirror: {
     file: 'euv-parts-mirror', size: [1085, 778],

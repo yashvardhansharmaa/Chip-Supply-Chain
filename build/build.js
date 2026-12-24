@@ -678,9 +678,9 @@ function markdown(src, ctx) {
   const perma = (id) => (ctx.sectionLevel === 2 ? `<a class="permalink" href="#${id}" aria-label="Copy a link to this section" title="Copy link">${PRE('#')}</a>` : '');
   let i = 0, inTakeaways = false, para = [];
   // a part of a machine (the chapter's "machineParts", build/machine-parts.js) is a row that holds its picture, its heading, its
-  // maker's line and the one paragraph under it, so the row closes with that paragraph
-  let inPart = false;
-  const closePart = () => { if (inPart) { out.push('</div>'); inPart = false; } };
+  // maker's line and the paragraph under it, or as many as the part's "paragraphs" says, so the row closes with the last of them
+  let inPart = 0;
+  const closePart = (all) => { if (inPart && (all || !--inPart)) { out.push('</div>'); inPart = 0; } };
   const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '), ctx)}</p>`); para = []; closePart(); } };
   const closeTakeaways = () => { if (inTakeaways) { out.push('</div>'); inTakeaways = false; } };
   while (i < lines.length) {
@@ -690,7 +690,7 @@ function markdown(src, ctx) {
     // headings
     let hm = t.match(/^(#{1,4})\s+(.*)$/);
     if (hm) {
-      flushPara(); closePart();
+      flushPara(); closePart(true);
       const level = hm[1].length;
       let text = hm[2].replace(/\s*\{#[^}]*\}\s*$/, '').replace(/\*\*/g, '').trim();
       if (level === 1) { i++; continue; } // chapter title comes from front matter
@@ -708,7 +708,7 @@ function markdown(src, ctx) {
       } else if (level === 3) {
         named.push(text); subs.push(id);
         const h = `<h${top + 1} id="${id}">${inline(shown, ctx)}${perma(id)}</h${top + 1}>`, part = (ctx.machineParts || []).find((p) => p.of === text);
-        if (part) { if (part.picture) USED_MEDIA.add(MP.file(part.picture)); out.push(MP.open(part, h, esc)); inPart = true; } else out.push(h);
+        if (part) { if (part.picture) USED_MEDIA.add(MP.file(part.picture)); out.push(MP.open(part, h, esc)); inPart = part.paragraphs || 1; } else out.push(h);
       }
       else { named.push(text); out.push(`<h${top + 2} id="${id}">${inline(shown, ctx)}</h${top + 2}>`); }
       i++; continue;
