@@ -25,31 +25,31 @@
  },
  "silicon-and-wafers": {
   "specimen": "boule-and-wafer",
-  "src": "f5b94a6b03cf8447",
+  "src": "27bdcffcb41557ff",
   "thumb": [
    104,
    104
   ],
   "ink": {
-   "thumb": 0.198,
-   "line": 0.196
+   "thumb": 0.199,
+   "line": 0.191
   },
   "line": [
-   52,
+   56,
    126
   ],
   "door": [
-   164,
+   182,
    338
   ],
   "lineart": [
-   52,
+   56,
    126
   ]
  },
  "chemicals-gases-and-photoresist": {
   "specimen": "gas-cabinet",
-  "src": "549fbbc321a9394f",
+  "src": "d05ee270dece6ded",
   "thumb": [
    104,
    104
@@ -289,7 +289,7 @@
  },
  "systems-and-networking": {
   "specimen": "gpu-baseboard",
-  "src": "1d5b33cb799ba6de",
+  "src": "2dfdc8252a795e07",
   "thumb": [
    104,
    104

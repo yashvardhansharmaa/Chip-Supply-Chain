@@ -7,50 +7,64 @@
 const { PAL, clamp, ease, easeOut, mix, mixc, label, text } = A, dark = A.theme === 'dark';
 // Facts, from chapter 4's How it works: the wafer is coated with a film that changes wherever light touches it; the
 // mask holds one layer as a pattern drawn four times larger than life; the machine shines light through it, shrinks the
-// image four times and lands it on the film; a wash removes the film where the light hit. From chapters 4 and 11: one
-// shot covers at most 26 by 33 mm, about the size of a postage stamp, so a wafer takes many shots.
+// image four times and lands it on the film. From chapters 4 and 11: one shot covers at most 26 by 33 mm, about the size
+// of a postage stamp, so a wafer takes many shots. The wash comes last, once, on the whole wafer: every patch is exposed
+// before the film is developed (Micron, US5780188A; University of Texas at Austin, Willson group, lithography process
+// flow). It removes the film where the light hit, on all patches together (corrected 23 Dec 2026: it had come first).
+// The wash happens in another machine, the track, so the stencil and the lens are gone before it (chapter 4). They leave
+// with their light after the third patch, so the count never runs on beside a dark scanner.
+// The light stays where it is and the wafer moves under it. The side view follows three neighboring patches: the wafer
+// slides twice, with the light off each time, and the wafer on the right fills the same three. The other patches then come
+// in on the right alone, without a light in either view, so no film ever changes where no light has been.
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'Coat', t0: 0.4, t1: 3.2, cap: 'The wafer is coated with a thin film that changes wherever light touches it.' },
-  { k: 'Stencil', t0: 3.2, t1: 6.2, cap: 'A stencil, called a mask, holds the pattern for one layer of the chip, drawn four times larger than life.' },
-  { k: 'Shrink', t0: 6.2, t1: 9.6, cap: 'Light shines through the stencil, and a lens shrinks the image four times and lands it on the film.' },
-  { k: 'Wash', t0: 9.6, t1: 12.4, cap: 'A wash removes the film wherever the light landed, and the pattern is left on the wafer.' },
-  { k: 'Repeat', t0: 12.4, t1: 18.0, cap: 'The machine steps across the wafer, printing one patch at a time, each about the size of a postage stamp.' },
+  { k: 'Coat', t0: 0.4, t1: 3.9, cap: 'The wafer is coated with a thin film that changes wherever light touches it.' },
+  { k: 'Stencil', t0: 3.9, t1: 7.9, cap: 'A stencil, called a mask, holds one layer’s pattern, drawn four times larger than it prints.' },
+  { k: 'Shrink', t0: 7.9, t1: 12.7, cap: 'Light shines through the stencil, and a lens shrinks the image four times and lands it on the film.' },
+  { k: 'Repeat', t0: 12.7, t1: 19.9, cap: 'The wafer moves under the light, and the machine prints one patch at a time, each about the size of a postage stamp.' },
+  { k: 'Wash', t0: 19.9, t1: 23.3, cap: 'Then the whole wafer is washed at once. The film comes off wherever the light landed, and the pattern is left.' },
 ];
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 const W = 760, H = 420, V = PAL.violet;
-const C = { stencil: dark ? '#4a525d' : '#2b323c', lens: dark ? ['rgba(160,190,220,0.35)', 'rgba(200,220,240,0.55)'] : ['rgba(150,180,210,0.35)', 'rgba(200,220,240,0.75)'], lensEdge: dark ? '#8fa6bd' : '#7d93aa', film: '#c98f2e', filmLit: '#efdcae', si: dark ? '#343b45' : '#2c323b' };
+const C = { stencil: dark ? '#4a525d' : '#2b323c', lens: dark ? ['rgba(160,190,220,0.35)', 'rgba(200,220,240,0.55)'] : ['rgba(150,180,210,0.35)', 'rgba(200,220,240,0.75)'], lensEdge: dark ? '#8fa6bd' : '#7d93aa', film: '#c98f2e', filmLit: '#dfbb78', si: dark ? '#343b45' : '#2c323b' };
 
 // ---- side view: light, stencil, lens, wafer
-const CX = 200, ST_Y = 118, ST_W = 216, LENS_Y = 212, WAF_Y = 344, IMG_W = ST_W / 4;
+const CX = 224, ST_Y = 118, ST_W = 216, LENS_Y = 212, WAF_Y = 344, IMG_W = ST_W / 4;
 const OPEN_N = 6, SLOT = ST_W / (OPEN_N * 2 + 1);                  // six clear lines in the stencil
 const slots = (w, cx) => Array.from({ length: OPEN_N }, (_, i) => cx - w / 2 + (2 * i + 1) * (w / (OPEN_N * 2 + 1)));
 const S_OPEN = slots(ST_W, CX), I_OPEN = slots(IMG_W, CX), I_SLOT = IMG_W / (OPEN_N * 2 + 1);
+const STEP = 60, SLAB = 192, STOPS = [-STEP, 0, STEP];              // the slice holds three patches, printed from its left end
+// the repeat, in seconds from its start: the wafer slides by one patch, then the light comes on, twice
+const PASS = [{ go: 0.5, stop: 1.3, off: 2.2 }, { go: 2.4, stop: 3.2, off: 4.1 }], FILL = [4.4, 6.8];
+const lit = (s, k) => (k ? clamp((s - PASS[k - 1].stop - 0.15) / 0.55) : 0);             // how far patch k's film has changed
+const open = (s) => (s <= 0 ? 1 : Math.max(1 - clamp(s / 0.3), ...PASS.map((q) => Math.min(clamp((s - q.stop) / 0.2), 1 - clamp((s - q.off + 0.2) / 0.2)))));
+const slid = (s) => PASS.reduce((n, q) => n + ease((s - q.go) / (q.stop - q.go)), 0);    // patches the wafer has moved by
 
-function sideView(ctx, t, p) {
-  const [p0, p1, p2, p3, p4] = p;
+function sideView(ctx, t, p, s) {
+  const [p0, p1, p2, p3] = p, SX = CX + STEP * (1 - slid(s)), gone = 1 - ease((s - 4.0) / 0.4);   // SX: the slice's middle. The scanner leaves with its light, before the other patches come in
   // the wafer and its film
   const wA = ease(p0 / 0.3);
-  ctx.save(); ctx.globalAlpha = wA; ctx.fillStyle = C.si; ctx.fillRect(CX - 150, WAF_Y + 8, 300, 16); ctx.restore();
-  const film = ease((p0 - 0.2) / 0.5), lit = ease((p2 - 0.55) / 0.35), wash = ease(p3 / 0.6);
+  ctx.save(); ctx.globalAlpha = wA; ctx.fillStyle = C.si; ctx.fillRect(SX - SLAB / 2, WAF_Y + 8, SLAB, 16); ctx.restore();
+  const film = ease((p0 - 0.2) / 0.5), lit0 = ease((p2 - 0.55) / 0.35), wash = ease((p3 - 0.18) / 0.4);
   if (film > 0) {
     ctx.save(); ctx.globalAlpha = wA;
-    const fw = 300 * film; ctx.fillStyle = C.film; ctx.fillRect(CX - fw / 2, WAF_Y, fw, 8);
-    // where the image lands: the film changes, then washes away
-    for (const x of I_OPEN) { if (wash >= 1) { ctx.fillStyle = PAL.bg; ctx.fillRect(x, WAF_Y, I_SLOT, 8); continue; } ctx.fillStyle = mixc(C.film, C.filmLit, lit); ctx.fillRect(x, WAF_Y + 8 * wash, I_SLOT, 8 * (1 - wash)); if (wash > 0) { ctx.fillStyle = PAL.bg; ctx.fillRect(x, WAF_Y, I_SLOT, 8 * wash); } }
+    const fw = SLAB * film; ctx.fillStyle = C.film; ctx.fillRect(SX - fw / 2, WAF_Y, fw, 8);
+    // where the image lands the film changes, one patch at a time, and the one wash then removes it from all three
+    STOPS.forEach((dx, k) => { const on = k ? lit(s, k) : lit0; if (on <= 0) return; for (const x0 of I_OPEN) { const x = x0 + dx + SX - CX; if (wash >= 1) { ctx.fillStyle = PAL.bg; ctx.fillRect(x, WAF_Y, I_SLOT, 8); continue; } ctx.fillStyle = mixc(C.film, C.filmLit, on); ctx.fillRect(x, WAF_Y + 8 * wash, I_SLOT, 8 * (1 - wash)); if (wash > 0) { ctx.fillStyle = PAL.bg; ctx.fillRect(x, WAF_Y, I_SLOT, 8 * wash); } } });
     ctx.restore();
-    label('Film', CX - 150, WAF_Y - 8, PAL.ink2, { alpha: film });
-    label('Wafer', CX + 158, WAF_Y + 21, PAL.muted, { alpha: wA });
+    label('Film', SX + SLAB / 2 + 8, WAF_Y + 7, PAL.ink2, { alpha: film });      // both names ride at the slice's right end, clear of the light
+    label('Wafer', SX + SLAB / 2 + 8, WAF_Y + 22, PAL.muted, { alpha: wA });
   }
   // stencil, with its lines four times larger than they will print
-  const sA = ease(p1 / 0.3);
+  const sA = ease(p1 / 0.3) * gone;
   if (sA > 0) {
-    ctx.save(); ctx.globalAlpha = sA; ctx.fillStyle = C.stencil; ctx.fillRect(CX - ST_W / 2 - 14, ST_Y, ST_W + 28, 8);
-    ctx.fillStyle = PAL.bg; for (const x of S_OPEN) ctx.fillRect(x, ST_Y, SLOT, 8);
+    ctx.save(); ctx.globalAlpha = sA; ctx.fillStyle = C.stencil;
+    [CX - ST_W / 2 - 14, ...S_OPEN.map((x) => x + SLOT)].forEach((x, i) => ctx.fillRect(x, ST_Y, (S_OPEN[i] == null ? CX + ST_W / 2 + 14 : S_OPEN[i]) - x, 8));   // the opaque parts, so that the clear lines stay clear while it fades
     ctx.restore();
     label('Stencil (mask)', CX - ST_W / 2 - 14, ST_Y - 10, PAL.ink2, { alpha: sA });
   }
   // lens
-  const lA = ease((p2) / 0.25);
+  const lA = ease((p2) / 0.25) * gone;
   if (lA > 0) {
     ctx.save(); ctx.globalAlpha = lA;
     const g = ctx.createLinearGradient(0, LENS_Y - 14, 0, LENS_Y + 14); g.addColorStop(0, C.lens[0]); g.addColorStop(0.5, C.lens[1]); g.addColorStop(1, C.lens[0]);
@@ -59,7 +73,7 @@ function sideView(ctx, t, p) {
     label('Lens', CX + ST_W / 2 + 18, LENS_Y + 4, PAL.ink2, { alpha: lA });
   }
   // light: a source above, then a beam through each clear line, bent by the lens onto a spot a quarter the size
-  const on = clamp((p2 - 0.1) / 0.2) * (1 - ease(p3 / 0.3));
+  const on = clamp((p2 - 0.1) / 0.2) * open(s);   // off while the wafer moves, and off for good after the third patch
   if (on > 0) {
     ctx.save();
     const g = ctx.createLinearGradient(0, 40, 0, ST_Y); g.addColorStop(0, `rgba(${V},0)`); g.addColorStop(1, `rgba(${V},${0.32 * on})`);
@@ -76,22 +90,22 @@ function sideView(ctx, t, p) {
     ctx.restore();
     label('Light', CX - ST_W / 2 - 14, 52, PAL.violetInk, { alpha: on });
   }
-  // after the wash, a magnifier shows the pattern left in the film, seen from above
-  const mg = ease((p3 - 0.55) / 0.3) * (1 - ease(p4 / 0.25));
+  // after the wash, a magnifier over the middle patch shows the pattern left in the film, seen from above
+  const mg = ease((p3 - 0.64) / 0.28);
   if (mg > 0) {
-    const mx = CX + 104, my = WAF_Y - 78, r = 44;
+    const mx = SX, my = 224, r = 58, half = IMG_W / 2, y1 = my + Math.sqrt(r * r - half * half);
     ctx.save(); ctx.globalAlpha = mg;
-    ctx.strokeStyle = PAL.ink2; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(CX + IMG_W / 2, WAF_Y); ctx.lineTo(mx - r * 0.7, my + r * 0.7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = PAL.ink2; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); for (const d of [-half, half]) { ctx.beginPath(); ctx.moveTo(SX + d, WAF_Y - 2); ctx.lineTo(mx + d, y1); ctx.stroke(); } ctx.setLineDash([]);
     ctx.save(); ctx.beginPath(); ctx.arc(mx, my, r, 0, 7); ctx.clip();
     ctx.fillStyle = C.film; ctx.fillRect(mx - r, my - r, 2 * r, 2 * r);
     ctx.fillStyle = C.si; const lw = (2 * r) / (OPEN_N * 2 + 1); for (let i = 0; i < OPEN_N; i++) ctx.fillRect(mx - r + (2 * i + 1) * lw, my - r, lw, 2 * r);
     ctx.restore();
     ctx.strokeStyle = PAL.ink2; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, r, 0, 7); ctx.stroke();
     ctx.restore();
-    label('The pattern, left in the film', mx, my + r + 16, PAL.ink2, { align: 'center', alpha: mg });
+    label('The pattern, left in the film', mx, my - r - 14, PAL.ink2, { align: 'center', alpha: mg });
   }
   // the four-times shrink, marked
-  const mk = ease((p2 - 0.6) / 0.3) * (1 - ease(p4 / 0.3));
+  const mk = ease((p2 - 0.6) / 0.3) * (1 - ease(s / 0.4));
   if (mk > 0) {
     const bar = (y, x0, x1, s, col) => { ctx.save(); ctx.globalAlpha = mk; ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.moveTo(x0, y - 4); ctx.lineTo(x0, y + 4); ctx.moveTo(x1, y - 4); ctx.lineTo(x1, y + 4); ctx.stroke(); ctx.restore(); label(s, x1 + 8, y + 4, col, { alpha: mk }); };
     bar(ST_Y - 26, CX - ST_W / 2, CX + ST_W / 2, 'Four times larger', PAL.muted);
@@ -110,8 +124,12 @@ for (let j = -6; j <= 6; j++) {   // rows of patches, 26 by 33 mm, across a 300 
   PATCHES.push(...row);
 }
 const FIRST = PATCHES.reduce((b, p, k) => (Math.hypot(p[0] + PW / 2 - WX, p[1] + PH / 2 - WY) < Math.hypot(PATCHES[b][0] + PW / 2 - WX, PATCHES[b][1] + PH / 2 - WY) ? k : b), 0);
-function topView(ctx, t, p) {
-  const [p0, p1, p2, p3, p4] = p, a = ease(p0 / 0.4);
+const NEXT = [1, 2].map((n) => PATCHES.findIndex((q) => Math.abs(q[0] - PATCHES[FIRST][0] - n * PW) < 1 && Math.abs(q[1] - PATCHES[FIRST][1]) < 1));   // its two neighbors, which the side view prints next
+const ORDER = [FIRST, ...NEXT].concat(PATCHES.map((_, k) => k).filter((k) => k !== FIRST && !NEXT.includes(k)));   // then the rest, row by row
+const SOFT = 7, flow = (u) => (u = clamp(u), u * u * (3 - 2 * u));                   // so many patches fade in together as the rest fill
+const filled = (s) => 3 + flow((s - FILL[0]) / (FILL[1] - FILL[0])) * (PATCHES.length - 3 + SOFT);
+function topView(ctx, t, p, s) {
+  const [p0, p1, p2, p3] = p, a = ease(p0 / 0.4);
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a;
   const g = ctx.createLinearGradient(WX - WR, WY - WR, WX + WR, WY + WR), st = dark ? ['#8d959f', '#737c87', '#a2a9b2', '#666f7a'] : ['#d9dde2', '#c2c8cf', '#e4e7eb', '#b3bac2'];
@@ -122,41 +140,43 @@ function topView(ctx, t, p) {
   ctx.globalAlpha = a;
   ctx.strokeStyle = dark ? 'rgba(236,233,226,0.35)' : 'rgba(20,24,31,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(WX, WY, WR, 0, 7); ctx.stroke();
   ctx.restore();
-  // before the repeat, one patch is marked: the one the side view is printing
-  // step 5 starts from the one patch step 4 printed: the count never falls back to 0 and that patch is not printed a second time
-  const printedN = p4 > 0 ? Math.max(1, Math.floor(ease((p4 - 0.15) / 0.8) * PATCHES.length)) : (p3 > 0.5 ? 1 : 0);
-  const order = [FIRST].concat(PATCHES.map((_, k) => k).filter((k) => k !== FIRST));
+  // before the repeat, one patch is marked: the one the side view is printing. Its two neighbors follow with the side view,
+  // violet while the light is on them. The rest then come in softly, row by row
+  const lines = ease((p3 - 0.18) / 0.4), N = filled(s);
+  const shown = (n) => (n === 0 ? (p2 > 0.9 ? 1 : 0) : n < 3 ? lit(s, n) : clamp((N - n) / SOFT));
+  const count = ORDER.reduce((c, _, n) => c + (shown(n) >= 0.99 ? 1 : 0), 0);
   ctx.save(); ctx.beginPath(); ctx.arc(WX, WY, WR - 1, 0, 7); ctx.clip();
-  order.slice(0, Math.max(printedN, 1)).forEach((k, n) => {
-    const [x, y, edge] = PATCHES[k];
-    const fresh = p4 > 0 && n > 0 && n === printedN - 1;
-    ctx.save(); ctx.globalAlpha = a * (n < printedN ? 1 : ease((p1 - 0.2) / 0.3));
-    ctx.fillStyle = fresh ? `rgba(${V},0.75)` : n < printedN ? (edge ? (dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.45)') : (dark ? 'rgba(122,31,43,0.55)' : 'rgba(122,31,43,0.28)')) : 'transparent';
-    ctx.fillRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2);
-    if (n < printedN && !fresh) { ctx.fillStyle = edge ? (dark ? 'rgba(20,23,28,0.3)' : 'rgba(20,24,31,0.18)') : (dark ? 'rgba(20,23,28,0.6)' : 'rgba(20,24,31,0.45)'); for (let l = 0; l < 6; l++) ctx.fillRect(x + 3 + l * (PW - 6) / 5.4, y + 4, 1.2, PH - 8); }
-    ctx.strokeStyle = edge && n < printedN && !fresh ? PAL.muted : PAL.garnet; ctx.setLineDash(edge && n < printedN && !fresh ? [2, 2] : []); ctx.lineWidth = n === 0 && p4 === 0 ? 1.6 : 0.8; ctx.strokeRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2); ctx.setLineDash([]);
+  ORDER.forEach((k, n) => {
+    const [x, y, edge] = PATCHES[k], q = shown(n), ray = n === 1 || n === 2 ? open(s) * (s > PASS[n - 1].stop && s < PASS[n - 1].off ? 1 : 0) : 0;
+    const a1 = n === 0 ? ease((p1 - 0.2) / 0.3) : Math.max(q, ray); if (a1 <= 0) return;
+    ctx.save(); ctx.globalAlpha = a * a1;
+    if (q > 0) { ctx.save(); ctx.globalAlpha = a * q; ctx.fillStyle = edge ? (dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.45)') : (dark ? 'rgba(122,31,43,0.55)' : 'rgba(122,31,43,0.28)'); ctx.fillRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2); ctx.restore(); }
+    if (ray > 0) { ctx.fillStyle = `rgba(${V},${0.75 * ray})`; ctx.fillRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2); }
+    // the lines appear with the wash, on every patch together
+    if (q > 0 && lines > 0) { ctx.save(); ctx.globalAlpha = a * lines; ctx.fillStyle = edge ? (dark ? 'rgba(20,23,28,0.3)' : 'rgba(20,24,31,0.18)') : (dark ? 'rgba(20,23,28,0.6)' : 'rgba(20,24,31,0.45)'); for (let l = 0; l < 6; l++) ctx.fillRect(x + 3 + l * (PW - 6) / 5.4, y + 4, 1.2, PH - 8); ctx.restore(); }
+    ctx.strokeStyle = edge ? (dark ? 'rgba(20,23,28,0.75)' : PAL.muted) : PAL.garnet; ctx.setLineDash(edge ? [2, 2] : []); ctx.lineWidth = n === 0 ? mix(1.6, 0.8, clamp(s / 0.4)) : 0.8; ctx.strokeRect(x + 0.6, y + 0.6, PW - 1.2, PH - 1.2); ctx.setLineDash([]);
     ctx.restore();
   });
   ctx.restore();
   // the patch being printed is named until the machine starts stepping across the wafer
-  const named = ease((p1 - 0.2) / 0.3) * (1 - ease(p4 / 0.2));
+  const named = ease((p1 - 0.2) / 0.3) * (1 - ease(s / 0.4));
   if (named > 0) { const [x, y] = PATCHES[FIRST]; label('This patch', x + PW + 6, y + PH / 2 + 4, PAL.garnet, { alpha: named }); }
-  if (p4 > 0) {
-    label(`${printedN} of ${PATCHES.length} patches printed`, WX, WY + WR + 24, PAL.ink2, { align: 'center', alpha: ease(p4 / 0.2) });
+  if (s > 0) {
+    label(`${count} of ${PATCHES.length} patches printed`, WX, WY + WR + 24, PAL.ink2, { align: 'center', alpha: ease(s / 0.4) });
     // key: the edge patches
-    const ka = ease((p4 - 0.55) / 0.25);
+    const ka = ease((s - FILL[1] + 0.1) / 0.4);
     if (ka > 0) { if (A.labels) { ctx.save(); ctx.globalAlpha = ka; ctx.fillStyle = dark ? 'rgba(236,233,226,0.14)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(WX - 150, WY + WR + 34, 10, 12); ctx.strokeStyle = PAL.muted; ctx.setLineDash([2, 2]); ctx.strokeRect(WX - 149.5, WY + WR + 34.5, 9, 11); ctx.restore(); } // the key's swatch goes with its words: the page sets both on a phone
-      label('Printed to keep the wafer even;', WX - 134, WY + WR + 44, PAL.muted, { alpha: ka }); label('no complete chip', WX - 134, WY + WR + 58, PAL.muted, { alpha: ka }); }
-    label('Each patch at most 26 by 33 mm', WX, WY - WR - 12, PAL.muted, { align: 'center', alpha: ease(p4 / 0.2) });
+      label('Printed to keep the wafer even,', WX - 134, WY + WR + 44, PAL.muted, { alpha: ka }); label('with no complete chip', WX - 134, WY + WR + 58, PAL.muted, { alpha: ka }); }
+    label('Each patch at most 26 by 33 mm', WX, WY - WR - 12, PAL.muted, { align: 'center', alpha: ease(s / 0.4) });
   } else label('The whole wafer, 300 mm across', WX, WY - WR - 12, PAL.muted, { align: 'center', alpha: a });
 }
 
 function render(ctx, t) {
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
-  const p = [0, 1, 2, 3, 4].map((i) => pr(i, t));
-  sideView(ctx, t, p);
-  topView(ctx, t, p);
+  const p = [0, 1, 2, 4].map((i) => pr(i, t)), s = Math.max(0, t - STEPS[3].t0);   // p3 is the wash, the last step, and s the seconds since the repeat before it began
+  sideView(ctx, t, p, s);
+  topView(ctx, t, p, s);
 }
-A.start({ W, H, duration: 19.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 24.9, fade: 0.8, steps: STEPS, render, print: 12.5 });   // paper takes the light, the stencil, the lens and the shrink. The steps are listed under it
 window.INFO = { patches: PATCHES.length };
 </script></body></html>

@@ -11,18 +11,20 @@ const { PAL, clamp, ease, easeOut, mix, label, text } = A, dark = A.theme === 'd
 // 2026 AI package substrate, and PC substrates had three on each side in 1999 (June 2026 deck, p. 11; the deck labels
 // each side, so the readout gives the per-side count and never a sum). Three layers of film are drawn on each side of a
 // core two layers thick, and every thickness is exaggerated.
+// The layer under the chips is named as chapters 9 and 10 name it, the interposer: some are silicon and some are layers of copper wiring (23 Dec 2026).
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'The package', t0: 0.4, t1: 5.4, cap: 'An AI chip is more than the chip itself. It sits in a package: the chips on a silicon base, and under them the substrate, which connects everything to the circuit board.' },
-  { k: 'Tight to wide', t0: 5.4, t1: 9.0, cap: 'The connections on top are packed tight. The circuit board below is wired in millimeters. The substrate has to join the two.' },
-  { k: 'Layer by layer', t0: 9.0, t1: 15.0, cap: 'The substrate does it in layers, built outward from a stiff core. Each layer carries the copper a little further out.' },
-  { k: 'Connected', t0: 15.0, t1: 20.8, cap: 'Stacked together, the layers fan the tight grid out to the board’s wide one. Ajinomoto counts 11 layers of its film on each side of the core in a 2026 AI package substrate, against three on each side for a PC in 1999. Every layer is another chance for a flaw, which is what makes these substrates hard to build.' },
+  { k: 'The package', t0: 0.4, t1: 7.9, cap: 'An AI chip is more than the chip itself. It sits in a package: the chips on an interposer, and under them the substrate, which connects everything to the circuit board.' },
+  { k: 'Tight to wide', t0: 7.9, t1: 12.9, cap: 'The connections on top are packed tight. The circuit board below is wired in millimeters. The substrate has to join the two.' },
+  { k: 'Layer by layer', t0: 12.9, t1: 18.9, cap: 'The substrate does it in layers, built outward from a stiff core. Each layer carries the copper a little further out.' },
+  { k: 'Connected', t0: 18.9, t1: 24.7, cap: 'Stacked together, the layers fan the tight grid out to the board’s wide one. Ajinomoto counts 11 layers of its film on each side of the core in a 2026 AI package substrate, against three on each side for a PC in 1999. Every layer is another chance for a flaw, which is what makes these substrates hard to build.' },
 ];
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
-  { t0: 0.4, t1: 4.4, h: 'An AI chip, in its package', s: 'Seen from the side' },
-  { t0: 4.4, t1: 9.2, h: 'The substrate’s job', s: 'Join tight connections to a wide board' },
-  { t0: 9.2, t1: 15.2, h: 'Built up in layers', s: 'Each one carries the copper further out' },
-  { t0: 15.2, h: 'Every connection reaches the board', s: 'Each layer is one more chance for a flaw', red: 1 },
+  { t0: 0.4, t1: 6.4, h: 'An AI chip, in its package', s: 'Seen from the side' },
+  { t0: 6.4, t1: 13.1, h: 'The substrate’s job', s: 'Join tight connections to a wide board' },
+  { t0: 13.1, t1: 19.1, h: 'Built up in layers', s: 'Each one carries the copper further out' },
+  { t0: 19.1, h: 'Every connection reaches the board', s: 'Each layer is one more chance for a flaw', red: 1 },
 ];
 function heads(ctx, t) {
   HEADS.forEach(({ t0, t1, h, s, red }) => {
@@ -72,7 +74,7 @@ function render(ctx, t) {
   const m = ease((q - 0.55) / 0.28), hi = ease((q - 0.3) / 0.2), la = ease(q / 0.2) * (1 - ease((q - 0.48) / 0.12));
   drawPackage(ctx, m, ease(q / 0.2), hi);
   label('Chips', 400, 240, PAL.ink2, { alpha: la });
-  label('Silicon base', 400, 268, PAL.ink2, { alpha: la });
+  label('Interposer', 400, 268, PAL.ink2, { alpha: la });
   label('Substrate', 400, 298, PAL.garnet, { alpha: la * hi });
   label('Circuit board', 400, 366, PAL.ink2, { alpha: la });
   label('The whole package', INSET.x, 372, PAL.muted, { alpha: ease((q - 0.8) / 0.2) });
@@ -92,7 +94,7 @@ function render(ctx, t) {
   ctx.fillStyle = C.metal; for (let i = 0; i < N; i++) { ctx.beginPath(); ctx.arc(ballX(i), boardY - 10, 10, 0, 7); ctx.fill(); }
   ctx.restore();
   const tagA = endsA * (1 - ease(p[2] / 0.25));
-  label('Chips on their silicon base', CX + 76, chipY + 8, PAL.ink2, { alpha: endsA });
+  label('Chips on their interposer', CX + 76, chipY + 8, PAL.ink2, { alpha: endsA });
   text('Connections packed tight', CX + 76, chipY + 25, '400 14px "Source Serif 4"', PAL.ink2, { alpha: tagA });
   label('Circuit board', CX - 240, boardY + 36, PAL.ink2, { alpha: endsA });
   text('Wired in millimeters', CX - 132, boardY + 36, '400 14px "Source Serif 4"', PAL.ink2, { alpha: tagA });
@@ -137,5 +139,5 @@ function render(ctx, t) {
     label('AI package, 2026', 520, 255, PAL.muted, { alpha: ra });
   }
 }
-A.start({ W, H, duration: 21.8, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 25.7, fade: 0.8, steps: STEPS, render });
 </script></body></html>

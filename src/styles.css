@@ -1062,7 +1062,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 
 /* ---------- explainer animations: step names above, the video, the caption below ---------- */
 .figure--anim { max-width: var(--measure); }
-/* the step row: the step names, and at its end the Paused mark, kept outside the frame so it never covers a label drawn in the video */
+/* the step row: the step names, and at its end the Paused mark or Replay, kept outside the frame so neither covers a label drawn in the video */
 .anim-bar { display: flex; align-items: baseline; gap: 0 16px; margin: 10px 0 12px; }
 .figure--anim .anim-steps { display: flex; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; gap: 2px 13px; list-style: none; margin: 0; padding: 0; }
 .figure--anim .anim-steps li { margin: 0; }
@@ -1070,7 +1070,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .anim-steps button .n { margin-right: 6px; font-variant-numeric: tabular-nums; } /* full strength: at 0.7 opacity the numbers fell to 3.0:1 */
 .anim-steps button:hover { color: var(--ink); }
 .anim-steps button[aria-current="step"] { color: var(--accent); border-bottom-color: var(--accent); }
-.anim-steps button:focus-visible, .anim-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.anim-steps button:focus-visible, .anim-replay:focus-visible, .anim-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .anim-stage { position: relative; width: 100%; background: var(--bg); border: 1px solid var(--line); box-sizing: border-box; cursor: pointer; }
 /* a hairline frame: browsers decode video colors a shade differently from the page, and a line hides that */
 .anim-stage video { display: block; width: 100%; height: 100%; }
@@ -1127,6 +1127,15 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 @supports not (width: 1cqw) { @media screen and (max-width: 389.98px) { .anim-labels { display: none; } } }
 .anim-state { flex: none; font-family: var(--font-mono); font-size: var(--fs-cap-s); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line-2); padding: 2px 7px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .figure--anim.is-paused .anim-state { opacity: 1; }
+/* a film that stands on its finished picture offers Replay where the Paused mark was (app.js Anim, 23 Dec 2026): an underlined word, as on
+   /chips/. Both keep their room from the first paint, so the steps beside them never move. The word is build.js ANIM_END's */
+.anim-end { flex: none; display: grid; justify-items: end; align-items: baseline; }
+.anim-end > * { grid-area: 1 / 1; }
+.anim-replay { position: relative; padding: 0; border: 0; border-radius: 0; background: none; font-family: var(--font-mono); font-size: var(--fs-cap); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.anim-replay::before { content: attr(data-w); }
+.anim-replay::after { content: ""; position: absolute; inset: -12px -8px; } /* a finger's room, without moving the row */
+.anim-replay:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+.figure--anim.is-done .anim-replay { opacity: 1; visibility: visible; }
 .anim-cap { margin: 12px 0 6px; min-height: 3em; font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
 /* every step's caption sits unseen in the caption's own grid cell, so the longest one sets its height (build.js animCaps, 1 Dec 2026) */
 .anim-caps { display: grid; }
@@ -1135,7 +1144,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .anim-cap-g::before { content: attr(data-c); }
 .anim-transcript { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 700px) { .figure--anim .anim-steps { gap: 0 12px; } .anim-cap { min-height: 4.5em; font-size: var(--fs-small); } }
-@media (prefers-reduced-motion: reduce) { .anim-state { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .anim-state, .anim-replay { transition: none; } }
 @media print {
   /* an animation prints as its last frame (.anim-print, the light still) above the list of its steps (.anim-transcript) */
   .anim-bar, .anim-steps, .anim-cap, .anim-stage video, .anim-state { display: none !important; }

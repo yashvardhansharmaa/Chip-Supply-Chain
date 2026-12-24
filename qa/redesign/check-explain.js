@@ -4,7 +4,8 @@
    - 04.3 (04.2 until 21 Nov 2026), several passes: where it sits, the chapter's figure numbers and the rail's list, the link from Deep ultraviolet and
      the "(see figure 04.3)" links from chapters 08 and 16, which keep their multipatterning look-up; the latest version (no mask drawn in the EUV lane, which carries "Light reflected off a mirror
      mask"; the cut on a teal line, so the four wine lines stay four; no step-total line), read from the drawing's pixels; the
-     tiles; steps that play from where they start; reduced motion opening paused on the last step; dark mode's colors.
+     tiles; steps that play from where they start; playing once and stopping on the whole picture, with Replay (23 Dec 2026);
+     reduced motion opening on the last step, with Play; dark mode's colors.
    - 07.1, driven by its model: the readouts under "The model's output" at the chapter's inputs (49.2, 11.3 and 20.1), the
      sliders driven by input events, a step returning the sliders to the chapter's inputs, no video left.
    - Both: labels at 11.5 px or more (the Paused mark is the site's own, var(--fs-cap-s), the same on every explainer, and is left out), no sideways scroll at 390, no Cite, Table, CSV or PNG (an explainer has none, as 04.1
@@ -56,7 +57,7 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
           rail:[].map.call(document.querySelectorAll('#lithography .rail-figs a'),function(a){return a.querySelector('.n').textContent+'='+a.getAttribute('href').replace('#fig-lithography-','')}).join(' '),
           railT:(document.querySelector('#lithography .rail-figs a[href="${SAQP}"] .t')||{}).textContent,
           link:(function(){var a=document.querySelector('#lithography .prose p a[href="${SAQP}"]');return a?a.textContent+' | '+a.parentNode.textContent.slice(a.parentNode.textContent.indexOf(a.textContent),a.parentNode.textContent.indexOf(a.textContent)+a.textContent.length+14):null;})(),
-          acts:!!f.querySelector('.fs-acts, .fs-csv, .fs-tab, .fs-png, .ch-cite-btn'),paused:f.classList.contains('is-paused'),cur:(f.querySelector('.anim-steps [aria-current]')||{}).textContent,
+          acts:!!f.querySelector('.fs-acts, .fs-csv, .fs-tab, .fs-png, .ch-cite-btn'),paused:f.classList.contains('is-done')&&!f.classList.contains('is-paused')&&(f.querySelector('.anim-replay')||{getAttribute:function(){}}).getAttribute('data-w'),cur:(f.querySelector('.anim-steps [aria-current]')||{}).textContent,
           cap:f.querySelector('.anim-cap').textContent.slice(0,30),tiles:[f.querySelectorAll('.sq-tiles')[0].querySelectorAll('.sq-tile:not(.off)').length,f.querySelectorAll('.sq-tiles')[1].querySelectorAll('.sq-tile:not(.off)').length],
           text:f.querySelector('.lv-screen').textContent,reflect:(f.querySelector('[data-l="reflect"]')||{}).textContent,euvLabs:[].map.call(f.querySelectorAll('.sq-draw-euv .lv-lab'),function(e){return e.textContent}).join('|')};})()`);
       check(`${W}: the figure is on the page`, !!P);
@@ -68,7 +69,7 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
       check(`${W}: the rail lists the same seven, 04.3 by its title`, P.rail === want && P.railT === 'How several passes turn one line into four', `${P.rail} / ${P.railT}`);
       check(`${W}: "several passes per layer" in Deep ultraviolet links to it, "(figure 04.3)"`, P.link === 'several passes per layer | several passes per layer (figure 04.3)', P.link);
       check(`${W}: no Cite, Table, CSV or PNG (an explainer, as 04.1)`, !P.acts);
-      check(`${W}: reduced motion opens paused on the last step, its caption and every tile`, P.paused && /Cut$/.test(P.cur) && /^A later exposure prints blocks/.test(P.cap) && P.tiles[0] === 9 && P.tiles[1] === 1, JSON.stringify({ paused: P.paused, cur: P.cur, cap: P.cap, tiles: P.tiles }));
+      check(`${W}: reduced motion opens at rest on the last step, with Play, its caption and every tile`, P.paused === 'Play' && /Cut$/.test(P.cur) && /^A later exposure prints blocks/.test(P.cap) && P.tiles[0] === 9 && P.tiles[1] === 1, JSON.stringify({ paused: P.paused, cur: P.cur, cap: P.cap, tiles: P.tiles }));
       check(`${W}: no step-total line (no count or total in the drawing's words)`, !/total|\bsteps?\b|\b\d+\s*(steps|passes)/i.test(P.text), P.text);
       check(`${W}: the EUV lane's one label is "Light reflected off a mirror mask", and it names no mask of its own`, P.euvLabs === 'Light reflected off a mirror mask', P.euvLabs);
       // the drawing, by its pixels, light theme: at 2.4 s the DUV mask is down and the EUV lane has none; at the end the cut took a teal line
@@ -108,6 +109,14 @@ const near = (a, hex, tol = 10) => { const n = parseInt(hex.slice(1), 16), b = [
       await t.ev(`(document.querySelectorAll('${SAQP} .anim-steps button')[4].click(),1)`); await sleep(700);
       const e = await t.ev(`({t:CP_LIVE.saqp['fig-lithography-several-passes'].time(),cur:document.querySelector('${SAQP} .anim-steps [aria-current]').textContent,cap:document.querySelector('${SAQP} .anim-cap').textContent.slice(0,30),p:document.querySelector('${SAQP}').classList.contains('is-paused')})`);
       check('04.3 motion: step 05 plays from Four lines, marked and captioned', e.t > 12.8 && e.t < 14.5 && /Four lines$/.test(e.cur) && /^The spacers now serve as cores/.test(e.cap) && !e.p, JSON.stringify(e));
+      // it plays once: it stops on the whole picture, offers Replay, and Replay plays it from the start
+      const END = `(function(){var f=document.querySelector('${SAQP}'),r=f.querySelector('.anim-replay');return {t:CP_LIVE.saqp[f.id].time(),end:CP_LIVE.saqp[f.id].end,w:r.getAttribute('data-w'),vis:getComputedStyle(r).visibility,p:f.classList.contains('is-paused'),lab:f.querySelector('.anim-stage').getAttribute('aria-label')}})()`;
+      await t.ev(`(document.querySelectorAll('${SAQP} .anim-steps button')[5].click(),1)`); await sleep(8500);
+      const g = await t.ev(END);
+      check('04.3 motion: it stops on the whole picture and offers Replay', g.t === g.end && g.w === 'Replay' && g.vis === 'visible' && !g.p && g.lab === 'Replay the animation', JSON.stringify(g));
+      await t.ev(`(document.querySelector('${SAQP} .anim-replay').click(),1)`); await sleep(700);
+      const r = await t.ev(END);
+      check('04.3 motion: Replay plays it from the start', r.t > 0.2 && r.t < 2.5 && r.vis === 'hidden' && r.lab === 'Pause the animation', JSON.stringify(r));
       check('04.3 motion: no page errors', !t.errors.length, t.errors.join(' | '));
       await t.close();
     }

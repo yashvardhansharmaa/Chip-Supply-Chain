@@ -9,7 +9,8 @@ For each theme it writes media/<name>-<theme>.mp4, a first-frame poster media/<n
 last-frame still media/<name>-<theme>-end.jpg (the poster for reduced motion). The light theme also writes the print
 still, media/<name>-print-end.jpg: the same last frame with the site's paper ground (246, 247, 241) taken to white, each
 channel scaled by 255 over the ground's value, so on a white PDF page the drawing sits on the page and not in a grey
-panel (build.js points img.anim-print at it; the screen never loads it). It also writes media/<name>.json with
+panel (build.js points img.anim-print at it; the screen never loads it). A scene whose last frame has put away what the
+film explains names a better moment for paper with A.start({ print: 9.4 }) (litho). It also writes media/<name>.json with
 the duration and the steps, which build.js turns into the step list and captions under the video.
 --print-stills writes only the print stills, from the light last-frame stills already in media/ (every animation, or
 the names given), without rendering the video again.
@@ -24,7 +25,7 @@ the track alone, without rendering the film.
 Frames are drawn at exact times with window.draw(t), so the result does not depend on machine speed.
 Run it alone: it starts its own headless Chrome on DevTools port 9412.
 """
-import base64, json, os, shutil, subprocess, sys, time, urllib.request
+import base64, json, os, re, shutil, subprocess, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
@@ -39,6 +40,9 @@ def print_still(src, dst):
 if args and args[0] == '--print-stills':
     names = args[1:] or sorted(f[:-5] for f in os.listdir(media) if f.endswith('.json'))
     for n in names:
+        scene = os.path.join(ROOT, 'animations', n + '.html')
+        if os.path.exists(scene) and re.search(r"A\.start\(\{[^}]*\bprint:", open(scene, encoding='utf8').read()):
+            print(f'{n}: prints a moment of its own, so render the film to change it'); continue
         src = os.path.join(media, n + '-light-end.jpg')
         if not os.path.exists(src): sys.exit(f'no {src}: render the animation first (python3 build/animate.py {n})')
         print_still(src, os.path.join(media, n + '-print-end.jpg'))
@@ -166,6 +170,10 @@ def run_theme(theme):
             open(os.path.join(frames, f'f{i:04d}.png'), 'wb').write(base64.b64decode(shot['data']))
         ev(f'window.draw({dur - fade - 0.001})')
         open(os.path.join(frames, 'end.png'), 'wb').write(base64.b64decode(send('Page.captureScreenshot', {'format': 'png'})['data']))
+        at = ev('window.PRINT')
+        if at is not None:
+            ev(f'window.draw({at})')
+            open(os.path.join(frames, 'print.png'), 'wb').write(base64.b64decode(send('Page.captureScreenshot', {'format': 'png'})['data']))
     finally:
         stop_chrome(proc, profile)
     pat = os.path.join(frames, 'f%04d.png')
@@ -177,7 +185,7 @@ def run_theme(theme):
     for src, dst in ((os.path.join(frames, 'f0000.png'), base + '-start.jpg'), (os.path.join(frames, 'end.png'), base + '-end.jpg')):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-q:v', '3', dst], check=True)
     if theme == 'light' and not phone:
-        print_still(os.path.join(frames, 'end.png'), os.path.join(media, f'{name}-print-end.jpg'))
+        print_still(os.path.join(frames, 'end.png' if at is None else 'print.png'), os.path.join(media, f'{name}-print-end.jpg'))
     if '--gif' in args:
         gdir = os.path.join(ROOT, 'qa', 'explainer-gifs'); os.makedirs(gdir, exist_ok=True)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', pat, '-vf',

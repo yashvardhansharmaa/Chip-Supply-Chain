@@ -8,7 +8,10 @@
    they show (they were a pale gray that almost disappeared). Colours (the set's legend): silicon slate only.
    22 Nov 2026 expert review: no source names a frame round each module (chapter 13 says the modules bolt onto a baseboard),
    so the "Module frames" label is gone and the caption says the modules are lifted off the board. The rims round each seat
-   stay drawn, unlabelled. */
+   stay drawn, unlabelled.
+   23 Dec 2026 fact check: each package now carries its eight HBM stacks as well, in two rows of four along the long sides of the
+   pair of dies, where data/landscape-layouts.json has them from Nvidia's own picture of the package. TechInsights counted eight
+   on a B200 taken from an HGX board. (On the real board a plain cover hides both the dies and the memory.) */
 R('gpu-baseboard', function (m) {
   var U = 1.52 / 510; // board units per millimetre, if the board were drawn 510 mm wide
   var BW = 1.52, BD = 1.18, BH = 0.046, top = BH / 2, PKW = 75.5 * U, PKD = 86.8 * U, MH = 0.066, LW = PKW + 0.035, LD = PKD + 0.025, kerb = 0.022;
@@ -17,6 +20,9 @@ R('gpu-baseboard', function (m) {
   var board = m.part('board', { ex: [0, 0, 0], seq: 0, mode: 'stack' });
   var dec = [D.rect(-BW / 2 + 0.008, -BD / 2 + 0.008, BW / 2 - 0.008, BD / 2 - 0.008, top, { lw: 0.4, alpha: 0.5 })];
   [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { dec.push(D.circle(sx * (BW / 2 - 0.042), sz * (BD / 2 - 0.03), 0.028, top, 20, { lw: 0.6 })); dec.push(D.circle(sx * 0.352, sz * (BD / 2 - 0.03), 0.028, top, 20, { lw: 0.6 })); }); });
+  // the stacks' tops: silicon at one even tone, about halfway between the interposer and the dies of the modules out of the light, so
+  // that all eight count on every module and on the small stills (the package plate's tone, 0.72, merged with those dies)
+  PLATE.REAL.siStackB = PLATE.REAL.siStackB || { L: '#8d929c', D: '#868b95', g: 0.9, stopsC: [[0, 0.29], [1, 0.29]] };
   var mods = [];
   colX.forEach(function (x) { [[-rowZ, 1], [rowZ, -1]].forEach(function (r) { mods.push([x, r[0], r[1]]); }); });
   // each module's seat inside its frame: the land-grid socket it presses onto
@@ -40,8 +46,8 @@ R('gpu-baseboard', function (m) {
   for (var i2 = 0; i2 < 13; i2++) { var vx = (i2 - 6) * 0.085; [-1, 1].forEach(function (s) { m.box({ c: [vx, top + 0.013, s * (BD / 2 - 0.05)], s: [0.044, 0.026, 0.044] }, 'mid'); }); }
   [-1, 1].forEach(function (s) { m.box({ c: [-BW / 2 + 0.062, top + 0.029, s * 0.17], s: [0.084, 0.058, 0.20] }, 'dark'); });
   for (i2 = 0; i2 < 4; i2++) { var pins = []; for (var k2 = 0; k2 < 14; k2++) pins.push(D.line([0.026, -0.017, (k2 - 6.5) * 0.0118], [0.026, 0.015, (k2 - 6.5) * 0.0118], { lw: 0.35, alpha: 0.8, real: 'au' })); m.box({ c: [BW / 2 - 0.042, top + 0.025, (i2 - 1.5) * 0.245], s: [0.052, 0.05, 0.185], decals: { px: pins } }, 'mid'); }
-  // the modules, lifted off the board: each a small board carrying its package (the substrate, its interposer and two
-  // logic dies, at the B200's sizes)
+  // the modules, lifted off the board: each a small board carrying its package (the substrate, its interposer, two
+  // logic dies and eight memory stacks, at the B200's sizes)
   // the back row lifts out; the front row stays seated, so the switch chips between the rows stay in view
   var mp = m.part('modules', { ex: [0, 0.26, 0], seq: 1, mode: 'stack' }), mpS = null;
   m.tag('modules');
@@ -51,6 +57,8 @@ R('gpu-baseboard', function (m) {
     var yL = top + MH - 0.016, pk = [];
     pk.push(D.rect(-PKW / 2, -PKD / 2, PKW / 2, PKD / 2, 0.011, { lw: 0.55, fill: 'paper', real: 'subMask' }));
     pk.push(D.rect(-29.5 * U, -28.5 * U, 29.5 * U, 28.5 * U, 0.011, { lw: 0.45, fill: 'mid', real: 'mould' }));
+    // (the memory before the dies, so the dies' edges stay clean where the two almost touch)
+    [-22.3, 22.3].forEach(function (hx) { [-18.7, -7, 7, 18.7].forEach(function (hz) { pk.push(D.rect((hx - 5.5) * U, (hz - 5.5) * U, (hx + 5.5) * U, (hz + 5.5) * U, 0.011, { lw: 0.4, fill: 'mid', real: 'siStackB' })); }); });
     [-1, 1].forEach(function (s) { pk.push(D.rect(-16.5 * U, (s * 13.5 - 13) * U, 16.5 * U, (s * 13.5 + 13) * U, 0.011, { lw: 0.4, fill: 'mid', real: 'siBack' })); });
     m.real('steelDk');
     m.box({ c: [md[0], yL - 0.0165, md[1]], s: [LW + 0.024, 0.011, LD + 0.02] }, 'mid');

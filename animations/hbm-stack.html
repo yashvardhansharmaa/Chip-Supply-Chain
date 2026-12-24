@@ -5,17 +5,24 @@
 <script src="lib.js"></script>
 <script>
 const { PAL, clamp, ease, easeOut, mix, mixc, label, text } = A, dark = A.theme === 'dark';
-// Facts, from chapter 10: a base die manages the stack; memory chips are ground to about 30 micrometers and joined
-// by microbumps, with TSVs straight through all but the top chip (Micron's HBM4 page, cited in chapter 10: "Another
-// produces thicker top dies without TSVs"); a twelve-high stack is 0.72 mm tall; HBM4 raised the height limit from 720
+// Facts, from chapter 9: a base die manages the stack; a memory maker etches holes into each memory wafer, fills them with
+// copper and grinds the wafer until the copper shows through its back; the chips are joined by
+// microbumps, with TSVs straight through all but the top chip (Micron's HBM4 page, cited in chapter 9: "Another
+// produces thicker top dies without TSVs"); a twelve-high stack is 720 micrometers tall; HBM4 raised the height limit from 720
 // to 775 micrometers because a taller stack would hit the cooling plate, and allows up to sixteen chips; an HBM3E stack
 // talks to the processor over 1,024 wires, sixteen times a standard DDR5 module, and HBM4 doubles that to 2,048 (JEDEC JESD270-4).
+// The base chip is silicon with its own copper-filled holes (Micron, HBM4 page: "logic dies with TSVs"), so it is drawn in
+// silicon gray and copper marks copper alone. The holes are made in each wafer before stacking, so every chip arrives with
+// them. The base under the stack is an interposer, which chapter 10 gives as one piece of silicon or layers of fine wiring
+// (corrected 23 Dec 2026: the film had called it a silicon base, had filled the holes after stacking, and had given the
+// ground chip a thickness no source on the site states). The chips and the gaps are not to scale. The GPU is wider than the stack, so it ends in a broken edge.
+// A step lasts about a second for every four words of its caption, so that it can be read before it changes (23 Dec 2026).
 const STEPS = [
-  { k: 'Base chip', t0: 0.4, t1: 3.0, cap: 'A memory stack sits beside the GPU, which does the calculating, on a shared silicon base that wires the memory to the GPU. It starts with a base chip, which controls the memory chips above it.' },
-  { k: 'Thin', t0: 3.0, t1: 6.2, cap: 'Each memory chip is ground to about 30 micrometers, thinner than a human hair.' },
-  { k: 'Stack', t0: 6.2, t1: 10.6, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
-  { k: 'Height', t0: 10.6, t1: 14.6, cap: 'The stack has to fit under the cooling plate. Twelve chips reach 0.72 mm, the old limit. HBM4 raised the limit to 775 micrometers and fits up to sixteen chips.' },
-  { k: 'Width', t0: 14.6, t1: 20.2, cap: 'An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048.' },
+  { k: 'Base chip', t0: 0.4, t1: 6.9, cap: 'Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip controls the memory stacked above it.' },
+  { k: 'Thin', t0: 6.9, t1: 10.9, cap: 'Each memory chip but the top one is ground until the copper in its holes shows.' },
+  { k: 'Stack', t0: 10.9, t1: 15.9, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
+  { k: 'Height', t0: 15.9, t1: 21.9, cap: 'The stack must fit under the cooling plate. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips.' },
+  { k: 'Width', t0: 21.9, t1: 27.1, cap: 'An HBM3E stack talks to the processor over 1,024 wires at once, sixteen times as many as a PC memory module. HBM4 doubles that to 2,048.' },
 ];
 const pr = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 const W = 760, H = 420;
@@ -23,33 +30,34 @@ const W = 760, H = 420;
 const SX0 = 124, SX1 = 360, BASE_Y = 360, UM = 0.36;              // pixels per micrometer, vertically
 const BASE_H = 90 * UM, CHIP = 30 * UM;
 const C = {
-  si: dark ? ['#434b57', '#343b46'] : ['#3a424e', '#2a313b'], base: '#b8743d', baseDark: '#8f5a2f', bump: dark ? '#c9cfd6' : '#9aa3ad',
+  si: dark ? ['#434b57', '#343b46'] : ['#3a424e', '#2a313b'], base: ['#79828e', '#66707c'], bump: dark ? '#c9cfd6' : '#9aa3ad',
   tsv: '#d08a4c', plate: dark ? '#6f7883' : '#8b939d', proc: dark ? ['#2c3440', '#232a35'] : ['#27303d', '#1b212b'], inter: dark ? '#8a939e' : '#c9ced4',
 };
 const layerY = (n, total, height) => { const pitch = (height - BASE_H) / total; return BASE_Y - BASE_H - (n + 1) * pitch; };
 
-function chip(ctx, x0, x1, y, h, a, tsvA) {
+function chip(ctx, x0, x1, y, h, a, holes, deep = h) {   // deep: how far down from its top face the copper reaches
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a;
   const g = ctx.createLinearGradient(x0, y, x1, y + h); g.addColorStop(0, C.si[0]); g.addColorStop(1, C.si[1]);
   ctx.fillStyle = g; ctx.fillRect(x0, y, x1 - x0, h);
   ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(x0, y, x1 - x0, 0.8);
-  if (tsvA > 0) { ctx.globalAlpha = a * tsvA; ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(x0 + 22 + i * ((x1 - x0 - 44) / 8) - 1.2, y, 2.4, h); }
+  if (holes) { ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(x0 + 22 + i * ((x1 - x0 - 44) / 8) - 1.2, y, 2.4, Math.min(h, deep)); }
   ctx.restore();
 }
-function bumps(ctx, x0, x1, y, a) {
+function bumps(ctx, x0, x1, y, a) {   // every third dot stands under a copper column
   if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = C.bump;
-  for (let x = x0 + 8; x < x1 - 4; x += 9) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 7); ctx.fill(); }
+  for (let x = x0 + 6; x < x1 - 4; x += 8) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, 7); ctx.fill(); }
   ctx.restore();
 }
-function stack(ctx, t, n, height, a, tsvA) {
+const GRIND_Y = 175;   // where a chip is ground
+function stack(ctx, t, n, height, a, fall = 40) {   // fall: how far above its place a chip starts. The first is the chip just ground, which comes down from there
   const pitch = (height - BASE_H) / n, h = Math.min(CHIP * (12 / n), pitch * 0.72);
   for (let i = 0; i < n; i++) {
-    const y = BASE_Y - BASE_H - (i + 1) * pitch + (pitch - h), q = a(i);
+    const y = BASE_Y - BASE_H - (i + 1) * pitch, q = a(i);
     if (q <= 0) continue;
-    const drop = (1 - ease(q)) * 40;
+    const first = i === 0 && fall > 0, drop = (1 - ease(q)) * (first ? y - GRIND_Y : fall);
     bumps(ctx, SX0, SX1, y + h + (pitch - h) / 2 - drop, ease(q));
-    chip(ctx, SX0, SX1, y - drop, h, ease(q), i < n - 1 ? tsvA(i) : 0);   // the top chip has no through-holes
+    chip(ctx, SX0, SX1, y - drop, h, first ? 1 : ease(q), i < n - 1);   // the top chip has no through-holes
   }
 }
 
@@ -59,42 +67,44 @@ function render(ctx, t) {
   // the processor beside the stack, and the silicon they share, for context
   const ctxA = ease(p0 / 0.4);
   ctx.save(); ctx.globalAlpha = ctxA;
+  // the GPU runs past the frame's part of it: its far side is a broken edge
+  const CUT = SX1 + 124, tear = (x, y0, y1) => { ctx.lineTo(x, y0); const n = Math.max(2, Math.round((y1 - y0) / 22)); for (let i = 1; i <= n; i++) ctx.lineTo(x + (i === n ? 0 : i % 2 ? -5 : 0), y0 + (y1 - y0) * i / n); };
   ctx.fillStyle = C.inter; ctx.fillRect(SX0 - 30, BASE_Y, SX1 - SX0 + 154, 10);
   const g = ctx.createLinearGradient(SX1 + 34, 0, SX1 + 110, 0); g.addColorStop(0, C.proc[0]); g.addColorStop(1, C.proc[1]);
   const limNow = mix(720, 775, ease(clamp((pr(3, t) - 0.55) / 0.35)));
-  ctx.fillStyle = g; ctx.fillRect(SX1 + 30, BASE_Y - limNow * UM, 64, limNow * UM);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(SX1 + 30, BASE_Y); ctx.lineTo(SX1 + 30, BASE_Y - limNow * UM); tear(CUT, BASE_Y - limNow * UM, BASE_Y); ctx.closePath(); ctx.fill();
   ctx.restore();
   label('GPU', SX1 + 62, BASE_Y + 24, PAL.ink2, { align: 'center', alpha: ctxA });
   label('Does the calculating', SX1 + 62, BASE_Y + 38, PAL.muted, { align: 'center', alpha: ctxA });
-  label('Silicon base', SX0 - 30, BASE_Y + 24, PAL.ink2, { alpha: ctxA });
+  label('Interposer', SX0 - 30, BASE_Y + 24, PAL.ink2, { alpha: ctxA });
   label('Wires the memory to the GPU', SX0 - 30, BASE_Y + 38, PAL.muted, { alpha: ctxA });
   // base die
   const baseA = ease((p0 - 0.2) / 0.5);
-  ctx.save(); ctx.globalAlpha = baseA; ctx.fillStyle = C.base; ctx.fillRect(SX0, BASE_Y - BASE_H, SX1 - SX0, BASE_H);
-  ctx.fillStyle = C.baseDark; for (let x = SX0 + 8; x < SX1 - 4; x += 9) { ctx.beginPath(); ctx.arc(x, BASE_Y, 1.5, 0, 7); ctx.fill(); }
+  ctx.save(); ctx.globalAlpha = baseA; const bg = ctx.createLinearGradient(SX0, BASE_Y - BASE_H, SX1, BASE_Y); bg.addColorStop(0, C.base[0]); bg.addColorStop(1, C.base[1]); ctx.fillStyle = bg; ctx.fillRect(SX0, BASE_Y - BASE_H, SX1 - SX0, BASE_H);
+  ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(SX0 + 22 + i * ((SX1 - SX0 - 44) / 8) - 1.2, BASE_Y - BASE_H, 2.4, BASE_H);
+  ctx.fillStyle = C.bump; for (let x = SX0 + 6; x < SX1 - 4; x += 8) { ctx.beginPath(); ctx.arc(x, BASE_Y, 1.5, 0, 7); ctx.fill(); }
   ctx.restore();
   label('Base chip', SX0 - 12, BASE_Y - BASE_H / 2 + 4, PAL.ink2, { align: 'right', alpha: baseA });
-  // thinning: one thick chip is ground down to about 30 micrometers
-  if (p1 > 0 && p2 < 0.2) {
-    const a = ease(p1 / 0.2) * (1 - ease(clamp(p2 / 0.2))), th = mix(110, CHIP, ease((p1 - 0.25) / 0.6));
-    const y = 230 - th / 2;
-    chip(ctx, SX0, SX1, y, th, a, clamp((p1 - 0.8) * 5));
-    // grinding sparks along the bottom face while it thins
-    if (p1 > 0.25 && p1 < 0.85) { ctx.fillStyle = mixc(C.base, '#ffffff', 0.4); for (let i = 0; i < 14; i++) { const x = SX0 + ((i * 53 + t * 240) % (SX1 - SX0)); ctx.globalAlpha = a * 0.7; ctx.fillRect(x, y + th + 2, 2, 2); } ctx.globalAlpha = 1; }
-    label('Ground to about 30 micrometers', SX0, y + th + 20, PAL.garnet, { alpha: a * ease((p1 - 0.7) / 0.2) });
+  // thinning: one thick chip, its holes already filled with copper to a part of its depth, is ground from below until they show
+  if (p1 > 0 && p2 === 0) {
+    const a = ease(p1 / 0.2), th = mix(110, CHIP, ease((p1 - 0.25) / 0.5)), y = GRIND_Y;
+    chip(ctx, SX0, SX1, y, th, a, true, CHIP);
+    // silicon dust along the bottom face while it thins
+    if (p1 > 0.25 && p1 < 0.75) { ctx.fillStyle = mixc(C.base[0], '#ffffff', dark ? 0.4 : 0.1); for (let i = 0; i < 14; i++) { const x = SX0 + ((i * 53 + t * 240) % (SX1 - SX0)); ctx.globalAlpha = a * 0.7; ctx.fillRect(x, y + th + 2, 2, 2); } ctx.globalAlpha = 1; }
   }
+  label('Ground until the copper shows', SX0, GRIND_Y + CHIP + 20, PAL.garnet, { alpha: ease((p1 - 0.76) / 0.2) * (1 - ease(p2 / 0.05)) });   // gone before the chip passes it
   // the stack: twelve chips, then sixteen thinner ones under the higher limit
   const toSixteen = ease(clamp((p3 - 0.55) / 0.35));
-  const H12 = 720 * UM, H16 = 775 * UM;
-  const tsvOn = (i) => clamp((p2 - 0.72 - i * 0.012) / 0.12);
-  if (toSixteen < 1) stack(ctx, t, 12, H12, (i) => clamp((p2 - i * 0.045) / 0.18) * (1 - toSixteen), tsvOn);
-  if (toSixteen > 0) stack(ctx, t, 16, H16, () => toSixteen, () => 1);
+  const H12 = 720 * UM;
+  if (toSixteen < 1) stack(ctx, t, 12, H12, (i) => clamp((p2 - (i ? 0.14 : 0) - i * 0.045) / 0.18) * (1 - toSixteen), toSixteen > 0 ? 0 : 40);
+  // sixteen take the place of twelve where they stand and rise with the plate, so no chip passes through it
+  if (toSixteen > 0) stack(ctx, t, 16, limNow * UM, () => toSixteen, 0);
   label('Memory chips', SX0 - 12, BASE_Y - BASE_H - (H12 - BASE_H) / 2, PAL.ink2, { align: 'right', alpha: ease((p2 - 0.4) / 0.3) });
   // cooling plate and the height limit
   const hA = ease(p3 / 0.25) * (1 - ease(clamp(p4 / 0.3)) * 0.4);
   if (hA > 0) {
     const lim = mix(720, 775, toSixteen), ly = BASE_Y - lim * UM;
-    ctx.save(); ctx.globalAlpha = hA; ctx.fillStyle = C.plate; ctx.fillRect(SX0 - 20, ly - 12, SX1 - SX0 + 134, 12);
+    ctx.save(); ctx.globalAlpha = hA; ctx.fillStyle = C.plate; ctx.fillRect(SX0 - 20, ly - 12, SX1 - SX0 + 144, 12);
     ctx.strokeStyle = PAL.garnet; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(SX0 - 20, ly); ctx.lineTo(SX1 + 114, ly); ctx.stroke(); ctx.restore();
     label('Cooling plate', SX0 - 20, ly - 20, PAL.muted, { alpha: hA });
     label(`Height limit, ${toSixteen > 0.5 ? 775 : 720} micrometers`, SX1 + 114, ly - 20, PAL.garnet, { align: 'right', alpha: hA });
@@ -110,9 +120,8 @@ function render(ctx, t) {
     label(name, 512, y + 19, PAL.muted, { alpha: a });
   };
   const readA = 1 - ease(clamp(p4 / 0.25));
-  row(A.labels ? 110 : 90, '30', 'micrometers', 'One memory chip, ground thin', p1 > 0 && p2 === 0, ease((p1 - 0.7) / 0.2) * readA);
   row(200, toSixteen > 0.5 ? '16' : '12', 'chips', toSixteen > 0.5 ? 'HBM4, up to sixteen' : 'A twelve-high stack', p2 > 0 && p4 === 0, ease((p2 - 0.3) / 0.3) * readA);
-  row(290, toSixteen > 0.5 ? '775' : '720', 'micrometers', toSixteen > 0.5 ? 'HBM4 height limit' : 'Stack height, 0.72 mm', p3 > 0 && p4 === 0, ease((p3 - 0.2) / 0.3) * readA);
+  row(290, toSixteen > 0.5 ? '775' : '720', 'micrometers', toSixteen > 0.5 ? 'HBM4 height limit' : 'Height of the stack', p3 > 0 && p4 === 0, ease((p3 - 0.2) / 0.3) * readA);
   // width: 64 wires for a PC memory module, 1,024 for an HBM3E stack and 2,048 for HBM4, drawn to the same scale
   const wA = ease((p4 - 0.1) / 0.3);
   if (wA > 0) {
@@ -134,5 +143,5 @@ function render(ctx, t) {
     band(y3, 2048, 'One HBM4 stack', ease((p4 - 0.6) / 0.35), true);
   }
 }
-A.start({ W, H, duration: 21.4, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 28.7, fade: 0.8, steps: STEPS, render });
 </script></body></html>

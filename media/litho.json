@@ -1,5 +1,5 @@
 {
- "duration": 19.2,
+ "duration": 24.9,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,23 +11,23 @@
   },
   {
    "k": "Stencil",
-   "t0": 3.2,
-   "cap": "A stencil, called a mask, holds the pattern for one layer of the chip, drawn four times larger than life."
+   "t0": 3.9,
+   "cap": "A stencil, called a mask, holds one layer\u2019s pattern, drawn four times larger than it prints."
   },
   {
    "k": "Shrink",
-   "t0": 6.2,
+   "t0": 7.9,
    "cap": "Light shines through the stencil, and a lens shrinks the image four times and lands it on the film."
   },
   {
-   "k": "Wash",
-   "t0": 9.6,
-   "cap": "A wash removes the film wherever the light landed, and the pattern is left on the wafer."
+   "k": "Repeat",
+   "t0": 12.7,
+   "cap": "The wafer moves under the light, and the machine prints one patch at a time, each about the size of a postage stamp."
   },
   {
-   "k": "Repeat",
-   "t0": 12.4,
-   "cap": "The machine steps across the wafer, printing one patch at a time, each about the size of a postage stamp."
+   "k": "Wash",
+   "t0": 19.9,
+   "cap": "Then the whole wafer is washed at once. The film comes off wherever the light landed, and the pattern is left."
   }
  ]
 }

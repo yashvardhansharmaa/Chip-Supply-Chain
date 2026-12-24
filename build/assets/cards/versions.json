@@ -1,106 +1,106 @@
 {
   "advanced-packaging": {
-    "v": 20,
-    "sha": "4aa6b35c68de5b71"
+    "v": 21,
+    "sha": "a330c7135c7b1404"
   },
   "chain": {
     "v": 18,
-    "sha": "4dfa19ef73df2874"
+    "sha": "e88120794c7a221f"
   },
   "chemicals-gases-and-photoresist": {
-    "v": 20,
-    "sha": "6b89b4e0204b5dbf"
+    "v": 21,
+    "sha": "31d90b7375151515"
   },
   "china": {
-    "v": 1,
-    "sha": "7073bef6bc939b4c"
+    "v": 2,
+    "sha": "cc83ad18ab71bb0f"
   },
   "chips": {
-    "v": 18,
-    "sha": "5f9a62d248e1f3c7"
+    "v": 19,
+    "sha": "b0e87f8b8e8db6c0"
   },
   "component-costs": {
-    "v": 22,
-    "sha": "343374648cebf573"
+    "v": 23,
+    "sha": "e206cef453c33ebf"
   },
   "data-centers-and-power": {
     "v": 23,
-    "sha": "4469308fceeb2dd2"
+    "sha": "bb7f8f50af7d7579"
   },
   "deposition-and-etch": {
     "v": 20,
-    "sha": "62b2af8d5d8d9df4"
+    "sha": "6a3dda62478e55d5"
   },
   "design-and-eda": {
     "v": 20,
-    "sha": "3e5bb167794094a8"
+    "sha": "bd5b06a14bc48f5c"
   },
   "export-controls": {
     "v": 18,
-    "sha": "e97c78b61ebcf7f1"
+    "sha": "67ff757c7c4862c1"
   },
   "foundries-and-fabs": {
     "v": 20,
-    "sha": "82f48281f877d865"
+    "sha": "49bfb6d5efcfecbb"
   },
   "geopolitics": {
     "v": 21,
-    "sha": "b8ebbf8c68a3acc8"
+    "sha": "53267d8bd95a0e24"
   },
   "glossary": {
     "v": 17,
-    "sha": "8667794518e6fb6c"
+    "sha": "ba0573a0a228dfd5"
   },
   "home": {
     "v": 17,
-    "sha": "7932ffc6405a52c5"
+    "sha": "4405b9dbb0f4be41"
   },
   "intro": {
     "v": 17,
-    "sha": "ecd6743ce21497bb"
+    "sha": "7d63921649b1e8c5"
   },
   "introduction": {
     "v": 10,
-    "sha": "c8a9fbdc4a263e7b"
+    "sha": "cfb189f96eafdef4"
   },
   "lithography": {
     "v": 19,
-    "sha": "045d5feff2ccc8bf"
+    "sha": "de9c378d3c3cafd3"
   },
   "memory-and-hbm": {
     "v": 20,
-    "sha": "ecf340310cb7822a"
+    "sha": "b52afe05284504a7"
   },
   "metrology-and-inspection": {
     "v": 20,
-    "sha": "f7af2f15eed654a0"
+    "sha": "73819df168a24e9d"
   },
   "photomasks-and-pellicles": {
     "v": 20,
-    "sha": "5b336bd6762487d5"
+    "sha": "d81c5deb7d451521"
   },
   "silicon-and-wafers": {
     "v": 20,
-    "sha": "76e6b9a9361f7f31"
+    "sha": "1eae5bbe7e9e08f5"
   },
   "substrates-and-pcbs": {
-    "v": 20,
-    "sha": "1587e16d33e95ef8"
+    "v": 21,
+    "sha": "774ae07e2f32eef2"
   },
   "summary": {
     "v": 12,
-    "sha": "0c1d6de9082bb792"
+    "sha": "b07e867bd4c8e941"
   },
   "suppliers": {
-    "v": 20,
-    "sha": "976c0baea7b253bc"
+    "v": 21,
+    "sha": "5268e51b391b888b"
   },
   "systems-and-networking": {
-    "v": 20,
-    "sha": "6f082a829f2560ac"
+    "v": 21,
+    "sha": "bf8bbd524ebfb67c"
   },
   "test-and-assembly": {
     "v": 20,
-    "sha": "0bd8bf42b5ab4b5f"
+    "sha": "7dca2066fa346bf0"
   }
 }

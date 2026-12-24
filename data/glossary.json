@@ -578,7 +578,7 @@
     "term": "rack",
     "aka": "cabinet, racks, cabinets, rack-scale",
     "plain": "The standard steel frame that computing equipment is bolted into in a data center, roughly the size of a wardrobe. For AI, a whole rack is wired and sold as one machine, so the rack itself is the product.",
-    "why": "A GB300 NVL72 rack draws up to 142 kilowatts. Nvidia's 800-volt power design is intended for racks of more than a megawatt from 2027. A megawatt rack needs a different busbar, the metal bar that carries power to its equipment. It also changes the weight the floor must bear, the coolant flow and the energy stored in the rack to keep its power draw steady.",
+    "why": "A GB300 NVL72 rack draws up to 142 kilowatts, and the newer Vera Rubin NVL72 needs up to 227 kilowatts. Both distribute that power at 54 volts. Nvidia said in May 2025 that its 800-volt power design would serve racks from 100 kilowatts to more than a megawatt, starting in 2027.",
     "chapter": "data-centers-and-power"
   },
   {
@@ -1165,7 +1165,7 @@
     "term": "busbar",
     "aka": "busbars, copper busbar, copper busbars",
     "plain": "A busbar is a thick bar of solid copper that carries large currents down the back of a rack to the boards that need them. An ordinary cable carrying the same current would overheat. At the 54 volts used inside racks such as the GB300 NVL72, a one-megawatt rack would need up to 200 kilograms of busbar, by Nvidia's estimate.",
-    "why": "Nvidia is moving its racks to 800 volts, which cuts the current, so a megawatt rack will not need bars that heavy.",
+    "why": "Nvidia is developing 800-volt power for its racks. The higher voltage cuts the current, so thinner conductors can carry the same power.",
     "chapter": "data-centers-and-power"
   },
   {

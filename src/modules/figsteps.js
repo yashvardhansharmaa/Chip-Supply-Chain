@@ -2,7 +2,8 @@
    China's memory in Ascend packages, and 13.2, one GPU's scale-up and scale-out links. Each step brings in its bars on the
    figure's one scale, and the chapter's own sentence for it under the chart. The figure plays its steps once, the first
    time most of it is on screen; a step button stops that and goes to its step. At rest, under reduced motion and on paper
-   the figure shows its last step, as the page arrives.
+   the figure shows its last step, as the page arrives. The dots in 13.2 run while the steps play and for one round after, or
+   for one round after a step button, and then stand still (23 Dec 2026: they had run for as long as the page was open).
 
    A figure that names a drawing ("draw", build/figsteps.js) gets it from DRAW below, drawn at the column's own width so its
    text stays 11.5 px or more on a phone, and redrawn when that width changes. */
@@ -113,7 +114,8 @@
     });
     [].forEach.call(host.querySelectorAll('.sy-gpu.lit'), function (r) { r.classList.toggle('on', step >= 2 && step < last); });
     [].forEach.call(host.querySelectorAll('.sy-frame'), function (r) { r.classList.toggle('held', step === last); });
-    [].forEach.call(host.querySelectorAll('.sy-flow'), function (f) { f.classList.toggle('go', !reduce && !host.hasAttribute('data-still')); });
+    var still = reduce || host.hasAttribute('data-still');
+    [].forEach.call(host.querySelectorAll('.sy-flow'), function (f) { if (still) f.classList.remove('go'); else if (Date.now() < (host._until || 0)) f.classList.add('go'); });
   }
 
   function setup(fig, n) {
@@ -134,11 +136,14 @@
       if (draw && host.firstChild) paint(host, s, last);
     }
     function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+    // the dots run for this long and stop at the end of a round, where each stands as it started, so nothing jumps
+    function dots(ms) { if (host) host._until = Date.now() + ms; }
+    if (host) host.addEventListener('animationiteration', function (e) { if (Date.now() >= (host._until || 0)) e.target.classList.remove('go'); });
     function play() {
-      var s = 1; go(1);
+      var s = 1; dots((last - 1) * 3600 + 5000); go(1);
       (function next() { timer = setTimeout(function () { s += 1; if (s <= last) { go(s); next(); } else timer = null; }, draw ? 3600 : 3200); })();
     }
-    btns.forEach(function (b) { b.addEventListener('click', function () { stop(); played = true; go(+b.getAttribute('data-step')); }); });
+    btns.forEach(function (b) { b.addEventListener('click', function () { stop(); played = true; dots(5000); go(+b.getAttribute('data-step')); }); });
     render(); go(last);
     // redrawn when the column's width changes on screen; on paper the screen's drawing is scaled to the page, as it stands
     var paper = window.matchMedia ? matchMedia('print') : { matches: false };

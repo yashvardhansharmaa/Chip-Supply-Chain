@@ -35,6 +35,10 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': 
 // caption's room and the text under a film holds still from step to step (visual QA, 1 Dec 2026). The unseen ones carry
 // their words in an attribute, drawn by CSS, so no reader, search or word count meets them twice.
 const animCaps = (steps, on, attrs) => `<div class="anim-caps"><p class="anim-cap"${attrs}>${esc(steps[on].cap)}</p>${steps.map((st) => `<p class="anim-cap anim-cap-g" aria-hidden="true" data-c="${esc(st.cap)}"></p>`).join('')}</div>`;
+// the end of an explainer's step row, outside the frame so it never covers a label drawn in the picture: the Paused mark and, in
+// its place once the film stands on its finished picture, the control that plays it again (23 Dec 2026: a film plays once). The
+// control's word is in an attribute, drawn by CSS, so its room is kept from the first paint and no page's words change
+const ANIM_END = '<span class="anim-end"><span class="anim-state" aria-hidden="true">Paused</span><button type="button" class="anim-replay" data-w="Replay" aria-label="Replay the animation"></button></span>';
 /* Still pages (1 Dec 2026): what a script adds to the page as it boots, and that takes room, stands in the built page from the
    first paint, so nothing under it moves when the script comes.
    PRE(words): a control's words as data-pre on an empty span, which the style sheet prints (src/styles.css [data-pre]::before)
@@ -343,7 +347,7 @@ function phoneLabels(name) {
     const it = { k: keys }; if (full) { it.w = words; it.c = classes; } if (lead) it.l = 1;
     items.push(it);
   });
-  PHONE_TRACKS[name] = JSON.stringify({ hold: +hold.toFixed(3), fade: track.fade, items });
+  PHONE_TRACKS[name] = JSON.stringify({ hold: +hold.toFixed(3), items });
   return done(`<div class="anim-labels" aria-hidden="true" data-track="media/${esc(name)}-phone.json">${spans.join('')}</div>`);
 }
 /* One grammar for every figure (the hybrid's): a head with the figure's number ("Figure 04.5"), a link to the figure's own
@@ -558,7 +562,7 @@ function figure(f, ctx) {
     // which is why the figure carries the module's class from here (liveClass, below)
     const room = XP.room(f.live) || { stage: '', after: '' };
     if (room.stage) liveClass = ` lv-${live}`;
-    body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-i="${i}"${i === on ? ' aria-current="step"' : ''}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol>${timed ? '<span class="anim-state" aria-hidden="true">Paused</span>' : ''}</div>`
+    body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-i="${i}"${i === on ? ' aria-current="step"' : ''}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol>${timed ? ANIM_END : ''}</div>`
       + `<div class="anim-stage" data-live="${live}"${timed ? ' role="button" tabindex="0" aria-label="Pause the animation"' : ''}>${room.stage}<img class="anim-print" src="media/${live}-print-end.jpg" alt="" loading="lazy"></div>${room.after}`
       + animCaps(steps, on, timed ? ' aria-hidden="true"' : ' aria-live="polite"')
       + `<ol class="anim-transcript">${steps.map((st) => `<li><b>${esc(st.k)}.</b> ${esc(st.cap)}</li>`).join('')}</ol>`;
@@ -570,10 +574,12 @@ function figure(f, ctx) {
     USED_MEDIA.add(f.src);
     const m = `media/${esc(f.src)}`, steps = meta.steps, phone = phoneLabels(f.src);
     if (meta.duration) kick += ` · Explainer, ${Math.round(meta.duration)} seconds`;
-    // the Paused mark sits at the end of the step row, outside the frame, so it never covers a label drawn in the video (28 Oct 2026)
-    body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-t="${+st.t0}"${i ? '' : ' aria-current="step"'}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol><span class="anim-state" aria-hidden="true">Paused</span></div>`
+    // data-hold is where the film stands on its finished picture. After it the file fades back to its first frame, for the loop
+    // it no longer makes (23 Dec 2026), so app.js stops it there
+    const hold = +(meta.duration - (meta.fade || 0)).toFixed(3);
+    body = `<div class="anim-bar"><ol class="anim-steps">${steps.map((st, i) => `<li><button type="button" data-t="${+st.t0}"${i ? '' : ' aria-current="step"'}><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(st.k)}</button></li>`).join('')}</ol>${ANIM_END}</div>`
       + `<div class="anim-stage" role="button" tabindex="0" aria-label="Pause the animation" style="aspect-ratio:${meta.width}/${meta.height}">`
-      + `<video muted loop playsinline preload="none" aria-hidden="true" data-src="${m}"${phone ? ` data-src-phone="${m}-nolabels"` : ''}></video>` // no poster attribute: app.js sets it (theme-matched) once the figure nears the screen, and for print
+      + `<video muted playsinline preload="none" aria-hidden="true" data-hold="${hold}" data-src="${m}"${phone ? ` data-src-phone="${m}-nolabels"` : ''}></video>` // no poster attribute: app.js sets it (theme-matched) once the figure nears the screen, and for print
       + (phone || '') // a phone's labels, set by the page over the label-free film (phoneLabels, above)
       + `<img class="anim-print" src="${m}-print-end.jpg" alt="" loading="lazy"></div>`
       + animCaps(steps, 0, ' aria-hidden="true"')
