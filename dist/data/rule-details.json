@@ -382,7 +382,7 @@
      ]
     },
     {
-     "t": "Immersion scanners were listed at 45 nm resolution and 2.4 nm overlay, or less. Above 1.50 nm, tools for advanced logic had no de minimis level unless the country of first export controlled them.",
+     "t": "Immersion scanners were listed at 45 nm resolution and 2.4 nm single-machine overlay, or less. Above 1.50 nm, tools for advanced logic had no de minimis level unless the country of first export controlled them.",
      "s": "§ 734.4(a)(3)",
      "c": [
       {
@@ -1904,7 +1904,7 @@
      ]
     },
     {
-     "t": "Immersion scanners with overlay above 1.50 and up to 2.40 nm moved to 3B993, where a license depends on the buyer (footnote 5) or the use (§ 744.23).",
+     "t": "Immersion scanners with a single-machine overlay above 1.50 and up to 2.40 nm moved to 3B993, where a license depends on the buyer (footnote 5) or the use (§ 744.23).",
      "s": "§ 742.6(a)(11)",
      "c": [
       {
@@ -2611,7 +2611,7 @@
      ]
     },
     {
-     "t": "No Dutch or EU item covers immersion scanners with an overlay above 2.40 nm.",
+     "t": "No Dutch or EU item covers immersion scanners with a single-machine overlay above 2.40 nm.",
      "s": "3B801.f.6, 3B501.f.1.b",
      "c": [
       {
@@ -2625,7 +2625,7 @@
      ]
     },
     {
-     "t": "US persons need a license to service foreign-made tools outside US rules at advanced-node plants in Macau or D:5 of companies headquartered there. Individuals working for a company headquartered in the United States, A:5 or A:6 do not, unless a firm headquartered in Macau or D:5 majority-owns it.",
+     "t": "US persons need a license to service foreign-made tools outside US rules at advanced-node plants in Macau or D:5 of companies headquartered there. They also need one for tools on the control list at such companies’ chip plants when they do not know whether advanced nodes are made there. Individuals working for a company headquartered in the United States, A:5 or A:6 do not, unless a firm headquartered in Macau or D:5 majority-owns it.",
      "s": "§ 744.6(c)(2), (d)(4)",
      "c": [
       {
@@ -3225,7 +3225,7 @@
    "k": "Amended",
    "p": [
     {
-     "t": "The annex was replaced and its items renumbered. Scanners with an overlay above 1.50 and up to 2.40 nm were added. Equipment to make pellicles and light sources shorter than 193 nm were left out.",
+     "t": "The annex was replaced and its items renumbered. Scanners with a single-machine overlay above 1.50 and up to 2.40 nm were added. Equipment to make pellicles and light sources shorter than 193 nm were left out.",
      "d": "7 Sep 2024",
      "e": "2024-09-06-dutch-extension",
      "c": [
@@ -3322,7 +3322,7 @@
    "k": "Before",
    "p": [
     {
-     "t": "For scanners of 193 nm or longer, Dutch licensing stopped at an overlay of 1.50 nm.",
+     "t": "For scanners of 193 nm or longer, Dutch licensing stopped at a single-machine overlay of 1.50 nm.",
      "s": "3B001.f.4",
      "c": [
       {
@@ -3496,7 +3496,7 @@
      ]
     },
     {
-     "t": "Scanners with an overlay up to 1.50 nm moved to the EU list. Those above 1.50 and up to 2.40 nm stayed under the Dutch order.",
+     "t": "Scanners with a single-machine overlay up to 1.50 nm moved to the EU list. Those above 1.50 and up to 2.40 nm stayed under the Dutch order.",
      "d": "15 Nov 2025",
      "e": "2025-11-22-eu-control-list",
      "c": [

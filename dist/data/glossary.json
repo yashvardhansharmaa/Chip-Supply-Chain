@@ -524,8 +524,8 @@
   },
   {
     "term": "overlay",
-    "aka": "overlay error, alignment",
-    "plain": "How precisely one printed layer of a chip lands on top of the layer beneath it. Before each exposure the scanner finds marks printed in earlier layers and lines the new layer up on them to within a few nanometers, across a disc 300 millimeters wide.",
+    "aka": "overlay error, alignment, single-machine overlay, dedicated chuck overlay",
+    "plain": "How precisely one printed layer of a chip lands on top of the layer beneath it. Before each exposure the scanner finds marks printed in earlier layers and lines the new layer up on them to within a few nanometers, across a disc 300 millimeters wide. Export rules set their limits by single-machine overlay, measured between two patterns printed by the same scanner.",
     "why": "Misalignment can ruin whole regions of a wafer, so overlay is one of the specifications that separates an advanced printing machine from an ordinary one. Each extra pass on a layer is another chance to misalign.",
     "chapter": "metrology-and-inspection"
   },

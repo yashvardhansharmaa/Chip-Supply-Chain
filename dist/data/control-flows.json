@@ -240,7 +240,7 @@
       "id": "us-tools",
       "name": "US chipmaking tools to China",
       "route": "US → China",
-      "what": "Semiconductor manufacturing equipment, the software that runs it, and the software and technology to design or make the most advanced chips. The tools in ECCNs 3B001 and 3B002, the main equipment entries of the US control list, need a license for any fab in China. A fab there that makes advanced chips needs one for every item under US rules. Older tools, such as immersion scanners with an overlay above 1.50 nm, need none for an unlisted civilian fab known to make only older chips. Applications for advanced fabs in China meet a presumption of denial, and so do those for gate-all-around technology, EUV masks and two kinds of dry etch tool for any buyer there. Since 17 November 2023, applications for the fabs of firms headquartered in the United States or in Country Groups A:5 and A:6, the US lists of close partners, have met a presumption of approval, unless the firm is majority-owned by one headquartered in China, Macau or another US arms-embargoed country. BIS said in August 2025 that it does not intend to grant licenses to expand capacity or upgrade technology at fabs in China. Applications for most listed tools for other fabs are reviewed case by case, and so are those for items with a foreign-made equivalent outside the license requirement. Applications for backside power software and technology, controlled for every destination since 15 December 2026, are reviewed case by case unless they are for advanced fabs.",
+      "what": "Semiconductor manufacturing equipment, the software that runs it, and the software and technology to design or make the most advanced chips. The tools in ECCNs 3B001 and 3B002, the main equipment entries of the US control list, need a license for any fab in China. A fab there that makes advanced chips needs one for every item under US rules. Older tools, such as immersion scanners with a single-machine overlay above 1.50 nm, need none for an unlisted civilian fab known to make only older chips. Applications for advanced fabs in China meet a presumption of denial, and so do those for gate-all-around technology, EUV masks and two kinds of dry etch tool for any buyer there. Since 17 November 2023, applications for the fabs of firms headquartered in the United States or in Country Groups A:5 and A:6, the US lists of close partners, have met a presumption of approval, unless the firm is majority-owned by one headquartered in China, Macau or another US arms-embargoed country. BIS said in August 2025 that it does not intend to grant licenses to expand capacity or upgrade technology at fabs in China. Applications for most listed tools for other fabs are reviewed case by case, and so are those for items with a foreign-made equivalent outside the license requirement. Applications for backside power software and technology, controlled for every destination since 15 December 2026, are reviewed case by case unless they are for advanced fabs.",
       "order": 3,
       "chapter": "deposition-and-etch",
       "initial": {
@@ -325,7 +325,7 @@
               "for": "most listed tools for other fabs"
             }
           ],
-          "label": "Immersion scanners with an overlay of 2.4 nm or less need a license, and the rule widens to every US arms-embargoed country (D:5)",
+          "label": "Immersion scanners with a single-machine overlay of 2.4 nm or less need a license, and the rule widens to every US arms-embargoed country (D:5)",
           "event": "2023-10-17-density-test",
           "cite": {
             "fr": "88 FR 73424",
@@ -372,7 +372,7 @@
               "for": "most listed tools for other fabs"
             }
           ],
-          "label": "More deposition, etch and inspection tools need a license, some foreign-made. Immersion scanners above 1.50 nm overlay need none for unlisted fabs making only older chips",
+          "label": "More deposition, etch and inspection tools need a license, some foreign-made. Immersion scanners above 1.50 nm single-machine overlay need none for unlisted fabs making only older chips",
           "event": "2024-12-02-hbm-package",
           "cite": {
             "fr": "89 FR 96790",
@@ -541,7 +541,7 @@
           "date": "2023-09-01",
           "announced": "2023-06-30",
           "status": "case",
-          "label": "Dutch license required for immersion DUV scanners with an overlay of 1.50 nm or less, which ASML says are the NXT:2000i and later",
+          "label": "Dutch license required for immersion DUV scanners with a single-machine overlay of 1.50 nm or less, which ASML says are the NXT:2000i and later",
           "event": "2023-09-01-dutch-licence",
           "cite": {
             "fr": "Staatscourant 2023, 18212",
@@ -552,7 +552,7 @@
           "date": "2024-09-07",
           "announced": "2024-09-06",
           "status": "case",
-          "label": "Dutch license requirement extended to scanners with an overlay up to 2.40 nm, the NXT:1970i and NXT:1980i, some exports of which had needed a US license",
+          "label": "Dutch license requirement extended to scanners with a single-machine overlay up to 2.40 nm, the NXT:1970i and NXT:1980i, some exports of which had needed a US license",
           "event": "2024-09-06-dutch-extension",
           "cite": {
             "fr": "Staatscourant 2024, 29008",
@@ -585,7 +585,7 @@
           "date": "2025-11-15",
           "published": "2025-11-14",
           "status": "case",
-          "label": "EU list takes over scanners with an overlay of 1.50 nm or less in all member states. Dutch law keeps those above that, up to 2.40 nm",
+          "label": "EU list takes over scanners with a single-machine overlay of 1.50 nm or less in all member states. Dutch law keeps those above that, up to 2.40 nm",
           "event": "2025-11-22-eu-control-list",
           "cite": {
             "fr": "Commission Delegated Regulation (EU) 2025/2003",
