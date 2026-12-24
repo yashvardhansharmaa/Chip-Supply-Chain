@@ -282,7 +282,7 @@ const PLACE = { BE: ['Imec is a nonprofit research center in Leuven that develop
 const F = {
   'ASML': [P['euv-scanners'].s, ['asml16'], SCANNER],
   'Carl Zeiss SMT': [P['euv-mirrors'].s, ['asml68'], MIRROR],
-  'Trumpf': [C.DE.it[1][3] + ' It says it is the only company in the world able to build them.', ['T15|EUV scanners.', 'T7|build them.'], BEAM],
+  'Trumpf': [C.DE.it[1][3], ['T15'], BEAM],
   'Cymer': ['Cymer, a US firm owned by ASML, makes excimer lasers for DUV scanners.', ['cts'], OPEN + TWO],
   'Gigaphoton': ['Gigaphoton of Japan makes excimer lasers for DUV scanners, including some of ASML’s.', ['f:Gigaphoton|for DUV scanners', 'cts'], 'Drawn open, after a patent of Cymer’s, the other maker. Gigaphoton’s laser has two chambers too.'],
   'Hoya': [C.JP.it[1][3], ['hoya'], BLANK],

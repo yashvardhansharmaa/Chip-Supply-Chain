@@ -316,7 +316,7 @@ const PROFILES = {
     does: 'Only ASML makes EUV scanners, which print the finest details of the most advanced chips.[asml16] Trumpf’s main business is machine tools that cut and bend sheet metal.[T3]',
     why: [
       ['ASML favors single suppliers', 'Parts of EUV scanners are often so complex and unusual that buying them from several suppliers does not pay, ASML says.[multi]'],
-      ['The other laser stayed experimental', 'Mitsubishi Electric of Japan developed such a laser with Gigaphoton, for Gigaphoton’s own EUV light source.[GP17] The light source reached a pilot stage.[GP17] By December 2022 it had brought no business.[GP22] ASML, the only maker of EUV scanners, makes its own light sources.[GPQA] Gigaphoton therefore gave EUV light sources for printing chips low priority.[GPQA]'],
+      ['The other laser stayed experimental', 'Mitsubishi Electric of Japan developed such a laser with Gigaphoton, for Gigaphoton’s own EUV light source.[GP17] The light source reached a pilot stage.[GP17] By December 2022 it had brought no business.[GP22] Gigaphoton gave such sources for printing chips low priority, because ASML makes its own.[GPQA]'],
       ['Decades of laser experience', 'In 1985 Trumpf showed its first self-built carbon dioxide lasers, for cutting sheet metal.[TCO2] The EUV laser is based on that technology.[TFL] Trumpf began developing it in 2005.[T05]'],
       ['It designs the whole laser', 'ASML once designed the laser with Trumpf’s specialists, then handed the whole job to Trumpf.[tno]'],
     ],
