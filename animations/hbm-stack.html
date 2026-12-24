@@ -17,20 +17,24 @@ const { PAL, clamp, ease, mix, mixc, label, text } = A, dark = A.theme === 'dark
 // silicon gray and copper marks copper alone. The holes are made in each wafer before stacking, so every chip arrives with
 // them. The base under the stack is an interposer, which chapter 10 gives as one piece of silicon or layers of fine wiring.
 // The chips and the gaps are not to scale. The GPU is wider than the stack, so it ends in a broken edge.
-// The wires run through the interposer from the memory to the processor (Micron's HBM page), so in this cross-section a wire is a line along the
-// strip. The step "Wires" frames that stretch of the strip and opens the frame into the same stretch seen from above, where the wires lie side by
-// side. Data crosses on all of them at once, and a processor cannot reach its full capabilities unless its memory's bandwidth rises with its
+// Micron's HBM page integrates HBM "alongside the CPU or GPU via a silicon interposer", so the wires run through the interposer from the memory to
+// the processor, and in this cross-section a wire is a line along the strip. The step "Wires" frames that stretch of the strip and opens the frame
+// into the same stretch seen from above, where the wires lie side by side. Data crosses on all of them at once, and a processor cannot reach its full capabilities unless its memory's bandwidth rises with its
 // speed (89 FR 96790), so its units stand dark until data arrives. The film shows a read. Data also goes the other way on the same wires.
 // One line drawn stands for 64 wires. The stack on screen is HBM4 by then, so 32 lines cross, and they become the 2,048 of the last step.
 // A PC memory module's wires run across a circuit board (chapter 9), so the counts stand clear of the interposer and of both chips.
+// The stack is finished and tested (Micron's HBM4 page: "Once assembled, the complete HBM cube undergoes final testing") before it is set beside the
+// GPU (chapter 9), so the GPU and the interposer stand pale while it is made and come back when it is done. The copper-filled holes carry data between the memory chips and the base chip (Micron's HBM4 page:
+// "data can flow directly through the silicon stack"), so they keep their color while the wires are explained and the rest of the stack is pale. The
+// same page says that HBM4's bandwidth, "more than twice that of HBM3E", lets the processor reach its data "much faster", hence the last caption.
 // A step lasts about a second for every four words of its caption. One thing moves at a time, and each result is held (24 Dec 2026).
 const STEPS = [
   { k: 'Base chip', t0: 0.4, t1: 7.6, cap: 'Memory and the GPU, which does the calculating, sit on an interposer, whose fine wiring joins them. A base chip links the memory stacked above it to that wiring.' },
-  { k: 'Thin', t0: 7.6, t1: 12.3, cap: 'Each memory chip but the top one has holes filled with copper, and is ground until the copper shows.' },
-  { k: 'Stack', t0: 12.3, t1: 17.4, cap: 'Twelve chips are joined by dots of solder, and copper-filled holes run straight down through all but the top one.' },
-  { k: 'Height', t0: 17.4, t1: 24.6, cap: 'A finished stack has a height limit. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips.' },
-  { k: 'Wires', t0: 24.6, t1: 33.6, cap: 'Copper wires in the interposer carry data between the memory and the GPU. More wires carry more data at once, so the GPU waits less.' },
-  { k: 'Count', t0: 33.6, t1: 38.4, cap: 'An HBM4 stack exchanges data with the GPU over 2,048 wires at once. HBM3E, the generation before it, has 1,024, sixteen times as many as a PC memory module.' },
+  { k: 'Thin', t0: 7.6, t1: 14, cap: 'Every memory chip but the top one has holes filled with copper. Its wafer is ground until the copper shows.' },
+  { k: 'Stack', t0: 14, t1: 21.5, cap: 'The memory maker joins twelve chips with dots of solder before the stack goes beside the GPU. Copper-filled holes carry data between the memory chips and the base chip.' },
+  { k: 'Height', t0: 21.5, t1: 28.7, cap: 'A finished stack has a height limit. Twelve chips reach 720 micrometers, the old limit. HBM4 allows 775 and up to sixteen chips.' },
+  { k: 'Wires', t0: 28.7, t1: 37.7, cap: 'Copper wires in the interposer carry data between the memory and the GPU. More wires carry more data at once, so the GPU waits less.' },
+  { k: 'Count', t0: 37.7, t1: 42.5, cap: 'An HBM4 stack exchanges data over 2,048 wires at once, so the GPU waits less than with HBM3E, the generation before it. HBM3E has 1,024, sixteen times as many as a PC memory module.' },
 ];
 const W = 760, H = 420;
 const during = (t, from, len) => ease((t - from) / len);          // 0 before a moment, 1 a while after it
@@ -46,12 +50,13 @@ const C = {
   plate: dark ? '#6f7883' : '#8b939d', proc: dark ? ['#2c3440', '#232a35'] : ['#27303d', '#1b212b'], inter: dark ? '#8a939e' : '#c9ced4',
 };
 
+function copper(ctx, y, h) { ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(SX0 + 22 + i * ((SX1 - SX0 - 44) / 8) - 1.2, y, 2.4, h); }   // the filled holes
 function chip(ctx, y, h, a, holes, deep = h) {   // deep: how far up from its lower face the copper reaches
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a;
   const g = ctx.createLinearGradient(SX0, y, SX1, y + h); g.addColorStop(0, C.si[0]); g.addColorStop(1, C.si[1]);
   ctx.fillStyle = g; ctx.fillRect(SX0, y, SX1 - SX0, h);
-  if (holes) { const d = Math.min(h, deep); ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(SX0 + 22 + i * ((SX1 - SX0 - 44) / 8) - 1.2, y + h - d, 2.4, d); }
+  if (holes) { const d = Math.min(h, deep); copper(ctx, y + h - d, d); }
   ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(SX0, y, SX1 - SX0, 0.8);
   ctx.restore();
 }
@@ -66,21 +71,21 @@ const GRIND_Y = 175, FLOOR = BASE_Y - BASE_H, TWELVE = { n: 12, um: 720, h: 10.8
 const pitch = (o) => (o.um * UM - BASE_H) / o.n;
 function thin(ctx, t) {
   const s = t - STEPS[1].t0; if (s <= 0 || t >= STEPS[2].t0) return;
-  const a = during(s, 0, 0.7), g = ease((s - 1.1) / 2), h = mix(110, TWELVE.h, g), y = GRIND_Y + TWELVE.h - h;   // its lower face stays where it is
+  const a = during(s, 0.6, 0.7), g = ease((s - 1.8) / 2), h = mix(110, TWELVE.h, g), y = GRIND_Y + TWELVE.h - h;   // its lower face stays where it is
   chip(ctx, y, h, a, true, TWELVE.h);
   if (g > 0 && g < 1) { ctx.fillStyle = mixc(C.base[0], '#ffffff', dark ? 0.4 : 0.1); for (let i = 0; i < 14; i++) { ctx.globalAlpha = a * 0.7 * Math.min(1, g * 12, (1 - g) * 12); ctx.fillRect(SX0 + ((i * 53 + s * 150) % (SX1 - SX0)), y - 4, 2, 2); } ctx.globalAlpha = 1; }   // silicon dust along the face that is ground
 }
-// twelve chips. When the limit rises, the top one goes up with it and the eleven under it close up, which leaves room for four more. They come in one by one
-const RISE = 2.2, ADD = 3.1;   // seconds into "Height"
+// twelve chips. When the limit rises, the plain top one goes and the eleven under it close up. Four more with copper come in one by one, and the plain one lands last
+const RISE = 2.2, UP = RISE + 0.8, ADD = 3.1, FULL = ADD + 4 * 0.26 + 0.4;   // seconds into "Height": the limit starts up and stops, the first new chip comes, the last has landed
 function stack(ctx, t) {
   const s = t - STEPS[2].t0, u = t - STEPS[3].t0; if (s < 0) return;
   const r = during(u, RISE, 0.8), p = mix(pitch(TWELVE), pitch(SIXTEEN), r), h = mix(TWELVE.h, SIXTEEN.h, r);
-  const one = (place, q, from, holes, solid) => { const y = FLOOR - place * p - (1 - ease(q)) * from; bumps(ctx, y + h + (p - h) / 2, ease(q)); chip(ctx, y, h, solid ? 1 : ease(q), holes); };
+  const one = (place, q, from, holes, a) => { const y = FLOOR - place * p - (1 - ease(q)) * from; bumps(ctx, y + h + (p - h) / 2, ease(q) * Math.min(a, 1)); chip(ctx, y, h, a, holes); };
   for (let i = 0; i < 12; i++) {
     const q = clamp(i ? (s - 0.55 - i * 0.2) / 0.55 : s / 0.7); if (i && q <= 0) continue;
-    one(i < 11 ? i + 1 : mix(12, 16, r), q, i ? 40 : FLOOR - p - GRIND_Y, i < 11, i === 0);   // the top chip has no through-holes
+    one(i + 1, q, i ? 40 : FLOOR - p - GRIND_Y, i < 11, (i ? ease(q) : 1) * (i < 11 ? 1 : 1 - during(u, RISE, 0.35)));   // the top chip has no through-holes
   }
-  for (let j = 0; j < 4; j++) { const q = clamp((u - ADD - j * 0.24) / 0.4); if (q > 0) one(12 + j, q, 7, true, false); }
+  for (let j = 0; j < 5; j++) { const q = clamp((u - ADD - j * 0.26) / 0.4); if (q > 0) one(12 + j, q, 7, j < 4, ease(q)); }
 }
 
 // the opened view, and in the last step the three counts. One line stands for 64 wires everywhere
@@ -88,7 +93,7 @@ const V = { x0: 500, x1: 748, y0: 70, y1: 334, m: 44, g: 56 };        // the int
 const FROM = { x: 268, y: BASE_Y - 3, w: 204, h: STRIP + 6 };         // the stretch of the strip that it shows
 const WX0 = V.x0 + V.m, WX1 = V.x1 - V.g, N = 32, FEW = [14, 15, 16, 17], STEP = 8, THICK = 2.6, PAD = 6.7;
 const BX0 = 620, BX1 = 744, PITCH = A.labels ? 5 : 4.6, LINE = 2, END = 4;             // the counts: where the wires run, the height of one line, its thickness, and the edges they run between
-const ROW = A.labels ? { hbm4: 38, hbm3e: 216, pc: 314 } : { hbm4: 48, hbm3e: 216, pc: 312 };   // closer lines in the phone film, whose names are set larger by the page
+const ROW = A.labels ? { hbm4: 38, hbm3e: 216, pc: 314 } : { hbm4: 48, hbm3e: 216, pc: 340 };   // closer lines in the phone film, whose names are set larger by the page
 const SHOW = { trace: 0.5, open: 1.35, few: 2.45, data1: 2.95, rest: 5.2, data2: 5.85, travel: 0.8 };   // seconds into "Wires"
 const line = (ctx, x0, x1, y, h) => { if (x1 > x0) ctx.fillRect(x0, y, x1 - x0, h); };
 function strip(ctx, s) {   // the interposer with two of its wires, from under the memory to under the GPU: in this section a wire is seen along its length
@@ -141,7 +146,8 @@ function wires(ctx, s, w) {   // s, w: seconds into "Wires" and into "Count"
   label('Memory', V.x0, V.y0 - 9, PAL.ink2, { alpha: named });
   label('GPU', V.x1, V.y0 - 9, PAL.ink2, { align: 'right', alpha: named });
   label('Wires', WX0 + 40, V.y1 + 19, PAL.ink2, { align: 'center', alpha: few * away });
-  label('Data', WX1 - 36, V.y1 + 19, C.data, { align: 'center', alpha: during(s, SHOW.data1, 0.3) * away });
+  label('Data', WX1 - 52, V.y1 + 19, C.data, { align: 'center', alpha: during(s, SHOW.data1, 0.3) * away });
+  label('Working', V.x1, V.y1 + 19, PAL.ink2, { align: 'right', alpha: during(s, SHOW.data1 + SHOW.travel, 0.35) * away });   // the units that have data
 }
 function counts(ctx, w) {
   if (w <= 0) return;
@@ -160,36 +166,38 @@ function counts(ctx, w) {
 function render(ctx, t) {
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
   const p2 = t - STEPS[2].t0, u = t - STEPS[3].t0, s = t - STEPS[4].t0, w = t - STEPS[5].t0;
-  const placed = during(t, STEPS[0].t0, 1.5), base = during(t, STEPS[0].t0 + 2.4, 1), quiet = during(s, 0, 0.6), lim = mix(TWELVE.um, SIXTEEN.um, during(u, RISE, 0.8)), top = BASE_Y - lim * UM;
+  const placed = during(t, STEPS[0].t0, 1.5), base = during(t, STEPS[0].t0 + 2.4, 1), quiet = during(s, 0, 0.6), veil = quiet * (1 - during(w, 0, 0.6)), lim = mix(TWELVE.um, SIXTEEN.um, during(u, RISE, 0.8)), top = BASE_Y - lim * UM;
+  const apart = during(t, STEPS[1].t0, 0.6) * (1 - during(p2, 4.2, 0.7)), beside = placed * (1 - (dark ? 0.6 : 0.75) * apart), named = placed * (1 - 0.55 * apart);   // pale while the stack is made
   // the GPU beside the stack, and the interposer they share. The GPU runs past the frame's part of it: its far side is a broken edge
-  ctx.save(); ctx.globalAlpha = placed;
+  ctx.save(); ctx.globalAlpha = beside;
   const g = ctx.createLinearGradient(SX1 + 34, 0, SX1 + 110, 0); g.addColorStop(0, C.proc[0]); g.addColorStop(1, C.proc[1]);
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(SX1 + 30, BASE_Y); ctx.lineTo(SX1 + 30, top); ctx.lineTo(CUT, top); for (let i = 1; i <= 12; i++) ctx.lineTo(CUT + (i === 12 ? 0 : i % 2 ? -5 : 0), mix(top, BASE_Y, i / 12)); ctx.closePath(); ctx.fill();
   strip(ctx, -1);
   ctx.restore();
   // the base chip
   ctx.save(); ctx.globalAlpha = base; const bg = ctx.createLinearGradient(SX0, FLOOR, SX1, BASE_Y); bg.addColorStop(0, C.base[0]); bg.addColorStop(1, C.base[1]); ctx.fillStyle = bg; ctx.fillRect(SX0, FLOOR, SX1 - SX0, BASE_H);
-  ctx.fillStyle = C.tsv; for (let i = 0; i < 9; i++) ctx.fillRect(SX0 + 22 + i * ((SX1 - SX0 - 44) / 8) - 1.2, FLOOR, 2.4, BASE_H);
+  copper(ctx, FLOOR, BASE_H);
   bumps(ctx, BASE_Y, 1); ctx.restore();
   thin(ctx, t); stack(ctx, t);
-  // the cooling plate and the height limit
-  const plate = during(u, 0, 0.5);
+  // the cooling plate and the height limit, which leave with the two numbers
+  const gone = 1 - during(s, 0, 0.45), plate = during(u, 0, 0.5) * gone;
   if (plate > 0) {
     ctx.save(); ctx.globalAlpha = plate; ctx.fillStyle = C.plate; ctx.fillRect(SX0 - 20, top - 12, CUT - SX0 + 20, 12);
     ctx.strokeStyle = PAL.garnet; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(SX0 - 20, top); ctx.lineTo(CUT - 10, top); ctx.stroke(); ctx.restore();
   }
-  // while the wires are explained, all that stands on the interposer goes pale
-  if (quiet > 0) { ctx.save(); ctx.globalAlpha = quiet * (dark ? 0.45 : 0.6); ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, CUT + 8, BASE_Y); ctx.globalAlpha = quiet; strip(ctx, s); ctx.restore(); }
-  label('GPU', SX1 + 62, BASE_Y + STRIP + 18, PAL.ink2, { align: 'center', alpha: placed });
-  label('Does the calculating', SX1 + 62, BASE_Y + STRIP + 32, PAL.muted, { align: 'center', alpha: placed * (1 - quiet) });
-  label('Interposer', SX0 - 30, BASE_Y + STRIP + 18, PAL.ink2, { alpha: placed });
-  label('Wires the memory to the GPU', SX0 - 30, BASE_Y + STRIP + 32, PAL.muted, { alpha: placed });
+  // while the wires are explained, all that stands on the interposer goes pale but its copper. The wires stay as "Wires" drew them
+  if (veil > 0) { ctx.save(); ctx.globalAlpha = veil * (dark ? 0.45 : 0.6); ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, CUT + 8, BASE_Y); ctx.globalAlpha = veil; copper(ctx, FLOOR, BASE_H); for (let i = 1; i < 16; i++) copper(ctx, FLOOR - i * pitch(SIXTEEN), SIXTEEN.h); ctx.restore(); }
+  if (quiet > 0) { ctx.save(); ctx.globalAlpha = quiet; strip(ctx, s); ctx.restore(); }
+  label('GPU', SX1 + 62, BASE_Y + STRIP + 18, PAL.ink2, { align: 'center', alpha: named });
+  label('Does the calculating', SX1 + 62, BASE_Y + STRIP + 32, PAL.muted, { align: 'center', alpha: named });
+  label('Interposer', SX0 - 30, BASE_Y + STRIP + 18, PAL.ink2, { alpha: named });
+  label('Wires the memory to the GPU', SX0 - 30, BASE_Y + STRIP + 32, PAL.muted, { alpha: named });
   label('Base chip', SX0 - 12, BASE_Y - BASE_H / 2 + 4, PAL.ink2, { align: 'right', alpha: base });
   label('Memory chips', SX0 - 12, FLOOR - (TWELVE.um * UM - BASE_H) / 2, PAL.ink2, { align: 'right', alpha: during(p2, 3.35, 0.35) });
   label('Cooling plate', SX0 - 20, top - 20, PAL.muted, { alpha: plate });
-  label('Height limit', CUT - 10, top - 20, quiet > 0 ? mixc(PAL.garnet, PAL.muted, quiet) : PAL.garnet, { align: 'right', alpha: plate });
-  // the two numbers on the right. The old pair goes, then the new pair comes
-  const now = u > ADD + 1.25, turn = u < ADD ? 1 : now ? during(u, ADD + 1.25, 0.3) : 1 - during(u, ADD + 1.05, 0.2), gone = 1 - during(s, 0, 0.45);
+  label('Height limit', CUT - 10, top - 20, PAL.garnet, { align: 'right', alpha: plate });
+  // the two numbers on the right. The old pair goes as the limit starts up, 775 comes when it stops and 16 when the last chip has landed
+  const old = 1 - during(u, RISE - 0.1, 0.25), high = u > UP, full = u > FULL;
   const row = (y, v, unit, name, a) => {
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = PAL.garnet; ctx.fillRect(496, y - 36, 2, 54); ctx.restore();
@@ -198,9 +206,9 @@ function render(ctx, t) {
     text(unit, 512 + wide + 8, y, '500 13px "Instrument Sans"', PAL.garnet, { alpha: a });
     label(name, 512, y + 19, PAL.muted, { alpha: a });
   };
-  row(194, now ? '16' : '12', 'chips', now ? 'HBM4, up to sixteen' : 'A twelve-high stack', during(p2, 3.6, 0.4) * turn * gone);
-  row(284, now ? '775' : '720', 'micrometers', now ? 'HBM4 height limit' : 'Height of the stack', during(u, 0.7, 0.4) * turn * gone);
+  row(194, full ? '16' : '12', 'chips', full ? 'HBM4, up to sixteen' : 'A twelve-high stack', during(p2, 3.6, 0.4) * (full ? during(u, FULL, 0.3) : old) * gone);
+  row(284, high ? '775' : '720', 'micrometers', high ? 'HBM4 height limit' : 'Height of the stack', during(u, 0.7, 0.4) * (high ? during(u, UP, 0.3) : old) * gone);
   wires(ctx, s, w); counts(ctx, w);
 }
-A.start({ W, H, duration: 39.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: 43.3, fade: 0.8, steps: STEPS, render });
 </script></body></html>

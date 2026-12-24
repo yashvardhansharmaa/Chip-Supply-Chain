@@ -233,7 +233,7 @@ function render(ctx, t) {
   label('Light', 150, 363, PAL.violetInk, { align: 'center', alpha: la * beam });
   label('Mirror', 316, 244, PAL.ink2, { alpha: la });
   label('Wafer', 292, 354, PAL.ink2, { alpha: la });
-  label('Mask', 200, 141, PAL.garnet, { align: 'right', alpha: ease((q - 0.44) / 0.12) * (1 - ease((q - 0.54) / 0.06)) });
+  label('Mask', 200, 141, PAL.garnet, { align: 'right', alpha: la });   // with the others, so that it stands through the stop. Its ring comes after
   label('The scanner', INSET.x, 390, PAL.muted, { alpha: ease((q - 0.8) / 0.2) });
   heads(ctx, t);
   const detA = ease((q - 0.84) / 0.16);
