@@ -242,7 +242,7 @@
   {
     "term": "EUV",
     "aka": "extreme ultraviolet, extreme-ultraviolet, EUV scanner, EUV scanners, extreme ultraviolet lithography",
-    "plain": "The light that prints the finest layers of every leading-edge chip, and the machines that print with it. Its wavelength is 13.5 nanometers, and shorter light draws finer lines. Air and glass both absorb it, so the machine works in a vacuum and carries the light on mirrors. The light comes from droplets of molten tin, 50,000 a second, each hit twice by a laser.",
+    "plain": "The light that prints the finest layers of every leading-edge chip, and the machines that print with it. Its wavelength is 13.5 nanometers, and shorter light draws finer lines. Air and glass both absorb it, so the machine works in a vacuum and carries the light on mirrors. The light comes from droplets of molten tin, 50,000 a second, ASML says, each hit twice by a laser.",
     "why": "The finest layers set how densely transistors and wires pack, so the most advanced AI chips depend on EUV. Only ASML makes the machines, and export controls block it from shipping them to Chinese chipmakers.",
     "chapter": "lithography",
     "find": "13.5 nm, EUV light, EUV machine, EUV machines, EUV lithography"

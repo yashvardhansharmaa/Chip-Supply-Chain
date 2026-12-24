@@ -15,8 +15,9 @@
      section "The chokepoint" in a stage that is not a chokepoint, or "The narrowest step" in one that is;
    - a {{...}} marker in a chapter's body that is not a {{figure:<id>}} line naming one of the chapter's figures, or a
      {{checked:YYYY-MM-DD}} marker at the end of a paragraph (build/forward-dates.js);
-   - a figure with no data: a bars, stack or timeline figure with no rows, an animation with no rendered steps in media/,
-     or a figure of a type the build cannot draw;
+   - a figure with no data: a bars, stack or timeline figure with no rows, an animation with no rendered steps in media/, a
+     picture with no drawing or no files (build/machine-parts.js), or a figure of a type the build cannot draw; and a row of
+     "machineParts" that names no heading of the chapter or no drawing;
    - a chapter's link to a place on the data pages that does not exist (30 Nov 2026, the links in the sentence): a rule's
      entry on the Export Controls timeline, [..](#/controls/<entry id>), a firm's China revenue chart, [..](#/exposure/<firm>),
      or a chip's card, [..](#/landscape?pick=<chip id>), in the body or the front matter (a figure's note).
@@ -48,7 +49,7 @@ function chokeNames(text, at, problems) {
     if (m) problems.push(`${at(i)}: "${m[0]}" names something every stage has; "chokepoint" names only the chokepoint stages (the stage card, "Market position")`);
   });
 }
-const FIGURE_TYPES = ['bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore', 'statement', 'scale-rows']; // scale-rows: 15.8, 14 Dec 2026; statement: chapter 15, 5 Dec 2026; columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
+const FIGURE_TYPES = ['picture', 'bars', 'stack', 'columns', 'change', 'timeline', 'animation', 'within', 'explore', 'statement', 'scale-rows']; // picture: 04.6, 23 Dec 2026; scale-rows: 15.8, 14 Dec 2026; statement: chapter 15, 5 Dec 2026; columns and change: revision 5, 28 Oct 2026; within: 15.3, 29 Oct 2026; explore: 10.3 and 04.2, 21 Nov 2026
 // the datasets the site cannot do without, and the shape each must have; every other data/*.json must still parse
 const DATASETS = {
   'bibliography.json': { kind: 'object', what: 'source titles' },
@@ -195,6 +196,7 @@ function checkChapters(root, problems) {
     if (meta.figures !== undefined && !Array.isArray(meta.figures)) problems.push(`${rel}: "figures" should be a list`);
     const figIds = new Set(figures.map((x) => x && x.id));
     const body = src.slice(m[0].length);
+    require('./machine-parts.js').problems(meta.machineParts, [...body.matchAll(/^###\s+(.+?)\s*$/gm)].map((x) => x[1])).forEach((p) => problems.push(`${rel}: ${p}`));
     body.split('\n').forEach((line, i) => {
       const at = `${rel} line ${src.slice(0, m[0].length).split('\n').length + i}`;
       for (const mk of line.matchAll(/\{\{([^}]*)\}\}/g)) {
@@ -230,6 +232,12 @@ function checkChapters(root, problems) {
         if (!fig.src) { problems.push(`${rel}: ${name} is an animation with no "src"`); return; }
         const mediaRel = `media/${fig.src}.json`, meta2 = parseFile(path.join(root, mediaRel), mediaRel, problems);
         if (meta2 !== undefined && !(meta2 && Array.isArray(meta2.steps) && meta2.steps.length)) problems.push(`${mediaRel}: has no "steps", so ${rel} ${name} has nothing to show (run python3 build/animate.py ${fig.src})`);
+        return;
+      }
+      if (fig.type === 'picture') { // a rendered picture, drawn by build/machine-parts.js from its files in media/
+        const MP = require('./machine-parts.js');
+        if (!MP.has(fig.id)) problems.push(`${rel}: ${name} is a picture, but build/machine-parts.js has no drawing of that name`);
+        else ['light', 'dark'].forEach((t) => { if (!fs.existsSync(path.join(root, 'media', `${MP.file(fig.id)}-${t}.webp`))) problems.push(`${rel}: ${name} is a picture, but media/${MP.file(fig.id)}-${t}.webp does not exist`); });
         return;
       }
       const rows = Array.isArray(fig.data) ? fig.data.filter((d) => Array.isArray(d) && d.length >= 2) : [];

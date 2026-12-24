@@ -144,6 +144,7 @@ function fmtNum(v) { if (typeof v !== 'number') return esc(v); return Math.abs(v
 const USED_MEDIA = new Set(); // animations placed in a chapter; only their files are copied to dist/media
 const FS = require('./figsteps.js')(esc); // a bars figure that steps, 13.2 and 16.2 (29 Oct 2026): build/figsteps.js, src/modules/figsteps.js
 const XP = require('./explore.js')(esc, safeUrl); // an explorable figure, 10.3 and 04.2 (21 Nov 2026): build/explore.js, src/modules/live-reticle.js and live-light.js
+const MP = require('./machine-parts.js'); // a rendered picture with its labels, 04.6, and the rows of a machine's parts under it (23 Dec 2026): build/machine-parts.js
 /* A figure's unit (decision 11, 21 Oct 2026). A unit of eight characters or fewer travels with every value, and the tag after
    the title goes: "%" gives 56.8%, a currency unit puts its sign before the figure and the rest after it ($60M, $2,900,
    $1,187/kg), and a word follows the figure (48 tools, 1,200 GB/s). A longer unit ("million 8-inch-equivalent wafers per
@@ -587,6 +588,11 @@ function figure(f, ctx) {
     const dated = data.map((d, k) => ({ d, k, t: figDate(d[0]) }));
     if (dated.every((r) => r.t)) dated.sort((a, b) => a.t.key.localeCompare(b.t.key) || a.k - b.k);
     body = `<ol class="tl">` + dated.map((r) => `<li><span class="d">${r.t ? `<time datetime="${esc(r.t.iso)}">${esc(r.t.label)}</time>` : esc(r.d[0])}</span>${esc(r.d[1])}</li>`).join('') + `</ol>`;
+  } else if (f.type === 'picture') {
+    // a rendered picture with its labels set over it as page text (build/machine-parts.js). It holds no figures to cite or export
+    if (!MP.has(f.id)) { warn(`${ctx.id}: picture ${f.id} has no drawing in build/machine-parts.js`); return ''; }
+    USED_MEDIA.add(MP.file(f.id));
+    body = MP.figure(f.id);
   } else {
     warn(`${ctx.id}: unknown figure type ${f.type}`);
     return '';
@@ -619,11 +625,11 @@ function figure(f, ctx) {
   const takesActs = ['bars', 'stack', 'columns', 'change', 'timeline', 'within', 'explore', 'statement', 'scale-rows'].includes(f.type);
   const tabBtn = takesActs && f.type !== 'timeline' ? `<button type="button" class="fs-tab" aria-pressed="false"${WAIT}>${PRE('Table')}</button>` : '';
   const pngBtn = takesActs && f.type !== 'explore' && f.type !== 'statement' ? `<button type="button" class="fs-png" aria-label="Save the figure as a PNG picture"${WAIT}>${PRE('PNG')}</button>` : '';
-  const acts = isAnim ? '' : `<span class="fs-acts" data-kind="${esc(f.type)}"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite</button>${tabBtn}${csv}${pngBtn}</span>`;
+  const acts = isAnim || f.type === 'picture' ? '' : `<span class="fs-acts" data-kind="${esc(f.type)}"><button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite</button>${tabBtn}${csv}${pngBtn}</span>`;
   // the citation names the figure by its title's first sentence (the sentences after it, and the note, are not its title) and
   // ends on the data it shows: "Data: <source>, <date>." (28 Oct 2026)
   const dataLine = srcName ? ` Data: ${esc(srcName)}${srcWhen ? ', ' + esc(srcWhen) : ''}.` : '';
-  const citeText = isAnim ? '' : `<div class="ch-cite-box fig-cite-box" id="${box}" role="region" aria-label="Citation for figure ${num}" hidden><p class="ch-cite-text">Sharma, Yashvardhan. “Figure ${num}: ${esc(figShort(f))}.” <i>${CITE_WORK}</i>. Updated ${CITE_DAY(ctx.id)}. <a href="${esc(figURL)}">${esc(figURL)}</a>.${dataLine}</p></div>`;
+  const citeText = isAnim || f.type === 'picture' ? '' : `<div class="ch-cite-box fig-cite-box" id="${box}" role="region" aria-label="Citation for figure ${num}" hidden><p class="ch-cite-text">Sharma, Yashvardhan. “Figure ${num}: ${esc(figShort(f))}.” <i>${CITE_WORK}</i>. Updated ${CITE_DAY(ctx.id)}. <a href="${esc(figURL)}">${esc(figURL)}</a>.${dataLine}</p></div>`;
   const strip = `<div class="fig-strip">${src}${acts}${note}${citeText}</div>`;
   return `<figure class="figure${isAnim ? ' figure--anim' : ''}${f.type === 'explore' ? ' figure--explore' : ''}${FS.figClass(f)}${liveClass}" id="${fid}" data-num="${num}"${FS.figAttrs(f)}>${head}<div class="fig-body">${body}</div>${strip}</figure>`;
 }
@@ -671,7 +677,11 @@ function markdown(src, ctx) {
   // style sheet from data-pre until the script writes it as text (PRE, below), so the page's text is as it was
   const perma = (id) => (ctx.sectionLevel === 2 ? `<a class="permalink" href="#${id}" aria-label="Copy a link to this section" title="Copy link">${PRE('#')}</a>` : '');
   let i = 0, inTakeaways = false, para = [];
-  const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '), ctx)}</p>`); para = []; } };
+  // a part of a machine (the chapter's "machineParts", build/machine-parts.js) is a row that holds its picture, its heading, its
+  // maker's line and the one paragraph under it, so the row closes with that paragraph
+  let inPart = false;
+  const closePart = () => { if (inPart) { out.push('</div>'); inPart = false; } };
+  const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '), ctx)}</p>`); para = []; closePart(); } };
   const closeTakeaways = () => { if (inTakeaways) { out.push('</div>'); inTakeaways = false; } };
   while (i < lines.length) {
     let line = lines[i];
@@ -680,7 +690,7 @@ function markdown(src, ctx) {
     // headings
     let hm = t.match(/^(#{1,4})\s+(.*)$/);
     if (hm) {
-      flushPara();
+      flushPara(); closePart();
       const level = hm[1].length;
       let text = hm[2].replace(/\s*\{#[^}]*\}\s*$/, '').replace(/\*\*/g, '').trim();
       if (level === 1) { i++; continue; } // chapter title comes from front matter
@@ -695,7 +705,11 @@ function markdown(src, ctx) {
         // data-k: the section's name in plain words, for its kicker ("05 · The chokepoint", src/modules/chapter.css)
         const kick = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').trim();
         out.push(`<h${top} id="${id}" data-k="${esc(kick)}">${inline(shown, ctx)}${perma(id)}</h${top}>`);
-      } else if (level === 3) { named.push(text); subs.push(id); out.push(`<h${top + 1} id="${id}">${inline(shown, ctx)}${perma(id)}</h${top + 1}>`); }
+      } else if (level === 3) {
+        named.push(text); subs.push(id);
+        const h = `<h${top + 1} id="${id}">${inline(shown, ctx)}${perma(id)}</h${top + 1}>`, part = (ctx.machineParts || []).find((p) => p.of === text);
+        if (part) { if (part.picture) USED_MEDIA.add(MP.file(part.picture)); out.push(MP.open(part, h, esc)); inPart = true; } else out.push(h);
+      }
       else { named.push(text); out.push(`<h${top + 2} id="${id}">${inline(shown, ctx)}</h${top + 2}>`); }
       i++; continue;
     }
@@ -778,7 +792,7 @@ function markdown(src, ctx) {
     para.push(t);
     i++;
   }
-  flushPara();
+  flushPara(); closePart();
   closeTakeaways();
   return { html: out.join('\n'), headings, named, subs };
 }
@@ -958,7 +972,7 @@ for (const f of files) {
   const { meta, body } = parseChapter(read(path.join(contentDir, f)), f);
   const id = meta.id || f.replace(/^\d\d-/, '').replace(/\.md$/, '');
   // sectionLevel: the chapter's sections are h2 under its h1 title (markdown(), 29 Oct 2026)
-  const ctx = { id, cites: [], figures: meta.figures || [], number: meta.number || chapters.length + 1, figList: [], sectionLevel: 2 };
+  const ctx = { id, cites: [], figures: meta.figures || [], machineParts: meta.machineParts || [], number: meta.number || chapters.length + 1, figList: [], sectionLevel: 2 };
   // the explainer the chapter opens on, drawn after In plain terms (its number and sources in that place), then left out of the text
   const open = openingExplainer(meta, body, id);
   let openFig = '';
@@ -2126,8 +2140,8 @@ const ftLead = ftMark ? `<span class="ft-mark" aria-hidden="true">${ftMark}</spa
 fill('FOOTER', ftLead + footer); fill('FOOTER_KEY', ftLead + footerKey);
 fill('SUPPLIERS_INTRO', suppliersIntro); fill('SUPPLIERS_FACTS', suppliersFacts); fill('SUPPLIERS_POSITION_OPTIONS', suppliersPositionOptions); fill('SUPPLIERS_KEY', suppliersKey); fill('SUPPLIERS_REVENUE_NOTE', suppliersRevenueNote); fill('BUILT', builtStr);
 // the PDF title page's art ships beside the page
-// explainer animations: the rendered videos and stills go to dist/media
-{ const md = path.join(root, 'media'); if (fs.existsSync(md)) { fs.mkdirSync(path.join(root, 'dist', 'media'), { recursive: true }); fs.readdirSync(md).filter((f) => /\.(mp4|jpg)$/.test(f) && [...USED_MEDIA].some((u) => f.startsWith(u + '-') && (!f.startsWith(u + '-nolabels-') || u in PHONE_TRACKS))).forEach((f) => fs.copyFileSync(path.join(md, f), path.join(root, 'dist', 'media', f)));
+// explainer animations: the rendered videos and stills go to dist/media, and so do the pictures of build/machine-parts.js
+{ const md = path.join(root, 'media'); if (fs.existsSync(md)) { fs.mkdirSync(path.join(root, 'dist', 'media'), { recursive: true }); fs.readdirSync(md).filter((f) => /\.(mp4|jpg|webp)$/.test(f) && [...USED_MEDIA].some((u) => f.startsWith(u + '-') && (!f.startsWith(u + '-nolabels-') || u in PHONE_TRACKS))).forEach((f) => fs.copyFileSync(path.join(md, f), path.join(root, 'dist', 'media', f)));
   for (const n of Object.keys(PHONE_TRACKS)) fs.writeFileSync(path.join(root, 'dist', 'media', n + '-phone.json'), PHONE_TRACKS[n]); // and each phone film's label timing
   // a film whose table is gone or held leaves no phone files behind in dist
   for (const f of fs.readdirSync(path.join(root, 'dist', 'media'))) { const m = /^(.+?)-(?:phone\.json|nolabels-(?:light|dark)(?:-start|-end)?\.(?:mp4|jpg))$/.exec(f); if (m && !(m[1] in PHONE_TRACKS)) fs.unlinkSync(path.join(root, 'dist', 'media', f)); } } }

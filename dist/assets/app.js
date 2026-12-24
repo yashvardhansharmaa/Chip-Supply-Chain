@@ -7399,7 +7399,8 @@ try {
       }
       each('.pagedjs_footnote_inner_content .fn', pages[i - 1], function (n) { seen[n.getAttribute('data-k')] = 1; });
       for (var s = first.nextElementSibling; s; s = s.nextElementSibling) {
-        if (!/^(P|UL|OL|BLOCKQUOTE)$/.test(s.tagName)) break;
+        var row = s.matches('.lp-r'); // a machine's part (build/machine-parts.js), a row that never breaks: it goes up whole or stays
+        if (!row && !/^(P|UL|OL|BLOCKQUOTE)$/.test(s.tagName)) break;
         var h = 0, keys = {}, st = window.getComputedStyle(s);
         each('[data-ref="' + s.getAttribute('data-ref') + '"]', document, function (part) {
           h += part.getBoundingClientRect().height;
@@ -7407,7 +7408,7 @@ try {
         });
         h += (parseFloat(st.marginTop) || 0) + (parseFloat(st.marginBottom) || 0) + Object.keys(keys).length * NOTE_LINE;
         if (used + h <= gap) { used += h; k++; Object.keys(keys).forEach(function (key) { seen[key] = 1; }); continue; }
-        if (!whole && gap - used > 4 * NOTE_LINE) k++; // room for a few lines: it starts here and runs on above the figure's page
+        if (!whole && !row && gap - used > 4 * NOTE_LINE) k++; // room for a few lines: it starts here and runs on above the figure's page
         break;
       }
       if (k) out.push({ id: first.id, k: k, page: i + 1 });
