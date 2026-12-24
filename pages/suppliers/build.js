@@ -47,7 +47,7 @@ const view = () => { const { data } = require('./generate.js'); return [data, re
 module.exports.address = (frag) => { const [, V] = view(), st = V.state('#' + frag); if (/^(few|where|list)$/.test(st.k)) return frag === st.k; if (!st.k) return false; const r = V.render(st); return !!(r && r.html); };
 module.exports.said = () => {
   const [D, V] = view(), out = new Set();
-  const lines = (h) => String(h).replace(/(<(?:h[1-4]|a)\b[^>]*>[^<?]*)\?/g, '$1').replace(/<svg[\s\S]*?<\/svg>|<button type="button" class="src"[\s\S]*?<\/button>/g, '').replace(/<\/(?:p|td|th|li|span|b|h[1-4]|button|a|div)>/g, '\n').replace(/<[^>]+>/g, '').split('\n').forEach((t) => { t = t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); if (t.length > 20) out.add(t); });
+  const lines = (h) => String(h).replace(/<div class="pr-so">[\s\S]*?<\/div>/g, '') /* titles of documents, for paper */.replace(/(<(?:h[1-4]|a)\b[^>]*>[^<?]*)\?/g, '$1').replace(/<svg[\s\S]*?<\/svg>|<button type="button" class="src"[\s\S]*?<\/button>/g, '').replace(/<\/(?:p|td|th|li|span|b|h[1-4]|button|a|div)>/g, '\n').replace(/<[^>]+>/g, '').split('\n').forEach((t) => { t = t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); if (t.length > 20) out.add(t); });
   Object.values(D.L).concat(Object.keys(D.B), ['china/lithography']).forEach((s) => [s, s + '/all'].forEach((a) => { const r = V.render(V.state('#' + a)); if (r) lines(r.html + r.rest); }));
   return [...out];
 };

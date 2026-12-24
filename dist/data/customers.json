@@ -2810,12 +2810,20 @@
    {
     "buyer": "Shenzhen Longtu Photomask",
     "line": "Quartz mask blanks, bought through a distributor. 17.0347 million yuan in 2023.",
-    "source": "https://static.cninfo.com.cn/finalpage/2024-08-01/1220766276.PDF#page=29",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-08-01/1220766276.PDF#page=129",
     "by": "Shenzhen Longtu Photomask, IPO prospectus",
     "date": "August 2024",
     "year": "2023",
     "approved": true,
-    "kind": "buys"
+    "kind": "buys",
+    "more": [
+     {
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-01/1220766276.PDF#page=29",
+      "by": "Shenzhen Longtu Photomask, IPO prospectus",
+      "date": "August 2024",
+      "year": "2023"
+     }
+    ]
    }
   ]
  },

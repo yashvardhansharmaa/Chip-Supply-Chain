@@ -25,15 +25,15 @@
       "Ansys"
     ],
     "revenue": {
-      "amount": 7054178,
-      "unit": "thousand",
+      "amount": 9.774,
+      "unit": "billion",
       "currency": "USD",
       "scope": "company",
       "basis": "Total revenue, consolidated, US GAAP",
-      "fiscalYear": "FY2025",
-      "fyStart": "2024-11",
-      "fyEnd": "2025-10",
-      "source": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/R5.htm"
+      "fiscalYear": "FY2026",
+      "fyStart": "2025-11",
+      "fyEnd": "2026-10",
+      "source": "https://s201.q4cdn.com/778493406/files/doc_earnings/2026/q4/transcript/SNPS_Q426_Prepared_Remarks.pdf#page=5"
     }
   },
   {
@@ -3389,15 +3389,15 @@
       }
     ],
     "revenue": {
-      "amount": 28368,
+      "amount": 34446,
       "unit": "million",
       "currency": "USD",
       "scope": "company",
       "basis": "Net revenue, consolidated, US GAAP",
-      "fiscalYear": "FY2025",
-      "fyStart": "2024-11",
-      "fyEnd": "2025-10",
-      "source": "https://www.sec.gov/Archives/edgar/data/6951/000162828025056742/R3.htm"
+      "fiscalYear": "FY2026",
+      "fyStart": "2025-11",
+      "fyEnd": "2026-10",
+      "source": "https://ir.appliedmaterials.com/static-files/0fc05645-c9dc-4413-91ff-c7c654827cbd#page=30"
     }
   },
   {
@@ -4807,15 +4807,15 @@
     "aiRelevance": "Wire bonding still dominates memory module and mature-node assembly around AI systems.",
     "source": "https://www.kns.com/",
     "revenue": {
-      "amount": 654081,
+      "amount": 1182936,
       "unit": "thousand",
       "currency": "USD",
       "scope": "company",
       "basis": "Net revenue, consolidated statement of operations, US GAAP",
-      "fiscalYear": "FY2025",
-      "fyStart": "2024-10",
-      "fyEnd": "2025-09",
-      "source": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/R5.htm"
+      "fiscalYear": "FY2026",
+      "fyStart": "2025-10",
+      "fyEnd": "2026-10",
+      "source": "https://investor.kns.com/2026-11-18-Kulicke-Soffa-Reports-Fourth-Quarter-2026-Results"
     }
   },
   {

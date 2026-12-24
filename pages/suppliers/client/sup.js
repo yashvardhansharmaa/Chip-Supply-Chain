@@ -58,7 +58,7 @@
     D.addEventListener('mouseover', function (ev) { var b = ev.target.closest && ev.target.closest('.tm, .sf-s'), in1 = pop.contains(ev.target); if (b) { clearTimeout(hov); if (pop.hidden || pop._of !== b) hov = setTimeout(function () { if (pop.hidden || pop._by === 'hover') (b.matches('.tm') ? tell : open)(b, 1); }, 90); } else if (in1) clearTimeout(hov); });
     D.addEventListener('mouseout', function (ev) { if (ev.target.closest && (ev.target.closest('.tm, .sf-s') || pop.contains(ev.target))) off(); });
   }
-  function tell(b, over) { var g = W.SUPDATA.T[+b.getAttribute('data-g')], d = D.createElement('div'), x = D.createElement('b'), s = D.createElement('span'), a = D.createElement('a'); pop.innerHTML = ''; x.textContent = g[1]; s.textContent = g[2]; a.href = g[3]; a.textContent = g[4] || 'More in the glossary'; d.appendChild(x); d.appendChild(s); d.appendChild(a); pop.appendChild(d); pop.setAttribute('aria-label', 'Meaning'); place(b, over); }
+  function tell(b, over) { var g = W.SUPDATA.T[+b.getAttribute('data-g')], d = D.createElement('div'), x = D.createElement('b'), s = D.createElement('span'), a = D.createElement('a'); pop.innerHTML = ''; x.textContent = g[1]; s.textContent = g[2]; a.href = g[3]; a.textContent = g[4] || 'More in the glossary'; if (/^http/.test(g[3])) { a.target = '_blank'; a.rel = 'noopener'; } d.appendChild(x); d.appendChild(s); d.appendChild(a); pop.appendChild(d); pop.setAttribute('aria-label', 'Meaning'); place(b, over); }
   function open(b, over) {
     var at = function (k) { return b.getAttribute('data-' + k) || ''; }, put = function (text, ids, wd) {
       text.split('\n').forEach(function (t) { if (!t) return; var me = D.createElement('p'); me.className = 'me'; me.textContent = t; pop.appendChild(me); });
