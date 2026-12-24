@@ -892,12 +892,13 @@ function readingOrderCites(meta, body, ctx, hasCard, afterPlain) {
   inline((first < 0 ? [] : lines.slice(0, first)).filter((l) => !/^#\s/.test(l.trim())).join('\n'), ctx);
   cardCites(meta.card, ctx);
 }
-/* A question many readers of a chapter arrive with, answered in one line that opens, in the head under Link, Cite and PDF ("openSection" in
+/* A question many readers of a chapter arrive with, answered in the head by a link that stands after Link, Cite and PDF and opens a box under them ("openSection" and "openLabel" in
    the front matter: the heading of one of the text's "##" sections; chapter 15's prices, 24 Dec 2026, a toggle on the owner's word, so that the
    chapter still opens on its whole subject). It leaves the text for the head, stands in no list and carries no number, so the numbers of the
    sections and figures stay as they were. Its sources are numbered first (readingOrderCites). A link to it opens it. The PDF prints it open,
    before In plain terms (src/modules/print.js) */
-const firstFold = (html, id) => { const m = /^<h2 id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>/.exec(html), h = m[2].replace(/<a class="permalink"[\s\S]*?<\/a>/, ''); return `<details class="ch-first" id="${m[1]}"><summary><h2>${h}</h2><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></summary><div class="ch-first-b">${glossaryWrap(html.slice(m[0].length))}</div></details><script>(function(){var d=document.getElementById('${m[1]}'),o=function(){if(location.hash==='#'+d.id)d.open=true;};addEventListener('hashchange',o);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#'+d.id+'"]');if(a)d.open=true;},true);o();})();</script>`; };
+const firstFold = (html) => { const m = /^<h2 id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>/.exec(html), h = m[2].replace(/<a class="permalink"[\s\S]*?<\/a>/, '');
+  return { id: m[1], box: `<div class="ch-first" id="${m[1]}" role="region" aria-labelledby="${m[1]}-h" hidden="until-found"><h2 id="${m[1]}-h">${h}</h2>${glossaryWrap(html.slice(m[0].length))}</div><script>(function(){var d=document.getElementById('${m[1]}'),b=document.querySelector('.ch-ask'),set=function(o){if(o)d.removeAttribute('hidden');else d.setAttribute('hidden','until-found');b.setAttribute('aria-expanded',o?'true':'false');},here=function(){if(location.hash==='#'+d.id){set(true);d.scrollIntoView();}};d.addEventListener('beforematch',function(){set(true);});addEventListener('hashchange',here);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#'+d.id+'"]');if(!a)return;if(a===b){e.preventDefault();e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true');}else set(true);},true);here();})();</script>` }; };
 function sectionSource(body, heading) {
   const lines = String(body || '').replace(/\r/g, '').split('\n'), at = lines.findIndex((l) => l.trim() === '## ' + heading);
   if (at < 0) return '';
@@ -1231,13 +1232,13 @@ function chapterPDF(id) {
   }
   return chapterPDFs.get(id);
 }
-function citeBlock(ch, day, lead) {
+function citeBlock(ch, day, lead, last) { // last: a link that stands after the others (firstFold)
   const url = SITE.url + ch.id + '/', box = 'cite-' + ch.id;
   const toggle = `<button type="button" class="ch-cite-btn" aria-expanded="false" aria-controls="${box}">Cite this chapter</button>`;
   // saved under a name that says what it is: chip-supply-chain-lithography.pdf, not lithography.pdf
   const pdf = chapterPDF(ch.id);
   const pdfLink = pdf ? `<span class="ch-cite-sep" aria-hidden="true">·</span><a class="ch-cite-pdf" href="${pdf.href}" download="chip-supply-chain-${esc(ch.id)}.pdf" type="application/pdf" title="${esc(ch.title)} as a PDF${pdf.pages ? `, ${pdf.pages} pages` : ''}">Chapter PDF</a>` : '';
-  return `<div class="ch-cite"><p class="ch-cite-line">${lead ? lead + '<span class="ch-cite-sep" aria-hidden="true">·</span>' : ''}${toggle}${pdfLink}</p>`
+  return `<div class="ch-cite"><p class="ch-cite-line">${lead ? lead + '<span class="ch-cite-sep" aria-hidden="true">·</span>' : ''}${toggle}${pdfLink}${last ? '<span class="ch-cite-sep" aria-hidden="true">·</span>' + last : ''}</p>`
     + `<div class="ch-cite-box" id="${box}" role="region" aria-label="Citation for this chapter" hidden><p class="ch-cite-text">Sharma, Yashvardhan. “${esc(ch.title)}.” <i>${CITE_WORK}</i>. Updated ${esc(day)}. <a href="${esc(url)}">${esc(url)}</a></p></div></div>`;
 }
 // the toggle and the copy control, part of the shared app (dist/assets/app.js; the readable pages carried it too until 28 Oct 2026)
@@ -1723,9 +1724,10 @@ function chapterHTML(ch) {
   const toc = (m.plain ? [[`${ch.id}--plain`, 'In plain terms']] : []).concat(plate ? [[`${ch.id}--card`, 'Stage card']] : []).concat((ch.headings || []).filter((h) => h.id !== firstId).map(tocLine))
     .concat(hasDeck ? [[`${ch.id}--flashcards`, 'Flashcards']] : []).concat(ch.cites.length ? [[`${ch.id}--sources`, 'Sources']] : []);
   // data-open: the chapter opens on its explainer (openingExplainer), which follows In plain terms in the head (.fig-open)
+  const fold = ch.first ? firstFold(ch.first) : null;
   return `<article class="chapter" id="${esc(ch.id)}" data-specimen="${esc(specimen)}" data-number="${pad(ch.number)}" data-title="${esc(ch.title)}" data-caption="${esc(m.specimenCaption || '')}"${ch.openFig ? ' data-open="explainer"' : ''}>
 <header class="chapter-head">
-<div class="ch-open">${kick}<h1 class="ch-title${ch.title.length > 16 ? ' is-long' : ''}"><span class="sr-only">Chapter ${ch.number}: </span>${esc(ch.title)}</h1>${m.oneLiner ? `<p class="ch-lede">${esc(m.oneLiner)}</p>` : ''}<div class="ch-omet">${facts}${citeBlock(ch, CITE_DAY(ch.id), copyLink(ch.id))}</div>${ch.first ? firstFold(ch.first, ch.id) : ''}</div>
+<div class="ch-open">${kick}<h1 class="ch-title${ch.title.length > 16 ? ' is-long' : ''}"><span class="sr-only">Chapter ${ch.number}: </span>${esc(ch.title)}</h1>${m.oneLiner ? `<p class="ch-lede">${esc(m.oneLiner)}</p>` : ''}<div class="ch-omet">${facts}${citeBlock(ch, CITE_DAY(ch.id), copyLink(ch.id), fold && `<a class="ch-ask" href="#${fold.id}" aria-expanded="false" aria-controls="${fold.id}">${esc(m.openLabel || m.openSection)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></a>`)}</div>${fold ? fold.box : ''}</div>
 ${spec}
 ${glPlain(pb.box)}
 ${ch.openFig ? ch.openFig + '\n' : ''}${parts.inShort ? `<section class="inshort"><h2 class="label">In short</h2>${glossaryWrap(parts.inShort)}</section>` : ''}

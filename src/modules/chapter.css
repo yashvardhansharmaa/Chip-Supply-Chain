@@ -315,15 +315,17 @@ html.no-stage .chapter .ch-spec-cap { margin-top: 0; }
 article.chapter[data-open] .inshort { grid-row: 5; }
 article.chapter[data-open] > .prose { grid-row: 6; }
 article.chapter[data-open] .ch-rail { grid-row: 1 / span 6; }
-/* a question many readers arrive with, as one line in the head that opens (build/build.js firstFold; chapter 15's prices, 24 Dec 2026) */
-.chapter .ch-first { max-width: 666px; margin: 22px 0 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); scroll-margin-top: calc(var(--masthead) + 16px); }
-.ch-first > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px 13px 0; list-style: none; cursor: pointer; } .ch-first > summary::-webkit-details-marker { display: none; }
-.chapter .ch-first > summary h2 { margin: 0; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); } .ch-first > summary:hover h2 { color: var(--accent-ink); }
-.ch-first > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .15s; } .ch-first[open] > summary svg { transform: rotate(180deg); }
-.ch-first > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.ch-first-b { padding: 6px 0 22px; } .chapter .ch-first-b > p { margin: 0; max-width: none; font-family: var(--font-body); font-size: var(--t-text); line-height: 1.55; color: var(--ink); }
-:root[data-theme="dark"] .chapter .ch-first-b > p { color: var(--read-ink); }
-.chapter .ch-first-b > .table-wrap { margin: 22px 0 18px; }
+/* a question many readers arrive with: a link after Link, Cite and PDF that opens a box under them (build/build.js firstFold; chapter 15's
+   prices, 24 Dec 2026). Without scripts the link's address opens it (:target) */
+.chapter .ch-omet .ch-ask { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
+.chapter .ch-omet .ch-ask:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ch-ask svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .15s; } .ch-ask[aria-expanded="true"] svg { transform: rotate(180deg); }
+.chapter .ch-first { max-width: 666px; margin: 22px 0 0; padding: 16px 0 4px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); scroll-margin-top: calc(var(--masthead) + 16px); }
+.chapter .ch-first[hidden]:not(:target) { padding: 0; margin: 0; border: 0; } .chapter .ch-first[hidden]:target { display: block; content-visibility: visible; }
+.chapter .ch-first > h2 { margin: 0 0 10px; font-family: var(--font-ui); font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
+.chapter .ch-first > p { margin: 0 0 16px; max-width: none; font-family: var(--font-body); font-size: var(--t-text); line-height: 1.55; color: var(--ink); }
+:root[data-theme="dark"] .chapter .ch-first > p { color: var(--read-ink); }
+.chapter .ch-first > .table-wrap { margin: 22px 0 18px; }
 /* a table in groups (build/build.js markdown()): a line of its own names each group, with the source its rows share at the end */
 .tw-groups thead th:nth-child(1) { width: 26%; } .tw-groups thead th:nth-child(2) { width: 30%; }
 .tw-groups .tg th { padding-top: 18px; font-family: var(--font-ui); font-size: var(--ui-s); font-weight: 600; line-height: 18px; color: var(--ink); }

@@ -6316,7 +6316,7 @@
       "Huawei",
       "xFusion"
     ],
-    "priceEstimate": "More than 110,000 yuan for a 910C board in September 2026, up from about 90,000 yuan at the start of the year, as Reuters reported from unnamed sources. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
+    "priceEstimate": "More than 110,000 yuan (about $16,400) for a 910C board in September 2026, up from about 90,000 yuan at the start of the year, as Reuters reported from unnamed sources. As a system comparison, a Huawei Atlas appliance for DeepSeek-R1 671B is reported at RMB 3M to 5M, against roughly RMB 20M for an H100-based equivalent",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it, reviewed with a presumption of denial. SMIC has been on the list since 18 December 2020. Since December 2024 license applications for any item under US export rules have met a presumption of denial, except for items used to make 200 mm wafers.",
     "notes": "The 910C is the clearest case in the industry of a domestic chip built largely from imported dies. SemiAnalysis judges that most 910B and 910C dies were made on TSMC N7 and reached Huawei through Sophgo, another Chinese chip designer, before TSMC stopped supplying Sophgo. Huawei's answer to weak per-chip performance is scale. Its CloudMatrix 384 system links 384 chips and beats Nvidia's GB200 NVL72 rack on total BF16 compute, but it uses about four times the power. It has two dies of about 666 square millimeters each, as SemiAnalysis reports. Huawei publishes no datasheet for the part. The 752 TFLOPS above is Huawei's own figure for the chip, from a paper of June 2025. Its racks work out at 626 to 800 TFLOPS per chip, depending on the model. SemiAnalysis names Samsung as the source of the HBM2E Huawei stockpiled. The Center for Technology & Statecraft says every teardown of a 910C found HBM2E from Samsung or SK hynix. The 128 GB of HBM2E, the 3.2 TB/s and the 700 W come from Epoch AI's hardware database. Epoch's own citations for them mix a Huawei keynote and SemiAnalysis with a market-research outlet.",
@@ -6588,7 +6588,7 @@
     "systemIntegrators": [
       "Huawei"
     ],
-    "priceEstimate": null,
+    "priceEstimate": "More than 80,000 yuan (about $11,900) for a 950PR card in September 2026, up from roughly 60,000 yuan at the start of the year, as Reuters reported from unnamed sources",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it. Huawei presents HiBL 1.0 and HiZQ 2.0 as its own HBM for the Ascend 950 chips.",
     "notes": "Huawei calls the 950PR's memory, HiBL 1.0, its proprietary high-bandwidth memory (HBM) and has not said who makes it. Epoch AI judges that it is probably closer to LPDDR, a cheaper and slower kind, and Reuters' sources call it traditional DDR. Huawei sells the chip as the Atlas 350 card, which it says can run alone or in groups of four linked by UnifiedBus, Huawei's chip-to-chip connection. Huawei dated the 950PR to the first quarter of 2026 and announced the card on the market on 20 March 2026. The card's spec table gives 112 GB at 1.4 TB/s, well short of the 144 GB at 4 TB/s Huawei promises for the 950DT. Huawei's architecture white paper, dated November 2026 and linked from its processor page, puts two compute dies, two input-output dies and eight memory modules in each package. Epoch AI estimates each compute die at about 400 square millimeters. Huawei publishes no node, die area, package type or price.",
@@ -6692,7 +6692,8 @@
       "c2c": "3, 1",
       "scale": "5, 1",
       "export": "6, 1",
-      "process": "8, 4"
+      "process": "8, 4",
+      "price": "11"
     },
     "sources": [
       {
@@ -6734,6 +6735,10 @@
       {
         "label": "Huawei, September 2026: the Peerium Computing Architecture (256,000-card SuperCluster)",
         "url": "https://www.huawei.com/en/news/2026/9/new-computing-architecture-peerium"
+      },
+      {
+        "label": "Reuters, 10 September 2026: China's AI chipmakers raise prices",
+        "url": "https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/"
       }
     ],
     "basis": "Figures are for the Atlas 350 card."
@@ -6793,7 +6798,7 @@
       "scaleOut": "UBoE: 2 ports at 400 Gb/s, shared with UnifiedBus ports"
     },
     "systemIntegrators": [],
-    "priceEstimate": null,
+    "priceEstimate": "More than 250,000 yuan ($37,255) for a 950DT card, an indicated price that two people gave Reuters in September 2026",
     "bomEstimate": null,
     "exportStatus": "Huawei has been on the US Entity List since 16 May 2019, so any item subject to the US Export Administration Regulations needs a license to reach it. Huawei presents HiZQ 2.0 as its own HBM for the 950DT.",
     "notes": "The 950DT is the version of the Ascend 950 built for training and for decode, the stage of inference that writes the answer. It uses the same die as the 950PR, paired with the faster HiZQ 2.0 memory instead of HiBL 1.0. Huawei's architecture white paper, dated November 2026 and linked from its processor page, puts two compute dies, two input-output dies and four memory modules in each package. Huawei's 2025 roadmap gave the chip 144 GB of memory, and its spec table still lists a version with that much. The cabinet and the Atlas 650E server carry 96 GB per chip. Huawei publishes no node, die area, package type or power figure for the chip.",
@@ -6873,7 +6878,8 @@
       "scale": "3, 1",
       "export": "4, 1",
       "process": "7, 2",
-      "basis": "5, 2"
+      "basis": "5, 2",
+      "price": "9"
     },
     "sources": [
       {
@@ -6907,6 +6913,10 @@
       {
         "label": "Huawei Ascend, 18 September 2026: the Ascend 950 SuperPoD on the market",
         "url": "https://www.hiascend.com/activities/dynamic-news/20260918-2"
+      },
+      {
+        "label": "Reuters, 10 September 2026: China's AI chipmakers raise prices",
+        "url": "https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/"
       }
     ],
     "basis": "Figures are per chip in Huawei's 64-chip Atlas 950 cabinet. Huawei also lists versions with up to 144 GB of memory."
