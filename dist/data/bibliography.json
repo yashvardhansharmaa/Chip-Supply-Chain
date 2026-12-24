@@ -8943,5 +8943,39 @@
     "publisher": "MPI Corporation",
     "type": "pdf",
     "accessed": "2026-12-23"
+  },
+  "https://news.skhynix.com/en/sk-hynix-announces-development-of-hbm3-dram/": {
+    "title": "SK hynix Announces Development of HBM3 DRAM",
+    "publisher": "SK hynix",
+    "date": "2021-10-20",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
+  "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/": {
+    "title": "NVIDIA Vera Rubin POD: Seven Chips, Five Rack-Scale Systems, One AI Supercomputer",
+    "publisher": "Nvidia",
+    "date": "2026-03-16",
+    "type": "article",
+    "accessed": "2026-12-23"
+  },
+  "https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/": {
+    "title": "Why Scaling AI Compute Performance Requires a New Power Architecture",
+    "publisher": "Nvidia",
+    "date": "2026-08-11",
+    "type": "article",
+    "accessed": "2026-12-23"
+  },
+  "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware": {
+    "title": "System Hardware, Vera Rubin NVL72 AI Factory",
+    "publisher": "Nvidia",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html": {
+    "title": "Hardware, NVIDIA DGX VR NVL72 User Guide",
+    "publisher": "Nvidia",
+    "date": "2026-11-05",
+    "type": "page",
+    "accessed": "2026-12-23"
   }
 }

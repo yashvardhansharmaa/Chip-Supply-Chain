@@ -5,21 +5,22 @@
 <script src="lib.js"></script>
 <script>
 const { PAL, clamp, ease, mix, label, text } = A, dark = A.theme === 'dark';
-// Facts, from chapter 15: a substation steps the grid's voltage down; one GB300 NVL72 rack draws up to 142 kW; every
+// Facts, from chapter 14: Colossus 1, a data center, held over 220,000 Nvidia GPUs in May 2026 (Anthropic,
+// anthropic.com/news/higher-limits-spacex). A substation steps the grid's voltage down; one GB300 NVL72 rack draws up to 142 kW; every
 // watt of it comes back out as heat, more than air can carry, so plates on the chips pass it to water that releases it
 // outdoors. Water takes most of the heat, about 90 percent, and air the rest; the same rack takes supply water of up to
 // 45 °C (both Lenovo, GB300 NVL72 product guide, LP2357). A diagram, not to scale. Corrected 23 Dec 2026: it had read as if
-// water took all the heat, and it stated Nvidia's plan of May 2025 for megawatt racks from 2027 as if it still held.
+// water took all the heat, it had given a large site a hundred thousand chips with no source, and it stated Nvidia's plan of May 2025 for megawatt racks from 2027 as if it still held.
 const STEPS = [
-  { k: 'The site', t0: 0.4, t1: 5.4, cap: 'Data centers are where AI chips go to work. A large training site holds a hundred thousand of them, in rows of racks.' },
-  { k: 'Power in', t0: 5.4, t1: 9.6, cap: 'Power comes in from the grid, stepped down by a substation, and runs through the data center to every rack. One rack of AI chips can draw 142 kilowatts.' },
+  { k: 'The site', t0: 0.4, t1: 5.4, cap: 'Data centers are where AI chips go to work, in rows of racks. One of them, Colossus 1, held over 220,000 Nvidia GPUs in May 2026.' },
+  { k: 'Power in', t0: 5.4, t1: 9.6, cap: 'A substation steps down the grid’s voltage, and power runs to every rack. One rack of AI chips can draw 142 kilowatts.' },
   { k: 'Heat', t0: 9.6, t1: 13.8, cap: 'Every watt of it comes back out as heat, more than air can carry away.' },
   { k: 'Water out', t0: 13.8, t1: 19.6, cap: 'So water runs through plates on the chips, carries most of the heat to coolers outdoors and comes back. In Lenovo’s version of Nvidia’s GB300 NVL72 rack, the water may come in as warm as 45 °C.' },
 ];
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
-  { t0: 0.4, t1: 4.4, h: 'A data center', s: 'Cut open, with rows of racks inside' },
-  { t0: 4.4, t1: 9.9, h: 'Power in', s: 'Grid, then substation, then the racks inside' },
+  { t0: 0.4, t1: 5.3, h: 'A data center', s: 'Cut open, with rows of racks inside' },
+  { t0: 5.3, t1: 9.9, h: 'Power in', s: 'Grid, then substation, then the racks inside' },
   { t0: 9.9, t1: 14.1, h: 'Power becomes heat', s: 'More than air can carry away' },
   { t0: 14.1, h: 'Water carries most of the heat away', s: 'Out to coolers, and back again', red: 1 },
 ];
@@ -60,11 +61,11 @@ function drawSite(ctx, t, m, a, hi) {
   ctx.fillStyle = C.box; ctx.fillRect(40, 150, 420, 150); ctx.strokeStyle = C.edge; ctx.lineWidth = 1.2; ctx.strokeRect(40, 150, 420, 150);
   // cooling units outside
   for (let k = 0; k < 6; k++) { const x = 70 + k * 64; ctx.fillStyle = C.box; ctx.fillRect(x, 132, 40, 18); ctx.strokeRect(x, 132, 40, 18); ctx.beginPath(); ctx.arc(x + 20, 141, 6, 0, 7); ctx.stroke(); }
-  // two rows of racks, the back row lighter
-  for (let row = 0; row < 2; row++) for (let k = 0; k < 16; k++) {
+  // two rows of racks, the back row lighter and drawn first, so that the front row stands before it
+  for (let row = 1; row >= 0; row--) for (let k = 0; k < 16; k++) {
     const x = 58 + k * 25 + row * 6, y = row ? 198 : 214, h = row ? 40 : 70;
     ctx.fillStyle = row ? (dark ? '#262c34' : '#c9ced4') : C.tray; ctx.fillRect(x, y, 16, h);
-    if (!row) { const w = 0.5 + 0.5 * Math.sin(t * 2 + k); ctx.fillStyle = `rgba(${C.amp},${0.35 + 0.35 * w})`; for (let j = 0; j < 6; j++) ctx.fillRect(x + 3, y + 6 + j * 10, 10, 2); }
+    if (!row) { ctx.fillStyle = `rgba(${C.amp},0.525)`; for (let j = 0; j < 6; j++) ctx.fillRect(x + 3, y + 6 + j * 10, 10, 2); }
   }
   if (hi > 0) { const x = 58 + MARKED * 25; ctx.globalAlpha = a * hi; ctx.strokeStyle = PAL.garnet; ctx.lineWidth = 2.4 / sc; ctx.strokeRect(x - 3, 211, 22, 76); }
   ctx.restore();
@@ -79,7 +80,7 @@ function render(ctx, t) {
   label('Racks of AI chips', 250, 322, PAL.ink2, { align: 'center', alpha: la });
   label('The whole data center', INSET.x, 386, PAL.muted, { alpha: ease((q - 0.8) / 0.2) });
   heads(ctx, t);
-  const a0 = ease((q - 0.78) / 0.22), heat = ease((p[1] - 0.1) / 0.5), water = ease(p[2] / 0.25);
+  const a0 = ease((t - 5.3) / 0.8), heat = ease((p[1] - 0.1) / 0.5), water = ease(p[2] / 0.25);
   // pylon
   ctx.save(); ctx.globalAlpha = a0; ctx.strokeStyle = C.line; ctx.lineWidth = 1.4; ctx.beginPath();
   ctx.moveTo(22, 300); ctx.lineTo(38, 156); ctx.lineTo(54, 300); ctx.moveTo(25, 168); ctx.lineTo(51, 168); ctx.moveTo(30, 220); ctx.lineTo(46, 220);
@@ -99,9 +100,9 @@ function render(ctx, t) {
   for (let r = 0; r < 13; r++) {
     const y = RACK[1] + 10 + r * 14.4; ctx.fillStyle = C.tray; ctx.fillRect(RACK[0] + 8, y, RACK[2] - 16, 9);
     for (let j = 0; j < 4; j++) {
-      const x = RACK[0] + 12 + j * 16, w = 0.55 + 0.45 * Math.sin(t * 2.6 + r * 0.8 + j * 1.7);
+      const x = RACK[0] + 12 + j * 16;
       ctx.fillStyle = C.chip; ctx.fillRect(x, y + 2, 11, 5);
-      if (heat > 0) { ctx.fillStyle = `rgba(${C.hot},${heat * (0.55 + 0.35 * w) * (1 - 0.35 * water)})`; ctx.fillRect(x, y + 2, 11, 5); }
+      if (heat > 0) { ctx.fillStyle = `rgba(${C.hot},${heat * 0.74 * (1 - 0.35 * water)})`; ctx.fillRect(x, y + 2, 11, 5); }
     }
   }
   ctx.restore();
@@ -127,18 +128,19 @@ function render(ctx, t) {
     ctx.restore();
     label('Outdoor', 440, 298, PAL.ink2, { alpha: water }); label('cooler', 440, 312, PAL.ink2, { alpha: water });
     text('Warm water out', 278, 166, '400 14px "Source Serif 4"', PAL.ink2, { alpha: water });
-    text('Water in, 45 °C', 278, 356, '400 14px "Source Serif 4"', PAL.ink2, { alpha: water });
+    text('Water in,', 278, 356, '400 14px "Source Serif 4"', PAL.ink2, { alpha: water }); text('up to 45 °C', 278, 373, '400 14px "Source Serif 4"', PAL.ink2, { alpha: water });
   }
   // readouts: the site's scale, then what goes in comes out
-  const ro = (y, v, unit, name, on, a) => {
+  const ro = (y, v, unit, name, on, a, size = 44) => {
     if (a <= 0) return;
     if (on) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = PAL.garnet; ctx.fillRect(514, y - 36, 2, 54); ctx.restore(); }
     const col = on ? PAL.garnet : PAL.ink2;
-    text(v, 530, y, '300 44px Fraunces', col, { alpha: a }); ctx.font = '300 44px Fraunces'; const w = ctx.measureText(v).width;
-    text(unit, 530 + w + 7, y, '500 13px "Instrument Sans"', col, { alpha: a });
+    text(v, 530, y, `300 ${size}px Fraunces`, col, { alpha: a }); ctx.font = `300 ${size}px Fraunces`; const w = ctx.measureText(v).width;
+    if (unit) text(unit, 530 + w + 7, y, '500 13px "Instrument Sans"', col, { alpha: a });
     label(name, 530, y + 19, PAL.muted, { alpha: a });
   };
-  ro(150, '100,000', 'chips', 'At one large training site', true, ease((q - 0.2) / 0.2) * (1 - ease(p[0] / 0.2)));
+  const siteA = ease((q - 0.2) / 0.2) * (1 - ease(p[0] / 0.2));
+  ro(150, 'Over 220,000', '', 'Chips at Colossus 1,', true, siteA, 32); label('May 2026', 530, 184, PAL.muted, { alpha: siteA });
   ro(150, '142', 'kW', 'In, as power', p[1] === 0, ease((p[0] - 0.3) / 0.3));
   ro(238, '142', 'kW', 'Out, as heat', p[1] > 0, ease((p[1] - 0.35) / 0.3));
 }

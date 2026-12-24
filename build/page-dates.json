@@ -2,12 +2,12 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-23",
-    "content": "d2cd76c294daa213"
+    "content": "6ab41a8df03b2707"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "47ff2b4fa1b9bc31"
+    "content": "60bd2fda344978b1"
   },
   "/chemicals-gases-and-photoresist/": {
     "published": "2026-09-09",
@@ -32,7 +32,7 @@
   "/data-centers-and-power/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "252e74fb268a5498"
+    "content": "bd201a0726cbd364"
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
@@ -62,22 +62,22 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-23",
-    "content": "44c7ef261ad73452"
+    "content": "aa50744c1bf6c8bc"
   },
   "/introduction/": {
     "published": "2026-11-23",
     "modified": "2026-12-23",
-    "content": "82b90dbc326e7632"
+    "content": "34e33eca721acdc3"
   },
   "/lithography/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "9c939c2784dd12a2"
+    "content": "6d2b7f1149614ec1"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
     "modified": "2026-12-23",
-    "content": "51581f1031fa4eec"
+    "content": "97ac4f93a4d71cfa"
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
@@ -196,8 +196,8 @@
   },
   "/suppliers/": {
     "published": "2026-10-21",
-    "modified": "2026-12-22",
-    "content": "65e57f8e402b345e"
+    "modified": "2026-12-23",
+    "content": "9384f8088ef9dd81"
   },
   "/supply-chain/": {
     "published": "2026-10-28",

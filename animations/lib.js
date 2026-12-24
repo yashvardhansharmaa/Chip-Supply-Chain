@@ -27,13 +27,13 @@ const A = (() => {
   }
   const LABEL = '600 10.5px "Instrument Sans"';
   function label(s, x, y, color, o = {}) { text(s.toUpperCase(), x, y, LABEL, color, Object.assign({ ls: '1.4px' }, o)); }
-  function start({ W, H, duration, fade = 0.8, steps = [], render, fonts = [] }) {
+  function start({ W, H, duration, fade = 0.8, steps = [], render, fonts = [], print = null }) {   // print: the moment paper takes, when the last frame is not the best one
     const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; cv.style.cssText = `display:block;width:${W * 2}px;height:${H * 2}px`;
     document.body.style.cssText = `margin:0;background:${PAL.bg}`; document.body.appendChild(cv);
     ctx = cv.getContext('2d');
     const off = document.createElement('canvas'); off.width = W * 2; off.height = H * 2;
     const frame = (c, t) => { const keep = ctx; ctx = c.getContext('2d'); ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.globalAlpha = 1; render(ctx, t); ctx = keep; };
-    window.SIZE = [W * 2, H * 2]; window.DURATION = duration; window.STEPS = steps; window.FADE = fade;
+    window.SIZE = [W * 2, H * 2]; window.DURATION = duration; window.STEPS = steps; window.FADE = fade; window.PRINT = print;
     window.draw = (t) => {
       const hold = duration - fade;
       frame(cv, Math.min(t, hold));
