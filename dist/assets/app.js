@@ -3919,8 +3919,10 @@ try {
       var feed = function (n, t, side, d) { J[n] = tr(t); A[n] = mv(J[n], 'Q', side * d); feeds.push({ n: n, pts: [A[n], J[n]] }); };
       // (24 Nov 2026: plate 01 became a wafer with its die lifted over it, and its wafer touched the ingot; the design moves 11
       // units up the trunk and the ingot's junction 11 down, so the two stand about 10 px apart at 1440, as the old die did)
+      // (24 Dec 2026: 04 became a whole scanner, wider and lower than the plate before it, so its junction moves 16 units up the trunk
+      // and it stands 8 further out, clear of Deposition and etch and of Memory's label)
       A['01'] = tr(-11);
-      feed('02', 176, -1, 140); feed('03', 292, -1, 165); feed('04', 348, 1, 290); feed('05', 412, -1, 168); feed('06', 486, 1, 146); feed('07', 562, -1, 150);
+      feed('02', 176, -1, 140); feed('03', 292, -1, 165); feed('04', 332, 1, 298); feed('05', 412, -1, 168); feed('06', 486, 1, 146); feed('07', 562, -1, 150);
       A['08'] = tr(652);
       var B = function (u) { return mv(A['08'], 'Q', u); };
       A['12'] = B(186);
@@ -3930,7 +3932,7 @@ try {
       var chain = [['01', A['01']], ['j02', J['02']], ['j03', J['03']], ['j04', J['04']], ['j05', J['05']], ['j06', J['06']], ['j07', J['07']], ['08', A['08']],
         ['12', A['12']], ['j09', J['09']], ['j11', J['11']], ['10', A['10']], ['ft', A['12f']], ['13', A['13']], ['b1', elbow(A['13'], A['14'], 'Q')], ['14', A['14']]];
       return { W: 1312, H: 790, k: 0.92, A: A, chain: chain, feeds: feeds,
-        size: { '01': { w: 114 }, '02': { h: 126 }, '03': { h: 124 }, '04': { w: 180 }, '05': { w: 104 }, '06': { h: 112 }, '07': { h: 150 },
+        size: { '01': { w: 114 }, '02': { h: 126 }, '03': { h: 124 }, '04': { w: 250 }, '05': { w: 104 }, '06': { h: 112 }, '07': { h: 150 },
           '08': { h: 150 }, '09': { h: 88 }, '10': { w: 134 }, '11': { w: 108 }, '12': { w: 100 }, '13': { w: 144 }, '14': { h: 222 } },
         co: { '01': ['ne', 'e'], '02': ['e', 'se', 'ne'], '03': ['w', 'sw', 'nw'], '04': ['nw', 'w', 'n'], '05': ['sw', 's', 'w'], '06': ['e', 'ne', 'se'], '07': ['sw', 'w', 's'],
           '08': ['s', 'sw', 'se'], '09': ['nw', 'n', 'w'], '10': ['ne', 'n', 'e'], '11': ['se', 'e', 's'], '12': ['se', 's', 'e'], '12f': ['e', 'ne', 'se'], '13': ['n', 'nw', 'ne'], '14': ['w', 'nw', 'sw'] },
@@ -3944,7 +3946,7 @@ try {
       var feed = function (n, t, side, d) { J[n] = tr(t); A[n] = mv(J[n], 'Q', side * d); feeds.push({ n: n, pts: [A[n], J[n]] }); };
       // (24 Nov 2026: the same nudge for the new plate 01, half as far: about 11 px clear at 1024)
       A['01'] = tr(-6);
-      feed('02', 156, -1, 120); feed('03', 262, -1, 140); feed('04', 318, 1, 250); feed('05', 372, -1, 140); feed('06', 430, 1, 132); feed('07', 500, -1, 128);
+      feed('02', 156, -1, 120); feed('03', 262, -1, 140); feed('04', 310, 1, 254); feed('05', 372, -1, 140); feed('06', 430, 1, 132); feed('07', 500, -1, 128);
       A['08'] = tr(580);
       var B = function (u) { return mv(A['08'], 'Q', u); };
       A['12'] = B(160);
@@ -3954,7 +3956,7 @@ try {
       var chain = [['01', A['01']], ['j02', J['02']], ['j03', J['03']], ['j04', J['04']], ['j05', J['05']], ['j06', J['06']], ['j07', J['07']], ['08', A['08']],
         ['12', A['12']], ['j09', J['09']], ['j11', J['11']], ['10', A['10']], ['ft', A['12f']], ['13', A['13']], ['b1', elbow(A['13'], A['14'], 'Q')], ['14', A['14']]];
       return { W: 1060, H: 800, k: 0.95, A: A, chain: chain, feeds: feeds, mid: true,
-        size: { '01': { w: 96 }, '02': { h: 106 }, '03': { h: 104 }, '04': { w: 152 }, '05': { w: 88 }, '06': { h: 94 }, '07': { h: 126 },
+        size: { '01': { w: 96 }, '02': { h: 106 }, '03': { h: 104 }, '04': { w: 186 }, '05': { w: 88 }, '06': { h: 94 }, '07': { h: 126 },
           '08': { h: 128 }, '09': { h: 74 }, '10': { w: 112 }, '11': { w: 92 }, '12': { w: 86 }, '13': { w: 120 }, '14': { h: 188 } },
         co: { '01': ['ne', 'e'], '02': ['e', 'se', 'ne'], '03': ['w', 'sw', 'nw'], '04': ['nw', 'w', 'n'], '05': ['sw', 's', 'w'], '06': ['e', 'ne', 'se'], '07': ['sw', 'w', 's'],
           '08': ['s', 'sw', 'se'], '09': ['nw', 'n', 'w'], '10': ['ne', 'n', 'e'], '11': ['se', 'e', 's'], '12': ['e', 'se', 'ne'], '12f': ['se', 's', 'e'], '13': ['n', 'nw', 'ne'], '14': ['w', 'nw', 'sw'] },
@@ -3968,7 +3970,7 @@ try {
       var xl = 116, xr = 242, step = (xr - xl) / C30, y0 = top + 78, b = [xl, y0], left = true;
       // (two plain bends before the rack give its height room under the final test)
       var seq = ['01', 'j02', 'j03', 'j04', 'j05', 'j06', 'j07', '08', '12', 'j09', 'j11', '10', 'ft', '13', 'b1', 'b2', '14'];
-      var spur = { '02': 58, '04': 60 };
+      var spur = { '02': 58, '04': 50 };
       seq.forEach(function (id, k) {
         if (k) { b = left ? mv(b, 'P', step) : mv(b, 'Q', -step); left = !left; }
         chain.push([id, b]);
@@ -3983,7 +3985,7 @@ try {
         co[n] = isFeed ? (l ? ['s', 'n', 'e'] : ['s', 'n', 'w']) : (l ? ['e', 'ne', 'se'] : ['w', 'nw', 'sw']);
       });
       return { W: 358, H: b[1] + 58, A: A, chain: chain, feeds: feeds, narrow: true,
-        size: { '01': { w: 104 }, '02': { h: 100 }, '03': { h: 98 }, '04': { w: 116 }, '05': { w: 92 }, '06': { h: 92 }, '07': { h: 112 },
+        size: { '01': { w: 104 }, '02': { h: 100 }, '03': { h: 98 }, '04': { w: 130 }, '05': { w: 92 }, '06': { h: 92 }, '07': { h: 112 },
           '08': { h: 118 }, '09': { h: 84 }, '10': { w: 116 }, '11': { w: 100 }, '12': { w: 98 }, '13': { w: 122 }, '14': { h: 160 } },
         co: co, head: { x: 0, y: 0, w: 358 } };
     }
@@ -4056,11 +4058,12 @@ try {
 
     /* ---------------- the objects ---------------- */
     // how far each object opens (a share of its chapter plate's spread); the room round it may cap it further (capGrowth)
-    var CAP = { 'gas-cabinet': 0.42, 'rack': 0.36, 'boule-and-wafer': 0.8, 'gaa-transistor': 0.85, 'euv-scanner': 0.8, 'sem-column': 0.9, 'probe-card': 0.8 };
+    var CAP = { 'gas-cabinet': 0.42, 'rack': 0.36, 'boule-and-wafer': 0.8, 'gaa-transistor': 0.85, 'sem-column': 0.9, 'probe-card': 0.8 };
     var EXS = [1, 0.8, 0.6, 0.45, 0.3];
     var objs = rows.map(function (r) {
       var pl;
-      try { pl = new P.Plate(r.spec, {}); } catch (e) { console.warn('plate failed', r.spec, e && e.message); return null; }
+      try { pl = new P.Plate(r.spec, { params: { home: true } }); } // (a plate may have fewer, larger details for the home's size: params.home, plates/euv-scanner.js)
+      catch (e) { console.warn('plate failed', r.spec, e && e.message); return null; }
       pl.mode({ noLabels: true, noDims: true });
       var m = pl.m;
       // (the globe keeps its chapter's view, every pin in sight; every other object stands at the drawing's one isometric angle)
