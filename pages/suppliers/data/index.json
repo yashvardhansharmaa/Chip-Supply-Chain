@@ -2200,7 +2200,7 @@
     "Cymer source",
     "13.5 nm light"
    ],
-   "what": "The part of an EUV machine where a laser hits 50,000 droplets of molten tin a second to make extreme ultraviolet light.",
+   "what": "The part of an EUV machine where a laser hits droplets of molten tin to make extreme ultraviolet light, 60,000 times a second in ASML’s latest commercial sources, ASML says.",
    "answer": "One firm supplies it: Cymer, which is part of ASML and works in San Diego.",
    "makers": {
     "kind": "only",

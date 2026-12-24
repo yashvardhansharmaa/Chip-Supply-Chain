@@ -133,7 +133,7 @@ const HOW = {
       ['drive-light', 'The plasma gives off EUV light', 'A mirror collects the light.[p34] Other mirrors guide it to the wafer.[AEUV]'],
     ],
     no: 'The drawings follow Trumpf’s and ASML’s own pictures, simplified and not to scale.',
-    hd: ['Why it is hard', 'Each drop of tin is thinner than a human hair.[p34] The drops fly at 70 meters a second, ASML says.[asmllas] The laser vaporizes 60,000 of them every second, Trumpf says.[T12]'],
+    hd: ['Why it is hard', 'The drops of tin are in flight, and each is thinner than a human hair.[p34] In its latest commercial light sources, ASML says, the laser hits 60,000 of them every second.[ASTR]'],
     lk: ['Why Trumpf leads', '#trumpf'],
   },
 };
@@ -410,12 +410,13 @@ const TERMS = [
 /* the box a part's own name opens, where no word in the name does it by itself */
 const TERM = { 'chip-checking-tools': 'signoff', 'euv-mirrors': 'EUV', 'euv-light-source': 'EUV', 'chamber-parts': 'electrostatic chuck' };
 /* Dominant firms (page.js). First the parts with a single maker, which records.js counts, and Trumpf's laser, which drives one of them. p the
-   part, v the words at the end of its line, b what stands beside the part, m what the box says, s its source. x: words in place of a line */
+   part, v the words at the end of its line, b what stands beside the part, m what the box says, s its source. x: words in place of a line.
+   mk: a second thing the box says, with its sources */
 const SOLE = [
   { p: 'euv-scanners', v: 'only maker', b: 'by its own account', m: 'ASML says it is the only maker of EUV scanners.', s: 'asml16' },
   { p: 'euv-mirrors', v: 'only supplier', b: '', m: 'ASML says Zeiss is its only supplier of these mirrors.', s: 'asml68' },
   { p: 'euv-light-source', v: 'only maker', b: 'turns drops of tin into light', m: 'ASML makes the light source of its own EUV scanners, partly in San Diego, United States.', s: 'p34' },
-  { p: 'euv-drive-laser', x: 'only company able to build it', b: ', by its own account', m: 'Trumpf says it is the only company able to build high-power lasers for EUV lithography.', s: 'T7', mk: ['The lasers create the light in ASML’s EUV scanners', 'T15'] },
+  { p: 'euv-drive-laser', x: 'supplier to ASML', b: ', the only maker of EUV scanners', m: 'Trumpf supplies the lasers for ASML’s EUV scanners.', s: 'T15', mk: ['Gigaphoton of Japan built a pilot EUV light source around a laser it developed with Mitsubishi Electric. By December 2022 it had yet to make a business of it', ['GP17', 'GP22']] },
 ];
 /* then what one firm leads by far though CSET's table has no share for it: t its name, a its address, f the firm, n how long the line is (its
    end is soft), mk where it is made. The other makers, and the rest of the list, come from records.js */
@@ -671,6 +672,10 @@ const PV = 'https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/
 const SRC3 = {
   E1: ['CSIS, 2025', 'CSIS, a think tank in Washington', 'October 2025, page 6 of the text', 'https://csis-website-prod.s3.amazonaws.com/s3fs-public/2025-10/251006_Reinsch_Semiconductor_Export_0.pdf'],
   asmllas: ['ASML, 2026', 'ASML', 'Light and lasers, read 23 December 2026', 'https://www.asml.com/en/technology/lithography-principles/light-and-lasers'],
+  ASTR: ['ASML, annual report 2025', 'ASML', 'Annual report 2025, web edition, Strategy and stories, read 24 December 2026', 'https://investor.asml.com/annual-reports/2025/strategy-and-stories'],
+  GP17: ['Gigaphoton, 2017', 'Gigaphoton', 'Slides for the investor day of its parent, Komatsu, 15 September 2017, pages 14 and 15', 'https://www.komatsu.jp/en/-/media/home/ir/library/results/2017/en/02_gigaphoton.pdf#page=14'],
+  GP22: ['Gigaphoton, 2022', 'Gigaphoton', 'Slides for the investor day of its parent, Komatsu, December 2022, page 21', 'https://www.komatsu.jp/en/-/media/home/ir/library/results/2022/enkomatsu-irday2022gigahoton-growth-strategynote.pdf#page=21'],
+  GPQA: ['Gigaphoton, 2022', 'Gigaphoton', 'Questions and answers from the investor day of its parent, Komatsu, December 2022, page 2', 'https://www.komatsu.jp/en/-/media/home/ir/library/results/2022/qa_gigaphoton_e_2022.pdf#page=2'],
   E2: ['Trumpf, 2025', 'Trumpf', 'Press release, 24 October 2025', 'https://www.trumpf.com/en_IN/newsroom/global-press-releases/press-release-detail-page/release/asml-honors-trumpf-for-new-euv-laser-9838/'],
   E3: ['Kingsemi, annual report 2025', 'Kingsemi', 'Annual report for 2025, pages 5 and 12, in Chinese', 'http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-18/688037_20260418_V5LA.pdf'],
   TRK2: ['CSET, 2025', 'CSET, a research center at Georgetown University', 'Supply Chain Explorer, table of steps, row N32', PV + 'inputs.csv'],
