@@ -29,7 +29,7 @@ const PICTURES = {
     labels: [
       { at: 'up end', side: `right:${pc(1084 - 527, 1084)}`, part: 'Mask stage', by: 'ASML' },
       { at: 'up', side: `left:${pc(592, 1084)}`, part: 'Mirrors', by: 'Zeiss SMT' },
-      { at: 'dn end', side: `right:${pc(1084 - 510, 1084)}`, part: 'Wafer stage', by: 'tables and clamps <span>by ASML</span>' },
+      { at: 'dn end', side: `right:${pc(1084 - 510, 1084)}`, part: 'Wafer stage', by: 'clamps by ASML' },
       { at: 'dn', side: `left:${pc(663, 1084)}`, part: 'Light source', by: 'ASML, with <span>Trumpf’s laser</span>' },
     ],
   },

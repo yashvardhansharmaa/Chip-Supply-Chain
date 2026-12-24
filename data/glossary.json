@@ -887,7 +887,7 @@
     "term": "coater/developer",
     "aka": "coater-developer, coater and developer, coater/developer track, track tool, track tools, tracks",
     "plain": "A coater/developer, or track, is the machine that spins a thin coat of photoresist onto the wafer before it enters the scanner. After the wafer comes out, the same machine washes part of the film away, which leaves the printed pattern. So every printed layer passes through it twice.",
-    "why": "No pattern can be printed without it. Tokyo Electron held 92.6 percent of the market in 2025, by CSET's count from TechInsights data.",
+    "why": "No pattern can be printed without it. Tokyo Electron held 91 percent of the world market in 2025, by its own calculation from Gartner data.",
     "chapter": "lithography"
   },
   {

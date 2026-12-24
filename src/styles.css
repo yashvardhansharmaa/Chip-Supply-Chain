@@ -1298,7 +1298,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .lp-p figcaption { margin: 12px 0 0; font-family: var(--font-body); font-size: var(--t-note); line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
 .chapter .prose .lp-r h3 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); font-size: var(--t-lead); line-height: 1.27; letter-spacing: -0.005em; }
 .chapter .prose .lp-r p { margin: 0; max-width: var(--measure); font-size: var(--t-text); line-height: 1.55; }
-.chapter .prose .lp-r p.lp-m { margin: 0 0 10px; font: 400 14px/1.4 var(--font-ui); color: var(--muted); white-space: nowrap; } .lp-m b { margin-right: 8px; font-weight: 600; color: var(--ink); }
+.chapter .prose .lp-r p.lp-m { margin: 0 0 10px; max-width: none; font: 400 14px/1.4 var(--font-ui); color: var(--muted); } .lp-m b { margin-right: 8px; font-weight: 600; color: var(--ink); }
 :root[data-theme="dark"] .chapter .lp-r > p:not(.lp-m) { color: var(--read-ink); }
 @media screen and (max-width: 767px) {
   .lp-scan { --r: 11px; margin-bottom: 62px; } .lp-l > span { display: block; }

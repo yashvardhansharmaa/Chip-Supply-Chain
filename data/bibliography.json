@@ -8892,12 +8892,6 @@
     "type": "page",
     "accessed": "2026-12-23"
   },
-  "https://www.asml.com/en/company/about-asml/locations/berlin": {
-    "title": "Explore ASML Berlin",
-    "publisher": "ASML",
-    "type": "page",
-    "accessed": "2026-12-23"
-  },
   "https://www.asml.com/en/company/about-asml/locations/wilton-ct": {
     "title": "Explore ASML Wilton",
     "publisher": "ASML",
@@ -9013,6 +9007,13 @@
   "https://zoek.officielebekendmakingen.nl/stcrt-2025-38653.pdf": {
     "title": "Staatscourant 2025, 38653: amended annex to the Regeling geavanceerde productieapparatuur voor halfgeleiders",
     "publisher": "Ministry of Foreign Affairs of the Netherlands (Staatscourant)",
+    "type": "regulation",
+    "accessed": "2026-12-23"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202602288": {
+    "title": "Commission Delegated Regulation (EU) 2026/2288 of 14 September 2026, the EU list of dual-use items",
+    "publisher": "Official Journal of the European Union",
+    "date": "2026-11-19",
     "type": "regulation",
     "accessed": "2026-12-23"
   }

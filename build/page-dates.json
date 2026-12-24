@@ -36,8 +36,8 @@
   },
   "/deposition-and-etch/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "746e43c962a8f6b1"
+    "modified": "2026-12-24",
+    "content": "645ae2fece7a1241"
   },
   "/design-and-eda/": {
     "published": "2026-09-09",
@@ -57,12 +57,12 @@
   "/geopolitics/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "ce8b07b9ef5e57e3"
+    "content": "60d1c17079f30c25"
   },
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "cca5c0319d6f461d"
+    "content": "5b381ac3dc4927b6"
   },
   "/introduction/": {
     "published": "2026-11-23",
@@ -72,7 +72,7 @@
   "/lithography/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "682cadcf6ac35715"
+    "content": "9638782a86ca2c46"
   },
   "/memory-and-hbm/": {
     "published": "2026-09-09",
