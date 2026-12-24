@@ -413,6 +413,12 @@
     "type": "page",
     "accessed": "2026-09-09"
   },
+  "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N113": {
+    "title": "Supply Chain Explorer: Advanced Chips",
+    "publisher": "Emerging Technology Observatory (ETO)",
+    "type": "page",
+    "accessed": "2026-12-24"
+  },
   "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N109": {
     "title": "Supply Chain Explorer: Advanced Chips",
     "publisher": "Emerging Technology Observatory (ETO)",
@@ -4762,6 +4768,13 @@
     "type": "page",
     "accessed": "2026-10-20"
   },
+  "https://investor.kns.com/2026-11-18-Kulicke-Soffa-Reports-Fourth-Quarter-2026-Results": {
+    "title": "Kulicke & Soffa Reports Fourth Quarter 2026 Results",
+    "publisher": "Kulicke and Soffa",
+    "date": "2026-11-18",
+    "type": "press release",
+    "accessed": "2026-12-23"
+  },
   "https://www.kns.com/": {
     "title": "Kulicke & Soffa, company website",
     "publisher": "Kulicke & Soffa",
@@ -7731,6 +7744,13 @@
     "date": "2026-04-15",
     "type": "article",
     "accessed": "2026-12-01"
+  },
+  "https://news.skhynix.com/en/tsmc-technology-symposium-2026/": {
+    "title": "“Overcoming Technological Limits Requires the Integration of Memory and Logic”: SK hynix Presents Vision at TSMC Symposium",
+    "publisher": "SK hynix",
+    "date": "2026-04-23",
+    "type": "page",
+    "accessed": "2026-12-24"
   },
   "https://news.skhynix.com/en/q3-2026-business-results/": {
     "title": "SK hynix Announces 3Q26 Financial Results",

@@ -2991,22 +2991,22 @@
   "firm": "KLA",
   "customers": [
    {
+    "buyer": "TSMC",
+    "line": "Process control equipment and services. Above 10 percent of KLA's revenue in the year to June 2026.",
+    "source": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf#page=6",
+    "by": "KLA, annual report for the year to June 2026",
+    "date": "August 2026",
+    "year": "2026",
+    "approved": true,
+    "kind": "buys"
+   },
+   {
     "buyer": "Samsung",
     "line": "Process control equipment and services. Above 10 percent of KLA's revenue in the year to June 2023.",
     "source": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-25-000024/0000319201-25-000024.pdf#page=7",
     "by": "KLA, annual report for the year to June 2025",
     "date": "August 2025",
     "year": "2023",
-    "approved": true,
-    "kind": "buys"
-   },
-   {
-    "buyer": "TSMC",
-    "line": "Process control equipment and services.",
-    "source": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf#page=6",
-    "by": "KLA, annual report for the year to June 2026",
-    "date": "August 2026",
-    "year": "2026",
     "approved": true,
     "kind": "buys"
    },
@@ -3486,8 +3486,8 @@
   "firm": "Tokyo Electron",
   "customers": [
    {
-    "buyer": "TSMC",
-    "line": "Chipmaking equipment and services, 315.8 billion yen in the year to March 2026.",
+    "buyer": "Samsung",
+    "line": "Chipmaking equipment and services, ¥368,079 million in the year to March 2026.",
     "source": "https://www.tel.com/ir/library/consolidated-financial-statements/i242su00000000yk-att/Consolidated_Financial_Statements_FY2026.pdf#page=54",
     "by": "Tokyo Electron, financial statements for the year to March 2026",
     "date": "",
@@ -3496,8 +3496,8 @@
     "kind": "buys"
    },
    {
-    "buyer": "Samsung",
-    "line": "Chipmaking equipment and services, 368.1 billion yen in the year to March 2026.",
+    "buyer": "TSMC",
+    "line": "Chipmaking equipment and services, ¥315,813 million in the year to March 2026.",
     "source": "https://www.tel.com/ir/library/consolidated-financial-statements/i242su00000000yk-att/Consolidated_Financial_Statements_FY2026.pdf#page=54",
     "by": "Tokyo Electron, financial statements for the year to March 2026",
     "date": "",
@@ -5147,7 +5147,7 @@
   "customers": [
    {
     "buyer": "Samsung",
-    "line": "Wafer bonders for image sensors, as SemiAnalysis reports.",
+    "line": "Wafer bonders for image sensors, SemiAnalysis reported in 2022.",
     "source": "https://newsletter.semianalysis.com/p/austrias-silent-monopolies-on-advanced",
     "by": "SemiAnalysis, Austria's Silent Monopolies On Advanced Semiconductor Manufacturing",
     "date": "August 2022",
@@ -5157,7 +5157,7 @@
    },
    {
     "buyer": "Sony",
-    "line": "Wafer bonders for image sensors, as SemiAnalysis reports.",
+    "line": "Wafer bonders for image sensors, SemiAnalysis reported in 2022.",
     "source": "https://newsletter.semianalysis.com/p/austrias-silent-monopolies-on-advanced",
     "by": "SemiAnalysis, Austria's Silent Monopolies On Advanced Semiconductor Manufacturing",
     "date": "August 2022",
@@ -5167,7 +5167,7 @@
    },
    {
     "buyer": "YMTC",
-    "line": "Hybrid bonders for memory wafers, as SemiAnalysis reports.",
+    "line": "Hybrid bonders for memory wafers, SemiAnalysis reported in 2022.",
     "source": "https://newsletter.semianalysis.com/p/austrias-silent-monopolies-on-advanced",
     "by": "SemiAnalysis, Austria's Silent Monopolies On Advanced Semiconductor Manufacturing",
     "date": "August 2022",
