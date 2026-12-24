@@ -4,6 +4,9 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const inside = require('../importer.js').inside, text = (h) => String(h || '').replace(/<sup[\s\S]*?<\/sup>|<span class="cm">[\s\S]*?<\/span>|<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').replace(/ ([.,?])/g, '$1').trim();
+/* the opening's frames go into the site as one file for each picture set (client/opening.js): how many, how long each is, then one after the
+   other in the order of the move. A phone gets every second frame of the first move, up to the whole chip at frame 39 */
+const pack = (dir, phone) => { const list = fs.readdirSync(dir).filter((f) => /^\d\d\.webp$/.test(f)).sort().filter((f) => !phone || parseInt(f, 10) >= 39 || parseInt(f, 10) % 2 === 0).map((f) => fs.readFileSync(path.join(dir, f))), head = Buffer.alloc(4 + 4 * list.length); head.writeUInt32LE(list.length, 0); list.forEach((b, i) => head.writeUInt32LE(b.length, 4 + 4 * i)); return Buffer.concat([head].concat(list)); };
 module.exports = function (ctx) {
   const { main, data, sources, nav } = require('./generate.js'), files = require('./figs2.js').files(), read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8'), pics = path.join(__dirname, 'pictures');
   // for the site's search: each section, by its heading and the first thing it says
@@ -22,7 +25,7 @@ module.exports = function (ctx) {
       'china-data.js': `/* the sources, the figures' steps and the glossary's words on /china/ (pages/china/generate.js) */\nwindow.CXDATA = ${JSON.stringify(data)};\n`,
       'china.js': ['client/opening.js', 'client/ascends.js', 'client/machines2.js', 'client/page.js', 'print.js'].map(read).join('\n'),
     },
-    files, pictures: Object.fromEntries(inside(pics).map((f) => [f, path.join(pics, f)])),
+    files: Object.assign({}, files, Object.fromEntries(['wl', 'wd', 'pl', 'pd'].map((k) => [`pic/${k}.pack`, pack(path.join(pics, 'pic', k), k[0] === 'p')]))), pictures: Object.fromEntries(inside(pics).filter((f) => !/^pic\/(wl|wd|pl|pd)\//.test(f)).map((f) => [f, path.join(pics, f)])),
     search: nav.map(([id, name]) => { const q = part(id), long = q.h.length > 64; return { kind: 'China', title: long || !q.h ? name : q.h, text: [long ? q.h : q.a, q.p].filter(Boolean).join(' '), more: 'China ' + name, href: 'china/#' + id }; }),
     say: `China: ${nav.length} sections, ${sources} sources`,
   };
