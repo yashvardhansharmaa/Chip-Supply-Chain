@@ -35,7 +35,7 @@ Object.keys(D.P).forEach((id) => { const rec = REC.M[id].m.map((m) => m[0].repla
 });
 Object.keys(D.C).forEach((c) => D.C[c].it.forEach((i) => i.f.forEach((f) => { if (D.F[f] ? !REC.maker(i.p, f) : !D.OFF.some((o) => o[0] === f.split(',')[0])) F(1, 'country', c, i.t, f); })));
 Object.keys(VW.sole).forEach((id) => { if (REC.M[id].m.length !== 1 || VW.sole[id] !== REC.M[id].m[0][0]) F(1, 'the only maker', id); }); Object.keys(REC.M).forEach((id) => { if (REC.M[id].n === 1 && !VW.sole[id]) F(1, 'one maker, and missing from Dominant firms', id); });
-Object.keys(VW.far).forEach((id) => { if (JSON.stringify(VW.far[id]) !== JSON.stringify(REC.M[id].m.map((m) => m[0]))) F(1, 'far ahead', id); }); REC.far().forEach((x) => { if (!VW.far[x[0]]) F(1, 'missing from far ahead', x[0]); });
+Object.keys(VW.far).forEach((id) => { if (JSON.stringify(VW.far[id]) !== JSON.stringify(REC.M[id].m.map((m) => m[0]))) F(1, 'far ahead', id); }); REC.ahead().forEach((x) => { if (!VW.far[x[0]]) F(1, 'missing from far ahead', x[0]); }); REC.APART.forEach((id) => { if (VW.far[id] || !REC.M[id]) F(1, 'set apart, yet among the dominant firms', id); });
 /* a share said in a part's sentence is the share in its record */
 Object.keys(D.P).forEach((id) => { const s = D.P[id].s; REC.M[id].m.forEach((m) => { if (typeof m[1] !== 'number' || !D.F[m[0]]) return; const sh = D.F[m[0]].sh, k = s.match(new RegExp(RX(sh) + '(?: of (?:the )?[A-Z][A-Za-z ]+?)?(?:,? (?:took|leads, with|had|also of Japan,|also Korean,))* ?([\\d.]+) percent')); if (k && +k[1] !== m[1]) F(1, 'the sentence and the record differ', id, sh, k[1], m[1]); }); });
 
@@ -176,7 +176,7 @@ Object.values(D.C).concat([D.E]).forEach((c) => c.it.forEach((i) => pic(c.n + ' 
 /* 17. Dominant firms, as it arrives: every row has its maker, its part, a source and a line as long as its share, the longest first. A share in
    CSET's table opens on that firm's line of it. The numbers of the sources run from 1 in reading order */
 { const ix = fs.readFileSync(E.PF + '/index.html', 'utf8'), h = ix.slice(ix.indexOf('id="v-few"'), ix.indexOf('id="v-where"')), L = h.split('<li class="fw-r').slice(1).map((x) => x.slice(0, x.indexOf('</li>'))), csv = fs.readFileSync(P + '/data/provision-2025.csv', 'utf8').split('\n'); let last = 101;
-  if (L.length !== X.SOLE.length + X.LEAD.length + REC.far().length) F(17, L.length + ' rows');
+  if (L.length !== X.SOLE.length + X.LEAD.length + REC.ahead().length) F(17, L.length + ' rows');
   L.forEach((r) => { const name = txt((r.match(/<h3>[\s\S]*?<\/h3>/) || [''])[0]).trim(), firm = (r.match(/class="fw-n" href="#([^"]+)"/) || [])[1], v = +(r.match(/--v:([\d.]+)/) || [])[1], shown = +(txt(r).match(/([\d.]+)%/) || [])[1], part = (r.match(/<h3><a href="#([^"]+)"/) || [])[1], w = (r.match(/data-w="[^"]*#L(\d+)"/) || [])[1];
     if (!V.state('#' + firm).k || !V.state('#' + part).k) F(17, name, 'a link to nowhere'); if ((r.match(/class="sf-s" data-s="\d/g) || []).length !== 1) F(17, name, 'needs one source on its share'); if (shown && shown !== v) F(17, name, 'the line is not as long as the share', shown, v); if (v) { if (v > last) F(17, name, 'is longer than the row above it'); last = v; if (/fw-h/.test(r) !== v > 65) F(17, name, 'red stands for more than 65 percent'); }
     if (w && !csv[w - 1].includes(',' + v.toFixed(1) + ',')) F(17, name, 'the source opens on another line of CSET’s table', csv[w - 1].slice(0, 60)); });

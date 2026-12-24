@@ -3,7 +3,7 @@
 // build/page-titles.json (copied from qa/code-review/titles.json): edit them there. The build adds " · Chip Supply Chain"
 // to every title except the main page's and any marked "site": false (29 Oct 2026: the main page and the contents page
 // name the semiconductor supply chain, and the site's name shows above the result), and uses the same words for the Open Graph and Twitter
-// tags. The share cards (build/cards.py) keep their own titles. Pure: build modules require this file.
+// tags, unless an entry has a "share" title, which a shared link shows in its place (24 Dec 2026). The share cards (build/cards.py) keep their own titles. Pure: build modules require this file.
 // A count of the chain is never typed (27 Oct 2026, the merge of chapters 8 and 9): "{chapters}" and "{stages}" in the
 // words stand for the number of chapters and of stages in content/ (build/stages.js), spelled out as the site spells them.
 const fs = require('fs');

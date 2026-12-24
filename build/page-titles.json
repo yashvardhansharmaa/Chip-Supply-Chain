@@ -87,7 +87,9 @@
   },
   {
     "path": "/component-costs/",
-    "title": "The economics of the AI buildout",
+    "title": "What an Nvidia AI chip costs and the economics of AI",
+    "site": false,
+    "share": "The economics of the AI buildout",
     "description": "How money moves from AI labs to clouds, chip designers and parts makers, from their own filings, and what an Nvidia AI chip costs to buy."
   },
   {

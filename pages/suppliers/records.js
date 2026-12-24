@@ -110,3 +110,7 @@ exports.how = (id, firm, full) => { const r = M[id], x = r.m.find((y) => y[0] ==
 exports.share = (id, firm) => { const x = exports.maker(id, firm); return !x ? null : typeof x[1] === 'number' ? x[1] : x[1] && x[1].v ? x[1].v : null; };
 /* the parts one firm leads by far: over 60 percent of world sales, and no source gives a full count of makers */
 exports.far = () => Object.keys(M).filter((id) => !M[id].n && M[id].m.length).map((id) => [id, M[id].m[0][0], exports.share(id, M[id].m[0][0])]).filter((x) => x[2] >= 60).sort((a, b) => b[2] - a[2]);
+/* the same list as the screen Dominant firms has it. APART names the kinds of tool that AI chips do not need, which stand on their own screens and
+   under Europe, and not there. Imprint lithography is all that EV Group leads by more than half, so its position stays "Major" (24 Dec 2026) */
+exports.APART = ['nanoimprint'];
+exports.ahead = () => exports.far().filter((x) => !exports.APART.includes(x[0]));

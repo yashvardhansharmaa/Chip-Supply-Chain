@@ -3401,7 +3401,14 @@
       "label": "Applied Materials, 2026",
       "source": "https://ir.appliedmaterials.com/static-files/0fc05645-c9dc-4413-91ff-c7c654827cbd#page=24"
     },
-    "chokepoint": "Important",
+    "chokepoint": "Critical",
+    "dominantIn": {
+      "product": "physical vapor deposition tools",
+      "share": "82.4 percent",
+      "year": "2025",
+      "by": "CSET's analysis of TechInsights data",
+      "source": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+    },
     "shareNote": null,
     "aiRelevance": "Applied says that as AI GPUs grow to hundreds of billions of transistors and thousands of miles of interconnect wiring, new materials and processes become essential. It says gate-all-around transistors need several critical new steps, including epitaxy, selective removal and electron beam metrology.",
     "source": "https://www.appliedmaterials.com/us/en/semiconductor.html",
@@ -3447,7 +3454,14 @@
       "label": "Lam Research, 2021",
       "source": "https://www.globenewswire.com/en/news-release/2021/09/09/2294500/0/en/Lam-Research-to-Open-New-Semiconductor-Equipment-Manufacturing-Facility-in-Oregon.html"
     },
-    "chokepoint": "Important",
+    "chokepoint": "Critical",
+    "dominantIn": {
+      "product": "electroplating tools",
+      "share": "92.2 percent",
+      "year": "2025",
+      "by": "CSET's analysis of TechInsights data",
+      "source": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+    },
     "shareNote": null,
     "aiRelevance": "HBM depends on deep silicon vias and dense DRAM capacitors, and Lam makes etch tools for both.",
     "source": "https://chipexplorer.eto.tech/?parentNode=N46&selectedNode=N103",

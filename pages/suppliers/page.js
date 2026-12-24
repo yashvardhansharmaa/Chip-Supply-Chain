@@ -37,7 +37,7 @@ ${field}</div>`;
   };
   const sole = X.SOLE.map((q) => { const f = REC.M[q.p].m[0][0]; if (REC.M[q.p].m.length > 1 || !q.x && REC.M[q.p].n !== 1) B.no('Dominant firms: not the only maker', q.p); views.sole[q.p] = f; return Object.assign({ t: D.P[q.p].h, a: hp(q.p), f, n: 100, own: 1 }, q); });
   const lead = X.LEAD.map((q) => { const p = q.a.slice(1); return Object.assign({ p: D.P[p] ? p : 'leading-edge-chips', soft: 1, o: D.P[p] ? more(REC.M[p].m.slice(1).map(nameOf)) : '' }, q); });
-  const far = REC.far().map(([p, f, n]) => {
+  const far = REC.ahead().map(([p, f, n]) => {
     const ms = REC.M[p].m, ow = X.FARO[p], h = REC.how(p, f, 1), w = ow ? h.replace(/ of world sales of .*(?=, 20\d\d$)/, ' of world sales') : h, k = w.match(/^(over |about )?([\d.]+ percent|four-fifths) (of .*)$/); if (!k) B.no('Dominant firms: words without a share', p, w); views.far[p] = ms.map((m) => m[0]);
     const o = X.MORE[p] || more(ow ? ow[1] : ms.slice(1).filter((m) => (REC.YET[p] || {})[m[0]] === undefined).map(nameOf).filter((x, i, l) => l.indexOf(x) === i && x !== short(f)));
     return { p, t: ow ? ow[0] : D.P[p].h, a: hp(p), f, n, soft: k[1] ? 1 : 0, v: (k[1] || '') + k[2].replace(' percent', '%'), b: k[3] === 'of world sales, 2025' ? '' : k[3].replace(/^of world sales, (by .*), 2025$/, '$1'), m: up(w) + '.', s: X.FARS[p], o, mk: X.FARM[p] };

@@ -189,7 +189,7 @@ const pageTitle = (p) => { const t = seoOf(p); if (t) return t.site === false ? 
 function shareTags(p, versions) {
   const url = BASE + p.slug + '/';
   const image = cardURL(p.card || p.slug, versions); // a page may wear another's card (the contents page, the chain's)
-  const seo = seoOf(p), title = seo ? seo.title : p.kind === 'chapter' ? p.title : pageTitle(p);
+  const seo = seoOf(p), title = seo ? seo.share || seo.title : p.kind === 'chapter' ? p.title : pageTitle(p);
   // a chapter's preview leads with its one-line summary (the fact a reader would share), whole; the meta description cuts it to search length
   const description = seo && seo.description ? seo.description : p.kind === 'chapter' && (p.shareDescription || p.metaDescription) ? (p.shareDescription || p.metaDescription) : p.description;
   const alt = p.alt || p.eyebrow + '. ' + p.title + '. ' + p.line;

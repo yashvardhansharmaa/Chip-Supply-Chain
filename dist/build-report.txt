@@ -1,11 +1,11 @@
-built 2026-12-24T20:35:44.428Z
+built 2026-12-24T20:41:27.686Z
 source tiers: A 898 · B 45 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 46158
 sources: 943
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 267 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · suppliers 164 KB · china 207 KB
+size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · suppliers 162 KB · china 207 KB
   01 design-and-eda: 2503 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
   03 chemicals-gases-and-photoresist: 3504 words, 78 sources (D 0, ? 0), 3 figures
