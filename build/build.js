@@ -2469,7 +2469,7 @@ ownPages.forEach((p) => {
   const dir = path.join(root, 'dist', p.slug), kept = new Set(['index.html']);
   const f = require('../pages/shell.js')(ctx, p, assetURL), h = f.html(pageDate(`/${p.slug}/`, f.main));
   writePage(`${p.slug}/index.html`, h); ownSizes.push(`${p.slug} ${(Buffer.byteLength(h) / 1024).toFixed(0)} KB`);
-  Object.keys(p.files || {}).forEach((n) => { fs.writeFileSync(path.join(dir, n), p.files[n]); kept.add(n); });
+  Object.keys(p.files || {}).forEach((n) => { fs.mkdirSync(path.dirname(path.join(dir, n)), { recursive: true }); fs.writeFileSync(path.join(dir, n), p.files[n]); kept.add(n); });
   Object.keys(p.pictures || {}).forEach((n) => { const to = path.join(dir, n); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(p.pictures[n], to); kept.add(n); });
   (function sweep(d) { fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const at = path.join(d, e.name); if (e.isDirectory()) { sweep(at); if (!fs.readdirSync(at).length) fs.rmdirSync(at); } else if (!kept.has(path.relative(dir, at))) fs.unlinkSync(at); }); })(dir);
   // every picture the page's HTML and its sheet name is there. A page and its pictures are brought in together (pages/importer.js)

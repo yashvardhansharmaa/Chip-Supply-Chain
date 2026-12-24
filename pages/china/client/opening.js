@@ -9,33 +9,45 @@
   var SET = { w: { n: 83, k: 47, w: 1440, h: 836, one: [728.5, 465, 937, 574] }, p: { n: 61, k: 39, w: 390, h: 768, one: [192, 399, 348, 242] } }; // n frames, the whole chip at frame k, and there its center, width and height
   // a phone gets fewer frames, and each a quarter smaller. The chips are moved between them all the same
   Object.keys(SET).forEach(function (q) { var c = SET[q]; c.list = []; for (var i = 0; i < c.n; i++) if (q === 'w' || i >= c.k || i % 2 === 0) c.list.push(i); });
+  var FAST = 88, SOFT = 0.1; // the most frames a second, and how softly the picture follows, in seconds
   var A = 0.76, HOLD = 0.02, B = 0.64; // the scroll, in screens: settle, rest, draw back. The rest of the track holds the last picture
-  var ctx = cv.getContext('2d'), cur = null, off = 0, shown = 0, want = 0, raf = 0, last = '', sets = {}, base = cv.dataset.dir, armed = false;
+  var ctx = cv.getContext('2d'), cur = null, off = 0, shown = 0, vel = 0, want = 0, raf = 0, last = '', sets = {}, base = cv.dataset.dir, armed = false;
   var cl = function (v) { return Math.max(0, Math.min(1, v)); }, ease = function (t) { return t * t * t * (t * (6 * t - 15) + 10); }, soft = function (t) { return t * t * (3 - 2 * t); };
   var on = function () { return H.classList.contains('scene') && room.matches; };
   function first() { return [].filter.call(pane.querySelectorAll('.cxo-i'), function (i) { return getComputedStyle(i).display !== 'none'; })[0]; }
   function key() { return (small.matches ? 'p' : 'w') + (H.getAttribute('data-theme') === 'dark' ? 'd' : 'l'); }
 
-  /* frames: every eighth of both moves first, then the ones between. Only a few are kept decoded */
+  /* frames: all of them in one file (build.js), in the order of the move, so that they arrive as the picture needs them. Only the ones
+     round the reader are kept decoded, most of them on the side the picture is moving to */
   function load(k) {
-    if (sets[k]) return sets[k]; var c = SET[k[0]], s = sets[k] = { c: c, blob: [], bmp: {}, busy: {}, big: [] }, order = [], add = function (i) { if (c.list.indexOf(i) >= 0 && order.indexOf(i) < 0) order.push(i); }, one1x = (W.devicePixelRatio || 1) < 1.25 ? '-1x' : '';
-    add(0); add(c.k); [8].forEach(function (st) { for (var i = 0; i < c.n; i += st) add(i); }); add(c.n - 1); [4, 2, 1].forEach(function (st) { for (var i = 0; i < c.n; i += st) add(i); }); // on a phone the odd frames of the second move are the ones there are
+    if (sets[k]) return sets[k]; var c = SET[k[0]], s = sets[k] = { c: c, blob: [], bmp: {}, busy: {}, jobs: 0, big: [], since: 0 }, one1x = (W.devicePixelRatio || 1) < 1.25 ? '-1x' : '';
     ['0', '1', '2'].forEach(function (e) { var m = new Image(); m.src = base + k + e + one1x + '.webp'; (m.decode ? m.decode() : new Promise(function (y) { m.onload = y; })).then(function () { s.big[+e] = m; last = ''; go(); }, function () { }); });
-    var next = 0; function one() { if (next >= order.length) return; var i = order[next++]; fetch(base + k + '/' + (i < 10 ? '0' : '') + i + '.webp').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) s.blob[i] = b; if (cur === s) go(); one(); }, one); }
-    one(); one(); one(); one(); return s;
+    // the file: how many, how long each is, then one after the other
+    fetch(base + k + '.pack', { priority: 'low' }).then(function (r) {
+      if (!r.ok) return; var head = new Uint8Array(4 + 4 * c.list.length), got = 0, all = null, len = [], from = 0, i = 0;
+      function take(b) {
+        if (!all) { var n = Math.min(b.length, head.length - got); head.set(b.subarray(0, n), got); got += n; if (got < head.length) return; var v = new DataView(head.buffer), sum = 0; for (var q = 0; q < c.list.length; q++) { len.push(v.getUint32(4 + 4 * q, true)); sum += len[q]; } all = new Uint8Array(sum); got = 0; b = b.subarray(n); }
+        all.set(b, got); got += b.length; while (i < len.length && got >= from + len[i]) { s.blob[c.list[i]] = new Blob([all.subarray(from, from + len[i])], { type: 'image/webp' }); from += len[i++]; } if (cur === s) go();
+      }
+      if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (a) { take(new Uint8Array(a)); });
+      var rd = r.body.getReader(); return rd.read().then(function more(x) { if (x.done) return; take(x.value); return rd.read().then(more); });
+    }).catch(function () { });
+    return s;
   }
-  function keep(s, at) { // decode around the reader, forget the rest
-    var a = Math.round(at); Object.keys(s.bmp).forEach(function (q) { if (Math.abs(q - a) > 9) { s.bmp[q].close(); delete s.bmp[q]; } });
-    var get = function (i) { if (i < 0 || i >= s.c.n || !s.blob[i] || s.bmp[i] || s.busy[i]) return; s.busy[i] = 1; createImageBitmap(s.blob[i]).then(function (b) { s.busy[i] = 0; s.bmp[i] = b; last = ''; go(); }, function () { s.busy[i] = 0; }); };
-    for (var d = 0; d <= 6; d++) { get(a + d); get(a - d); }
-    if (!s.bmp[a]) for (var g = 7; g < 40; g++) { if (s.blob[a + g] || s.blob[a - g]) { get(s.blob[a - g] ? a - g : a + g); break; } }
+  function keep(s, at, to) { // decode ahead of the picture, forget the rest
+    var a = Math.round(at), up = to >= at ? 1 : -1, lo = a - (up > 0 ? 4 : 13), hi = a + (up > 0 ? 13 : 4), d; Object.keys(s.bmp).forEach(function (q) { if (q < lo || q > hi) { s.bmp[q].close(); delete s.bmp[q]; } });
+    var get = function (i) { if (s.jobs > 5 || i < 0 || i >= s.c.n || !s.blob[i] || s.bmp[i] || s.busy[i]) return; s.busy[i] = 1; s.jobs++; var end = function (b) { s.busy[i] = 0; s.jobs--; if (b) s.bmp[i] = b; last = ''; go(); }; createImageBitmap(s.blob[i]).then(end, function () { end(null); }); };
+    for (d = 0; d <= 13; d++) get(a + up * d); for (d = 1; d <= 4; d++) get(a - up * d);
   }
+  // how far the picture can move with what is at hand. It waits there for the next frame, which is on its way, and never leaps over a gap
+  function reach(s, f, up) { var L = s.c.list, r = f, i; if (up) { for (i = 0; i < L.length; i++) if (L[i] > f) { if (!pic(s, L[i])) break; r = L[i]; } } else for (i = L.length - 1; i >= 0; i--) if (L[i] < f) { if (!pic(s, L[i])) break; r = L[i]; } return r; }
   function near(s, f) { // the nearest picture at hand, of the same move. While chips come in from the sides, the next one, which has more of them
     var b = -1, m = 1e9, k = s.c.k, ask = function (q) { var d = Math.abs(q - f) + (f > k && q < f - 0.004 ? 1 : 0); if (d < m && (f <= k ? q <= k : q >= k)) { m = d; b = q; } };
     Object.keys(s.bmp).forEach(function (q) { ask(+q); }); [0, k, s.c.n - 1].forEach(function (q, e) { if (s.big[e]) ask(q); }); off = b < 0 ? 99 : Math.abs(b - f); return b;
   }
-  // the full pictures stand in for the frames at which the reader rests
-  function pic(s, i) { return (i === 0 ? s.big[0] : i === s.c.k ? s.big[1] : i === s.c.n - 1 ? s.big[2] : null) || s.bmp[i]; }
+  // at the three frames where the reader rests there is a full picture too
+  function rest(s, i) { return i === 0 ? s.big[0] : i === s.c.k ? s.big[1] : i === s.c.n - 1 ? s.big[2] : null; }
+  function pic(s, i) { return s.bmp[i] || rest(s, i); }
 
   /* between two frames nothing is mixed. Each chip of the nearest frame is moved, turned and scaled to where it stands at this
      moment (TRACK, from build/render/track.py), so a few frames make a smooth move */
@@ -70,35 +82,54 @@
   }
   function paint() {
     var s = cur, im = first(); if (!s || !im) return; var c = s.c, f = shown;
-    if (f < 0.02) { pane.classList.remove('go'); names(0, c, [0, 0, 1, 1]); return; }
-    var q = Math.min(W.devicePixelRatio || 1, 2), V = Math.round(pane.clientWidth * q), S = Math.round(pane.clientHeight * q); if (cv.width !== V || cv.height !== S) { cv.width = V; cv.height = S; last = ''; }
+    var q = Math.min(W.devicePixelRatio || 1, 2), V = Math.round(pane.clientWidth * q), S = Math.round(pane.clientHeight * q); if (cv.width !== V || cv.height !== S) { cv.width = V; cv.height = S; last = ''; s.warm = 0; }
+    if (f < 0.02) {
+      pane.classList.remove('go'); names(0, c, [0, 0, 1, 1]);
+      // the first drawing of each kind takes a machine longest, so it is made here, out of sight, before the reader scrolls
+      if (!s.warm && s.bmp[1] && s.big[0]) { s.warm = 1; last = ''; var T0 = TRACK[c.w > 600 ? 'w' : 'p'], R1 = rect(1, c, im).map(function (v) { return v * q; }); [s.bmp[0], s.bmp[1], s.big[0], s.big[1]].forEach(function (h) { if (h) { move(h, T0.a[0], T0.a[1], R1, c); move(h, T0.b[0][0], T0.b[0][1], R1, c, true); } }); }
+      return;
+    }
     var id = f.toFixed(3) + V + Object.keys(s.bmp).length; if (id === last) return; last = id;
     var R0 = rect(f, c, im); names(f, c, R0); var r = R0.map(function (v) { return v * q; }), i = near(s, f), m = i < 0 ? null : pic(s, i); if (!m) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, V, S); ctx.imageSmoothingQuality = 'high'; var R = TRACK[c.w > 600 ? 'w' : 'p'];
-    if (off < 0.004) ctx.drawImage(m, r[0], r[1], r[2], r[3]);
-    else if (f <= c.k) move(m, R.a[i], lerp(R.a, f), r, c);
-    else R.b.forEach(function (P) { var A = P[i - c.k], Z = lerp(P, f - c.k); if (A && Z) move(m, A, Z, r, c, true); });
+    var put = function (m, i) {
+      if (Math.abs(i - f) < 0.004) ctx.drawImage(m, r[0], r[1], r[2], r[3]);
+      else if (f <= c.k) move(m, R.a[i], lerp(R.a, f), r, c);
+      else R.b.forEach(function (P) { var A = P[i - c.k], Z = lerp(P, f - c.k); if (A && Z) move(m, A, Z, r, c, true); });
+    };
+    put(m, i); // the full picture of a rest comes in over the last frame before it and goes out over the first after it, so that the picture never turns sharp or soft at a stroke
+    [0, c.k, c.n - 1].forEach(function (q) { var h = rest(s, q), d = Math.abs(q - f); if (!h || h === m || d >= 1) return; ctx.globalAlpha = 1 - d; put(h, q); ctx.globalAlpha = 1; });
     pane.classList.add('go');
   }
   function go() { if (!raf) raf = requestAnimationFrame(step); }
-  var before = 0;
+  var before = 0, pace = 16;
   function step(now) {
     raf = 0; if (!on()) { pane.classList.remove('go'); op.classList.remove('moved', 'left', 'row', 'gone'); return; }
     var k = key(); if (!cur || cur !== sets[k]) { if (!armed) return; cur = load(k); last = ''; }
     // on a short phone the picture first rises into place. The parts begin to move with the first touch all the same
     var S = pane.clientHeight, pad = parseFloat(getComputedStyle(track).paddingTop), c = cur.c, y = W.scrollY / S, a = A + pad / S, b = y - a - HOLD;
     want = y <= a ? c.k * y / a : b <= 0 ? c.k : c.k + (c.n - 1 - c.k) * cl(b / B);
-    var fine = W.__cxo.fine, aim = want, d = aim - shown, gone = pin.getBoundingClientRect().top < parseFloat(getComputedStyle(pin).top) - 1; // the row leaves the screen, and a fast reader gets it whole
-    shown = fine || gone || Math.abs(d) < 0.01 ? aim : shown + d * (1 - Math.exp(-Math.min(120, now - (before || now - 16)) / 75)); before = shown === aim ? 0 : now; // it follows the scroll, as fast on a slow machine as on a quick one
-    keep(cur, shown); paint(); op.classList.toggle('moved', shown > c.k * 0.55); op.classList.toggle('left', shown > c.k + 2); op.classList.toggle('row', off < 4 && shown > c.n - 2.4); op.classList.toggle('gone', gone); if (shown !== aim) go();
+    var fine = W.__cxo.fine, box = pin.getBoundingClientRect(), gone = box.top < parseFloat(getComputedStyle(pin).top) - 1, out = box.bottom < 0, away = out || cur.out || !cur.begun && y > 0.3; cur.begun = true; cur.out = out; // a reader who comes back by a jump finds it where it belongs
+    // the picture follows the scroll at its own pace: it speeds up and slows down softly (a damped spring), never plays more than FAST frames a second
+    // however hard the flick, and waits for a frame that is not there yet. Off the screen, or on a page opened further down, it is simply where it belongs
+    var up = want >= shown, lim = reach(cur, shown, up), aim = up ? Math.min(want, lim) : Math.max(want, lim), real = Math.min(200, now - (before || now - 16)), dt = Math.min(real, Math.max(24, 1.4 * pace)) / 1000; pace += (real - pace) * 0.2; // after a stall it goes on from where it was, and a slow machine still plays it in time
+    if (fine || away) { shown = want; vel = 0; }
+    else {
+      var most = FAST * (gone || !up ? 1.8 : 1), o = 2 / SOFT, x = o * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), far = Math.max(-most * SOFT, Math.min(most * SOFT, shown - aim)), t = (vel + o * far) * dt, was = shown, to = shown - far; vel = (vel - o * t) * e; shown = to + (far + t) * e;
+      if ((aim - was > 0) === (shown > aim) || Math.abs(aim - shown) < 0.01 && Math.abs(vel) < 0.5) { shown = aim; vel = 0; }
+      // on a very slow line, a reader who has come to a rest gets its full picture
+      if (shown === want) cur.since = 0; else if (aim !== shown || !cur.since) cur.since = now; else if (now - cur.since > 1200) { var stop = want >= c.n - 1 ? c.n - 1 : want >= c.k ? c.k : -1; if (stop >= 0 && rest(cur, stop) && (up ? stop > shown : stop < shown)) shown = stop; }
+    }
+    before = shown === want ? 0 : now;
+    keep(cur, shown, want); paint(); op.classList.toggle('moved', shown > c.k * 0.55); op.classList.toggle('left', shown > c.k + 2); op.classList.toggle('row', off < 4 && shown > c.n - 2.4); op.classList.toggle('gone', gone); if (Math.abs(shown - want) > 1e-6 && (shown !== aim || cur.since)) go();
   }
   W.__cxo = { fine: false, state: function () { var f = shown; return { shown: shown, want: want, have: cur ? cur.blob.filter(Boolean).length : 0, all: cur ? cur.c.list.length : 0, raf: raf, ready: !!cur && Object.keys(cur.bmp).some(function (q) { return Math.abs(q - f) <= 1; }) }; }, S: function () { return pane.clientHeight; }, at: [A, HOLD, B] }; // for the page's own pictures and film
   function arm() { if (armed) return; armed = true; go(); }
   W.addEventListener('scroll', function () { arm(); go(); }, { passive: true }); W.addEventListener('resize', function () { last = ''; go(); });
   new MutationObserver(function (m) { last = ''; pane.classList.remove('go'); go(); }).observe(H, { attributes: true, attributeFilter: ['data-theme'] });
-  // on a phone nothing more is loaded until the reader moves
-  if (small.matches) W.addEventListener('touchstart', arm, { passive: true, once: true });
-  var idle = small.matches ? function () { } : W.requestIdleCallback || function (f) { return setTimeout(f, 300); }; if (D.readyState === 'complete') idle(arm); else W.addEventListener('load', function () { idle(arm); });
+  // the frames are asked for as soon as the first picture and the words are there, so that they are at hand at the first scroll
+  var soon = function () { W.requestIdleCallback ? requestIdleCallback(arm, { timeout: 600 }) : setTimeout(arm, 200); }, img = first();
+  if (img && !img.complete) { img.addEventListener('load', soon, { once: true }); W.addEventListener('load', soon, { once: true }); } else soon();
   if (W.scrollY > 4) arm();
 
   /* all sections: the list opens where it was asked for */
