@@ -354,11 +354,11 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "high-end AI accelerators",
-      "share": "60.3 percent of the CoWoS packaging capacity they are built with",
-      "year": "2025",
-      "by": "Epoch AI's estimate",
-      "source": "https://epoch.ai/data-insights/ai-chip-supply-chain-constraints"
+      "product": "AI chips",
+      "share": "over 66 percent of the AI computing capacity in use",
+      "year": "end of 2025",
+      "by": "Epoch AI",
+      "source": "https://epoch.ai/publications/chips-topic-overview"
     },
     "shareNote": null,
     "aiRelevance": "Suppliers across the chain plan around Nvidia's demand, from bookings for TSMC's CoWoS packaging to HBM memory allocation to queues for power-grid connections.",
@@ -853,6 +853,10 @@
       {
         "label": "Epoch AI: AI chip sales methodology",
         "url": "https://epoch.ai/data/ai-chip-sales-documentation/methodology"
+      },
+      {
+        "label": "BIS Entity List rule, 19 December 2022 (87 FR 77505)",
+        "url": "https://www.federalregister.gov/documents/2022/12/19/2022-27151/additions-and-revisions-to-the-entity-list-and-conforming-removal-from-the-unverified-list"
       }
     ],
     "revenue": {
@@ -925,7 +929,13 @@
       "fyStart": "2025-01",
       "fyEnd": "2025-12",
       "source": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197717.PDF#page=125"
-    }
+    },
+    "moreSources": [
+      {
+        "label": "BIS Entity List rule, 19 October 2023 (88 FR 71991)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
+      }
+    ]
   },
   {
     "name": "Biren Technology",
@@ -946,6 +956,10 @@
       {
         "label": "Biren listing prospectus, December 2025, Entity List section",
         "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200019.pdf#page=299"
+      },
+      {
+        "label": "BIS Entity List rule, 19 October 2023 (88 FR 71991)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
       }
     ],
     "revenue": {
@@ -1748,7 +1762,7 @@
     "founded": 1917,
     "ticker": "4401.T",
     "ownership": "Public",
-    "role": "Makes the organometallic precursor molecules that atomic layer deposition tools use to build films one atomic layer at a time, including metal films and the high-k insulating layers in transistor gates.",
+    "role": "Makes the organometallic precursor molecules that atomic layer deposition tools use to build films a few atoms thick, including metal films and the high-k insulating layers in transistor gates.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Gate-all-around transistors and DRAM capacitors depend on precursor chemistry as much as on the deposition tool.",
@@ -1809,6 +1823,13 @@
       "source": "https://www.jx-nmm.com/english/ir/integrated/pdf/report2025_e_full_interactive.pdf#page=27"
     },
     "chokepoint": "Critical",
+    "dominantIn": {
+      "product": "sputtering targets for semiconductors",
+      "share": "about 65 percent",
+      "year": "fiscal 2026",
+      "by": "the company's own count",
+      "source": "https://www.jx-nmm.com/english/company/glance/"
+    },
     "shareNote": null,
     "aiRelevance": "Copper purity sets the resistance of the dense wiring on an AI die and how long it lasts before electromigration wears it out. Electromigration is the slow drift of metal atoms pushed by electric current.",
     "source": "https://www.jx-nmm.com/english/products/",
@@ -2157,7 +2178,7 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "EUV lithography scanners",
+      "product": "EUV scanners",
       "only": true,
       "year": "2025",
       "by": "ASML's 2025 annual report",
@@ -2215,7 +2236,7 @@
     "founded": 1937,
     "ticker": "7751.T",
     "ownership": "Public",
-    "role": "Makes i-line steppers and KrF scanners and steppers for mature nodes and packaging, and in November 2026 added an ArF dry scanner. It is also commercializing nanoimprint lithography, which stamps a pattern into the resist. Nanoimprint needs no EUV optics.",
+    "role": "Makes i-line steppers and KrF scanners and steppers for mature nodes and packaging, and in November 2026 announced a dry ArF scanner. It is also commercializing nanoimprint lithography, which stamps a pattern into the resist. Nanoimprint needs no EUV optics.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Canon says its nanoimprint system patterns a minimum linewidth of 14 nm, equivalent to the 5 nm node, without projection optics.",
@@ -2252,7 +2273,7 @@
     "founded": 2002,
     "ticker": "Private",
     "ownership": "State-backed. Shanghai Electric, a group controlled by the city of Shanghai, lists it as an affiliate",
-    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest of the main kinds of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
+    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest of the main kinds of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. A report of a domestic immersion ArF tool in production names another firm, Shanghai Aishengna, and has not been independently confirmed.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "China's AI chips depend on immersion scanners that it still imports, the more advanced of them under Dutch export license. In September 2026 the Center for Technology & Statecraft found that no Chinese scanner had yet been shown fit to make advanced chips.",
@@ -2271,6 +2292,10 @@
       {
         "label": "Shanghai Electric, annual report 2025: affiliated companies",
         "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF#page=218"
+      },
+      {
+        "label": "Reuters on a Chinese immersion scanner, 28 July 2026",
+        "url": "https://www.reuters.com/world/china/china-starts-production-home-grown-immersion-duv-chipmaking-tools-source-2026-07-28/"
       }
     ]
   },
@@ -2337,7 +2362,7 @@
     "subcategory": "EUV projection optics, illuminators and mask metrology",
     "country": "DE",
     "city": "Oberkochen",
-    "founded": 1846,
+    "founded": 1994,
     "ticker": "Private",
     "ownership": "Part of the Zeiss Group, with ASML holding a minority stake in Carl Zeiss SMT",
     "parent": {
@@ -2363,7 +2388,13 @@
     "aiRelevance": "The mirror set limits EUV resolution and is the hardest part of the chain to duplicate.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html"
+    "source": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/high-na-euv-lithography.html",
+    "moreSources": [
+      {
+        "label": "Zeiss: about Zeiss SMT, founded in 1994",
+        "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/about-us.html"
+      }
+    ]
   },
   {
     "name": "Trumpf",
@@ -2884,10 +2915,10 @@
     "founded": 1900,
     "ticker": "7911.T",
     "ownership": "Public",
-    "role": "Makes advanced photomasks through its photomask arm and is building flip-chip BGA substrate capacity for AI packages. Its photomask business became a separate company, Tekscend Photomask, which is listed in Tokyo.",
+    "role": "Makes flip-chip BGA substrates, and is building capacity for AI packages. Its photomask business became a separate company, Tekscend Photomask, which is listed in Tokyo.",
     "chokepoint": "Important",
     "shareNote": null,
-    "aiRelevance": "Toppan supplies both photomasks and AI package substrates, two of the tighter capacity constraints.",
+    "aiRelevance": "Toppan supplies package substrates for AI chips.",
     "source": "https://www.holdings.toppan.com/en/news/2025/12/newsrelease251210_1.html",
     "revenue": {
       "amount": 1805033,
@@ -3085,13 +3116,13 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "process control tools",
-      "share": "56.8 percent",
+      "product": "defect inspection tools for wafers",
+      "share": "85.9 percent",
       "year": "2025",
       "by": "CSET's analysis of TechInsights data",
-      "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"
+      "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N67"
     },
-    "shareNote": "56.8 percent of the process control market in 2025 on CSET's count, against 11.2 percent for Applied Materials, the next largest. Gartner data in KLA's 2026 investor day put it at 56.5 percent in 2024, 6.5 times the nearest competitor. In wafer inspection tools alone it had 85.9 percent in 2025, by CSET's count.",
+    "shareNote": "56.8 percent of the process control market in 2025 on CSET's count, against 11.2 percent for Applied Materials, the next largest. Gartner data in KLA's 2026 investor day put it at 56.5 percent in 2024, 6.5 times the nearest competitor. In defect inspection tools alone it had 85.9 percent in 2025, by CSET's count.",
     "aiRelevance": "A reticle-sized AI die has so much area that a small change in defect density swings yield and cost sharply.",
     "source": "https://d1io3yog0oux5.cloudfront.net/_7791115a123b86b3f10b1a5eb5210224/klatencor/db/1167/10630/presentation/2026+Investor+Day_Khan_Final_IR+copy.pdf",
     "moreSources": [
@@ -3173,7 +3204,7 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "critical dimension metrology tools (CD-SEMs)",
+      "product": "critical dimension metrology tools",
       "share": "71.9 percent",
       "year": "2025",
       "by": "CSET's analysis of TechInsights data",
@@ -3460,13 +3491,13 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "coater/developer tracks",
-      "share": "92.6 percent",
+      "product": "coater/developers",
+      "share": "91 percent",
       "year": "2025",
-      "by": "CSET's analysis of TechInsights data",
-      "source": "https://chipexplorer.eto.tech/?parentNode=N25&selectedNode=N32"
+      "by": "the company's own calculation from Gartner data",
+      "source": "https://www.tel.com/ir/library/report/pjuomj00000000tf-att/fy26q4transcript-e.pdf#page=28"
     },
-    "shareNote": "92.6 percent of the world coater/developer (track) market in 2025, by CSET's analysis of TechInsights data",
+    "shareNote": "91 percent of the world market for coater/developers in 2025, by the company's own calculation from Gartner data. By CSET's analysis of TechInsights data it was 92.6 percent",
     "aiRelevance": "Tokyo Electron holds more than 90 percent of the coater/developer market. That share makes the track linked to each scanner as hard a dependency as the scanner.",
     "source": "https://www.tel.com/ir/library/report/pjuomj00000000tf-att/fy26q4presentations-e.pdf",
     "revenue": {
@@ -3491,7 +3522,7 @@
     "founded": 1968,
     "ticker": "ASM.AS",
     "ownership": "Public",
-    "role": "Makes atomic layer deposition (ALD) tools, which grow films one atomic layer at a time. Chipmakers use ALD to build gate-all-around transistors and high-k dielectrics. ASM also makes epitaxy and plasma-enhanced ALD tools.",
+    "role": "Makes atomic layer deposition (ALD) tools, which grow films a fraction of an atomic layer at a time. Chipmakers use ALD to build gate-all-around transistors and high-k dielectrics. ASM also makes epitaxy and plasma-enhanced ALD tools.",
     "plants": {
       "text": "Makes about 80 percent of all its machines in Singapore, by volume",
       "label": "ASM International, 2026",
@@ -3652,7 +3683,7 @@
     "ownership": "Public",
     "role": "Makes the single-wafer and batch cleaning systems that remove particles and residues between almost every process step. Cleaning is the most frequently repeated operation in a fab. SCREEN also makes coater/developers, where it had 2.6 percent of the 2025 market, second to Tokyo Electron at 92.6, by CSET's analysis of TechInsights data.",
     "chokepoint": "Important",
-    "shareNote": "32 percent of the 2025 market for wet wafer cleaning tools, by CSET's analysis of TechInsights data",
+    "shareNote": "32 percent of the 2025 market for wet etch and clean tools, by CSET's analysis of TechInsights data",
     "aiRelevance": "Defects left by cleaning add up across hundreds of steps and show up as yield loss on large AI dies.",
     "source": "https://www.screen.co.jp/spe/en/products",
     "moreSources": [
@@ -3691,7 +3722,7 @@
     "role": "Supplies wafer cleaning, coater/developer track, etch and packaging systems, mainly to Samsung. By its own description it is Korea's largest maker of chip and display equipment, with sales of about KRW 2.46 trillion in 2025. Through SEMES, Samsung keeps some tool technology in house.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "aiRelevance": "Supplies a meaningful share of the tools inside the fabs that make most of the world's HBM.",
+    "aiRelevance": "Supplies tools to the fabs of Samsung, one of the three main makers of HBM.",
     "revenueUSDb": null,
     "revenueYear": null,
     "source": "https://www.semes.com/en/product/product/view"
@@ -3733,7 +3764,7 @@
     "founded": 1987,
     "ticker": "2330.TW",
     "ownership": "Public, with the Taiwanese state holding a minority stake",
-    "role": "Manufactures almost every leading-edge AI accelerator, including those of Nvidia, AMD and Broadcom and the custom chips of large cloud companies, on its N4, N3 and N2 processes. It also owns CoWoS and SoIC advanced packaging, and its packaging capacity is a tighter constraint than its wafer capacity.",
+    "role": "Manufactures almost every leading-edge AI accelerator, including those of Nvidia, AMD and Broadcom and the custom chips of large cloud companies, on its N4, N3 and N2 processes. It also owns CoWoS and SoIC advanced packaging.",
     "plants": {
       "text": "Makes its newest chips in Taiwan. Has plants in the United States, Japan and China too",
       "label": "TSMC, 2026",
@@ -3741,8 +3772,8 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "CoWoS packaging",
-      "share": "its own technology, used for virtually all high-end AI accelerators",
+      "product": "CoWoS",
+      "share": "its own packaging method, used for virtually all high-end AI chips",
       "year": "2026",
       "by": "Epoch AI",
       "source": "https://epoch.ai/data/ai-chip-components-documentation/methodology"
@@ -3779,7 +3810,7 @@
     },
     "role": "A foundry running its 2 nm class SF2 process in Korea. In December 2026 it said its first fab in Taylor, Texas, was in operation, with mass production planned for 2027. Its gate-all-around transistors, introduced at 3 nm, are in production. Large AI customers keep qualifying it as a second source.",
     "plants": {
-      "text": "Has plants in Giheung, Hwaseong and Pyeongtaek in South Korea, and in Austin and Taylor in the United States. Mass production at Taylor is planned for 2027",
+      "text": "Has plants in Giheung, Hwaseong and Pyeongtaek in South Korea, and in Austin and Taylor in the United States. Its first fab in Taylor was in operation in December 2026, and mass production there is planned for 2027",
       "label": "Samsung, 2026",
       "source": "https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites/"
     },
@@ -4025,7 +4056,7 @@
     "role": "Runs a 2 nm gate-all-around pilot line in Chitose, Hokkaido, using IBM and imec technology and ASML EUV tools. It is Japan's attempt to rebuild leading-edge logic manufacturing.",
     "chokepoint": "Contested",
     "shareNote": null,
-    "aiRelevance": "If it succeeds it becomes the third source of leading-edge AI logic outside Taiwan and Korea.",
+    "aiRelevance": "TSMC, Samsung and Intel make chips of the 2 nm class today, and Rapidus plans to.",
     "revenueUSDb": null,
     "revenueYear": null,
     "source": "https://www.rapidus.inc/en/"
@@ -4076,8 +4107,8 @@
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "HBM",
-      "share": "63.2 percent of revenue",
-      "year": "2025",
+      "share": "56.4 percent of world sales",
+      "year": "first quarter of 2026",
       "by": "IDC, in SK hynix's July 2026 US prospectus",
       "source": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm"
     },
@@ -4759,7 +4790,7 @@
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "dicing saws and grinders",
-      "share": "87 percent of a $1.9 billion market",
+      "share": "87 percent",
       "year": "2025",
       "by": "CSET's analysis of TechInsights data",
       "source": "https://chipexplorer.eto.tech/?parentNode=N69&selectedNode=N71"
@@ -4789,7 +4820,7 @@
     "founded": 1951,
     "ticker": "KLIC",
     "ownership": "Public",
-    "role": "Makes wire bonders, the standard tool of low-cost packaging, and is developing thermocompression and fluxless bonding systems for advanced packages.",
+    "role": "Makes wire bonders, the standard tool of low-cost packaging, and thermocompression bonders for advanced packages.",
     "plants": {
       "text": "Makes its wire bonders in Singapore",
       "label": "Kulicke and Soffa, 2026",
@@ -4797,7 +4828,7 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "wire bonding tools",
+      "product": "wire bonders",
       "share": "64.9 percent",
       "year": "2025",
       "by": "CSET's analysis of TechInsights data",
@@ -4816,7 +4847,13 @@
       "fyStart": "2025-10",
       "fyEnd": "2026-10",
       "source": "https://investor.kns.com/2026-11-18-Kulicke-Soffa-Reports-Fourth-Quarter-2026-Results"
-    }
+    },
+    "moreSources": [
+      {
+        "label": "Kulicke and Soffa: 2025 Annual Report, January 2026",
+        "url": "https://investor.kns.com/download/KulickeSoffa_2025_AR.pdf"
+      }
+    ]
   },
   {
     "name": "EV Group",
@@ -4884,7 +4921,7 @@
     "founded": 1909,
     "ticker": "2802.T",
     "ownership": "Public",
-    "role": "Makes Ajinomoto Build-up Film (ABF), the insulating layer between the copper layers of flip-chip package substrates. Ajinomoto, a food company, developed the material from its amino acid chemistry. It told investors in June 2026 that ABF has held over 95 percent of its market since its launch.",
+    "role": "Makes Ajinomoto Build-up Film (ABF), the insulating layer between the copper layers of flip-chip package substrates. Ajinomoto, a food company, developed the material from work on resins that began with a by-product of its umami seasoning. It told investors in June 2026 that ABF has held over 95 percent of its market since its launch.",
     "plants": {
       "text": "Makes the resin for its film in Gunma and Kawasaki",
       "label": "Ajinomoto, 2026",
@@ -4910,7 +4947,13 @@
       "fyStart": "2025-04",
       "fyEnd": "2026-03",
       "source": "https://www.ajinomoto.co.jp/company/jp/ir/library/securities/main/06/teaserItems1/0/linkList/03/link/FY25Q4_annual%20Securities%20Report_J.pdf#page=154"
-    }
+    },
+    "moreSources": [
+      {
+        "label": "Ajinomoto: on the origins of the film, 5 March 2026",
+        "url": "https://www.ajinomoto.com/stories/the-ajinomoto-groups-unexpected-role-in-semiconductor-manufacturing-the-insulating-film-abf-born-from-aminoscience"
+      }
+    ]
   },
   {
     "name": "Ibiden",
@@ -4997,7 +5040,7 @@
     "city": "Taoyuan",
     "founded": 1990,
     "ticker": "3037.TW",
-    "ownership": "Public. United Microelectronics is its largest shareholder, with 13 percent",
+    "ownership": "Public. UMC is its largest shareholder, with 13 percent",
     "role": "Calls itself a world-leading circuit board company. It makes IC substrates of the ABF and BT types plus high density interconnect boards. ABF substrates were 52 percent of its sales in the second quarter of 2026.",
     "chokepoint": "Important",
     "shareNote": null,
@@ -5167,7 +5210,7 @@
     "founded": 1970,
     "ticker": "011070.KS",
     "ownership": "Public, part of the LG group",
-    "role": "Entered high-end flip-chip BGA substrates in 2022 with a plant in Gumi, adding a third Korean source alongside Samsung Electro-Mechanics. Its larger business is optical modules for smartphones.",
+    "role": "Entered high-end flip-chip BGA substrates in 2022 with a plant in Gumi, adding a third Korean source alongside Samsung Electro-Mechanics. Its larger business is camera modules for smartphones.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Substrate supply has repeatedly limited AI package output, so new FC-BGA makers add capacity where it is short.",
@@ -5429,7 +5472,7 @@
     },
     "chokepoint": "Critical",
     "dominantIn": {
-      "product": "chip test tools",
+      "product": "automated test equipment",
       "share": "62.7 percent",
       "year": "2025",
       "by": "CSET's analysis of TechInsights data",
@@ -5478,7 +5521,7 @@
     "founded": 1960,
     "ticker": "TER",
     "ownership": "Public",
-    "role": "Supplies SoC, memory and system-level test platforms, and forms the automated test equipment duopoly with Advantest. It also sells industrial automation equipment through its robotics arm.",
+    "role": "Supplies SoC, memory and system-level test platforms, and is the second-largest maker of automated test equipment after Advantest. It also sells industrial automation equipment through its robotics arm.",
     "chokepoint": "Important",
     "shareNote": "$2.52 billion of semiconductor test revenue in 2025, service included: $1.89 billion from SoC testers and $0.505 billion from memory testers, per its 2025 10-K",
     "aiRelevance": "The second source for the test capacity that limits AI chip output.",
@@ -5493,7 +5536,13 @@
       "fyStart": "2025-01",
       "fyEnd": "2025-12",
       "source": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/R4.htm"
-    }
+    },
+    "moreSources": [
+      {
+        "label": "CSET, Supply Chain Explorer: provision table, row N120",
+        "url": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+      }
+    ]
   },
   {
     "name": "FormFactor",
@@ -6836,7 +6885,7 @@
     "founded": 1999,
     "ticker": "IFX.DE",
     "ownership": "Public",
-    "role": "Supplies the MOSFETs, gallium nitride devices and power stages used from the grid connection through the rack power shelf to the point-of-load regulator. It is the largest power semiconductor maker, according to Omdia figures Infineon published in August 2026. Those figures give it 17.3 percent of the $32.5 billion market for power discretes and modules in 2025, against 7.2 percent for onsemi.",
+    "role": "Supplies the MOSFETs, gallium nitride devices and power stages used from the grid connection through the rack power shelf to the point-of-load regulator. It is the largest maker of power discretes and modules, according to Omdia figures Infineon published in August 2026. Those figures give it 17.3 percent of the $32.5 billion market for power discretes and modules in 2025, against 7.2 percent for onsemi.",
     "plants": {
       "text": "Makes power semiconductors and analog chips in Dresden. Makes power semiconductors in Villach, Austria. Also makes them in Kulim, Malaysia, silicon carbide ones among them. Packages and tests chips in Melaka, Malaysia",
       "label": "Infineon, 2026",
@@ -6858,6 +6907,10 @@
       {
         "label": "Infineon: Annual report 2026, map of manufacturing sites as of 30 September 2026, page 26",
         "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=26"
+      },
+      {
+        "label": "Nvidia on its 800-volt partners, October 2025",
+        "url": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/"
       }
     ],
     "revenue": {
@@ -6870,13 +6923,7 @@
       "fyStart": "2024-10",
       "fyEnd": "2025-09",
       "source": "https://www.infineon.com/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf#page=93"
-    },
-    "moreSources": [
-      {
-        "label": "Nvidia on its 800-volt partners, October 2025",
-        "url": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/"
-      }
-    ]
+    }
   },
   {
     "name": "Nidec",

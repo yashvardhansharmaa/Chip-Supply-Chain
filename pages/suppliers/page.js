@@ -40,7 +40,7 @@ ${field}</div>`;
   const far = REC.far().map(([p, f, n]) => {
     const ms = REC.M[p].m, ow = X.FARO[p], h = REC.how(p, f, 1), w = ow ? h.replace(/ of world sales of .*(?=, 20\d\d$)/, ' of world sales') : h, k = w.match(/^(over |about )?([\d.]+ percent|four-fifths) (of .*)$/); if (!k) B.no('Dominant firms: words without a share', p, w); views.far[p] = ms.map((m) => m[0]);
     const o = X.MORE[p] || more(ow ? ow[1] : ms.slice(1).filter((m) => (REC.YET[p] || {})[m[0]] === undefined).map(nameOf).filter((x, i, l) => l.indexOf(x) === i && x !== short(f)));
-    return { p, t: ow ? ow[0] : D.P[p].h, a: hp(p), f, n, soft: k[1] ? 1 : 0, v: (k[1] || '') + k[2].replace(' percent', '%'), b: k[3] === 'of world sales, 2025' ? '' : k[3], m: up(w) + '.', s: X.FARS[p], o, mk: X.FARM[p] };
+    return { p, t: ow ? ow[0] : D.P[p].h, a: hp(p), f, n, soft: k[1] ? 1 : 0, v: (k[1] || '') + k[2].replace(' percent', '%'), b: k[3] === 'of world sales, 2025' ? '' : k[3].replace(/^of world sales, (by .*), 2025$/, '$1'), m: up(w) + '.', s: X.FARS[p], o, mk: X.FARM[p] };
   });
   V.fresh(); const rows = sole.concat(lead.concat(far).sort((a, b) => (b.n || 96.5) - (a.n || 96.5))).map(line).join(''); // a method that others use has no share: it stands after "almost all"
   const text = (t, name) => { const q = segs(t); COPY.push((name ? name + ': ' : '') + q.map((x) => x[0] + ' Source: ' + x[1].flatMap((r) => r[0]).map(cite).join('; ') + '.').join(' ')); return V.seg(q); }, head = (t) => { COPY.push('', t); return `<h2>${t}</h2>`; };

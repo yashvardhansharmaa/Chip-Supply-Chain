@@ -35,7 +35,7 @@ exports.OWNER = {
   'Nanya Technology': ['Part of Formosa Plastics Group', ...twse], 'Nan Ya PCB': ['Part of Formosa Plastics Group', ...twse],
   'UTAC Holdings': ['Bought by Wise Road Capital in 2020'],
   'Shinko Electric Industries': ['Taken private in 2025. Under the plan, funds of the state-backed Japan Investment Corporation hold 80 percent, Dai Nippon Printing 15 and Mitsui Chemicals 5', 'F14'],
-  Unimicron: ['Its largest shareholder is United Microelectronics, with 13 percent of it', 'UMC, 2026', 'UMC', 'Annual report for 2025 (Form 20-F), page 141', 'https://www.umc.com/upload/media/08_Investors/Annual_Reports/Form-20_pdf_eng/Form_20-F_December_31_2025.pdf#page=141'],
+  Unimicron: ['Its largest shareholder is UMC, with 13 percent of it', 'UMC, 2026', 'UMC', 'Annual report for 2025 (Form 20-F), page 141', 'https://www.umc.com/upload/media/08_Investors/Annual_Reports/Form-20_pdf_eng/Form_20-F_December_31_2025.pdf#page=141'],
   'Samsung Electro-Mechanics': ['Part of Samsung group', 'Samsung Electro-Mechanics, 2026', 'Samsung Electro-Mechanics', 'Business report for 2025, in Korean, 2026', 'https://m.samsungsem.com/resources/file/kr/ir/archive/25_Business_Report.pdf'],
   'LG Innotek': ['Part of LG group', 'LG Innotek, 2026', 'LG Innotek', 'Business report for 2025, in Korean, 12 March 2026', 'https://dart.fss.or.kr/report/viewer.do?rcpNo=20260312001270&dcmNo=11116775&eleId=9&offset=0&length=0&dtd=dart4.xsd'],
   'Panasonic Industry': ['Part of Panasonic Holdings', 'Panasonic, 2026', 'Panasonic Holdings', 'Group companies, read in 2026', 'https://holdings.panasonic/global/corporate/about/group-companies.html'],

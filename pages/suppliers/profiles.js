@@ -201,6 +201,7 @@ const SRC = {
   AJ17: aj(17),
   AJ18: aj(18),
   DSH: ['Disco, 2026', 'Disco', 'Its history, read 23 December 2026', 'https://www.disco.co.jp/eg/corporate/history/index.html'],
+  DS4: ds(4),
   DS26: ds(26),
   DS2: ds(2),
   DSR: ['Disco, 2026', 'Disco', 'Results for the year to March 2026, 22 April 2026, PDF page 3', 'https://www.disco.co.jp/eg/ir/library/doc/fr/fr20260422.pdf#page=3'],
@@ -362,7 +363,7 @@ const PROFILES = {
     chapter: ['Foundries and Fabs', '../foundries-and-fabs/#foundries-and-fabs--the-chokepoint'],
   },
   'Hon Hai Precision': {
-    facts: [['Founded', '1974, as Hon Hai Plastics Corporation', 'FXH'], ['Based', 'New Taipei City, Taiwan', 'FX2'], ['Employees', '620,433 in March 2026', 'FX136'], ['Sales', 'NT$8.1 trillion in 2025, of which it kept 3.20 percent as operating profit', 'FXR'], ['Owners', 'Its founder, Terry Gou, held 12.40 percent in March 2026', 'FX87']],
+    facts: [['Founded', '1974, as Hon Hai Plastics Corporation. Its formal name is now Hon Hai Precision Industry', 'FXH+f:Hon Hai Precision'], ['Based', 'New Taipei City, Taiwan', 'FX2'], ['Employees', '620,433 in March 2026', 'FX136'], ['Sales', 'NT$8.1 trillion in 2025, of which it kept 3.20 percent as operating profit', 'FXR'], ['Owners', 'Its founder, Terry Gou, held 12.40 percent in March 2026', 'FX87']],
     does: 'TSMC ships Nvidia’s packaged AI chips to Foxconn, which mounts them on circuit boards.[SATA] Nvidia buys the boards back and sells them to server builders, Foxconn among them, SemiAnalysis wrote in April 2025.[SATA]',
     why: [
       ['One of two board makers', 'Foxconn and Wistron did all of this board work for Nvidia in April 2025.[SATA] In February 2026 SemiAnalysis still named the two as the main makers, for Nvidia’s Blackwell chips and the newer Rubin.[SAVR]'],
@@ -495,7 +496,7 @@ const PROFILES = {
       ['Hard for rivals to enter', 'Once a chipmaker, a substrate maker and a supplier work as a team, newcomers find it hard to get in, he said.[AJV] Even large competitors are wary of so small a market, he added.[AJV]'],
       ['Substrates are designed around it', 'Ajinomoto launched the film in 1999.[AJ11] Liquid ink, the earlier insulation, often went on unevenly, trapped air bubbles and took time to dry, it says.[AJH] Designing substrates around the film has since become standard, by its account.[AJ18]'],
     ],
-    limits: 'Ajinomoto makes only the resin, and depends on outside firms to coat it onto film.[AJ19] WaferChem of Taiwan sells a rival film, TBF.[WCH] Wazam of China said in its 2025 report that the main Chinese substrate makers were testing its film.[WAZ]',
+    limits: 'Ajinomoto makes the film’s resin, and depends on outside firms to coat it onto film.[AJ19] WaferChem of Taiwan sells a rival film, TBF.[WCH] Wazam of China said in its 2025 report that the main Chinese substrate makers were testing its film.[WAZ]',
     buyers: {
       head: 'Sales and customers', title: 'Its main product lines, year to March 2026', source: 'AJS210',
       rows: [['Seasonings and foods', '¥936,926 million'], ['Frozen foods', '¥290,308 million'], ['Functional materials, ABF among them', '¥100,782 million'], ['Other health care products', '¥92,665 million'], ['Drug development and manufacturing for other firms', '¥84,860 million'], ['Amino acids for medicines and food', '¥63,195 million']],
@@ -512,7 +513,7 @@ const PROFILES = {
       ['Sixty years of trials', 'Matching its know-how would take the results of more than 60 years of test cuts and engineers who understand them, Disco says.[DS8] Its high share brings in more tests, which train more engineers, it says.[DS8]'],
       ['Blade and machine together', 'Disco says no machine on sale in 1968 could make full use of its thin blades, so it set out to build one.[DSH] One common way to thin and cut a wafer used five Disco tools, SemiAnalysis wrote in 2022.[SADI]'],
     ],
-    limits: 'Disco warns that a technique that replaced its diamond blades and wheels could hurt its results.[DS26] It is developing laser and plasma methods of its own.[DS26] A joint venture of Accretech, its main rival, with Asahi Diamond had begun to ship sample dicing blades by 2026.[ACR]',
+    limits: 'Disco warns that a technique that replaced its diamond blades and wheels could hurt its results.[DS26] It has sold laser saws since 2002.[DS4] It is developing further laser and plasma methods.[DS26] A joint venture of Accretech, its main rival, with Asahi Diamond had begun to ship sample dicing blades by 2026.[ACR]',
     links: [['Disco’s sales in China', '../china/#ex-disco']],
     chapter: ['Test and Assembly', '../test-and-assembly/#test-and-assembly--who-makes-it'],
   },
@@ -600,7 +601,7 @@ const PROFILES = {
     does: 'Before the scanner prints a pattern, a coater/developer spins a film of photoresist onto the wafer and bakes it.[SALT] Afterward it washes part of the film away, leaving the pattern.[SALT]',
     why: [
       ['Approved with the scanner', 'A coater/developer is the only process machine that works joined to the scanner, says Kingsemi, a Chinese rival.[KS20] Each must pass a long, costly trial with the customer’s scanner, so customers stay loyal to one that passes.[KS17]'],
-      ['A large rival stepped back', 'Applied Materials agreed in 2006 to make coater/developers in a venture with Screen of Japan.[AMSK] Three years later it agreed to cut its stake from 48 to 19 percent.[AMS9] Screen had 2.6 percent of world sales in 2025.[x:N32]'],
+      ['A large rival stepped back', 'Applied Materials agreed in 2006 to make coater/developers in a venture with Screen of Japan.[AMSK] Three years later it agreed to cut its stake from 48 to 19 percent.[AMS9] Screen had 2.6 percent of world sales in 2025, by CSET’s count.[x:N32]'],
       ['It helped bring in EUV', 'Tokyo Electron estimates that it makes every coater/developer used with EUV scanners.[TLI] Work with it helped remove EUV patterning defects and bring EUV into mass production, its research partner imec said in 2021.[IMTE]'],
     ],
     limits: 'Kingsemi says it offers coater/developers for scanners up to immersion.[KS20] CSET finds that only Japanese firms make the most advanced ones, for immersion and EUV scanners.[TRK2] Lam Research’s rival method lays resist down dry, and a memory maker chose it for the most advanced DRAM, Lam said in 2025.[LRD] Japan has required an export license for EUV coater/developers since July 2023.[CSJ]',

@@ -435,23 +435,23 @@
     "basis": "measured",
     "shares": {
       "CN": 30,
-      "TW": 28,
+      "TW": 27,
       "Other": 20,
       "KR": 9,
       "JP": 6,
-      "EU-other": 3,
-      "US": 3
+      "US": 4,
+      "EU-other": 3
     },
-    "hhi": 2219,
-    "top2": 58,
-    "method": "ATP site capacity by country on a $95bn market in 2022, carried at stage level (S3) in ETO's provision table. SIA and BCG print the same 2022 split in their 2024 report (Exhibit 2), from BCG's analysis of IPnest, Wolfe Research, Gartner and SEMI data. Columns sum to 99 because of rounding in the source. The source's EU column is carried as Other EU and covers the whole EU, Germany and the Netherlands included.",
-    "note": "The figure is four years old, in the segment where country shares have moved most. SIA's 2025 State of the U.S. Semiconductor Industry report carries a 2024 split on the same site-capacity basis: China 28 percent, Taiwan 20, South Korea 9, Japan 8, Europe 7 and an unattributed Other 26, with the US too small to label. The report does not explain Taiwan's fall from 28 to 20 in two years, so the row keeps the 2022 measurement. The merchant assembly and test firms (OSATs) file their own plant lists, but those lists leave out the captive half of the stage, so they cannot supply a denominator. The split is by site. Amkor's plants count in Korea, the Philippines, Vietnam and China and none in the United States, so the US column is 3. The split also counts the assembly and test that integrated device makers (IDMs) and foundries do in-house, alongside the merchant OSATs. That in-house work is most of what Taiwan, Korea and Japan do in this stage. ETO's table does not name the countries in its 20-point 'various countries' column. Exhibit 13 of the SIA and BCG report breaks that 20 percent down for 2022: Malaysia 7, the Philippines 6, Thailand 2, Singapore 2, Mexico 1, Vietnam under 1 and other countries 2.",
+    "hhi": 2171,
+    "top2": 57,
+    "method": "ATP site capacity by country in 2022, from SIA and BCG's 2024 report (Exhibit 13), which counts the plants of contract firms and of chipmakers. Exhibit 3 of the same report and ETO's provision table (stage S3) print 28 for Taiwan and 3 for the United States. Columns sum to 99 because of rounding in the source. The source's EU column is carried as Other EU and covers the whole EU, Germany and the Netherlands included.",
+    "note": "The figure is four years old, in the segment where country shares have moved most. SIA's 2025 State of the U.S. Semiconductor Industry report carries a 2024 split on the same site-capacity basis: China 28 percent, Taiwan 20, South Korea 9, Japan 8, Europe 7 and an unattributed Other 26, with the US too small to label. The report does not explain Taiwan's fall from 27 to 20 in two years, so the row keeps the 2022 measurement. The merchant assembly and test firms (OSATs) file their own plant lists, but those lists leave out the captive half of the stage, so they cannot supply a denominator. The split is by site. Amkor's plants count in Korea, the Philippines, Vietnam and China and none in the United States, so the US column is 4. The split also counts the assembly and test that integrated device makers (IDMs) and foundries do in-house, alongside the merchant OSATs. That in-house work is most of what Taiwan, Korea and Japan do in this stage. ETO's table does not name the countries in its 20-point 'various countries' column. Exhibit 13 of the SIA and BCG report breaks that 20 percent down for 2022: Malaysia 7, the Philippines 6, Thailand 2, Singapore 2, Mexico 1, Vietnam under 1 and other countries 2.",
     "sources": [
       "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
       "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
       "https://www.semiconductors.org/wp-content/uploads/2025/07/SIA-State-of-the-Industry-Report-2025.pdf"
     ],
-    "source": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv",
+    "source": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
     "aiCritical": false,
     "trend": "China has the largest single share of assembly and test capacity by site, and it has been adding capacity faster than anyone else."
   },

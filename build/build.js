@@ -2079,24 +2079,18 @@ fill('BRIEFING', briefingHTML); fill('GLOSSARY_COUNT', String(glossary.length));
 // the Look up page: one list of every term, firm and chip, alphabetical, each with the kind a reader would call it
 const lkSlug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const lkItems = [];
-// the list's labels sit on one line in sentence case: a firm's stage by the short name the Suppliers ribbons print
-// (Suppliers.SHORT in src/app.js), any other stage name with its later words in lower case unless they are acronyms
-// ("Optics & photonics", "Substrates & PCBs"); data-text keeps the full category, so search still finds it
-const LK_SHORT = {
-  'Equipment subsystems and components': 'Equipment subsystems', 'Advanced packaging and OSAT': 'Advanced packaging',
-  'Interconnect and networking': 'Interconnect', 'AI accelerator vendors': 'Accelerator vendors',
-  'Photoresist and materials': 'Photoresist', 'Metrology and inspection': 'Metrology',
-  'Deposition and etch': 'Deposition and etch', 'Chemicals and gases': 'Chemicals and gases',
-  'Systems and servers': 'Systems and servers', 'Power and cooling': 'Power and cooling',
-  'Silicon and wafers': 'Silicon wafers', 'IP and architecture': 'IP and architecture'
-};
-const lkStage = (c) => LK_SHORT[c] || String(c || 'Firm').split(' ').map((w, i) => (i && !/[A-Z].*[A-Z]/.test(w) ? w.toLowerCase() : w)).join(' ');
+// a firm's entry is the short version of its screen on Suppliers, which pages/suppliers/ gives (glossary.js there, 24 Dec 2026): its name there,
+// what it makes in a few words, its text, and the screen's own sentences, which "Where it appears" quotes. data/suppliers.json keeps its longer
+// "role" for the search and the download, and no page prints it
+const onFirm = (r) => { const p = ownPages.find((x) => x.slug === 'suppliers'); return p && p.entry ? p.entry(r.name) : { name: r.name, what: 'Firm', text: r.role || '', says: '' }; };
 // what the prose calls each entry: the name minus its corporate tail, a known nickname, a chip's model code and codename, a term's acronyms
 const LK_SUFFIX = /\s+(Holdings?|Inc\.?|Incorporated|Corporation|Corp\.?|Co\.?|Ltd\.?|Limited|Group|Technologies|Technology|Electronics|Semiconductors?|Industries|International|Systems|Design|Precision|Information|Chemical|Semi)$/i;
 const LK_NICK = { 'Hon Hai Precision': 'Foxconn', 'Carl Zeiss SMT': 'Zeiss', 'Hewlett Packard Enterprise': 'HPE', 'Tokyo Ohka Kogyo': 'TOK', 'Samsung Electronics': 'Samsung', 'Taiwan Semiconductor Manufacturing': 'TSMC', 'Semiconductor Manufacturing International': 'SMIC', 'Advanced Micro Devices': 'AMD', 'BE Semiconductor Industries': 'Besi', 'Yangtze Memory Technologies': 'YMTC', 'ChangXin Memory Technologies': 'CXMT', 'Shanghai Micro Electronics Equipment': 'SMEE', 'Alphawave Semi': 'Alphawave', 'Nippon Sanso Holdings': 'Nippon Sanso', 'Shin-Etsu Chemical': 'Shin-Etsu', 'Super Micro Computer': 'Supermicro' };
-const lkAliases = (name) => { const out = []; let n = name; for (let i = 0; i < 3; i++) { const m = n.replace(LK_SUFFIX, ''); if (m === n) break; n = m; if (n.length >= 3 && n !== name) out.push(n); } if (LK_NICK[name]) out.push(LK_NICK[name]); return out; };
+// a firm's other name that readers type or a chapter prints
+const LK_ALSO = { Nittobo: ['Nitto Boseki'], SMEE: ['Shanghai Micro Electronics Equipment', 'Shanghai Micro Electronics'], 'Shin-Etsu Chemical': ['Shin-Etsu Handotai'] };
+const lkAliases = (name) => { const out = []; let n = name; for (let i = 0; i < 3; i++) { const m = n.replace(LK_SUFFIX, ''); if (m === n) break; n = m; if (n.length >= 3 && n !== name) out.push(n); } if (LK_NICK[name]) out.push(LK_NICK[name]); return out.concat(LK_ALSO[name] || []); };
 glossary.forEach((g) => { const akas = String(g.aka || '').split(/[;,]/).map((x) => x.trim()).filter((x) => x.length >= 3 && x.toLowerCase() !== g.term.toLowerCase() && !/^[a-z]+$/.test(x)); lkItems.push({ kind: 'term', id: 'lk-term-' + lkSlug(g.term), key: 'gl-' + lkSlug(g.term), name: g.term, alias: akas, label: g.label || 'Term', find: String(g.find || '').split(/,\s*/).filter(Boolean), g, text: [g.term, g.aka || '', g.plain].join(' ') }); });
-suppliers.forEach((r) => lkItems.push({ kind: 'firm', id: 'lk-firm-' + lkSlug(r.name), name: r.name, alias: lkAliases(r.name).concat(r.nativeName ? [r.nativeName] : [], r.folded || []), label: lkStage(r.category), key: r.name, native: r.nativeName || '', def: r.role || '', text: [r.name, r.nativeName || '', r.city || '', COUNTRY[r.country] || r.country || '', r.ticker || '', r.category || '', r.subcategory || '', LK_NICK[r.name] || ''].join(' ') })); // and its role, which its row holds under its link (lkWords, below)
+suppliers.forEach((r) => { const e = onFirm(r); lkItems.push({ kind: 'firm', id: 'lk-firm-' + lkSlug(r.name), name: e.name, alias: (e.name === r.name ? [] : [r.name]).concat(lkAliases(r.name), r.nativeName ? [r.nativeName] : [], r.folded || []).filter((x) => x !== e.name), label: e.what, key: r.name, native: r.nativeName || '', def: e.text, text: [e.name, e.name === r.name ? '' : r.name, r.nativeName || '', r.city || '', COUNTRY[r.country] || r.country || '', r.ticker || '', r.category || '', r.subcategory || '', LK_NICK[r.name] || '', e.what].filter(Boolean).join(' ') }); }); // and its text, which its row holds under its link (lkWords, below), and its role, which the search reads from the data (src/modules/lookup.js)
 landscape.forEach((c) => { const al = []; const bare = c.name.replace(/\s*\(.*\)$/, ''); al.push(bare); bare.split(/\s+/).forEach((t) => { if (/\d/.test(t) && t.length >= 3 && t !== bare) al.push(t); }); const paren = (c.name.match(/\(([^)]*)\)/) || [])[1] || ''; paren.split(/[\s,]+/).forEach((t) => { if ((/^[A-Z][a-z]{3,}$/.test(t) && !/variant|configuration|China|licensed|of|the/i.test(t)) || (/\d/.test(t) && t.length >= 4)) al.push(t); }); if (c.family && c.family.length >= 5 && !/^(TPU|Ascend|Siyuan|Pinghu)\b/.test(c.family) && !/\(/.test(c.family)) al.push(c.family); lkItems.push({ kind: 'chip', id: 'lk-chip-' + lkSlug(c.id), name: `${c.vendor} ${c.name}`, alias: al.filter((x, i, arr) => arr.indexOf(x) === i), label: 'AI chip', key: c.id, def: c.notes || '', text: [c.vendor, c.name, c.family || '', (c.process || {}).node || '', (c.memory || {}).type || ''].join(' ') }); });
 // where a firm or a country stands on Suppliers (pages/suppliers/), from the site's root
 const onSuppliers = (kind, k) => { const p = ownPages.find((x) => x.slug === 'suppliers'), at = p && p.at ? p.at[kind](k) : ''; return 'suppliers/' + (at ? '#' + at : ''); };
@@ -2117,9 +2111,9 @@ lkItems.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' 
    Under its link, hidden until the entry opens, each row holds the entry's own words, which the Glossary reads them from
    (30 Oct 2026), so every name and definition is in the page as delivered, for search engines: its kind; a term's other
    names, definition, reason and the chapter it is read in, as data/glossary.json gives them; a firm's own name in its own
-   script and its role, a chip's notes, a country's role, as DATA has them. A term's search words are its name, other names
-   and definition, which the Glossary reads from these, so its row carries no data-text; a firm's and a country's are its
-   data-text and its role. A letter's head takes focus when a letter is chosen */
+   script and its text from Suppliers, a chip's notes, a country's role, as DATA has them. A term's search words are its name, other names
+   and definition, which the Glossary reads from these, so its row carries no data-text; a firm's are its data-text, its
+   text and its longer role in the data, and a country's its data-text and its role. A letter's head takes focus when a letter is chosen */
 const LK_LETTERS = ['0-9'].concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
 const lkLetter = (n) => { const c = String(n).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '0-9'; };
 const lkPara = (cls, t) => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
@@ -2127,7 +2121,7 @@ const lkPara = (cls, t) => (t ? `<p class="${cls}">${esc(t)}</p>` : '');
 const LK_PAGES = { 'export-controls': 'Export Controls', china: 'the China page', chips: 'AI Chips', suppliers: 'Suppliers' };
 const lkWords = (i) => {
   if (i.kind === 'term') { const g = i.g, t = g.chapter ? chapterTitle(g.chapter) : null; return lkPara('gl-rk', i.label) + lkPara('gl-ra', g.aka) + lkPara('gl-rp', g.plain) + lkPara('gl-rw', g.why) + (t ? `<p class="gl-rc">Read it in <a href="${esc(g.chapter)}/" data-ch="${esc(g.chapter)}">${esc(t)}</a></p>` : LK_PAGES[g.page] ? `<p class="gl-rc">Read it in <a href="${esc(g.page)}/">${esc(LK_PAGES[g.page])}</a></p>` : ''); }
-  return lkPara('gl-rk', i.kind === 'firm' ? 'Firm · ' + i.label : i.label) + lkPara('gl-ra', i.native) + lkPara('gl-rp', i.def);
+  return lkPara('gl-rk', i.kind === 'firm' ? 'Firm · ' + i.label : i.label) + lkPara('gl-ra', [i.kind === 'firm' && i.key !== i.name ? i.key : '', i.native].filter(Boolean).join(', ')) + lkPara('gl-rp', i.def);
 };
 const lkRow = (i) => `<li class="gl-r" id="${esc(i.id)}" data-kind="${i.kind}" data-key="${esc(i.key || i.name)}"${i.alias && i.alias.length ? ` data-alias="${esc(i.alias.join('|'))}"` : ''}${i.find && i.find.length ? ` data-find="${esc(i.find.join('|'))}"` : ''}${i.g && i.g.mark === false ? ' data-nolink' : ''} data-label="${esc(i.label)}"${i.kind === 'term' ? '' : ` data-text="${esc(i.text.toLowerCase().replace(/\s+/g, ' '))}"`}><a href="#${esc(i.kind === 'term' ? i.key : i.id)}"${i.kind === 'term' ? ` id="${esc(i.key)}"` : ''}>${esc(i.name)}</a><div class="gl-rd" hidden>${lkWords(i)}</div></li>`;
 const lookupListHTML = LK_LETTERS.map((L) => { const rows = lkItems.filter((i) => lkLetter(i.name) === L); return rows.length ? `<li class="gl-g" data-l="${L}"><h3 class="gl-lh" id="gl-lh-${L}" tabindex="-1">${L === '0-9' ? '0–9' : L}</h3><ul class="gl-rows">${rows.map(lkRow).join('')}</ul></li>` : ''; }).join('');
@@ -2284,7 +2278,7 @@ writeAsset('kit.js', platesKit.code);
 const homeData = Object.assign({}, data); delete homeData.landscape; delete homeData.suppliers;
 const entryChips = landscape.map((c) => { const k = c.compute || {}, m = c.memory || {}, p = c.process || {}; return { id: c.id, slug: c.slug, name: c.name, vendor: c.vendor, vendorCountry: c.vendorCountry, announced: c.announced, shipping: c.shipping, shippingKind: c.shippingKind, shippingAlso: c.shippingAlso, shippingChina: c.shippingChina, status: c.status, target: c.target, process: p, memory: { type: m.type, stacks: m.stacks, capacityGB: m.capacityGB, bandwidthTBs: m.bandwidthTBs }, compute: { fp16TFLOPS: k.fp16TFLOPS, fp8TFLOPS: k.fp8TFLOPS, fp4TFLOPS: k.fp4TFLOPS }, tdpW: c.tdpW, exportStatus: c.exportStatus, notes: c.notes }; });
 writeAsset('data.js', `window.CP_DATA = ${JSON.stringify(homeData)};\n`);
-const entryFirms = suppliersData.map((r) => { const o = Object.assign({}, r, { at: onSuppliers('firm', r.name) }); ['revenue', 'revenueUSD', 'revenueUSDBasis', 'moreSources'].forEach((k) => delete o[k]); return o; });
+const entryFirms = suppliersData.map((r) => { const e = onFirm(r), o = Object.assign({}, r, { at: onSuppliers('firm', r.name), what: e.what, says: e.says }); ['revenue', 'revenueUSD', 'revenueUSDBasis', 'moreSources', 'shareNote', 'aiRelevance'].forEach((k) => delete o[k]); return o; });
 // (and the line that tells two names apart, for "EUV vs DUV": the pairs whose two names have entries)
 const glNames = new Set(glossary.map((g) => g.term)), glPairs = readJSON(path.join(root, 'data', 'glossary-pairs.json'), []).filter((p) => p.slice(0, 2).every((k) => k.split('|').some((n) => glNames.has(n))));
 writeAsset('entries.js', `window.CP_DATA.landscape = ${JSON.stringify(entryChips)};\nwindow.CP_DATA.suppliers = ${JSON.stringify(entryFirms)};\nwindow.CP_PAIRS = ${JSON.stringify(glPairs)};\n`);

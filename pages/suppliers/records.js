@@ -3,7 +3,8 @@
    R(part, { of: what the share is a share of, y: year of the data, n: how many makers the source gives, m: the makers })
    kind: makers whose share is of another product, which goes by its own name on their screens and in a list of its own.
    a maker: [firm, share or words, own basis]. '@Name, Country' is a maker a source names that is not on the list. A number is a
-   percent of world sales. row: the CSET row, checked against its public table */
+   percent of world sales. row: the CSET row, checked against its public table. by: who counted the numbers, where the first maker's share is
+   its own count and stands above them. all: 1 where CSET's row adds up to 95 percent or more and the first share is not CSET's */
 'use strict';
 const M = {};
 const R = (id, o) => { M[id] = Object.assign({ y: '2025' }, o); };
@@ -14,10 +15,10 @@ R('licensed-circuit-designs', { m: L('Arm Holdings', 'Synopsys', 'Cadence Design
 R('ai-chips', { m: L(['Nvidia', 'the leader'], 'AMD', 'Intel', 'Qualcomm', 'Cerebras Systems', 'Groq', 'SambaNova Systems', 'd-Matrix', 'Etched', 'Tenstorrent', 'Rebellions', 'FuriosaAI', 'HiSilicon', 'Cambricon Technologies', 'Hygon Information Technology', 'Moore Threads', 'Biren Technology', 'MetaX', 'Iluvatar CoreX'), verb: 'design' });
 R('custom-ai-chips', { m: L('Broadcom', 'Marvell Technology', 'Google', 'Annapurna Labs', 'Microsoft Azure Silicon', 'Meta Platforms', 'Alchip Technologies', 'Global Unichip', 'MediaTek'), verb: 'design' });
 R('server-processors', { m: L('Intel', 'AMD', 'Nvidia', 'Arm Holdings', 'Hygon Information Technology', 'Microsoft Azure Silicon'), verb: 'design' });
-R('polysilicon', { m: L(['Wacker Chemie', 'one of five major makers'], ['Hemlock Semiconductor', 'one of five major makers'], ['OCI Holdings', 'one of five major makers'], ['Tokuyama', 'one of five major makers'], ['SUMCO', 'owns the former Mitsubishi business, one of the five, since 2023']) });
+R('polysilicon', { m: L(['Wacker Chemie', 'one of five major makers in 2025, Siltronic says'], ['Hemlock Semiconductor', 'one of five major makers in 2025, Siltronic says'], ['OCI Holdings', 'one of five major makers in 2025, Siltronic says'], ['Tokuyama', 'one of five major makers in 2025, Siltronic says'], ['SUMCO', 'owns the former Mitsubishi Materials business, one of the five, since 2023']) });
 R('silicon-wafers', { m: L(['Shin-Etsu Chemical', { v: 22.24, t: '22.24 percent of world capacity for 300 mm wafers at the end of 2024, Eswin estimated' }], ['SUMCO', { v: 20.31, t: '20.31 percent of world capacity for 300 mm wafers at the end of 2024, Eswin estimated' }], ['GlobalWafers', 'one of the five largest'], ['Siltronic', 'one of the five largest'], ['SK Siltron', 'one of the five largest'], 'National Silicon Industry Group', 'Eswin Material', '@Zhonghuan Advanced, China') });
 R('soi-wafers', { m: L(['Soitec', 'nearly all are made with its process, it says'], 'GlobalWafers', 'National Silicon Industry Group') });
-R('photoresist', { m: L('JSR Corporation', ['Tokyo Ohka Kogyo', { v: 26.1, t: '26.1 percent of world shipments, by its own count, 2025' }], 'Shin-Etsu Chemical', 'Fujifilm', 'Sumitomo Chemical', 'Inpria', 'Dongjin Semichem', 'Qnity Electronics', '@Hubei Dinglong, China') });
+R('photoresist', { m: L(['Tokyo Ohka Kogyo', { v: 26.1, t: '26.1 percent of world shipments, by its own count, 2025' }], 'JSR Corporation', 'Shin-Etsu Chemical', 'Fujifilm', 'Sumitomo Chemical', 'Inpria', 'Dongjin Semichem', 'Qnity Electronics', '@Hubei Dinglong, China') });
 R('polishing-slurry', { m: L('Fujimi Incorporated', 'Fujifilm', 'Resonac Holdings', 'AGC Inc.', 'Qnity Electronics', 'Entegris', 'Merck KGaA', 'Dongjin Semichem', '@Anji, China') });
 R('hydrofluoric-acid', { m: L('Stella Chemifa', 'Morita Chemical Industries', 'Soulbrain', 'Fujifilm', 'Tokuyama', 'OCI Holdings', 'Tokyo Ohka Kogyo', '@BASF, Germany', '@Honeywell, United States', '@Kanto Chemical, Japan') });
 R('bulk-gases', { m: L('Linde', 'Air Liquide', 'Air Products', 'Nippon Sanso Holdings') });
@@ -35,7 +36,7 @@ R('immersion-scanners', { row: 'N22', m: L(['ASML', 99.3], 'Nikon', ['@Shanghai 
 R('duv-lasers', { n: 2, m: L(['Cymer', 'one of two for the scanners ASML and Nikon sell'], ['Gigaphoton', 'one of two for the scanners ASML and Nikon sell']) });
 R('older-lithography', { row: 'N105', m: L(['ASML', 66, 'KrF lithography tools'], ['Canon', 53.7, 'i-line lithography tools', 'N106'], ['Nikon', 5.6, 'dry ArF lithography tools', 'N21'], ['SMEE', 4.2, 'i-line lithography tools', 'N106'], ['SUSS MicroTec', 82.2, 'mask aligners', 'N123'], ['EV Group', 7.4, 'mask aligners', 'N123']), kind: { 'SUSS MicroTec': 'Mask aligners', 'EV Group': 'Mask aligners' } });
 R('nanoimprint', { row: 'N107', of: 'imprint lithography tools', m: L(['EV Group', 90.8], 'Canon', ['@GigaLane, South Korea', 5.3]) });
-R('coating-tracks', { row: 'N32', m: L(['Tokyo Electron', 92.6], ['SCREEN Holdings', 2.6], ['SEMES', 1.9], ['Lam Research', 1.4], 'SUSS MicroTec', ['@Kingsemi, China', 'controlled by Naura, said in April 2026 that it sells one for immersion scanners']) });
+R('coating-tracks', { row: 'N32', by: 'CSET’s count', all: 1, m: L(['Tokyo Electron', { v: 91, t: '91 percent of world sales, by its own calculation from Gartner data, 2025' }], ['SCREEN Holdings', 2.6], ['SEMES', 1.9], ['Lam Research', 1.4], 'SUSS MicroTec', ['@Kingsemi, China', 'controlled by Naura, said in April 2026 that it sells one for immersion scanners']) });
 R('euv-mask-blanks', { y: '2026', m: L(['Hoya', { v: 80, t: 'about four-fifths of the market in the year to March 2026, by its own chart' }], ['AGC Inc.']) });
 R('duv-mask-blanks', { m: L('Shin-Etsu Chemical', 'Hoya', 'AGC Inc.') });
 R('photomasks', { m: L('Photronics', 'Dai Nippon Printing', ['Toppan Holdings', 'through Tekscend Photomask, a separate listed company'], 'Hoya', 'Shenzhen Qingyi Photomask', 'Shenzhen Newway Photomask', ['TSMC', 'for its own chips'], ['SMIC', 'for its own chips']) });
@@ -60,7 +61,7 @@ R('alignment-measuring-machines', { row: 'N114', m: L(['KLA', 51.5], ['ASML', 47
 R('line-width-microscopes', { row: 'N66', of: 'critical dimension metrology tools', m: L(['Hitachi High-Tech', 71.9], ['Applied Materials', 27.5]) });
 R('leading-edge-chips', { n: 3, y: '2026', m: L(['TSMC', 'one of three'], ['Samsung Foundry', 'one of three'], ['Intel Foundry', 'one of three'], ['Rapidus', 'making prototypes']) });
 R('older-chips', { m: L('SMIC', 'Hua Hong Semiconductor', 'GlobalFoundries', 'UMC', 'Tower Semiconductor') });
-R('hbm', { y: 'early 2026', n: 3, m: L(['SK hynix', 56.4], ['Micron Technology', 23.1], ['Samsung Memory', 20.5], ['CXMT', 'began mass production of HBM3E in November 2026, Morgan Stanley said, according to Reuters'], ['@XMC, China', 'beginning to make it, Epoch AI said in September 2026']) });
+R('hbm', { y: 'first quarter of 2026', n: 3, m: L(['SK hynix', 56.4], ['Micron Technology', 23.1], ['Samsung Memory', 20.5], ['CXMT', 'began mass production of HBM3E in November 2026, Morgan Stanley said, according to Reuters'], ['@XMC, China', 'beginning to make it, Epoch AI said in September 2026']) });
 R('dram', { y: '2026', m: L(['SK hynix', 'one of three that together took over 90 percent of world sales, early 2026'], ['Samsung Memory', 'one of three that together took over 90 percent of world sales, early 2026'], ['Micron Technology', 'one of three that together took over 90 percent of world sales, early 2026'], 'CXMT', 'Nanya Technology', 'Winbond Electronics') });
 R('flash-storage', { m: L(['Samsung Memory', { v: 32.9, t: '32.9 percent of world sales, by figures published in 2025' }], ['SK hynix', { v: 19.7, t: '19.7 percent of world sales, by figures published in 2025' }], ['Kioxia', { v: 14.9, t: '14.9 percent of world sales, by figures published in 2025' }], ['Micron Technology', { v: 11.9, t: '11.9 percent of world sales, by figures published in 2025' }], ['Sandisk', { v: 10.1, t: '10.1 percent of world sales, by figures published in 2025' }], ['YMTC', { v: 8.9, t: '8.9 percent of world sales, by figures published in 2025' }]) });
 R('advanced-packaging', { y: '2026', m: L(['TSMC', 'the leader'], 'ASE Technology Holding', 'Amkor Technology', 'Intel Foundry', 'JCET Group', 'Powertech Technology', 'Tongfu Microelectronics'), verb: 'do' });
@@ -97,7 +98,7 @@ R('liquid-cooling', { m: L('CoolIT Systems', 'Vertiv', 'Delta Electronics', 'Sch
 exports.YET = { 'leading-edge-chips': { Rapidus: 'Rapidus is making prototypes.' }, 'immersion-scanners': { '@Shanghai Aishengna, China': 'Shanghai Aishengna is reported to have started.' }, 'glass-core-substrates': { Absolics: 'Absolics is preparing to make them.', 'Samsung Electro-Mechanics': 'Samsung Electro-Mechanics is preparing to make them.', Corning: '' } };
 /* parts whose list of makers is whole, or nearly: a source counts them, or the shares in CSET's row add up to 95 percent or more. Elsewhere
    makers are missing, and a firm's screen does not name two or three others as if they were all */
-exports.whole = (id) => { const r = M[id], s = r.m.filter((x) => typeof x[1] === 'number' && !x[2]).reduce((a, x) => a + x[1], 0); return !!r.n || s >= 95; };
+exports.whole = (id) => { const r = M[id], s = r.m.filter((x) => typeof x[1] === 'number' && !x[2]).reduce((a, x) => a + x[1], 0); return !!r.n || !!r.all || s >= 95; };
 /* firms that design and do not build. They never stand under "Others" where the part is something that is built */
 exports.DESIGN = ['Nvidia', 'AMD'];
 /* a heading over a list of makers whose source counts the major ones alone */
@@ -105,7 +106,7 @@ exports.HEAD = { polysilicon: 'Five major makers' };
 /* a maker's standing in one line. full: with the year, for a list. short: for the line under a country's item */
 exports.M = M;
 exports.maker = (id, firm) => M[id].m.find((x) => x[0] === firm);
-exports.how = (id, firm, full) => { const r = M[id], x = r.m.find((y) => y[0] === firm); if (!x || x[1] === undefined) return ''; if (typeof x[1] === 'string') return x[1]; if (typeof x[1] === 'object') return full ? x[1].t : x[1].t.replace(/, (by figures published in )?20\d\d$/, ''); const of = x[2] || r.of; return x[1] + ' percent of world sales' + (of ? ' of ' + of : '') + (full ? ', ' + r.y : ''); };
+exports.how = (id, firm, full) => { const r = M[id], x = r.m.find((y) => y[0] === firm); if (!x || x[1] === undefined) return ''; if (typeof x[1] === 'string') return x[1]; if (typeof x[1] === 'object') return full ? x[1].t : x[1].t.replace(/, (by figures published in )?20\d\d$/, ''); const of = x[2] || r.of; return x[1] + ' percent of world sales' + (of ? ' of ' + of : '') + (r.by ? ', by ' + r.by : '') + (full ? ', ' + r.y : ''); };
 exports.share = (id, firm) => { const x = exports.maker(id, firm); return !x ? null : typeof x[1] === 'number' ? x[1] : x[1] && x[1].v ? x[1].v : null; };
 /* the parts one firm leads by far: over 60 percent of world sales, and no source gives a full count of makers */
 exports.far = () => Object.keys(M).filter((id) => !M[id].n && M[id].m.length).map((id) => [id, M[id].m[0][0], exports.share(id, M[id].m[0][0])]).filter((x) => x[2] >= 60).sort((a, b) => b[2] - a[2]);

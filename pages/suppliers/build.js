@@ -2,7 +2,7 @@
    import.js's files (generate.js, records.js, content.js, client/); this puts them in the site: the shared files, the head's facts,
    the pictures and the search entries. */
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), GLO = require('./glossary.js');
 module.exports = function (ctx) {
   const { data: D, main, after, pre, plants: PLANTS } = require('./generate.js'), read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
   const firms = Object.keys(D.F), parts = Object.keys(D.P), countries = Object.keys(D.C), live = new Map((ctx.data.suppliers || []).map((r) => [r.name, r]));
@@ -14,6 +14,14 @@ module.exports = function (ctx) {
   firms.forEach((n) => { const same = (u) => String(u).replace(/^http:/, 'https:'), own = (PLANTS[n] || []).flatMap((x) => x[0].map((i) => same(D.S[i][3]))), r = live.get(n) || {}, all = [r.source].concat((r.moreSources || []).map((x) => x.url), r.plants ? [r.plants.source] : []).map(same);
     if (r.plants && !own.includes(same(r.plants.source))) ctx.warn(`Suppliers: ${n}'s plants rest on another source in data/suppliers.json than on its screen`);
     own.filter((u) => !all.includes(u)).forEach((u) => ctx.warn(`Suppliers: ${n}'s screen gives a source for its plants that data/suppliers.json does not have: ${u}`)); });
+  // what the Glossary says of each firm (glossary.js here): it stops the build where a line says something the firm's screen does not. The one
+  // line of facts the Glossary prints beside it, what a dominant firm dominates (data/suppliers.json "dominantIn"), is held to the same
+  { const V = require('./client/view.js')(D), wrong = []; Object.keys(GLO.OWN).forEach((n) => { if (!D.F[n]) wrong.push(`${n}: no such firm`); });
+    firms.forEach((n) => { const lines = GLO.lines(V, D.L['f:' + n]), r = live.get(n) || {}, d = r.dominantIn, from = D.S.map((s) => s.join(' ')).join(' ');
+      GLO.faults(GLO.entry(D, n), lines, from).forEach((x) => wrong.push(`${n}: ${x}`));
+      if (d) GLO.faults([d.product, d.share, d.year].filter(Boolean).join(', '), lines, from).forEach((x) => wrong.push(`${n}, "dominantIn" in data/suppliers.json: ${x}`));
+      const born = D.F[n].pr && (D.F[n].pr.fa.find((x) => x[0] === 'Founded') || [])[1]; if (born && !born.startsWith(String(r.founded))) wrong.push(`${n}: founded in ${r.founded} in data/suppliers.json, and on its screen "${born}"`); });
+    if (wrong.length) throw new Error('the Glossary and Suppliers differ:\n  ' + wrong.join('\n  ')); }
   const withRev = [...live.values()].filter((r) => r.revenueShown && r.revenueShown.filed).length;
   return {
     slug: 'suppliers', h1: 'Suppliers', mainClass: 'su', main, after,
@@ -37,6 +45,9 @@ module.exports = function (ctx) {
     search: firms.map((n) => { const f = D.F[n], r = live.get(n) || {}; return { kind: 'Supplier', title: n, text: f.s, more: [f.sh, r.nativeName, r.city, r.category, r.subcategory].concat(f.pr ? f.pr.do.concat(...f.pr.why.map((w) => [[w[0] + '.']].concat(w[1])), f.pr.li).map((x) => x[0]) : []).concat(r.folded || []).filter(Boolean).join(' '), href: 'suppliers/#' + D.L['f:' + n] }; })
       .concat(parts.map((p) => ({ kind: 'Part', title: D.P[p].h, text: D.P[p].s, more: D.P[p].k, href: 'suppliers/#' + p })),
         countries.map((c) => ({ kind: 'Country', title: D.N[c], text: (D.C[c].it[0] || {}).s || '', href: 'suppliers/#' + D.L['c:' + c] }))),
+    // a firm's entry in the Glossary: its name there, what it makes in a few words, its text, and the sentences of its screen here, which
+    // the Glossary quotes where another entry is named in them
+    entry: (n) => { const f = D.F[n], p = f.pr; return { name: GLO.head(D, n), what: f.w, text: GLO.entry(D, n), says: [f.s].concat(p ? [].concat(p.do, ...p.why.map((w) => w[1]), p.li, p.mo ? p.mo[1] : [], p.by ? p.by.x : []).map((x) => x[0]) : f.a.map((x) => x + '.')).join(' ') }; },
     // where the Glossary's firms and countries stand on this page
     at: { firm: (n) => D.L['f:' + n], country: (c) => D.L['c:' + c] || D.L['w:' + c] },
   };

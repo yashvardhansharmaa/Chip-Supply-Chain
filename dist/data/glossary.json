@@ -2,7 +2,7 @@
   {
     "term": "ABF",
     "aka": "Ajinomoto Build-up Film, build-up film, ABF build-up film, ABF substrate, ABF substrates",
-    "plain": "The insulating film inside the substrate, the small layered board that the chips in a high-end package sit on. The board is built up in layers, and a sheet of this epoxy film, about 10 micrometers thick, separates each layer of copper wiring from the next. The Japanese food company Ajinomoto first developed it in 1999.",
+    "plain": "The insulating film inside the substrate, the small layered board that the chips in a high-end package sit on. The board is built up in layers, and a sheet of this epoxy film, about 10 micrometers thick, separates each layer of copper wiring from the next. The Japanese food company Ajinomoto launched it in 1999.",
     "why": "Ajinomoto told investors in June 2026 that its build-up film has held over 95 percent of its market since its launch. The company says practically all high-performance computers and servers rely on it.",
     "chapter": "substrates-and-pcbs"
   },
@@ -40,7 +40,7 @@
     "term": "ATE",
     "aka": "automated test equipment, automatic test equipment, tester",
     "plain": "Automated test equipment, or ATE, is the machine that connects to a chip, on the wafer or in its package, feeds it test patterns and checks whether the answers coming back are right. Advantest's July 2026 investor guide counts test as the only manufacturing step that puts electrical signals through the chip.",
-    "why": "An AI accelerator joins a dozen expensive pieces, and one bad piece scraps them all. So each die is tested before assembly. Advantest's April 2025 investor guide put Advantest and Teradyne at about 80 percent of the tester market.",
+    "why": "An AI accelerator joins a dozen expensive pieces, and one bad piece scraps them all. So each die is tested before assembly. Advantest of Japan took 62.7 percent of world sales of testers in 2025, and Teradyne of the United States 21.8 percent, by CSET's count.",
     "chapter": "test-and-assembly"
   },
   {
@@ -204,7 +204,7 @@
     "term": "EDA",
     "aka": "electronic design automation, chip design software",
     "plain": "The software that turns a description of what a chip should do into the exact pattern of shapes to be printed on silicon. It also proves the design will work before anyone commits money to masks and wafers.",
-    "why": "Three vendors, Synopsys, Cadence and Siemens EDA, sell the only software that covers every step of designing a leading-edge chip. Since October 2022 software made for designing chips with gate-all-around transistors has needed a US export license, and since December 2026 software for backside power delivery has needed one too. In May 2025 the US government sent letters to the three vendors requiring a license for all their sales to China, and it lifted the requirement on 2 July.",
+    "why": "CSIS, a think tank, names three vendors whose software covers the whole design of a chip, Synopsys, Cadence and Siemens EDA. Software made for designing chips with gate-all-around transistors has needed a US license for China since October 2022. Software for backside power delivery has needed one for every country since December 2026, close partners excepted. In May 2025 the US government sent letters to the three vendors requiring a license for all their sales to China, and it lifted the requirement on 2 July.",
     "chapter": "design-and-eda"
   },
   {
@@ -242,7 +242,7 @@
   {
     "term": "EUV",
     "aka": "extreme ultraviolet, extreme-ultraviolet, EUV scanner, EUV scanners, extreme ultraviolet lithography",
-    "plain": "The light that prints the finest layers of every leading-edge chip, and the machines that print with it. Its wavelength is 13.5 nanometers, and shorter light draws finer lines. Air and glass both absorb it, so the machine works in a vacuum and carries the light on mirrors. The light comes from droplets of molten tin, 50,000 a second, each hit twice by a laser.",
+    "plain": "The light that prints the finest layers of every leading-edge chip, and the machines that print with it. Its wavelength is 13.5 nanometers, and shorter light draws finer lines. Air and glass both absorb it, so the machine works in a vacuum and carries the light on mirrors. The light comes from droplets of molten tin, each hit twice by a laser. ASML's latest commercial sources use 60,000 droplets a second, the company says.",
     "why": "The finest layers set how densely transistors and wires pack, so the most advanced AI chips depend on EUV. Only ASML makes the machines, and export controls block it from shipping them to Chinese chipmakers.",
     "chapter": "lithography",
     "find": "13.5 nm, EUV light, EUV machine, EUV machines, EUV lithography"
@@ -313,7 +313,7 @@
     "term": "GPU",
     "aka": "graphics processing unit, GPUs",
     "plain": "A processor originally built to draw video game images by doing thousands of simple calculations at once. Neural networks turned out to need the same kind of arithmetic, so the GPU became the default AI processor.",
-    "why": "In data centers, GPUs train AI models and run them to answer requests. Nvidia chips supplied over 66 percent of the AI computing capacity in use at the end of 2025, Epoch AI estimates. The US required a license for Nvidia's H20 in April 2025. Since January 2026 it has reviewed applications to sell the H200 to buyers in China case by case.",
+    "why": "In data centers, GPUs train AI models and run them to answer requests. Nvidia designed over 66 percent of the AI computing capacity in use at the end of 2025, Epoch AI says. The US required a license for Nvidia's H20 in April 2025. Since January 2026 it has reviewed applications to sell the H200 to buyers in China case by case.",
     "chapter": "systems-and-networking",
     "find": "graphics card, graphics cards, graphics chip, GPU chip"
   },
@@ -321,7 +321,7 @@
     "term": "gross margin",
     "aka": "",
     "plain": "The share of a sale left over after paying what it cost to make the thing, before research, sales and overheads are counted. A 70 percent gross margin means $70 of every $100 of revenue is left after manufacturing cost.",
-    "why": "It differs widely along the chip supply chain. Across nine firms from memory to server assembly, company-wide gross margins in quarters ended August to October 2026 ran from 86.8 percent at Micron, a memory maker, to 6.02 percent at Hon Hai, which assembles servers and other electronics.",
+    "why": "It differs widely along the chip supply chain. Across nine firms from memory to server assembly, company-wide gross margins in quarters ended August to October 2026 ran from 86.8 percent at Micron, a memory maker, to 6.02 percent at Foxconn, which assembles servers and other electronics.",
     "chapter": "component-costs"
   },
   {
@@ -335,14 +335,14 @@
   {
     "term": "High-NA EUV",
     "aka": "high numerical aperture extreme ultraviolet, ASML EXE series, High-NA, High NA, High-NA scanners, High-NA machine, High-NA tools",
-    "plain": "The next generation of extreme ultraviolet machine, whose larger mirrors collect light over a wider angle and so print smaller features. The wider optics also halve the area the machine can print in one exposure, so a large chip has to be stitched together from two exposures.",
+    "plain": "The newest kind of extreme ultraviolet scanner, whose larger mirrors collect light over a wider angle and so print smaller features. The wider optics also halve the area the machine can print in one exposure, so a large chip has to be stitched together from two exposures.",
     "why": "It cuts the smallest printable feature from 13 nanometers to 8, and TSMC expects more AI chip layers to need it. Each machine sells for an estimated $350 to $400 million. Intel says it uses High-NA in volume production for select layers of some 18A products. TSMC plans to use it in high-volume manufacturing from 2030.",
     "chapter": "lithography"
   },
   {
     "term": "hybrid bonding",
     "aka": "direct bond interconnect, SoIC, Foveros Direct, copper pad to copper pad",
-    "plain": "Joining two chips by bonding their copper pads, and the glass-like insulator around them, directly to each other, with no solder in between. Removing the solder lets connections be packed much more tightly and shortens the path heat has to travel out.",
+    "plain": "Joining two chips, or two whole wafers, by bonding their copper pads, and the glass-like insulator around them, directly to each other, with no solder in between. Removing the solder lets connections be packed much more tightly and shortens the path heat has to travel out.",
     "why": "A tech note on SK hynix's newsroom puts typical microbumps about 20 micrometers apart and hybrid-bonded pads under 1 micrometer apart. It expects full-scale use in HBM at HBM4E or HBM5, where stacks are projected to pass twenty layers.",
     "chapter": "advanced-packaging"
   },
@@ -468,7 +468,7 @@
     "term": "metrology",
     "aka": "process control, when grouped with inspection, metrology and inspection, inspection tools",
     "plain": "Measuring what a factory actually built: how wide a printed line came out, how thick a film is, whether this layer sits exactly on top of the last one. Inspection is the related job of finding flaws.",
-    "why": "A fab that cannot buy sensitive inspection tools finds fewer of the defects that lower its yield, so its yield rises more slowly. KLA held 56.8 percent of the market for these tools in 2025, by CSET's count.",
+    "why": "A fab that cannot buy sensitive inspection tools finds fewer of the defects that lower its yield, so its yield rises more slowly. KLA held 56.8 percent of the market for measuring and inspection tools of all kinds in 2025, by CSET's count, and 85.9 percent for the tools that inspect wafers for defects.",
     "chapter": "metrology-and-inspection"
   },
   {
@@ -524,8 +524,8 @@
   },
   {
     "term": "overlay",
-    "aka": "overlay error, alignment",
-    "plain": "How precisely one printed layer of a chip lands on top of the layer beneath it. Before each exposure the scanner finds marks printed in earlier layers and lines the new layer up on them to within a few nanometers, across a disc 300 millimeters wide.",
+    "aka": "overlay error, alignment, single-machine overlay, dedicated chuck overlay",
+    "plain": "How precisely one printed layer of a chip lands on top of the layer beneath it. Before each exposure the scanner finds marks printed in earlier layers and lines the new layer up on them to within a few nanometers, across a disc 300 millimeters wide. Export rules set their limits by single-machine overlay, measured between two patterns printed by the same scanner.",
     "why": "Misalignment can ruin whole regions of a wafer, so overlay is one of the specifications that separates an advanced printing machine from an ordinary one. Each extra pass on a layer is another chance to misalign.",
     "chapter": "metrology-and-inspection"
   },
@@ -555,7 +555,7 @@
     "term": "photoresist",
     "aka": "resist, resists, EUV resist, EUV resists, resist makers",
     "plain": "The light-sensitive coating that records a chip's pattern during lithography. A machine spins a thin film of it across the wafer. Light shone through a stencil changes the film where it lands, and a wash removes those parts, or in some resists the parts around them. What remains shows the next machine where to etch.",
-    "why": "Every printed layer of a chip uses it. Each resist is tuned to the layers it prints, and even one that passes the first time takes seven to 17 months to approve in a fab. Japanese companies held 78 percent of world sales in 2023. In 2024 an investment vehicle of a Japanese state-backed fund bought 84.36 percent of the resist maker JSR. In November 2026 the fund's subsidiary agreed to transfer JSR to Mitsui Chemicals and the Development Bank of Japan.",
+    "why": "Every printed layer of a chip uses it. Each resist is tuned to the layers it prints, and even one that passes the first time takes seven to 17 months to approve in a fab. Japanese companies held 78 percent of world sales in 2023, by a Fuji Keizai survey that Japan's trade ministry published. In 2024 an investment vehicle of a Japanese state-backed fund bought 84.36 percent of the resist maker JSR. In November 2026 the fund's subsidiary agreed to transfer JSR to Mitsui Chemicals and the Development Bank of Japan.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {
@@ -662,7 +662,7 @@
     "term": "substrate",
     "aka": "package substrate, IC substrate, substrates, build-up substrate, build-up substrates, package substrates, IC substrates, resin substrate",
     "plain": "The small, dense circuit board at the base of a chip package. The chips sit on it, and it spreads their microscopic connections out to the millimeter-scale solder balls a motherboard can accept. It is built up layer by layer from epoxy film, laser-drilled holes and plated copper.",
-    "why": "A handful of firms, most of them in Asia, build these substrates for others. As packages grow, a substrate warps more and needs more layers, so fewer come out working.",
+    "why": "Most of the makers are in Asia, among them Ibiden and Shinko of Japan and Unimicron of Taiwan. As packages grow, a substrate warps more and needs more layers, so fewer come out working.",
     "chapter": "substrates-and-pcbs"
   },
   {
@@ -738,7 +738,7 @@
     "term": "CMP",
     "aka": "chemical mechanical polishing, chemical mechanical planarization, polishing slurry, polishing slurries, slurry, slurries, CMP slurry, CMP pads, planarization",
     "plain": "Chemical mechanical polishing, or CMP, rubs a wafer's surface flat again after each new layer goes on, using a pad and a liquid full of fine grit called slurry. Without it the next layer would be printed on a surface too bumpy to focus on.",
-    "why": "Japanese companies held 51 percent of polishing-slurry sales in 2023, counted by company nationality. CSET's January 2021 brief, drawing on 2019 market reports, put DuPont and Cabot Microelectronics at about 56 percent of a $790 million slurry market. Cabot was renamed CMC Materials in October 2020, and Entegris bought it in July 2022. DuPont's electronics business became Qnity Electronics in November 2025.",
+    "why": "Japanese companies held 51 percent of polishing-slurry sales in 2023, by a Fuji Keizai survey that Japan's trade ministry published. Fujimi and Fujifilm are two of them. In the United States, Entegris and Qnity Electronics, DuPont's electronics business until November 2025, make slurry too.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {
@@ -752,7 +752,7 @@
   {
     "term": "epitaxy",
     "aka": "epitaxial, epitaxial wafer, epitaxial wafers, epitaxial layer, epi",
-    "plain": "Epitaxy grows a fresh layer of crystal on top of a wafer, atom by atom, so the new layer continues the crystal beneath it with almost no flaws. An epitaxial wafer is a plain wafer with that extra layer, and the transistors are built in it.",
+    "plain": "Epitaxy grows a fresh layer of crystal on top of a wafer, atom by atom, so the new layer continues the crystal beneath it with almost no flaws. An epitaxial wafer is a plain wafer with a fresh layer of crystal grown on top, and the transistors are built in that layer.",
     "why": "Flaws in that layer can make the transistors leak current. The industry association SEMI credits the 2025 rise in wafer shipments to AI demand for advanced epitaxial wafers for logic chips and polished wafers for high-bandwidth memory.",
     "chapter": "silicon-and-wafers"
   },
@@ -802,7 +802,7 @@
     "term": "i-line",
     "aka": "i-line steppers, i-line scanners",
     "plain": "i-line is the coarsest of the main lithography lights, 365 nanometers from a mercury lamp, named for one line in the lamp's spectrum. It prints the widest features on a chip and much of a package.",
-    "why": "SMEE, the established Chinese scanner maker, is strongest in i-line, and even there it holds about 4 percent of the world market.",
+    "why": "Canon of Japan took 53.7 percent of world sales of i-line tools in 2025, by CSET's count. SMEE, the established Chinese scanner maker, is strongest in i-line, and even there it took 4.2 percent.",
     "chapter": "lithography"
   },
   {
@@ -817,7 +817,7 @@
     "term": "plasma",
     "aka": "plasmas, plasma etch, plasma-enhanced, plasma source",
     "plain": "A plasma is a gas energized until some of its atoms or molecules break into charged particles. Most etch steps and many deposition steps happen in a plasma that an electric field makes inside a vacuum chamber, though batch furnaces mostly work without one. In the chamber, neutral fragments called radicals do most of the chemistry, and charged ions give etch its direction. In an extreme ultraviolet machine, a laser vaporizes droplets of molten tin into a plasma that gives off the 13.5-nanometer light.",
-    "why": "Depending on the gas and the recipe, a plasma adds material to a wafer or removes it. US export controls describe each tool by the process it is designed to run, such as an etch that cuts sideways. An extreme ultraviolet source makes its tin plasma 50,000 times a second.",
+    "why": "Depending on the gas and the recipe, a plasma adds material to a wafer or removes it. US export controls describe each tool by the process it is designed to run, such as an etch that cuts sideways. ASML's latest commercial extreme ultraviolet sources make tin plasma 60,000 times a second, the company says.",
     "chapter": "deposition-and-etch"
   },
   {
@@ -845,7 +845,7 @@
     "term": "PVD",
     "aka": "physical vapor deposition, sputtering, sputter",
     "plain": "Physical vapor deposition, or PVD, coats a wafer with metal in a vacuum. It knocks atoms off a solid slab of metal, the sputtering target, and they fly across and land on the wafer as a thin film. It lays down the metal barriers and seed layers under a chip's copper wiring.",
-    "why": "Every copper wire needs that barrier, because copper seeps into the insulator around it. Japanese firms took 60 percent of world sales of target materials in 2023.",
+    "why": "Every copper wire needs that barrier, because copper seeps into the insulator around it. Japanese firms took 60 percent of world sales of target materials in 2023, by a Fuji Keizai survey that Japan's trade ministry published.",
     "chapter": "deposition-and-etch"
   },
   {
@@ -866,7 +866,7 @@
     "term": "critical dimension",
     "aka": "critical dimensions, CD, CD-SEM, critical-dimension, line width, line-width, line widths",
     "plain": "The critical dimension is the width of the finest printed feature on a layer. A CD-SEM is an electron microscope built to measure it across a wafer without cutting anything.",
-    "why": "Fabs measure it to tell whether each lithography and etch step came out the right width. In 2025 Hitachi held 71.9 percent of the market for the tools that measure it, by CSET's count. They are the one kind of inspection or measurement tool that Japan leads.",
+    "why": "Fabs measure it to tell whether each lithography and etch step came out the right width. In 2025 Hitachi High-Tech of Japan held 71.9 percent of the market for the tools that measure it, by CSET's count. They are the one kind of inspection or measurement tool that Japan leads.",
     "chapter": "metrology-and-inspection"
   },
   {
@@ -887,7 +887,7 @@
     "term": "coater/developer",
     "aka": "coater-developer, coater and developer, coater/developer track, track tool, track tools, tracks",
     "plain": "A coater/developer, or track, is the machine that spins a thin coat of photoresist onto the wafer before it enters the scanner. After the wafer comes out, the same machine washes part of the film away, which leaves the printed pattern. So every printed layer passes through it twice.",
-    "why": "No pattern can be printed without it. Tokyo Electron held 92.6 percent of the market in 2025, by CSET's count from TechInsights data.",
+    "why": "No pattern can be printed without it. Tokyo Electron held 91 percent of the world market in 2025, by its own calculation from Gartner data.",
     "chapter": "lithography"
   },
   {
@@ -937,7 +937,7 @@
     "term": "thermocompression bonding",
     "aka": "thermocompression, thermo-compression bonding, thermocompression bonder, thermocompression bonders, TCB",
     "plain": "Thermocompression bonding presses one die onto another, or onto a substrate, under heat and force until the tiny solder bumps between them melt and join. It is one way memory dies are stacked to make high-bandwidth memory (HBM), and a growing way to place chiplets on a package.",
-    "why": "ASMPT says it remained the leader in these bonders in 2025, when its revenue from them rose about 146 percent. It aims for 35 to 40 percent of a market it puts at $1.6 billion in 2028.",
+    "why": "ASMPT of Singapore says it led in these bonders in 2025, across all uses, when its revenue from them rose about 146 percent. Hanmi of South Korea said in 2024 that it was first in those that stack HBM.",
     "chapter": "advanced-packaging"
   },
   {
@@ -1007,7 +1007,7 @@
     "term": "signoff",
     "aka": "sign-off, static timing analysis, timing signoff, timing sign-off, physical verification, signed off",
     "plain": "Signoff is the final set of automated checks a chip design must pass before tape-out. Static timing analysis checks that every signal arrives in time at the clock speed promised. Physical verification checks that every shape in the layout can be printed.",
-    "why": "A foundry accepts only layouts that pass physical verification against its rules. At advanced nodes, Synopsys holds more than 90 percent of timing signoff, and Siemens more than 85 percent of physical verification.",
+    "why": "A foundry accepts only layouts that pass physical verification against its rules. At advanced nodes in 2026, Synopsys had over 90 percent of timing signoff and Siemens EDA over 85 percent of physical verification, by SemiAnalysis's count.",
     "chapter": "design-and-eda"
   },
   {
@@ -1050,7 +1050,7 @@
   {
     "term": "microbump",
     "aka": "microbumps, solder bump, solder bumps, bumps, bump, bump metrology",
-    "plain": "A microbump is a dot of solder that joins a die to the interposer or substrate beneath it. In Intel's 2.5D packages microbumps sit 36 microns apart, less than half a hair's width. Each one is an electrical connection that has to survive as the package heats and cools.",
+    "plain": "A microbump is a dot of solder that joins a die to the interposer, the substrate or another die beneath it. In Intel's 2.5D packages microbumps sit 36 microns apart, less than half a hair's width. Each one is an electrical connection that has to survive as the package heats and cools.",
     "why": "Their spacing limits how many connections fit between stacked or neighboring chips. Hybrid bonding, which joins copper straight to copper, would pack connections far closer, but it is not yet ready for HBM.",
     "chapter": "advanced-packaging"
   },
@@ -1086,7 +1086,7 @@
     "term": "glass cloth",
     "aka": "T-glass, low-expansion glass, glass fiber cloth, low-expansion glass cloth",
     "plain": "Glass cloth is a woven fabric of fine glass fibers that gives a substrate core or circuit board its stiffness. T-glass is a special grade that expands less when heated, which helps keep a large package flat.",
-    "why": "Nitto Boseki of Japan claims an overwhelming advantage in low-expansion glass cloth. It says demand seems to have risen about two to three times since its fiscal 2024 to 2027 plan was set.",
+    "why": "Nittobo of Japan claims an overwhelming competitive advantage in low-expansion glass cloth. It says demand seems to have risen about two to three times since its fiscal 2024 to 2027 plan was set.",
     "chapter": "substrates-and-pcbs"
   },
   {
@@ -1150,7 +1150,7 @@
   {
     "term": "co-packaged optics",
     "aka": "co-packaged, co-packaging, CPO, plug-in modules, plug-in optics",
-    "plain": "Co-packaged optics puts the parts that turn electrical signals into light and back onto the switch chip's own package instead of into plug-in modules at the front of the box. Broadcom keeps the lasers that supply the light in separate modules that can be replaced in the field.",
+    "plain": "Co-packaged optics puts the parts that turn electrical signals into light and back inside the package of a switch chip or a processor instead of in plug-in modules at the front of the box. Broadcom keeps the lasers that supply the light in separate modules that can be replaced in the field.",
     "why": "Broadcom and Nvidia are moving the optics onto the switch package partly to cut the power the optics use. Broadcom says its Tomahawk 6 Davisson cuts optical interconnect power by 70 percent.",
     "chapter": "systems-and-networking"
   },
@@ -1243,7 +1243,7 @@
   {
     "term": "nm-class",
     "aka": "5 nm-class, 7 nm-class, 2 nm-class, nanometer-class, nm class",
-    "plain": "Nm-class, as in 7 nm-class, means a process roughly as dense as the foundries' 7 nm generation. The label is used when a maker's own name for the node is different.",
+    "plain": "Nm-class, as in 2 nm-class or 7 nm-class, means a process roughly as dense as the generation that foundries call by that number. The label is used when a maker's own name for the node is different.",
     "why": "China's SMIC builds its 7 nm-class processes without extreme ultraviolet machines, and its most advanced, N+3, reaches the density of TSMC's 6 nm-class process.",
     "chapter": "foundries-and-fabs"
   },
@@ -1526,7 +1526,7 @@
     "term": "wet chemicals",
     "aka": "wet chemical, wet processing, wet clean, cleaning chemicals, process chemicals",
     "plain": "Wet chemicals are the liquids a wafer is dipped in or sprayed with between steps: acids that strip a layer, solvents that remove resist, and ultrapure water rinses. Wet processing is any step done in liquid.",
-    "why": "CSET's January 2021 brief, drawing on 2019 market reports, put five firms at more than 60 percent of the wet chemicals market. BIS controls wet processing tools by how selectively they etch one material over another.",
+    "why": "Japanese firms took 59 percent of world sales of high-purity cleaning liquids in 2023, by a Fuji Keizai survey that Japan's trade ministry published. BIS controls wet processing tools by how selectively they etch one material over another.",
     "chapter": "chemicals-gases-and-photoresist"
   },
   {
@@ -1765,7 +1765,7 @@
     "term": "nanoimprint lithography",
     "aka": "nanoimprint, imprint lithography",
     "plain": "Printing a chip pattern by pressing a stamp into the coating on the wafer, with no projected light.",
-    "why": "Canon says its nanoimprint system can print lines down to 14 nm wide. It delivered one to the Texas Institute for Electronics in 2024 for research and prototypes.",
+    "why": "EV Group of Austria took 90.8 percent of world sales of imprint lithography tools in 2025, by CSET's count. Canon of Japan makes one that can print lines down to 14 nm wide, it says.",
     "chapter": "lithography"
   },
   {
@@ -1793,7 +1793,7 @@
     "term": "electroplating",
     "aka": "electrochemical plating, electrochemical deposition, copper plating",
     "plain": "Coating a wafer with metal from a liquid bath, with an electric current. It fills a chip's wiring with copper.",
-    "why": "Lam Research held 92.2 percent of the market for these tools in 2025, by CSET's analysis of TechInsights data.",
+    "why": "Lam Research held 92.2 percent of the market for the tools used in making chips in 2025, and 77.3 percent for those used in advanced packaging, by CSET's analysis of TechInsights data.",
     "chapter": "deposition-and-etch"
   },
   {

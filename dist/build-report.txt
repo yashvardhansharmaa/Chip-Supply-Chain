@@ -1,14 +1,14 @@
-built 2026-12-24T07:50:48.028Z
-source tiers: A 870 · B 43 · disallowed 0 · unclassified 0
+built 2026-12-24T17:46:04.426Z
+source tiers: A 871 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
-words: 45058
-sources: 913
+words: 45072
+sources: 914
 landscape: 38 chips · suppliers: 223 · timeline: 82 · matrix: 20 · glossary: 267 · controls: 42 · exposure: 127
 specimens: boule-and-wafer, cowos-exploded, die-floorplan, euv-scanner, gaa-transistor, gas-cabinet, globe, gpu-baseboard, hbm-stack, photomask, probe-card, process-chamber, rack, sem-column, substrate-layers, wafer-cost
-size: home 83 KB · introduction 128 KB · glossary 625 KB · chips 96 KB · suppliers 163 KB · china 209 KB
+size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 96 KB · suppliers 164 KB · china 209 KB
   01 design-and-eda: 2503 words, 33 sources (D 0, ? 0), 4 figures
   02 silicon-and-wafers: 2186 words, 32 sources (D 0, ? 0), 3 figures
-  03 chemicals-gases-and-photoresist: 3483 words, 77 sources (D 0, ? 0), 3 figures
+  03 chemicals-gases-and-photoresist: 3504 words, 78 sources (D 0, ? 0), 3 figures
   04 lithography: 2848 words, 63 sources (D 0, ? 0), 7 figures
   05 photomasks-and-pellicles: 2263 words, 35 sources (D 0, ? 0), 1 figures
   06 deposition-and-etch: 2593 words, 64 sources (D 0, ? 0), 4 figures
@@ -16,13 +16,10 @@ size: home 83 KB · introduction 128 KB · glossary 625 KB · chips 96 KB · sup
   08 foundries-and-fabs: 3823 words, 68 sources (D 0, ? 0), 5 figures
   09 memory-and-hbm: 2580 words, 43 sources (D 0, ? 0), 4 figures
   10 advanced-packaging: 2414 words, 36 sources (D 0, ? 0), 4 figures
-  11 substrates-and-pcbs: 2199 words, 52 sources (D 0, ? 0), 3 figures
+  11 substrates-and-pcbs: 2193 words, 52 sources (D 0, ? 0), 3 figures
   12 test-and-assembly: 1830 words, 44 sources (D 0, ? 0), 4 figures
-  13 systems-and-networking: 2157 words, 48 sources (D 0, ? 0), 2 figures
+  13 systems-and-networking: 2156 words, 48 sources (D 0, ? 0), 2 figures
   14 data-centers-and-power: 2737 words, 65 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4303 words, 101 sources (D 0, ? 0), 4 figures
-WARN Suppliers: Infineon's screen gives a source for its plants that data/suppliers.json does not have: https://www.infineon.com/regional/austria/press-release/2021/mission-future
-WARN Suppliers: Infineon's screen gives a source for its plants that data/suppliers.json does not have: https://www.infineon.com/press-release/2024/infxx202408-133
-WARN Suppliers: Infineon's screen gives a source for its plants that data/suppliers.json does not have: https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=26
 forward dates that have passed: none by 2026-12-24

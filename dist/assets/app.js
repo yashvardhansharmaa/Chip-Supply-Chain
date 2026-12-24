@@ -5436,7 +5436,8 @@ try {
         if (!it.text) it.text = plainQ([it.t.term, it.t.aka, it.t.plain].join(' ').toLowerCase().replace(/\s+/g, ' ')); // a term's search words: its name, other names and definition
       } else {
         it.title = it.name; it.def = w('gl-rp');
-        if (it.def && (it.kind === 'firm' || it.kind === 'country')) it.text += ' ' + plainQ(it.def.toLowerCase().replace(/\s+/g, ' ')); // a firm's and a country's role is among its search words
+        if (it.def && (it.kind === 'firm' || it.kind === 'country')) it.text += ' ' + plainQ(it.def.toLowerCase().replace(/\s+/g, ' ')); // a firm's text and a country's role are among its search words
+        if (it.kind === 'firm' && (sup[it.key] || {}).role) it.text += ' ' + sup[it.key].role.toLowerCase().replace(/\s+/g, ' '); // and a firm's longer role in the data, which no page prints: "Palladium" finds Cadence
       }
       it.data = it.kind === 'firm' ? sup[it.key] : it.kind === 'chip' ? chip[it.key] : it.kind === 'country' ? co[it.key] : null;
       azRow[it.id] = a; L.byId[it.id] = it; L.byKey[it.key] = it;
@@ -5461,8 +5462,8 @@ try {
 
   /* ---------- an entry ---------- */
   /* the other entries named in an entry's own text link to them, the first time each is named and three to a paragraph at
-     most: terms by their names and other names, firms by theirs, countries by name. "chip" is left alone, since nearly every
-     entry uses the word. The words are unchanged */
+     most, a country left out of the count: terms by their names, their plurals and other names, firms by theirs, countries by
+     name. "chip" is left alone, since nearly every entry uses the word. The words are unchanged */
   function xlinks() {
     if (XL) return XL;
     var map = {}, rank = { term: 0, firm: 1, country: 2 };
@@ -5471,6 +5472,8 @@ try {
       if (it.kind === 'chip' || it.id === DEFAULT || it.nolink) return; // (nolink: "mark": false in data/glossary.json)
       add(it.title, it);
       if (it.kind !== 'country') it.alias.split('|').forEach(function (a) { if (a && !/^for example/i.test(a)) add(a, it); });
+      // a term's one-word plural, where its other names give it ("wafers", "foundries"): its row leaves out other names of one plain word
+      if (it.t) it.t.aka.split(/,\s*/).forEach(function (a) { var n = it.title.toLowerCase(); if (a === n + 's' || a === n + 'es' || a === n.replace(/y$/, 'ies')) add(a, it); });
     });
     var frag = Object.keys(map).map(function (k) { return map[k].p; }).sort(function (a, b) { return b.length - a.length; }).map(function (p) {
       var e = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -5486,7 +5489,7 @@ try {
     while (n < 3 && (m = X.re.exec(s))) {
       var at = m.index + m[1].length, word = m[2], hit = X.map[word.toLowerCase()];
       if (!hit || used[hit.it.id] || NOTERM.test(s.slice(Math.max(0, at - 9), at + word.length + 9))) { X.re.lastIndex = at + word.length; continue; }
-      used[hit.it.id] = 1; n++;
+      used[hit.it.id] = 1; if (hit.it.kind !== 'country') n++;
       out += esc(s.slice(last, at)) + '<a class="gl-x" href="#' + esc(anchorOf(hit.it)) + '" data-id="' + esc(hit.it.id) + '">' + esc(word) + '</a>';
       last = at + word.length;
     }
@@ -5516,7 +5519,7 @@ try {
 
   var facts = function (rows) { return rows.length ? '<dl class="gl-facts">' + rows.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + (f[2] ? f[1] : esc(f[1])) + '</dd>'; }).join('') + '</dl>' : ''; };
 
-  /* a firm: its facts, its revenue as filed and linked to the filing, and the share of it from China with the
+  /* a firm: the short version of its screen on Suppliers (pages/suppliers/glossary.js), its facts, its revenue as filed and linked to the filing, and the share of it from China with the
      firm's small China chart (Firms.revenueHTML and exMini in src/app.js) */
   function firmHTML(it, used) {
     var r = it.data || {}, rows = [], S = CP.Firms || {};
@@ -5534,13 +5537,11 @@ try {
     else if (r.revenueUSDb != null) rows.push(['Revenue', '$' + (Math.round(r.revenueUSDb * 10) / 10).toLocaleString('en-US') + 'bn' + (r.revenueYear ? ', ' + r.revenueYear : '')]);
     // safeUrl escapes what it returns, so it is not escaped again
     if (r.china && r.china.href) rows.push(['From China', '<a href="' + esc(CP.addr(r.china.href)) + '">' + esc(String(r.china.label).replace(/^China /, '')) + ' <span aria-hidden="true">→</span></a>' + (S.exMini ? S.exMini(r.china.href) : ''), true]);
-    var meta = [r.category, r.subcategory].filter(Boolean).join(' · ');
     return '<p class="label gl-kind">Firm' + (r.country ? ' · ' + esc(cname(r.country)) : '') + '</p>' +
-      '<h2 class="gl-hw" id="gl-hw" tabindex="-1">' + esc(r.name || it.name) + (r.nativeName ? '<span class="gl-native">' + esc(r.nativeName) + '</span>' : '') + '</h2>' +
-      (meta ? '<p class="gl-meta">' + esc(meta) + '</p>' : '') +
+      '<h2 class="gl-hw" id="gl-hw" tabindex="-1">' + esc(it.name) + (r.nativeName ? '<span class="gl-native">' + esc(r.nativeName) + '</span>' : '') + '</h2>' +
+      (r.name && r.name !== it.name ? '<p class="gl-names">' + esc(r.name) + '</p>' : '') + // Hon Hai Precision, which readers know as Foxconn
+      (r.what ? '<p class="gl-meta">' + esc(r.what) + '</p>' : '') + // what it makes, in Suppliers' own few words
       (it.def ? '<p class="gl-def">' + xl(it.def, used) + '</p>' : '') +
-      (r.shareNote ? '<p class="gl-p">' + xl(r.shareNote, used) + '</p>' : '') +
-      (r.aiRelevance ? '<p class="gl-p">' + xl(r.aiRelevance, used) + '</p>' : '') +
       facts(rows) +
       // the filing's note (build/build.js leaves out the lines meant for the editors)
       (rev && rs.note ? '<p class="gl-note"><b>About the revenue figure.</b> ' + esc(rs.note) + '</p>' : '') +
@@ -5597,7 +5598,7 @@ try {
     if (led.length === 1) meta.push('leads one stage' + (cp ? ', a chokepoint' : ''));
     else if (led.length) meta.push('leads ' + W(led.length) + ' stages' + (!cp ? '' : cp === led.length ? ', all of them chokepoints' : cp === 1 ? ', one of them a chokepoint' : ', ' + W(cp) + ' of them chokepoints'));
     meta.push('named on ' + W(named.length) + ' of the ' + W(cardCount) + ' stage cards');
-    if (firms.length) meta.push(firms.length + (firms.length === 1 ? ' firm' : ' firms') + ' in the supplier list' + (critical ? ', ' + critical + ' ' + posWord('Critical').toLowerCase() : ''));
+    if (firms.length) meta.push(firms.length + (firms.length === 1 ? ' firm' : ' firms') + ' based there' + (critical ? ', ' + critical + ' ' + posWord('Critical').toLowerCase() : ''));
     return { named: named, firms: firms, meta: meta.join(' · ') };
   }
   function countryHTML(it, used) {
@@ -5607,6 +5608,7 @@ try {
       var rank = Object.keys(r.shares).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).sort(function (a, b) { return r.shares[b] - r.shares[a]; }).indexOf(cc) + 1; // among countries: Other and Other EU are groups
       var basis = r.basis === 'relayed' ? 'reported by ' + (r.relayedVia || 'a third party') : r.basis === 'derived' ? 'computed' : (r.basis || '');
       return { seg: r.segment === 'Photomasks' ? 'Merchant photomasks' : r.segment === 'DRAM manufacturing' ? 'DRAM' : r.segment, v: r.shares[cc], rank: rank, basis: basis, // CSET's photomask split covers merchant mask shops only
+        about: r.relayedVia === 'Fuji Keizai' && cc !== 'JP', // METI's chart prints Japan's share alone; the others are read off its bars, and Suppliers says "about" too
         year: String(r.asOf || r.year || ''), method: r.method || '', capacity: /^capacity/i.test(r.metric || '') };
     }).sort(function (a, b) { return b.v - a.v; });
     var big = segs.filter(function (s) { return s.rank === 1 || s.v >= 1; }), small = segs.filter(function (s) { return s.rank !== 1 && s.v < 1; });
@@ -5617,9 +5619,9 @@ try {
       '<p class="gl-meta">' + esc(F.meta) + '</p>' + (it.def ? '<p class="gl-def">' + xl(it.def, used) + '.</p>' : '');
     if (segs.length) {
       var topV = Math.max.apply(null, big.map(function (s) { return s.v; }));
-      h += '<section class="gl-part" aria-labelledby="gl-sh"><h3 class="gl-h" id="gl-sh">Share of each segment</h3><ul class="gl-shares">' + big.map(function (s) {
+      h += '<section class="gl-part" aria-labelledby="gl-sh"><h3 class="gl-h" id="gl-sh">Share of each segment</h3><ul class="gl-shares"' + (big.some(function (s) { return s.about; }) ? ' style="--v:68px"' : '') + '>' + big.map(function (s) {
         var m = [(s.rank === 1 ? 'largest share of ' : 'rank ' + s.rank + ' by ') + (s.capacity ? 'capacity' : 'sales'), s.basis, s.year].filter(Boolean).join(' · ');
-        return '<li class="gl-share' + (s.v === topV ? ' is-top' : '') + '"' + (s.method ? ' title="' + esc(s.method) + '"' : '') + '><span class="gl-share-k">' + esc(s.seg) + '</span><span class="gl-share-bar" style="--w:' + Math.min(100, s.v) + '%" aria-hidden="true"></span><span class="gl-share-v">' + num(s.v) + '%</span><span class="gl-share-m">' + esc(m) + '</span></li>';
+        return '<li class="gl-share' + (s.v === topV ? ' is-top' : '') + '"' + (s.method ? ' title="' + esc(s.method) + '"' : '') + '><span class="gl-share-k">' + esc(s.seg) + '</span><span class="gl-share-bar" style="--w:' + Math.min(100, s.v) + '%" aria-hidden="true"></span><span class="gl-share-v">' + (s.about ? 'about ' + Math.round(s.v) : num(s.v)) + '%</span><span class="gl-share-m">' + esc(m) + '</span></li>';
       }).join('') + '</ul>' + (small.length ? '<p class="gl-small">Under 1%: ' + esc(small.map(function (s) { return s.seg; }).join(', ')) + '.</p>' : '') + '</section>';
     }
     if (named.length) {
@@ -5723,7 +5725,7 @@ try {
     (Array.isArray(DATA.timeline) ? DATA.timeline : ((DATA.timeline || {}).events || [])).forEach(function (e) { var t = [e.gist || '', e.title || '', e.summary || ''].join(' '); if (!test(t)) return; var s = sentence(e.gist && test(e.gist) ? e.gist : (e.summary || e.title), re) || e.title; hits.push({ src: 'Export Controls', sub: e.date, html: mark(s), href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }); }); // the entry's own address opens it
     (Array.isArray(DATA.flows) ? DATA.flows : ((DATA.flows || {}).flows || [])).forEach(function (f) { (f.states || []).forEach(function (st) { if (st.label && test(st.label)) hits.push({ src: 'Export Controls', sub: f.name, html: mark(st.label), href: st.event ? '#/controls/' + encodeURIComponent(st.event) : '#/controls' }); }); }); // a board state links to the entry that set it
     (DATA.landscape || []).forEach(function (c) { if (kind === 'chip' && c.id === key) return; var s = sentence([c.notes || '', c.exportStatus || ''].join(' '), re); if (s) hits.push({ src: 'AI Chips', sub: c.vendor + ' ' + c.name, html: mark(s), href: CP.addr('chips/#all/' + c.slug) }); });
-    (DATA.suppliers || []).forEach(function (r) { if (kind === 'firm' && r.name === key) return; var s = sentence([r.role || '', r.shareNote || '', r.aiRelevance || ''].join(' '), re); if (s) hits.push({ src: 'Suppliers', sub: r.name, html: mark(s), href: CP.addr(r.at) }); });
+    (DATA.suppliers || []).forEach(function (r) { if (kind === 'firm' && r.name === key) return; var s = sentence(r.says || '', re), x = L.byKey[r.name]; if (s) hits.push({ src: 'Suppliers', sub: x ? x.name : r.name, html: mark(s), href: CP.addr(r.at) }); });
     return hits;
   }
   var LIMIT = 6, lastHits = [];

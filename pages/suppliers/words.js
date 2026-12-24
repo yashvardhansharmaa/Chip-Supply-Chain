@@ -255,7 +255,7 @@ const SHORTN = { 'euv-mirrors': 'The mirrors in EUV machines', 'mask-print-test'
 const FAR = [
   ['immersion-scanners', 'Immersion machines', 'ASML', '99.3%', '2025', 'imm', 'Nikon', 'Netherlands', 'p31'],
   ['build-up-film', 'Film that insulates the layers of a chip’s package', 'Ajinomoto', 'over 95%', 'since its launch', 'aji', 'Others make it. This site lists none', 'Japan', 'p49'],
-  ['coating-tracks', 'Machines that coat and develop wafers', 'Tokyo Electron', '92.6%', '2025', 'trk', 'Screen, Semes', 'Japan', 'p39'],
+  ['coating-tracks', 'Machines that coat and develop wafers', 'Tokyo Electron', '91%', '2025', 'TL28', 'Screen, Semes', 'Japan', 'p39'],
   ['copper-plating-machines', 'Machines that plate copper wiring', 'Lam Research', '92.2%', '2025', 'csx', 'ACM Research', 'not checked', ''],
   ['dicing-and-grinding-machines', 'Saws and grinders for wafers', 'Disco', '87%', '2025', 'csx', 'Accretech', 'Japan', 'p46'],
   ['sputtering-machines', 'Machines that sputter metal films', 'Applied Materials', '82.4%', '2025', 'csx', 'Naura', 'not checked', ''],

@@ -2,7 +2,7 @@
   "/": {
     "published": "2026-10-01",
     "modified": "2026-12-24",
-    "content": "ef7b75de7c297267"
+    "content": "e94395ad6f153b3b"
   },
   "/advanced-packaging/": {
     "published": "2026-09-09",
@@ -12,7 +12,7 @@
   "/chemicals-gases-and-photoresist/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "a42ac1956e2bd863"
+    "content": "eeee579f91d80d48"
   },
   "/china/": {
     "published": "2026-12-22",
@@ -42,7 +42,7 @@
   "/design-and-eda/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "dbe2affeb8d6437b"
+    "content": "a1fc918c69df113a"
   },
   "/export-controls/": {
     "published": "2026-10-21",
@@ -62,12 +62,12 @@
   "/glossary/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "c8b937795c6088a7"
+    "content": "5d0dcedbfff695c8"
   },
   "/introduction/": {
     "published": "2026-11-23",
     "modified": "2026-12-24",
-    "content": "ccf5bc6fb3e239a4"
+    "content": "266a08bdfaf8bd82"
   },
   "/lithography/": {
     "published": "2026-09-09",
@@ -177,37 +177,37 @@
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "06a2c98c775ea002"
+    "content": "697f5553f514ae50"
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
-    "modified": "2026-12-21",
-    "content": "43eae0a10e2e7087"
+    "modified": "2026-12-24",
+    "content": "21978c8b55df8ba9"
   },
   "/substrates-and-pcbs/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "e114f66858f69506"
+    "modified": "2026-12-24",
+    "content": "1f549ffa8bcad488"
   },
   "/summary/": {
     "published": "2026-10-21",
-    "modified": "2026-12-23",
-    "content": "10257a885dc4d696"
+    "modified": "2026-12-24",
+    "content": "f02e4250ca0004ce"
   },
   "/suppliers/": {
     "published": "2026-10-21",
     "modified": "2026-12-24",
-    "content": "17d920b17cbda142"
+    "content": "c5117fe823245007"
   },
   "/supply-chain/": {
     "published": "2026-10-28",
-    "modified": "2026-12-15",
-    "content": "66f6bb71a6aed2a6"
+    "modified": "2026-12-24",
+    "content": "7b512b1b38546908"
   },
   "/systems-and-networking/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "3818b9d0c9fca0aa"
+    "modified": "2026-12-24",
+    "content": "e3ebcb0b91d65c2d"
   },
   "/test-and-assembly/": {
     "published": "2026-09-09",
