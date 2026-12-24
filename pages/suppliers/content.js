@@ -57,7 +57,7 @@ const P = {
   'euv-scanners': { h: 'EUV scanners', k: 'EUV machines, EUV lithography', s: 'ASML of the Netherlands is the only firm that makes EUV scanners.', src: ['asml16'], w: 'They print the finest layers of the most advanced chips with extreme ultraviolet light.', wsrc: ['asml16'], d: 'euv-scanner', c: SCANNER },
   'euv-mirrors': { h: 'EUV mirrors', k: 'EUV optics', s: 'Zeiss of Germany makes the mirrors in every EUV scanner.', src: ['asml68'], w: '', d: 'euv-mirror', c: MIRROR },
   'euv-light-source': { h: 'EUV light source', k: 'light source in EUV machines, laser-produced plasma source', s: 'ASML of the Netherlands makes it for its own scanners. Its site in San Diego, in the United States, designs it and builds the droplet generator.', src: ['p34'], w: 'Zeiss makes the large mirror.[asml68]', d: 'euv-source', c: LIGHT },
-  'euv-drive-laser': { h: 'EUV drive laser', k: 'laser that drives the light source, carbon dioxide laser, CO2 laser', s: 'The EUV drive laser is the carbon dioxide laser that powers the light source of an EUV scanner. Trumpf of Germany makes it for ASML of the Netherlands.', src: ['TLAS|an EUV scanner.', 'T3|the Netherlands.'], w: 'Its beam turns drops of molten tin into a plasma that gives off EUV light.[asmllas] EUV scanners print the finest layers of the most advanced chips with that light.[asml16] Two seed lasers make pulses of a few watts, and a chain of amplifiers raises them to 40 kilowatts, Trumpf says.[TLAS] Mirrors carry the beam to the light source, as far as 30 meters away.[TLAS]', d: 'drive-laser', c: LASER },
+  'euv-drive-laser': { h: 'EUV drive laser', k: 'laser that drives the light source, carbon dioxide laser, CO2 laser', s: 'The EUV drive laser hits drops of molten tin, and the tin gives off extreme ultraviolet (EUV) light. EUV scanners use that light to print the finest details of the most advanced chips.', src: ['asmllas|(EUV) light.', 'asml16|advanced chips.'], w: 'Only ASML of the Netherlands makes these scanners.[asml16] Trumpf of Germany makes the laser, a carbon dioxide laser.[TLAS] Amplifiers raise its power more than 10,000-fold, from a few watts to 40 kilowatts, Trumpf says.[TLAS]', d: 'drive-laser', c: LASER },
   'scanner-modules': { h: 'Scanner modules', k: 'frames and modules for scanners', s: 'VDL of the Netherlands won a contract in 2019 to build the frames for the mirrors in ASML’s next generation of EUV scanners. Jenoptik of Germany makes optics for lithography and inspection tools.', src: ['m:scanner-modules:0', 'f:Jenoptik'], w: 'They are precision parts inside a scanner.' },
   'immersion-scanners': { h: 'ArF immersion scanners', k: 'immersion machines for printing chips, immersion DUV', s: 'ASML of the Netherlands took 99.3 percent of world sales in 2025. Nikon of Japan sells them too.', src: ['imm', 'f:Nikon'], w: NEW.duv ? 'The circle shows the light crossing the water to the wafer. The lens is drawn after a published design by Zeiss.' : '', d: 'duv', c: '' },
   'duv-lasers': { h: 'ArF immersion lasers', k: 'lasers for immersion machines, excimer lasers', s: 'Cymer, a US firm owned by ASML, and Gigaphoton of Japan make the laser in every immersion scanner that ASML and Nikon sell.', src: ['cts'], w: OPEN + TWO + ' A Chinese prototype is reported to use a Chinese laser.[CTSL]', d: 'duvlaser', c: '' },
@@ -128,12 +128,12 @@ const P = {
 const HOW = {
   'euv-drive-laser': {
     st: [
-      ['drive-first', 'A weak pulse flattens a drop', 'Drops of molten tin shoot through the light source. A weak pulse hits each one first and flattens it into a pancake shape.[asmllas]'],
-      ['drive-second', 'A strong pulse makes plasma', 'Flattened, the drop can take the full power of the second pulse.[TLAS] The pulse vaporizes it and creates a plasma.[asmllas]'],
-      ['drive-light', 'The plasma gives off EUV light', 'The light has a wavelength of 13.5 nanometers. A mirror directs it toward the wafer.[TLAS]'],
+      ['drive-first', 'A weak pulse flattens a drop', 'The drop is smaller than the laser beam, so it cannot take the beam’s full power.[TFL] The weak pulse spreads it into a disc.[TLAS]'],
+      ['drive-second', 'A strong pulse turns it into plasma', 'The disc takes the second pulse’s full power.[TLAS] The tin vaporizes into a plasma 40 times hotter than the surface of the sun, ASML says.[ALAB]'],
+      ['drive-light', 'The plasma gives off EUV light', 'A mirror collects the light.[p34] Other mirrors guide it to the wafer.[AEUV]'],
     ],
     no: 'The drawings follow Trumpf’s and ASML’s own pictures, simplified and not to scale.',
-    hd: ['Why it is hard', 'The drops are around 25 microns wide and pass at 70 meters a second, ASML says.[asmllas] The laser hits 50,000 of them every second.[asmllas] A first pulse that is badly timed does not flatten the drop, and the second can miss it, Trumpf says.[TMAS] The laser has about 450,000 parts.[T11]'],
+    hd: ['Why it is hard', 'Each drop of tin is thinner than a human hair.[p34] The drops fly at 70 meters a second, ASML says.[asmllas] The laser vaporizes 60,000 of them every second, Trumpf says.[T12]'],
     lk: ['Why Trumpf leads', '#trumpf'],
   },
 };
@@ -159,7 +159,7 @@ const C = {
   FI: { it: [['silicon-wafers', ['National Silicon Industry Group'], 'Silicon wafers', 'National Silicon Industry Group of China owns Okmetic in Finland, a maker of specialty silicon wafers.', ['f:National Silicon Industry Group'], 'Wafers are sliced from a crystal like this one.', '', '', '', 1]] },
   DE: { it: [
     ['euv-mirrors', ['Carl Zeiss SMT'], 'EUV mirrors', P['euv-mirrors'].s, ['asml68'], MIRROR],
-    ['euv-drive-laser', ['Trumpf'], 'EUV drive laser', 'Trumpf of Germany makes the laser that drives the light source in ASML’s EUV scanners, in what it calls a “close and exclusive partnership.”', ['E2'], BEAM],
+    ['euv-drive-laser', ['Trumpf'], 'EUV drive laser', 'Trumpf of Germany makes the drive lasers that create the light in ASML’s EUV scanners.', ['T15'], BEAM],
     ['mask-print-test', ['Carl Zeiss SMT'], 'Aerial image measurement (AIMS)', 'Zeiss of Germany calls AIMS the only system that tests a mask under the scanner’s own conditions.', ['zaims'], 'At the top is the image the mask would print, enlarged.'],
     ['silicon-wafers', ['Siltronic'], 'Silicon wafers', 'Siltronic of Germany makes silicon wafers there, in Singapore and in the United States.', ['SILT'], CRYSTAL],
     ['voltage-chips', ['Infineon'], 'Power semiconductors', 'Infineon of Germany makes power semiconductors and analog chips in Dresden.', ['EU2'], 'A power transistor, with its case cut away.']] },
@@ -263,7 +263,7 @@ const EUROPE = { n: 'Europe', hd: ['Only firms in Europe make these', 'Firms in 
   [1, 'older-lithography', ['ASML'], 'KrF and dry ArF tools', 'ASML of the Netherlands took 66 percent of world sales of KrF lithography tools in 2025, and 94.4 percent of dry ArF tools. They print the coarser layers of chips.', ['krf|tools in 2025', 'x:N21|dry ArF tools.'], '', 'scanner', 'ASML, Netherlands. Assembled there', 'p31'],
   [1, 'older-lithography', ['SUSS MicroTec'], 'Mask aligners', 'SUSS MicroTec of Germany took 82.2 percent of world sales in 2025 of mask aligners. They print through a mask held close to the wafer, with no lens between.', ['x:N123'], MASK, 'mask', 'SUSS MicroTec, Germany'],
   [1, 'mask-writers', ['@Mycronic, Sweden'], 'Laser mask writers', C.SE.it[0][3], ['x:N30'], C.SE.it[0][5], 'mask', 'Mycronic, Sweden'],
-  [3, 'euv-drive-laser', ['Trumpf'], 'EUV drive laser', C.DE.it[1][3], ['E2'], C.DE.it[1][5], '', 'Trumpf, Germany. Made there', 'p37'],
+  [3, 'euv-drive-laser', ['Trumpf'], 'EUV drive laser', C.DE.it[1][3], ['T15'], C.DE.it[1][5], '', 'Trumpf, Germany. Made there', 'p37'],
   [3, 'mask-print-test', ['Carl Zeiss SMT'], 'Aerial image measurement (AIMS)', P['mask-print-test'].s, P['mask-print-test'].src, 'At the top is the image the mask would print, enlarged.', '', 'Zeiss, Germany', 'zaims'],
   [2, 'leading-edge-chips', ['TSMC'], 'Leading AI chips', C.TW.it[0][3], C.TW.it[0][4], C.TW.it[0][5], 'die', 'TSMC, Taiwan, nearly all', '', 1],
   [2, 'leading-edge-chips', ['TSMC', 'Samsung Foundry', 'Intel Foundry'], 'Leading-edge chips', P['leading-edge-chips'].s, P['leading-edge-chips'].src, ROUND, '', 'TSMC, Taiwan. Samsung, South Korea. Intel, United States'],
@@ -282,7 +282,7 @@ const PLACE = { BE: ['Imec is a nonprofit research center in Leuven that develop
 const F = {
   'ASML': [P['euv-scanners'].s, ['asml16'], SCANNER],
   'Carl Zeiss SMT': [P['euv-mirrors'].s, ['asml68'], MIRROR],
-  'Trumpf': [C.DE.it[1][3], ['E2'], BEAM],
+  'Trumpf': [C.DE.it[1][3], ['T15'], BEAM],
   'Cymer': ['Cymer, a US firm owned by ASML, makes excimer lasers for DUV scanners.', ['cts'], OPEN + TWO],
   'Gigaphoton': ['Gigaphoton of Japan makes excimer lasers for DUV scanners, including some of ASML’s.', ['f:Gigaphoton|for DUV scanners', 'cts'], 'Drawn open, after a patent of Cymer’s, the other maker. Gigaphoton’s laser has two chambers too.'],
   'Hoya': [C.JP.it[1][3], ['hoya'], BLANK],
@@ -415,7 +415,7 @@ const SOLE = [
   { p: 'euv-scanners', v: 'only maker', b: 'by its own account', m: 'ASML says it is the only maker of EUV scanners.', s: 'asml16' },
   { p: 'euv-mirrors', v: 'only supplier', b: '', m: 'ASML says Zeiss is its only supplier of these mirrors.', s: 'asml68' },
   { p: 'euv-light-source', v: 'only maker', b: 'turns drops of tin into light', m: 'ASML makes the light source of its own EUV scanners, partly in San Diego, United States.', s: 'p34' },
-  { p: 'euv-drive-laser', x: 'only Trumpf sold its amplifiers', b: ', CSET found in 2021', m: 'In 2021 CSET found that only Trumpf sold the amplifiers for this laser, which hits the tin in ASML’s light source.', s: 'CST21' },
+  { p: 'euv-drive-laser', x: 'only company able to build it', b: ', by its own account', m: 'Trumpf says it is the only company able to build high-power lasers for EUV lithography.', s: 'T7', mk: ['The lasers create the light in ASML’s EUV scanners', 'T15'] },
 ];
 /* then what one firm leads by far though CSET's table has no share for it: t its name, a its address, f the firm, n how long the line is (its
    end is soft), mk where it is made. The other makers, and the rest of the list, come from records.js */
@@ -707,7 +707,6 @@ const SRC3 = {
   WHYK: ['European Commission staff, 2026', 'European Commission', 'Staff working document SWD(2026) 504, on the new Chips Act, 3 June 2026, section 2.1.1.1', 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0504'],
   WHYM: ['IMS Nanofabrication, 2026', 'IMS Nanofabrication', 'Its history, read 23 December 2026', 'https://www.ims.co.at/en/company/history/'],
   WHYN: ['Center for Technology & Statecraft, 2026', 'Center for Technology & Statecraft', 'DUV Immersion Lithography: The Foundation of the US AI Advantage, September 2026', 'https://techstatecraft.org/duv/'],
-  CST21: ['CSET, 2021', 'CSET, a research center at Georgetown University', 'China’s Progress in Semiconductor Manufacturing Equipment, March 2021, PDF page 23', 'https://cset.georgetown.edu/wp-content/uploads/CSET-Chinas-Progress-in-Semiconductor-Manufacturing-Equipment.pdf#page=23'],
   WHYC: ['CSET, 2024', 'CSET, a research center at Georgetown University', 'Tracing the Emergence of Extreme Ultraviolet Lithography, July 2024, PDF page 20', 'https://cset.georgetown.edu/wp-content/uploads/CSET-Tracing-the-Emergence-of-Extreme-Ultraviolet-Lithography.pdf#page=20'],
   WHYD: ['CSIS, 2025', 'CSIS, a think tank in Washington', 'The Double-Edged Sword of Semiconductor Export Controls, October 2025, page 15', 'https://csis-website-prod.s3.amazonaws.com/s3fs-public/2025-10/251006_Reinsch_Semiconductor_Export_0.pdf#page=15'],
   /* the first screen (field.js) */
