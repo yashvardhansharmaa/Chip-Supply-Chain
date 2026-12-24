@@ -1,4 +1,4 @@
-built 2026-12-24T20:50:55.031Z
+built 2026-12-24T21:14:49.062Z
 source tiers: A 896 · B 43 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 45763
@@ -22,4 +22,5 @@ size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · sup
   14 data-centers-and-power: 2737 words, 65 sources (D 0, ? 0), 5 figures
   15 component-costs: 4863 words, 114 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4327 words, 102 sources (D 0, ? 0), 4 figures
+WARN plate stills: the plate of lithography changed since its stills were drawn (run node build/plate-stills.js)
 forward dates that have passed: none by 2026-12-24

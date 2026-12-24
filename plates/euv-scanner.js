@@ -246,7 +246,7 @@ R('euv-scanner', function (m, params) {
   function rightPost() {
     var x0 = c1 - 7, yt = cy - 5.6, yw = 36, zw = d(43), f = [[[0, 0, 1], [[x0, 31, cf], [c1, 31, cf], [c1, yt, cf], [x0, yt, cf]]], [[0, 0, -1], [[x0, 31, cb], [x0, yt, cb], [c1, yt, cb], [c1, 31, cb]]],
       [[1, 0, 0], [[c1, 31, cb], [c1, yt, cb], [c1, yt, cf], [c1, 31, cf]]], [[0, -1, 0], [[x0, 31, cb], [c1, 31, cb], [c1, 31, cf], [x0, 31, cf]]],
-      [[-1, 0, 0], [[x0, yw, zw], [x0, yw, cb], [x0, 31, cb], [x0, 31, cf], [x0, yt, cf], [x0, yt, zw]]]];
+      [[-1, 0, 0], [[x0, 31, zw], [x0, 31, cf], [x0, yt, cf], [x0, yt, zw]]]];
     if (HOME) f.push([[0, 1, 0], [[x0, yt, cb], [x0, yt, cf], [c1, yt, cf], [c1, yt, cb]]]);
     var it = form(f, 'scPale'); it.over = [wall]; return it;
   }
