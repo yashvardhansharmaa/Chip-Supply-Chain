@@ -264,7 +264,7 @@
    },
    {
     "q": "What is the hard part of making HBM?",
-    "a": "Stacking. Each chip is ground thinner than a hair, the cube must stay under a millimeter tall, and one bad chip can scrap the whole cube.",
+    "a": "Stacking. The chips are ground thinner than a hair, the cube must stay under a millimeter tall, and one bad chip can scrap the whole cube.",
     "section": "How it works"
    },
    {
@@ -554,7 +554,7 @@
    },
    {
     "q": "What is the hard part of making high-bandwidth memory (HBM)?",
-    "a": "Stacking. Each chip is ground thinner than a human hair, and the finished cube has to stay within a set height.",
+    "a": "Stacking. The chips are ground thinner than a human hair, and the finished cube has to stay within a set height.",
     "why": "One chip that fails after stacking can scrap the whole cube. SK hynix, Samsung and Micron make nearly all HBM.",
     "chapter": "memory-and-hbm"
    },

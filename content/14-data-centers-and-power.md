@@ -121,12 +121,12 @@
       "source": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
     },
     {
-      "fact": "Nvidia's 800-volt DC architecture is designed for racks from 100 kW to over 1 MW, with megawatt racks from 2027. Nvidia is making the change because the 54-volt distribution in existing racks begins to hit physical limits once racks exceed 200 kW",
+      "fact": "Nvidia said in May 2025 that its 800-volt DC architecture would serve racks from 100 kW to over 1 MW, starting in 2027. It said 54-volt distribution begins to hit physical limits once racks exceed 200 kW",
       "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/"
     },
     {
-      "fact": "Nvidia's Kyber rack will hold 576 Rubin Ultra GPUs by 2027 on an 800-volt DC bus that carries over 150 percent more power through the same copper",
-      "source": "https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin"
+      "fact": "In March 2026 Nvidia said its planned Kyber rack would hold 144 GPUs and would first be introduced with its Rubin Ultra chips",
+      "source": "https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/"
     },
     {
       "fact": "US data centers used 192 TWh in 2024, 4.7 percent of US electricity. Lawrence Berkeley National Laboratory's reference case projects 649 TWh in 2030, or 11.8 percent, within a range of 521 to 843 TWh",
@@ -167,7 +167,7 @@
     }
   ],
   "figures": [
-    {"id": "power-in-heat-out", "type": "animation", "src": "power", "title": "Power in, heat out", "note": "Simplified diagram, with illustrative sizes. An Nvidia GB300 NVL72 rack needs up to 142 kW, by Nvidia's figure."},
+    {"id": "power-in-heat-out", "type": "animation", "src": "power", "title": "Power in, heat out", "note": "Simplified diagram, with illustrative sizes. An Nvidia GB300 NVL72 rack needs up to 142 kW, by Nvidia's figure. The count of GPUs at Colossus 1 is Anthropic's."},
     {"id": "who-owns-what", "type": "animation", "src": "owners", "title": "Who owns what in an AI data center", "note": "Simplified diagram of the arrangement CoreWeave describes in its 2025 annual report, with illustrative sizes. One firm can hold more than one layer, and in some of Oracle's large AI contracts the customer prepays for the chips or supplies them."},
     {
       "id": "hyperscaler-capex",
@@ -279,15 +279,15 @@ A data center is a building full of computers, and an AI data center holds racks
 
 {{figure:power-in-heat-out}}
 
-Nvidia's GB300 NVL72 rack draws up to 142 kW through eight 33 kW power shelves, the rack's own power supplies ([source](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)). In a May 2026 datasheet Vertiv, an American maker of data center power equipment, offers a 33 kW power shelf for the GB200 and GB300 NVL72 ([source](https://www.vertiv.com/4a861a/globalassets/shared/vertiv-powerdirect-3000-33kw-nvidia-gb200-gb300-nvl72_datasheet_global_english.pdf)). As of November 2026, Delta Electronics, a Taiwanese maker of power supplies, lists a 33 kW power shelf for the same racks ([source](https://www.deltaww.com/en-GB/landing/Power-and-Cooling-Solutions-for-Data-Center)). Supermicro's datasheet of February 2025 gives the GB200 NVL72, the rack before the GB300, as 2,236 mm tall and 600 mm wide ([source](https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf)). Colossus 1, an AI data center in Memphis, Tennessee, held over 220,000 Nvidia GPUs in May 2026, Anthropic said ([source](https://www.anthropic.com/news/higher-limits-spacex)).
+Nvidia's GB300 NVL72 rack draws up to 142 kW through eight 33 kW power shelves, the rack's own power supplies ([source](https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html)). Its successor, the Vera Rubin NVL72, needs up to 227 kW and has four 110 kW shelves ([source](https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware)). In a May 2026 datasheet Vertiv, an American maker of data center power equipment, offers a 33 kW power shelf for the GB200 and GB300 NVL72 ([source](https://www.vertiv.com/4a861a/globalassets/shared/vertiv-powerdirect-3000-33kw-nvidia-gb200-gb300-nvl72_datasheet_global_english.pdf)). As of November 2026, Delta Electronics, a Taiwanese maker of power supplies, lists a 33 kW power shelf for the same racks ([source](https://www.deltaww.com/en-GB/landing/Power-and-Cooling-Solutions-for-Data-Center)). Supermicro's datasheet of February 2025 gives the GB200 NVL72, the rack before the GB300, as 2,236 mm tall and 600 mm wide ([source](https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf)). Colossus 1 is an AI data center in Memphis, Tennessee ([source](https://epoch.ai/data/ai-data-centers/directory/colossus-1)). It held over 220,000 Nvidia GPUs in May 2026, Anthropic said ([source](https://www.anthropic.com/news/higher-limits-spacex)).
 
 Power reaches the rack through a chain of heavy equipment, and each piece has its own lead time, the wait between order and delivery. Between the grid and the rack, a substation steps the high voltage down with transformers. Switchgear, the building's heavy circuit breakers, can cut any part of the site off in a fault. Battery-backed supplies keep the racks running for the seconds it takes backup generators to start. Distribution boards split the feed among the rows of racks.
 
 At the back of each rack, a busbar carries the current down to the server trays ([source](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)). It is a solid copper bar, because an ordinary cable would overheat at that current.
 
-Heat leaves in water. Cold plates, metal blocks with coolant running through them, sit on the GPU packages and pass the heat to the building's water loop, which releases it outdoors ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Nvidia's Rubin racks run coolant at up to 45 °C, warm enough that in many climates the loop can release its heat without turning on chillers, the refrigeration machines that cool water ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Lenovo allows supply water as warm as that for its version of the GB300 NVL72 ([source](https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai)).
+Heat leaves in water. Cold plates, metal blocks with coolant running through them, sit on the GPU packages and pass the heat to the building's water loop, which releases it outdoors ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Nvidia's Rubin racks run coolant at up to 45 °C, warm enough that in many climates the loop can release its heat without turning on chillers, the refrigeration machines that cool water ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Lenovo allows supply water of up to 45 °C for its version of the GB300 NVL72 ([source](https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai)).
 
-Nvidia is also moving the power that feeds its racks to 800 volts of direct current. Raising the voltage cuts the current needed for the same power, and the heat in copper comes from current. Inside racks such as the GB300 NVL72, power runs at 54 volts, and at that voltage a one-megawatt rack would need up to 200 kg of copper busbar ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)).
+Nvidia is also moving the power that feeds its racks to 800 volts of direct current ([source](https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/)). Raising the voltage cuts the current needed for the same power, and the heat in copper comes from current. Inside racks such as the GB300 NVL72, power runs at 54 volts, and at that voltage a one-megawatt rack would need up to 200 kg of copper busbar ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)).
 
 ## Who owns the compute
 
@@ -331,11 +331,11 @@ Motivair, Schneider Electric's cooling division, follows Nvidia's product roadma
 
 ### Rack power
 
-Nvidia's 800-volt DC architecture is designed for racks from 100 kW to more than a megawatt, with megawatt racks from 2027 ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)). Nvidia is making the change because the 54-volt distribution in existing racks begins to hit physical limits once racks exceed 200 kW ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)).
+Nvidia said in May 2025 that its 800-volt DC architecture would serve racks from 100 kW to more than a megawatt, starting in 2027 ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)). The 54-volt distribution inside racks begins to hit physical limits once they exceed 200 kW, it said then ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)). In August 2026 Nvidia expected an 800-volt power center for whole rows of racks, supporting up to 2 MW a row, to be available in 2027 ([source](https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/)).
 
-Nvidia names nine data center power system providers for its 800-volt designs for gigawatt-scale data centers, among them ABB, Eaton, Hitachi Energy, Mitsubishi Electric, Schneider Electric, Siemens and Vertiv ([source](https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin)).
+Nvidia's Vera Rubin NVL72 rack needs up to 227 kW ([source](https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware)). It still distributes power at 54 volts, through a liquid-cooled busbar ([source](https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html)). The rack design also adds energy storage to keep power steady ([source](https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin)).
 
-A megawatt rack changes the busbar, the floor loading, the coolant flow, the leak detection and the energy stored in the rack. Nvidia's Vera Rubin NVL72 rack design adds energy storage to keep power steady ([source](https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin)).
+In October 2025 Nvidia named nine data center power system providers for its 800-volt designs for gigawatt-scale data centers, among them ABB, Eaton, Hitachi Energy, Mitsubishi Electric, Schneider Electric, Siemens and Vertiv ([source](https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin)). By August 2026 more than 80 companies were building products to the 800-volt specification Nvidia is developing with Google and Microsoft, it said ([source](https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/)).
 
 ### Where the electrons come from
 

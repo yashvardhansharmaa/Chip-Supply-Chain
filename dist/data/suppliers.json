@@ -6432,7 +6432,7 @@
     "role": "Supplies the MOSFETs, gallium nitride devices and power stages used from the grid connection through the rack power shelf to the point-of-load regulator. It is the largest power semiconductor maker, according to Omdia figures Infineon published in August 2026. Those figures give it 17.3 percent of the $32.5 billion market for power discretes and modules in 2025, against 7.2 percent for onsemi.",
     "chokepoint": "Important",
     "shareNote": null,
-    "aiRelevance": "Nvidia's move to 800-volt DC rack power distribution depends on power semiconductors from a handful of suppliers.",
+    "aiRelevance": "In October 2025 Nvidia named Infineon among the chip makers it works with on 800-volt power for data centers.",
     "source": "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
     "revenue": {
       "amount": 14662,
@@ -6444,7 +6444,13 @@
       "fyStart": "2024-10",
       "fyEnd": "2025-09",
       "source": "https://www.infineon.com/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf#page=93"
-    }
+    },
+    "moreSources": [
+      {
+        "label": "Nvidia on its 800-volt partners, October 2025",
+        "url": "https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/"
+      }
+    ]
   },
   {
     "name": "Nidec",
