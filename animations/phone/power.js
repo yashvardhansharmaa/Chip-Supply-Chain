@@ -17,5 +17,5 @@ module.exports = { heads: 'hide', labels: {
   19: { is: 'OUTDOOR', x: 404, y: 139, text: 'Outdoor\ncooler' },                        // above the cooler, over the warm pipe: under it the label ran into the inset
   20: { is: 'COOLER', hide: true },
   21: { is: 'Warm water out', x: 275, y: 202, text: 'Warm\nwater out' },                 // inside the loop, under the warm pipe
-  22: { is: 'Water in, 45 °C', x: 275, y: 298, text: 'Water in,\n45 °C' }                // inside the loop, over the cool pipe
+  22: { is: 'Water in, 45 °C', x: 275, y: 288, text: 'Water in,\n45 °C' }                // inside the loop, over the cool pipe and clear of it
 } };

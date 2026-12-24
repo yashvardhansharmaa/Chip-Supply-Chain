@@ -8,8 +8,8 @@ module.exports = { labels: {
   6: { is: 'LIGHT', y: 47 },
   7: { is: 'FOUR TIMES LARGER', align: 'right', x: 308, y: 76, m: true },                               // above its bar, clear of it
   8: { is: 'PRINTED SIZE', m: true },
-  9: { is: 'THE PATTERN, LEFT IN THE FILM', align: 'right', x: 250, y: 262, text: 'The pattern,\nleft in the film' }, // left of the magnifier, where the light was
-  10: { is: '1 OF 97 PATCHES PRINTED', m: true },                                                       // the count
-  11: { is: 'PRINTED TO KEEP THE WAFER EVEN;', align: 'right', x: 415, y: 258.6, swatch: 'right', text: 'Printed to keep\nthe wafer even,\nwith no complete chip' }, // the edge key: three lines flush right against the wafer, its swatch beside the edge patches (one clause, no semicolon), 12 px under "Lens" so it does not read as its next line
-  12: { is: 'NO COMPLETE CHIP', hide: true }                                                            // joined to the line above
+  9: { is: '1 OF 97 PATCHES PRINTED', m: true },                                                        // the count
+  10: { is: 'PRINTED TO KEEP THE WAFER EVEN,', x: 122, y: 411, swatch: true, text: 'Printed to keep the wafer even, with no complete chip' }, // the edge key: one line along the foot of the frame, clear of the magnifier that comes with the wash
+  11: { is: 'WITH NO COMPLETE CHIP', hide: true },                                                      // joined to the line above
+  12: { is: 'THE PATTERN, LEFT IN THE FILM', align: 'right', x: 250, y: 262, text: 'The pattern,\nleft in the film' } // left of the magnifier, where the light was
 } };

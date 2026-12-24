@@ -1,5 +1,5 @@
 {
- "duration": 19.2,
+ "duration": 20,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -20,14 +20,14 @@
    "cap": "Light shines through the stencil, and a lens shrinks the image four times and lands it on the film."
   },
   {
-   "k": "Wash",
+   "k": "Repeat",
    "t0": 9.6,
-   "cap": "A wash removes the film wherever the light landed, and the pattern is left on the wafer."
+   "cap": "The machine steps across the wafer, printing one patch at a time, each about the size of a postage stamp."
   },
   {
-   "k": "Repeat",
-   "t0": 12.4,
-   "cap": "The machine steps across the wafer, printing one patch at a time, each about the size of a postage stamp."
+   "k": "Wash",
+   "t0": 14.8,
+   "cap": "Then a wash removes the film wherever the light landed, on every patch at once, and the pattern is left on the wafer."
   }
  ]
 }

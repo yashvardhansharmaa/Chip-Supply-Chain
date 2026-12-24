@@ -4,8 +4,8 @@
    still at the end of its own leader. */
 module.exports = { labels: {
   8: { is: 'ONE AI ACCELERATOR', y: 34 },
-  6: { is: 'Eight memory stacks', y: 66 }, 7: { is: 'Hold model weights and working data', y: 96, text: 'Hold model weights\nand working data' },
-  4: { is: 'Two logic chips', y: 164 }, 5: { is: 'Do the calculating', y: 194 },
-  2: { is: 'Interposer', y: 232 }, 3: { is: 'Fine wiring that joins what sits on top', y: 262, text: 'Fine wiring that joins\nwhat sits on top' },
-  0: { is: 'Package base', y: 330 }, 1: { is: 'Connects the part to the circuit board', y: 360, text: 'Connects the part\nto the circuit board' }
+  4: { is: 'Eight memory stacks', y: 66 }, 5: { is: 'Hold model weights and working data', y: 96, text: 'Hold model weights\nand working data' },
+  2: { is: 'Two logic chips', y: 164 }, 3: { is: 'Do the calculating', y: 194 },
+  0: { is: 'Interposer', y: 232 }, 1: { is: 'Fine wiring that joins what sits on top', y: 262, text: 'Fine wiring that joins\nwhat sits on top' },
+  6: { is: 'Package base', y: 330 }, 7: { is: 'Connects the part to the circuit board', y: 360, text: 'Connects the part\nto the circuit board' }
 } };

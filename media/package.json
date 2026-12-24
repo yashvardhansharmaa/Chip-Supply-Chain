@@ -5,29 +5,29 @@
  "height": 420,
  "steps": [
   {
-   "k": "Package base",
-   "t0": 0.4,
-   "cap": "An AI chip is built from several parts. First comes the package base, a layered board that connects everything to the circuit board below."
-  },
-  {
    "k": "Interposer",
-   "t0": 3.6,
-   "cap": "On it sits an interposer, a thin layer of very fine wiring that joins everything placed on top."
+   "t0": 0.4,
+   "cap": "An AI chip is built from several parts. One is the interposer, a thin layer of very fine wiring that joins everything placed on top."
   },
   {
    "k": "Logic chips",
-   "t0": 6.8,
-   "cap": "Two logic chips go in the middle. They do the calculating, and each is as large as a chipmaking machine can print."
+   "t0": 3.6,
+   "cap": "Two logic chips sit in the middle. They do the calculating, and each is as large as a chipmaking machine can print."
   },
   {
    "k": "Memory",
-   "t0": 10.2,
-   "cap": "Eight stacks of memory go beside them, a few millimeters away. They hold the AI model\u2019s weights and the record of each conversation so far."
+   "t0": 7,
+   "cap": "Eight stacks of memory sit beside them, a few millimeters away. They hold the AI model\u2019s weights and the record of each conversation so far."
+  },
+  {
+   "k": "Package base",
+   "t0": 10.4,
+   "cap": "With its chips in place, the interposer is fixed to the package base, a layered board that connects everything to the circuit board below."
   },
   {
    "k": "One package",
    "t0": 13.6,
-   "cap": "Together they make one AI accelerator. Most are put together by TSMC, in Taiwan."
+   "cap": "Together they make one AI accelerator. Most are built with CoWoS, TSMC\u2019s packaging method."
   }
  ]
 }

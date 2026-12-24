@@ -11,7 +11,8 @@ const { PAL, clamp, ease, easeOut, mix, rng, label, text } = A, dark = A.theme =
 // the pull starts with a thin neck so flaws formed where the seed touched the melt end in the neck; the melt freezes onto
 // the seed as one crystal with its atoms in one unbroken pattern, the ingot; a wire saw slices it into discs, which are
 // ground, etched and polished to a mirror finish and made flat across the whole face; the finished wafer is about 30 cm
-// across. The ingot's proportions are drawn for clarity.
+// across. The ingot's proportions are drawn for clarity. Its tail narrows to a point as the last of it is pulled, as in the
+// chapter's plate (SunEdison, EP0823497A1: an end-cone narrowed to 2 to 4 mm before it leaves the melt; it had ended blunt, 23 Dec 2026).
 const STEPS = [
   { k: 'Refine', t0: 0.4, t1: 3.8, cap: 'Silicon starts as quartz rock. It is refined into rods so pure that metal impurities are no more than a few parts per billion.' },
   { k: 'Grow', t0: 3.8, t1: 11.4, cap: 'The rods are melted. A seed crystal touches the melt and is drawn slowly up, turning, and the silicon freezes onto it as one long crystal.' },
@@ -29,7 +30,7 @@ const r1 = rng(5), GRAINS = Array.from({ length: 170 }, () => { const u = r1(), 
 const r2 = rng(9), SPECK = Array.from({ length: 160 }, () => [r2() * 2 - 1, r2() * 2 - 1, r2()]);
 const r3 = rng(21), CRYSTALS = Array.from({ length: 7 }, () => ({ x: (r3() * 2 - 1) * 34, y: (r3() * 2 - 1) * 34, a: r3() * Math.PI }));
 const CX = 250, MELT = 312, RIM = 294, BOT = 392, CW = 250;           // the crucible
-const IW = 112, SEED = 10, NECK = 24, SH = 34, LMAX = 280;             // ingot: diameter, seed, neck, shoulder, full length
+const IW = 112, SEED = 10, NECK = 24, SH = 34, LMAX = 280, TAIL = 58;   // ingot: diameter, seed, neck, shoulder, full length, end-cone
 
 function readout(ctx, y, v, unit, name, on, a) {
   if (a <= 0) return;
@@ -61,13 +62,13 @@ function lattice(ctx, x, y, r, grains, a, from) {
   ctx.restore();
 }
 // the ingot, drawn upright in its own coordinates: y = 0 at the top of the seed, growing down to length L
-const halfAt = (y, L, tail) => { if (y < SEED) return 4; const d = y - SEED; if (d < NECK) return 2.5; if (d < NECK + SH) return mix(2.5, IW / 2, easeOut((d - NECK) / SH)); if (y > L - tail) return mix(IW / 2, 10, ease((y - (L - tail)) / tail)); return IW / 2; };
-function ingot(ctx, L, tail, spin, hot, a) {
+const halfAt = (y) => { if (y < SEED) return 4; const d = y - SEED; if (d < NECK) return 2.5; if (d < NECK + SH) return mix(2.5, IW / 2, easeOut((d - NECK) / SH)); if (y > LMAX - TAIL) return Math.max(1, (IW / 2) * (LMAX - y) / TAIL); return IW / 2; };
+function ingot(ctx, L, spin, hot, a) {
   if (a <= 0 || L < 1) return;
   ctx.save(); ctx.globalAlpha *= a;
   ctx.beginPath(); ctx.moveTo(-4, 0);
-  for (let y = 0; y <= L; y += 1.5) ctx.lineTo(-halfAt(y, L, tail), y);
-  for (let y = L; y >= 0; y -= 1.5) ctx.lineTo(halfAt(y, L, tail), y);
+  for (let y = 0; y <= L; y += 1.5) ctx.lineTo(-halfAt(y), y);
+  for (let y = L; y >= 0; y -= 1.5) ctx.lineTo(halfAt(y), y);
   ctx.closePath();
   ctx.save(); ctx.clip();
   // polished metal: a highlight that drifts as it turns
@@ -76,9 +77,9 @@ function ingot(ctx, L, tail, spin, hot, a) {
   ctx.fillStyle = g; ctx.fillRect(-IW, 0, 2 * IW, L + 2);
   // faint growth rings, and the ridges that run down a single crystal, turning with it
   ctx.strokeStyle = dark ? 'rgba(20,23,28,0.14)' : 'rgba(20,24,31,0.07)'; ctx.lineWidth = 1;
-  for (let y = SEED + NECK + SH + 6; y < L - tail; y += 11) { ctx.beginPath(); ctx.moveTo(-IW / 2, y); ctx.lineTo(IW / 2, y); ctx.stroke(); }
+  for (let y = SEED + NECK + SH + 6; y < Math.min(L, LMAX - TAIL); y += 11) { ctx.beginPath(); ctx.moveTo(-IW / 2, y); ctx.lineTo(IW / 2, y); ctx.stroke(); }
   ctx.strokeStyle = dark ? 'rgba(236,233,226,0.16)' : 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.4;
-  for (let k = 0; k < 4; k++) { const ang = spin + k * Math.PI / 2; if (Math.cos(ang) < 0.1) continue; const x = (IW / 2 - 2) * Math.sin(ang); ctx.beginPath(); ctx.moveTo(x, SEED + NECK + SH); ctx.lineTo(x, L - tail); ctx.stroke(); }
+  for (let k = 0; k < 4; k++) { const ang = spin + k * Math.PI / 2; if (Math.cos(ang) < 0.1) continue; const x = (IW / 2 - 2) * Math.sin(ang); ctx.beginPath(); ctx.moveTo(x, SEED + NECK + SH); ctx.lineTo(x, Math.max(SEED + NECK + SH, Math.min(L, LMAX - TAIL))); ctx.stroke(); }
   // freshly frozen silicon still glows where it leaves the melt
   if (hot > 0) { const hg = ctx.createLinearGradient(0, L - 70, 0, L); hg.addColorStop(0, 'rgba(255,120,40,0)'); hg.addColorStop(1, `rgba(255,140,50,${0.55 * hot})`); ctx.fillStyle = hg; ctx.fillRect(-IW, L - 70, 2 * IW, 72); }
   ctx.restore();
@@ -106,7 +107,7 @@ function render(ctx, t) {
   // ---- grow: the seed touches the melt and rises, turning; the crystal grows beneath it
   const sceneB = ease(p1 / 0.16) * (1 - ease(p2 / 0.12));
   const up = clamp((p1 - 0.28) / 0.64), down = ease(clamp((p1 - 0.12) / 0.14));   // a steady pull, as a real puller runs
-  const lift = 18 * ease((p1 - 0.93) / 0.07), tail = 26 * ease((p1 - 0.88) / 0.12);
+  const lift = 18 * ease((p1 - 0.93) / 0.07);
   const L = up > 0 ? SEED + mix(0, LMAX - SEED, up) : SEED;
   const seedTop = up > 0 ? MELT - L - lift : mix(-10, MELT - SEED, down);
   const spin = t * 2.2;
@@ -125,9 +126,9 @@ function render(ctx, t) {
     ctx.restore();
     // the pull rod and the crystal hanging from it
     ctx.save(); ctx.globalAlpha = sceneB; ctx.strokeStyle = PAL.ink2; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(CX, -4); ctx.lineTo(CX, seedTop); ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.translate(CX, seedTop); ingot(ctx, up > 0 ? L : SEED, tail, spin, up > 0 ? 1 - ease((p1 - 0.9) / 0.1) * 0.6 : 0, sceneB); ctx.restore();
+    ctx.save(); ctx.translate(CX, seedTop); ingot(ctx, up > 0 ? L : SEED, spin, up > 0 ? 1 - ease((p1 - 0.9) / 0.1) * 0.6 : 0, sceneB); ctx.restore();
     // where the crystal leaves the melt, a bright ring
-    if (up > 0 && lift < 2) { const rg = ctx.createRadialGradient(CX, MELT, IW * 0.35, CX, MELT, IW * 0.75); rg.addColorStop(0, 'rgba(255,236,190,0.9)'); rg.addColorStop(1, 'rgba(255,236,190,0)'); ctx.save(); ctx.globalAlpha = sceneB; ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(CX, MELT, IW * 0.75, 7, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    if (up > 0 && lift < 2) { const hw = L > LMAX - TAIL ? Math.max(8, 2 * halfAt(L)) : IW, rg = ctx.createRadialGradient(CX, MELT, hw * 0.35, CX, MELT, hw * 0.75); rg.addColorStop(0, 'rgba(255,236,190,0.9)'); rg.addColorStop(1, 'rgba(255,236,190,0)'); ctx.save(); ctx.globalAlpha = sceneB; ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(CX, MELT, hw * 0.75, 7, 0, 0, 7); ctx.fill(); ctx.restore(); }
     // turning: an arrow around the rod
     const ta = sceneB * clamp(p1 * 5) * (1 - ease((p1 - 0.85) / 0.1));
     if (ta > 0) { const ay = Math.max(24, seedTop - 16); ctx.save(); ctx.globalAlpha = ta; ctx.strokeStyle = PAL.ink2; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(CX, ay, 20, 5, 0, spin, spin + 4.6); ctx.stroke(); ctx.fillStyle = PAL.ink2; ctx.beginPath(); ctx.arc(CX + 20 * Math.cos(spin + 4.6), ay + 5 * Math.sin(spin + 4.6), 2.2, 0, 7); ctx.fill(); ctx.restore(); label('Turning slowly', CX + 28, ay + 4, PAL.muted, { alpha: ta }); }
@@ -142,10 +143,10 @@ function render(ctx, t) {
   // ---- slice: the ingot tips onto its side, then a web of wires cuts its body into discs
   const sceneC = ease(p2 / 0.1) * (1 - ease(p3 / 0.2));
   if (sceneC > 0) {
-    const Lt = LMAX, tl = 26, turn = ease(p2 / 0.3), cut = ease((p2 - 0.32) / 0.4), sep = ease((p2 - 0.74) / 0.22);
+    const Lt = LMAX, tl = TAIL, turn = ease(p2 / 0.3), cut = ease((p2 - 0.32) / 0.4), sep = ease((p2 - 0.74) / 0.22);
     const sx = mix(CX, 236, turn), sy = mix(MELT - 18 - Lt / 2, 214, turn), rot = -Math.PI / 2 * turn;
-    const b0 = SEED + NECK + SH + 4, b1 = Lt - tl - 2, n = 18;
-    if (sep < 1) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(rot); ctx.translate(0, -Lt / 2); ingot(ctx, Lt, tl, 0.6, 0, sceneC * (1 - sep)); ctx.restore(); }
+    const b0 = SEED + NECK + SH + 4, b1 = Lt - tl - 2, n = 15;
+    if (sep < 1) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(rot); ctx.translate(0, -Lt / 2); ingot(ctx, Lt, 0.6, 0, sceneC * (1 - sep)); ctx.restore(); }
     if (turn >= 1) {
       // the discs, drawn in screen space once the ingot lies flat: the body runs left to right
       const x0 = sx - Lt / 2 + b0, x1 = sx - Lt / 2 + b1;

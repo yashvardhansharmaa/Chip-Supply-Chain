@@ -6,7 +6,7 @@
 <script>
 const { PAL, clamp, ease, mix, mixc, text } = A, dark = A.theme === 'dark';
 // Facts, from chapter 3: a fab uses a few hundred chemicals and gases, and a shortage of any one of them can stop it.
-// Hydrofluoric acid cleans the wafer; silane gas carries the silicon for new layers; a machine spins a coat of photoresist
+// Hydrofluoric acid cleans the wafer (it dissolves glass and comes in plastic, so it stands in a drum); silane gas carries the silicon for new layers; a machine spins a coat of photoresist
 // across the wafer; etching cuts the pattern into the layer beneath, with etch gases; sputtering targets are slabs of pure
 // metal that a plasma knocks atoms off, to settle as thin metal films; polishing slurries grind each new layer flat.
 // Chipmakers keep stockpiles. A chipmaker has to test and approve each new resist in its own factory, and even a resist
@@ -32,7 +32,7 @@ const TAG = '600 15px "Instrument Sans"', NAME = '500 20px Fraunces';
 const tag = (s, x, y, col, o = {}) => text(s.toUpperCase(), x, y, TAG, col, Object.assign({ ls: '1.5px' }, o));
 // the six materials, in the order the wafer meets them; colors follow the other animations (film, resist, plasma, copper)
 const MAT = [
-  { step: 'Clean', name: 'Hydrofluoric acid', kind: 'bottle', col: dark ? '#7fa9df' : '#5d8dc6' },
+  { step: 'Clean', name: 'Hydrofluoric acid', kind: 'drum', col: dark ? '#7fa9df' : '#5d8dc6' },
   { step: 'Deposit', name: 'Silane gas', kind: 'cyl', col: dark ? '#a9b8c6' : '#8fa1b3' },
   { step: 'Coat', name: 'Photoresist', kind: 'bottle', col: '#c98f2e' },
   { step: 'Etch', name: 'Etch gas', kind: 'cyl', col: dark ? '#9684ff' : '#705cdc' },

@@ -22,7 +22,7 @@
   {
    "k": "Water out",
    "t0": 13.8,
-   "cap": "So water runs through plates on the chips, carries the heat to coolers outdoors and comes back. Nvidia plans for racks of a megawatt each from 2027, so the power coming in and the heat going out keep growing."
+   "cap": "So water runs through plates on the chips, carries most of the heat to coolers outdoors and comes back. In Lenovo\u2019s version of Nvidia\u2019s GB300 NVL72 rack, the water may come in as warm as 45 \u00b0C."
   }
  ]
 }

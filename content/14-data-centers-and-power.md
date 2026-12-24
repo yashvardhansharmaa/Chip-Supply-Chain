@@ -167,7 +167,7 @@
     }
   ],
   "figures": [
-    {"id": "power-in-heat-out", "type": "animation", "src": "power", "title": "Power in, heat out", "note": "Simplified diagram, with illustrative sizes. An Nvidia GB300 NVL72 rack draws at most 142 kW. Nvidia gives 45 °C as the supply-water temperature for its Vera Rubin racks. The megawatt racks from 2027 are Nvidia's plan."},
+    {"id": "power-in-heat-out", "type": "animation", "src": "power", "title": "Power in, heat out", "note": "Simplified diagram, with illustrative sizes. An Nvidia GB300 NVL72 rack needs up to 142 kW, by Nvidia's figure."},
     {"id": "who-owns-what", "type": "animation", "src": "owners", "title": "Who owns what in an AI data center", "note": "Simplified diagram of the arrangement CoreWeave describes in its 2025 annual report, with illustrative sizes. One firm can hold more than one layer, and in some of Oracle's large AI contracts the customer prepays for the chips or supplies them."},
     {
       "id": "hyperscaler-capex",
@@ -285,7 +285,7 @@ Power reaches the rack through a chain of heavy equipment, and each piece has it
 
 At the back of each rack, a busbar carries the current down to the server trays ([source](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html)). It is a solid copper bar, because an ordinary cable would overheat at that current.
 
-Heat leaves in water. Cold plates, metal blocks with coolant running through them, sit on the GPU packages and pass the heat to the building's water loop, which releases it outdoors ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Nvidia's Rubin racks run coolant at up to 45 °C, warm enough that in many climates the loop can release its heat without turning on chillers, the refrigeration machines that cool water ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)).
+Heat leaves in water. Cold plates, metal blocks with coolant running through them, sit on the GPU packages and pass the heat to the building's water loop, which releases it outdoors ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Nvidia's Rubin racks run coolant at up to 45 °C, warm enough that in many climates the loop can release its heat without turning on chillers, the refrigeration machines that cool water ([source](https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/)). Lenovo allows supply water as warm as that for its version of the GB300 NVL72 ([source](https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai)).
 
 Nvidia is also moving the power that feeds its racks to 800 volts of direct current. Raising the voltage cuts the current needed for the same power, and the heat in copper comes from current. Inside racks such as the GB300 NVL72, power runs at 54 volts, and at that voltage a one-megawatt rack would need up to 200 kg of copper busbar ([source](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/)).
 

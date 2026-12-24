@@ -16,12 +16,13 @@
      up, then goes.
    Facts, all from chapter 4 and the glossary's "multipatterning". Geometry: final lines and gaps are 1 unit wide, so the
    printed core is 3 wide on an 8-unit spacing, as SAQP needs.
-   Motion: it plays while on screen and loops; a click on the drawing pauses it, a step plays from there. Under reduced motion
-   it opens paused on the whole picture (the last step), as the videos do. Paper takes media/saqp-print-end.jpg. */
+   Motion, as the videos (src/app.js Anim, 23 Dec 2026): it plays once, while on screen, and stops on the whole picture, where
+   Replay or a click plays it again. A click while it plays pauses it, and a step plays from there. Under reduced motion it opens
+   on the whole picture (the last step), and the control says Play. Paper takes media/saqp-print-end.jpg. */
 (function () {
   'use strict';
   var T0 = [0.4, 5.0, 7.6, 10.2, 12.8, 20.4];   // when each step starts, in seconds
-  var END = 26.0, LOOP = 28.6;
+  var END = 26.0;
   // the step tiles: kind (x exposure, d deposition, e etch), the film a deposition lays down, and when it lands
   var DUV = [['x', 0, 2.0], ['d', 1, 5.3], ['e', 0, 7.9], ['e', 0, 10.5], ['d', 2, 14.0], ['e', 0, 15.7], ['e', 0, 17.3], ['x', 0, 22.0], ['e', 0, 23.6]];
   var EUV = [['x', 0, 2.0]];
@@ -102,7 +103,7 @@
     var btns = Array.prototype.slice.call(fig.querySelectorAll('.anim-steps button'));
     var caps = Array.prototype.map.call(fig.querySelectorAll('.anim-transcript li'), function (li) { return li.textContent.replace(/^[^.]*\.\s*/, ''); });
     var n = Math.min(btns.length, T0.length), capEl = fig.querySelector('.anim-cap');
-    var C = palette(), lanes = {}, labs = {}, tiles = [], t = 0, playing = false, user = false, cur = -1, last = 0, inView = false, timer = 0;
+    var C = palette(), lanes = {}, labs = {}, tiles = [], t = 0, playing = false, user = false, cur = -1, last = 0, timer = 0, ran = false, again = fig.querySelector('.anim-replay');
 
     var ghostKey = '<span class="sq-ghostkey"><svg viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14"/></svg>The lines the chip needs</span>';
     var screen = document.createElement('div');
@@ -253,12 +254,17 @@
     }
     function frame(now) {
       if (!playing) return;
-      t += Math.min(0.1, (now - last) / 1000); last = now;
-      if (t >= LOOP) t = 0;
-      render(Math.min(t, END));
-      timer = requestAnimationFrame(frame);
+      t = Math.min(END, t + Math.min(0.1, (now - last) / 1000)); last = now;
+      render(t);
+      if (t < END) timer = requestAnimationFrame(frame); else { playing = false; rest(true); }
     }
-    function play() { if (playing) return; playing = true; fig.classList.remove('is-paused'); last = performance.now(); timer = requestAnimationFrame(frame); stage.setAttribute('aria-label', 'Pause the animation'); }
+    // at rest on the whole picture, or not (src/app.js Anim, rest)
+    function rest(on) {
+      fig.classList.toggle('is-done', on); if (!on) return;
+      var w = ran ? 'Replay' : 'Play'; fig.classList.remove('is-paused');
+      [again, stage].forEach(function (b) { if (b) b.setAttribute('aria-label', w + ' the animation'); }); if (again) again.setAttribute('data-w', w);
+    }
+    function play() { if (playing) return; if (t >= END) t = 0; playing = ran = true; rest(false); fig.classList.remove('is-paused'); last = performance.now(); timer = requestAnimationFrame(frame); stage.setAttribute('aria-label', 'Pause the animation'); }
     function pause() { playing = false; cancelAnimationFrame(timer); fig.classList.add('is-paused'); stage.setAttribute('aria-label', 'Play the animation'); }
 
     var L = LANE.duv;
@@ -267,19 +273,20 @@
     place(labs.b1, 'duv', 4, L.top - 0.55, 'b'); place(labs.b2, 'duv', -2, L.top - 0.55, 'b');
     var toggle = function () { user = playing; if (playing) pause(); else play(); };
     stage.addEventListener('click', toggle);
+    if (again) again.addEventListener('click', function () { stage.focus({ preventScroll: true }); toggle(); }); // the control goes as the drawing starts, so the focus moves to what pauses it
     stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     // a step is a request to watch from there: it plays at once, even after a pause (as the videos' steps do)
     btns.forEach(function (b, i) { b.addEventListener('click', function () { if (i >= n) return; t = T0[i] + 0.05; user = false; render(t); play(); }); });
     size();
     if (window.ResizeObserver) new ResizeObserver(size).observe(lanes.duv.cv.parentNode); else window.addEventListener('resize', size);
     new MutationObserver(function () { C = palette(); render(Math.min(t, END)); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    // under reduced motion it opens on the whole picture, paused, and plays only when asked; otherwise it plays while on screen
-    if (reduced()) { t = END; render(t); pause(); }
+    // under reduced motion it opens on the whole picture and plays only when asked; otherwise it plays once, while on screen
+    if (reduced()) { t = END; render(t); rest(true); }
     else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { en.forEach(function (x) { inView = x.isIntersecting; if (inView && !user) play(); else if (!inView && playing) { pause(); fig.classList.remove('is-paused'); } }); }, { threshold: 0.3 }).observe(stage);
+      new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { if (!user && t < END) play(); } else if (playing) { pause(); fig.classList.remove('is-paused'); } }); }, { threshold: 0.3 }).observe(stage);
     } else play();
     // for the checks (qa/redesign/check-explain.js) and the print still (qa/redesign/live-stills.js)
-    ALL[fig.id] = { seek: function (s) { t = s; pause(); render(Math.min(t, END)); }, play: play, pause: pause, end: END, t0: T0.slice(0, n), time: function () { return t; } };
+    ALL[fig.id] = { seek: function (s) { t = Math.min(s, END); pause(); rest(t >= END); render(t); }, play: play, pause: pause, end: END, t0: T0.slice(0, n), time: function () { return t; } };
   }
   function init() { Array.prototype.forEach.call(document.querySelectorAll('.anim-stage[data-live="saqp"]'), mount); }
   window.CP_LIVE = window.CP_LIVE || {};

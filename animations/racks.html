@@ -8,7 +8,8 @@ const { PAL, clamp, ease, easeOut, mix, label, text } = A, dark = A.theme === 'd
 // Facts, from chapter 14: one AI chip is not enough to train a model, so 72 are wired together in a rack and run as one
 // computer; an Nvidia NVL72 rack holds 18 compute trays of four GPUs plus nine switch trays (10 compute trays above the
 // switches, 8 below); inside the rack the trays reach each other over copper, which carries a signal only a few meters;
-// beyond the rack every link runs on glass fiber with an optical transceiver at each end, where a laser turns the
+// (the rack's cables stand in four cartridges at its rear, inside the cabinet: Nvidia, GB200 NVL72 designs for the Open
+// Compute Project, so no copper is drawn outside it; corrected 23 Dec 2026); beyond the rack every link runs on glass fiber with an optical transceiver at each end, where a laser turns the
 // electrical signal into pulses of light (a detector at the far end turns them back).
 const STEPS = [
   { k: 'One rack', t0: 0.4, t1: 4.6, cap: 'One AI chip is not enough to train a model. So 72 of them are wired together in one rack, a cabinet the size of a wardrobe, and run as one computer.' },
@@ -27,14 +28,15 @@ const C = {
 const LIGHT = (a) => `rgba(${PAL.violet},${a})`;
 
 // the rack, drawn at 140 x 332 in its own units: 10 chip trays, 9 switch trays, 8 chip trays
-const RW = 140, RH = 332, PITCH = RH / 27;
+const RW = 140, RH = 332, PITCH = RH / 27, BACK = 20, LANE = 2;   // BACK: the space for copper behind the trays, inside the cabinet
 const KIND = [...Array(10).fill('c'), ...Array(9).fill('s'), ...Array(8).fill('c')];
 const trayY = (i) => 4 + i * PITCH;
 function rack(ctx, ox, oy, s, a, o = {}) {
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a; ctx.translate(ox, oy); ctx.scale(s, s);
-  ctx.fillStyle = C.body; ctx.fillRect(-4, -4, RW + 8, RH + 12);
-  ctx.strokeStyle = C.frame; ctx.lineWidth = 1.2 / s; ctx.strokeRect(-4, -4, RW + 8, RH + 12);
+  const back = o.allSwitch ? 0 : BACK;   // a rack of chips is deeper by the space its copper takes
+  ctx.fillStyle = C.body; ctx.fillRect(-4, -4, RW + 8 + back, RH + 12);
+  ctx.strokeStyle = C.frame; ctx.lineWidth = 1.2 / s; ctx.strokeRect(-4, -4, RW + 8 + back, RH + 12);
   KIND.forEach((k, i) => {
     const q = o.fill == null ? 1 : clamp(o.fill * 27 - i * 0.7);   // trays slide in from top to bottom
     if (q <= 0) return;
@@ -56,8 +58,8 @@ function mixCol(a, b, p) { return A.mixc(a, b, p); }
 // copper: every chip tray is wired to the switch trays; lanes nest so they never cross
 function copperPaths() {
   const P = [], sTop = trayY(10), sBot = trayY(19) - 2.4, xr = RW - 4;
-  for (let k = 0; k < 10; k++) { const y = trayY(k) + PITCH / 2 - 1.2, x = xr + 6 + (9 - k) * 2.3; P.push([[xr, y], [x, y], [x, sTop + 2]]); }
-  for (let j = 0; j < 8; j++) { const y = trayY(19 + j) + PITCH / 2 - 1.2, x = xr + 6 + j * 2.3; P.push([[xr, y], [x, y], [x, sBot - 2]]); }
+  for (let k = 0; k < 10; k++) { const y = trayY(k) + PITCH / 2 - 1.2, x = xr + 6 + (9 - k) * LANE; P.push([[xr, y], [x, y], [x, sTop + 2]]); }
+  for (let j = 0; j < 8; j++) { const y = trayY(19 + j) + PITCH / 2 - 1.2, x = xr + 6 + j * LANE; P.push([[xr, y], [x, y], [x, sBot - 2]]); }
   return P;
 }
 const PATHS = copperPaths();
@@ -71,16 +73,20 @@ function copper(ctx, ox, oy, s, a, t, pulse) {
   ctx.save(); ctx.globalAlpha = a; ctx.translate(ox, oy); ctx.scale(s, s);
   ctx.strokeStyle = C.copper; ctx.lineWidth = 1 / Math.max(s, 0.6) * 0.9;
   PATHS.forEach((p) => { ctx.beginPath(); p.forEach((pt, i) => (i ? ctx.lineTo(...pt) : ctx.moveTo(...pt))); ctx.stroke(); });
-  ctx.fillStyle = C.copper; ctx.fillRect(RW - 4 + 4, trayY(10), 3, trayY(19) - trayY(10) - 2.4);   // the spine beside the switch trays
+  // beside the switch trays the lanes run on, and one line goes into each of the nine
+  ctx.beginPath();
+  for (let k = 0; k < 10; k++) { const x = RW + 2 + k * LANE; ctx.moveTo(x, trayY(10)); ctx.lineTo(x, trayY(19) - 2.4); }
+  for (let i = 10; i < 19; i++) { const y = trayY(i) + PITCH / 2 - 1.2; ctx.moveTo(RW - 4, y); ctx.lineTo(RW + 2 + 9 * LANE, y); }
+  ctx.stroke();
   if (pulse > 0) {
     ctx.globalAlpha = a * pulse; ctx.fillStyle = C.copperHi;
-    PATHS.forEach((p, i) => { for (let n = 0; n < 2; n++) { const u = ((t * 0.55 + i * 0.137 + n * 0.5) % 1); const [x, y] = at(n ? p.slice().reverse() : p, u); ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 7); ctx.fill(); } });
+    PATHS.forEach((p, i) => { for (let n = 0; n < 2; n++) { const u = ((t * 0.55 + i * 0.137 + n * 0.5) % 1); const [x, y] = at(n ? p.slice().reverse() : p, u); ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 7); ctx.fill(); } });
   }
   ctx.restore();
 }
 
 // the row of racks, and the fibers that join them to the network switches at the end
-const ROW = { y: 132, s: 0.5, xs: [16, 106, 196, 286], sw: 386 };
+const ROW = { y: 132, s: 0.5, xs: [16, 108, 200, 292], sw: 386 };
 const rowW = RW * ROW.s;
 const fiberPath = (i) => { const x0 = ROW.xs[i] + rowW / 2, x1 = ROW.sw + 13 + i * 14, y = ROW.y - 4, h = 18 + (3 - i) * 10; return (u) => { const x = mix(x0, x1, u); return [x, y - Math.sin(Math.PI * u) * h]; }; };
 function fibers(ctx, a, t, sel) {

@@ -61,9 +61,11 @@ R('gas-cabinet', function (m) {
     m.real('cylGrey'); m.revolve([[0, b0], [CR, b0], [CR, b0 + 0.02, 2], [CR, b1 - 0.2, 2], [0, b1 - 0.2]], 'turned', { seg: 48, pos: [x, 0, cz] });
     m.real(CAPS[nB++ % 3]); m.revolve([[0, b1 - 0.2], [CR, b1 - 0.2], [CR, b1 - 0.085, 2], [CR, b1, 0], [0.034, sh], [0.034, sh + 0.02], [0, sh + 0.02]], 'turned', { seg: 48, pos: [x, 0, cz] });
     m.real('steel');
-    // (a hazard diamond on the shoulder label, facing the cabinet's open front)
+    // (a hazard diamond on the shoulder label, facing the cabinet's open front: white with a red border on the two process
+    // gases; green with a thin white line inside its edge on the nitrogen, the label for non-flammable gas in ISO 7225 (table A.1)
+    // and 49 CFR 172.415. 23 Dec 2026 fact check: it was white with a green border)
     var hzG = CAPS[nB - 1] === 'n2', dz = cz + CR * 1.02, dyc = b1 - 0.14, dd = 0.034, dx0 = x - 0.045;
-    m.sheet([[dx0, dyc - dd, dz], [dx0 + dd, dyc, dz], [dx0, dyc + dd, dz], [dx0 - dd, dyc, dz]], { d: 0.05, real: 'label' }, { decals: [{ pts: [[dx0, dyc - dd * 0.82, dz + 0.0005], [dx0 + dd * 0.82, dyc, dz + 0.0005], [dx0, dyc + dd * 0.82, dz + 0.0005], [dx0 - dd * 0.82, dyc, dz + 0.0005]], closed: true, lw: 1.1, real: hzG ? 'ghsGreen' : 'ghsRed' }] });
+    m.sheet([[dx0, dyc - dd, dz], [dx0 + dd, dyc, dz], [dx0, dyc + dd, dz], [dx0 - dd, dyc, dz]], { d: 0.05, real: hzG ? 'ghsGreen' : 'label' }, { decals: [{ pts: [[dx0, dyc - dd * 0.82, dz + 0.0005], [dx0 + dd * 0.82, dyc, dz + 0.0005], [dx0, dyc + dd * 0.82, dz + 0.0005], [dx0 - dd * 0.82, dyc, dz + 0.0005]], closed: true, lw: hzG ? 0.45 : 1.1, real: hzG ? 'label' : 'ghsRed' }] });
     m.box({ c: [x, sh + 0.058, cz], s: [0.058, 0.078, 0.058] }, 'mid');
     m.tag(null);
     return [x, sh + 0.1, cz];
