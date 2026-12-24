@@ -208,10 +208,17 @@
   PAGE.start = function () {
     try { WN.history.scrollRestoration = 'manual'; } catch (e) { }
     var h = decodeURIComponent(WN.location.hash.slice(1)), o = parse(h), k, st = WN.history.state; if (st && st.s) o = st.s; for (k in o) if (k in S) S[k] = o[k];
-    WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); if (st && st.y != null) WN.scrollTo(0, st.y); else land(o, tr); PAGE.ready = true; });
+    WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); PAGE.ready = true; if (st && st.y != null) { WN.scrollTo(0, st.y); return; }
+      // the page's faces can come later than this and move what stands above, so the page lands once more when they are in, unless the reader has moved it
+      land(o, tr); var r = run, y = WN.scrollY; if (y && D.fonts) D.fonts.ready.then(function () { WN.requestAnimationFrame(function () { if (run === r && Math.abs(WN.scrollY - y) < 2) land(o, tr); }); }); });
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
+    // from 1280 px the sections follow the window's height. The one under the masthead, and how far into it the reader is, are kept, so that a
+    // window made shorter or taller leaves the reader at the same place: at once, and again when the drawings have followed
+    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78)) hold = [n, t.top]; }); };
+    var stay = function () { var y = hold && WN.innerWidth >= 1280 && WN.scrollY > 0 ? hold[0].getBoundingClientRect().top - hold[1] : 0; if (Math.abs(y) >= 0.5) WN.scrollBy({ top: y, behavior: 'instant' }); };
+    WN.addEventListener('scroll', note, { passive: true }); if (WN.ResizeObserver) new WN.ResizeObserver(note).observe($('#main') || D.body);
     // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
-    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
+    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { vw = WN.innerWidth; vh = WN.innerHeight; if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; stay(); WN.clearTimeout(tm); tm = WN.setTimeout(function () { again(); stay(); }, 120); });
     // light or dark, by the site's own switch (build/masthead.js), which keeps the choice. Everything drawn is drawn again in the page's colors
     var html = D.documentElement;
     WN.CP_FLIP = function (flip) {

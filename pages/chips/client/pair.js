@@ -47,7 +47,7 @@
   };
   // a third chip stands beside the two, in the table and in the figure below, until it is taken away
   var third = function (c) { S.c = c && c !== S.a && c !== S.b ? c : null; $('.sixw').innerHTML = V.six(S.r, S.c); WN.STACKS.build(); };
-  WN.PAIR = { set: set, third: third, part: part, S: S, W: W, clocks: clocks, warm: warm, redraw: function () { WN.ASK($('.d-q')); chips(false); if (S.part) part(S.part, true); } };
+  WN.PAIR = { set: set, third: third, part: part, S: S, W: W, clocks: clocks, warm: warm, redraw: function () { WN.ASK($('.d-q')); chips(false); if (S.part) part(S.part, true); var b = !pop.hidden && !phone() && $('.pk[data-pick="' + opener + '"]'); if (b) under(b); } };
   // the names' widths, once the faces are in
   if (D.fonts) D.fonts.ready.then(function () { if (S.a) { WN.ASK($('.d-q')); pic.classList.add('now'); WN.SET(pic); } });
 
@@ -67,9 +67,11 @@
   ['pointerover', 'touchstart', 'focusin'].forEach(function (e) { D.addEventListener(e, function (q) { var a = q.target.closest && q.target.closest('a[href*="-and-"]'), m = a && /#([\w-]+?)-and-([\w-]+)/.exec(a.getAttribute('href')); if (m) { warm(W.bySlug(m[1])); warm(W.bySlug(m[2])); } }, { passive: true }); });
   $('.theme-toggle').addEventListener('pointerenter', function () { var o = CK.dark() ? 'l' : 'd'; warm(S.a, o); warm(S.b, o); });
   var mark = function () { $$('.op', ls).forEach(function (b, i) { b.classList.toggle('d-on', i === at); }); };
+  // the list stands under the box that opened it, and follows it when the window changes
+  var under = function (btn) { var r = btn.getBoundingClientRect(), x = Math.max(16, Math.min(r.left, D.documentElement.clientWidth - pop.offsetWidth - 16)); pop.style.left = (x + WN.scrollX) + 'px'; pop.style.top = (r.bottom + WN.scrollY + 8) + 'px'; pop.style.maxHeight = Math.max(280, WN.innerHeight - r.bottom - 26) + 'px'; };
   var openPop = function (btn) {
     slot = btn.getAttribute('data-pick'); opener = slot; $$('.pk').forEach(function (b) { b.setAttribute('aria-expanded', b === btn ? 'true' : 'false'); });
-    inp.value = ''; pop.hidden = false; list(); if (!phone()) { var r = btn.getBoundingClientRect(), x = Math.max(16, Math.min(r.left, D.documentElement.clientWidth - pop.offsetWidth - 16)); pop.style.left = (x + WN.scrollX) + 'px'; pop.style.top = (r.bottom + WN.scrollY + 8) + 'px'; pop.style.maxHeight = Math.max(280, WN.innerHeight - r.bottom - 26) + 'px'; } else { pop.style.maxHeight = ''; D.documentElement.style.overflow = 'hidden'; }
+    inp.value = ''; pop.hidden = false; list(); if (!phone()) under(btn); else { pop.style.maxHeight = ''; D.documentElement.style.overflow = 'hidden'; }
     // the list opens at the maker of the chip that is in the box, its name at the top. The names stay in sight as the list moves
     ls.style.height = ls.style.paddingBottom = ''; ls.scrollTop = 0; var c = $('[aria-current]', ls), g = c && c.parentNode; if (g) { var rest = ls.scrollHeight - g.offsetTop; if (!phone() && rest < ls.clientHeight) ls.style.height = Math.max(250, rest) + 'px'; ls.style.paddingBottom = Math.max(10, ls.clientHeight - rest + 10) + 'px'; ls.scrollTop = g.offsetTop; if (c.offsetTop + c.offsetHeight - ls.scrollTop > ls.clientHeight) ls.scrollTop = c.offsetTop - ls.clientHeight + c.offsetHeight + 12; } inp.focus({ preventScroll: true });
   };

@@ -55,18 +55,18 @@
   };
   // reads the first screen, puts its chips, names and estimate line where they belong, and sets the height of the picture
   WN.SET = function (pic) {
-    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, big = WN.innerWidth >= 1280, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
+    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, paper = document.documentElement.classList.contains('paper'), big = WN.innerWidth >= 1280 && !paper, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
     var wide = function (n) { var b = n.querySelector('b'); return b ? b.offsetWidth : 0; }, mv = function (x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; };
-    // from 1280 px the picture is as high as what the section has left under the question (page.css), and lower in a window too short for it
-    var css = function (n, k) { return parseFloat(WN.getComputedStyle(n)[k]) || 0; }, d = pic.parentNode, high = big ? Math.min(WN.innerHeight * 1.25 - 455, WN.innerHeight - 64 - css(d, 'paddingTop') - css(d, 'paddingBottom') - d.querySelector('.d-q').offsetHeight - css(pic, 'marginTop') - 1) : Math.min(515, (WN.innerHeight - 296) * 0.92);
+    // from 1280 px the picture is as high as what the section has left under the question (page.css), and lower in a window too short for it. On paper it has its first height
+    var css = function (n, k) { return parseFloat(WN.getComputedStyle(n)[k]) || 0; }, d = pic.parentNode, high = big ? Math.min(WN.innerHeight * 1.25 - 455, WN.innerHeight - 64 - css(d, 'paddingTop') - css(d, 'paddingBottom') - d.querySelector('.d-q').offsetHeight - css(pic, 'marginTop') - 1) : paper ? 515 : Math.min(515, (WN.innerHeight - 296) * 0.92);
     var g = WN.LAY(foot(A), foot(B), pic.clientWidth, Math.max(386, high), { phone: p, wa: wide(na), wb: wide(nb), lh: p ? 38 : big && na.querySelector('b') ? 2 * css(na.querySelector('b'), 'fontSize') : 48, most: big ? Math.min(7, 6 * Math.max(1, pic.clientWidth / 723)) : 6 /* past 7 the pictures of small chips turn soft on a sharp screen */, eh: est.textContent ? est.offsetHeight : 0 });
     [[A, g.a], [B, g.b]].forEach(function (z) { if (!z[0]) return; var s = g.k / +z[0].getAttribute('data-ref'), o = z[0].getAttribute('data-o').split(','); z[0].style.transform = mv(z[1][0] - o[0] * s, z[1][1] - o[1] * s) + ' scale(' + s.toFixed(4) + ')'; });
     [[na, g.la, g.na], [nb, g.lb, g.nb]].forEach(function (z) { var bare = !z[1], at = z[1] || z[2]; z[0].classList.toggle('bare', bare); z[0].style.width = !A && !B && !p ? Math.floor(pic.clientWidth / 2 - 20) + 'px' : ''; z[0].classList.toggle('left', bare || !!at[2]); z[0].style.transform = mv(at[0], at[1]); });
     pic.style.height = Math.ceil(g.h) + 'px'; return g;
   };
   // the question on one line from 1280 px up, in the largest of these sizes that fits, each larger by what the page's own size is larger than
-  // the first (page.css). The line keeps its height
-  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i, z; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280) return; z = parseFloat(WN.getComputedStyle(n).fontSize) / 47; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = (l[i] * z).toFixed(2) + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
+  // the first (page.css). The line keeps its height. On paper the question wraps
+  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i, z; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280 || document.documentElement.classList.contains('paper')) return; z = parseFloat(WN.getComputedStyle(n).fontSize) / 47; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = (l[i] * z).toFixed(2) + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
 })(typeof window === 'undefined' ? module.exports : window);
 
 /* chips6: the chips, drawn by the chapters' own plate kit (/assets/kit.js) from data/landscape-layouts.json, as round four's
@@ -1113,7 +1113,7 @@
   };
   // a third chip stands beside the two, in the table and in the figure below, until it is taken away
   var third = function (c) { S.c = c && c !== S.a && c !== S.b ? c : null; $('.sixw').innerHTML = V.six(S.r, S.c); WN.STACKS.build(); };
-  WN.PAIR = { set: set, third: third, part: part, S: S, W: W, clocks: clocks, warm: warm, redraw: function () { WN.ASK($('.d-q')); chips(false); if (S.part) part(S.part, true); } };
+  WN.PAIR = { set: set, third: third, part: part, S: S, W: W, clocks: clocks, warm: warm, redraw: function () { WN.ASK($('.d-q')); chips(false); if (S.part) part(S.part, true); var b = !pop.hidden && !phone() && $('.pk[data-pick="' + opener + '"]'); if (b) under(b); } };
   // the names' widths, once the faces are in
   if (D.fonts) D.fonts.ready.then(function () { if (S.a) { WN.ASK($('.d-q')); pic.classList.add('now'); WN.SET(pic); } });
 
@@ -1133,9 +1133,11 @@
   ['pointerover', 'touchstart', 'focusin'].forEach(function (e) { D.addEventListener(e, function (q) { var a = q.target.closest && q.target.closest('a[href*="-and-"]'), m = a && /#([\w-]+?)-and-([\w-]+)/.exec(a.getAttribute('href')); if (m) { warm(W.bySlug(m[1])); warm(W.bySlug(m[2])); } }, { passive: true }); });
   $('.theme-toggle').addEventListener('pointerenter', function () { var o = CK.dark() ? 'l' : 'd'; warm(S.a, o); warm(S.b, o); });
   var mark = function () { $$('.op', ls).forEach(function (b, i) { b.classList.toggle('d-on', i === at); }); };
+  // the list stands under the box that opened it, and follows it when the window changes
+  var under = function (btn) { var r = btn.getBoundingClientRect(), x = Math.max(16, Math.min(r.left, D.documentElement.clientWidth - pop.offsetWidth - 16)); pop.style.left = (x + WN.scrollX) + 'px'; pop.style.top = (r.bottom + WN.scrollY + 8) + 'px'; pop.style.maxHeight = Math.max(280, WN.innerHeight - r.bottom - 26) + 'px'; };
   var openPop = function (btn) {
     slot = btn.getAttribute('data-pick'); opener = slot; $$('.pk').forEach(function (b) { b.setAttribute('aria-expanded', b === btn ? 'true' : 'false'); });
-    inp.value = ''; pop.hidden = false; list(); if (!phone()) { var r = btn.getBoundingClientRect(), x = Math.max(16, Math.min(r.left, D.documentElement.clientWidth - pop.offsetWidth - 16)); pop.style.left = (x + WN.scrollX) + 'px'; pop.style.top = (r.bottom + WN.scrollY + 8) + 'px'; pop.style.maxHeight = Math.max(280, WN.innerHeight - r.bottom - 26) + 'px'; } else { pop.style.maxHeight = ''; D.documentElement.style.overflow = 'hidden'; }
+    inp.value = ''; pop.hidden = false; list(); if (!phone()) under(btn); else { pop.style.maxHeight = ''; D.documentElement.style.overflow = 'hidden'; }
     // the list opens at the maker of the chip that is in the box, its name at the top. The names stay in sight as the list moves
     ls.style.height = ls.style.paddingBottom = ''; ls.scrollTop = 0; var c = $('[aria-current]', ls), g = c && c.parentNode; if (g) { var rest = ls.scrollHeight - g.offsetTop; if (!phone() && rest < ls.clientHeight) ls.style.height = Math.max(250, rest) + 'px'; ls.style.paddingBottom = Math.max(10, ls.clientHeight - rest + 10) + 'px'; ls.scrollTop = g.offsetTop; if (c.offsetTop + c.offsetHeight - ls.scrollTop > ls.clientHeight) ls.scrollTop = c.offsetTop - ls.clientHeight + c.offsetHeight + 12; } inp.focus({ preventScroll: true });
   };
@@ -1367,10 +1369,17 @@
   PAGE.start = function () {
     try { WN.history.scrollRestoration = 'manual'; } catch (e) { }
     var h = decodeURIComponent(WN.location.hash.slice(1)), o = parse(h), k, st = WN.history.state; if (st && st.s) o = st.s; for (k in o) if (k in S) S[k] = o[k];
-    WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); if (st && st.y != null) WN.scrollTo(0, st.y); else land(o, tr); PAGE.ready = true; });
+    WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); PAGE.ready = true; if (st && st.y != null) { WN.scrollTo(0, st.y); return; }
+      // the page's faces can come later than this and move what stands above, so the page lands once more when they are in, unless the reader has moved it
+      land(o, tr); var r = run, y = WN.scrollY; if (y && D.fonts) D.fonts.ready.then(function () { WN.requestAnimationFrame(function () { if (run === r && Math.abs(WN.scrollY - y) < 2) land(o, tr); }); }); });
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
+    // from 1280 px the sections follow the window's height. The one under the masthead, and how far into it the reader is, are kept, so that a
+    // window made shorter or taller leaves the reader at the same place: at once, and again when the drawings have followed
+    var parts = $$('#duel, #panel, #job, #how, #asks'), hold = null, vw = WN.innerWidth, vh = WN.innerHeight, note = function () { if (WN.innerWidth !== vw || WN.innerHeight !== vh) return; hold = null; parts.forEach(function (n) { var t = n.getBoundingClientRect(); if (t.height && (!hold || t.top < 78)) hold = [n, t.top]; }); };
+    var stay = function () { var y = hold && WN.innerWidth >= 1280 && WN.scrollY > 0 ? hold[0].getBoundingClientRect().top - hold[1] : 0; if (Math.abs(y) >= 0.5) WN.scrollBy({ top: y, behavior: 'instant' }); };
+    WN.addEventListener('scroll', note, { passive: true }); if (WN.ResizeObserver) new WN.ResizeObserver(note).observe($('#main') || D.body);
     // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
-    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
+    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { vw = WN.innerWidth; vh = WN.innerHeight; if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; stay(); WN.clearTimeout(tm); tm = WN.setTimeout(function () { again(); stay(); }, 120); });
     // light or dark, by the site's own switch (build/masthead.js), which keeps the choice. Everything drawn is drawn again in the page's colors
     var html = D.documentElement;
     WN.CP_FLIP = function (flip) {
@@ -1411,7 +1420,11 @@
    laptop's window go back to their first size (page.css, .paper) */
 (function (WN) {
   'use strict';
-  var D = document, was = [], size = function (on) { if (WN.innerWidth < 1280 || !WN.PAIR || !WN.STACKS) return; D.documentElement.classList.toggle('paper', on); WN.PAIR.redraw(); WN.STACKS.build(); };
+  var D = document, was = [], size = function (on) {
+    if (!WN.PAIR || !WN.STACKS) return; var st = D.getElementById('stacks'); st.style.height = '';
+    if (WN.innerWidth >= 1280) { D.documentElement.classList.toggle('paper', on); WN.PAIR.redraw(); WN.STACKS.build(); }
+    if (on) st.style.height = st.clientHeight + 'px'; // a sheet is as narrow as a phone, and the piles were drawn at a window's height
+  };
   WN.addEventListener('beforeprint', function () {
     if (was.length) return; size(true);
     [].forEach.call(D.querySelectorAll('.pp details:not([open])'), function (d) { was.push([d, d.getAttribute('name')]); d.removeAttribute('name'); });

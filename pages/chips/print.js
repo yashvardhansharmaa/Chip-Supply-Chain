@@ -3,7 +3,11 @@
    laptop's window go back to their first size (page.css, .paper) */
 (function (WN) {
   'use strict';
-  var D = document, was = [], size = function (on) { if (WN.innerWidth < 1280 || !WN.PAIR || !WN.STACKS) return; D.documentElement.classList.toggle('paper', on); WN.PAIR.redraw(); WN.STACKS.build(); };
+  var D = document, was = [], size = function (on) {
+    if (!WN.PAIR || !WN.STACKS) return; var st = D.getElementById('stacks'); st.style.height = '';
+    if (WN.innerWidth >= 1280) { D.documentElement.classList.toggle('paper', on); WN.PAIR.redraw(); WN.STACKS.build(); }
+    if (on) st.style.height = st.clientHeight + 'px'; // a sheet is as narrow as a phone, and the piles were drawn at a window's height
+  };
   WN.addEventListener('beforeprint', function () {
     if (was.length) return; size(true);
     [].forEach.call(D.querySelectorAll('.pp details:not([open])'), function (d) { was.push([d, d.getAttribute('name')]); d.removeAttribute('name'); });
