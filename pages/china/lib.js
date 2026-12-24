@@ -52,7 +52,7 @@ function src(id) {
   if (srcOf[id]) return srcOf[id];
   const c = LED[id]; if (!c) throw new Error('no claim ' + id);
   const urls = c.source.split(/\s*;\s*/), key = urls.map((u) => u.replace(/#.*$/, '')).join('|');
-  if (!byKey[key]) { const z = Object.keys(ZH).find((k) => LED[k].source.replace(/#.*$/, '') === key); docs.push(byKey[key] = { n: docs.length + 1, pub: (z ? ZH[z][1] : c.publisher) + (/\(Venkat Somala\)$/.test(c.title) ? ' (Venkat Somala)' : BY[key] && !c.publisher.includes(BY[key]) ? ' (' + BY[key] + ')' : ''), title: (z ? ZH[z][0] : c.title).replace(/ \(Venkat Somala\)$/, '').replace(/\.$/, ''), zh: !!z, read: READ.some((r) => LED[r].source.replace(/#.*$/, '') === key), dates: [], urls: urls, pubs: c.publisher.split(/,\s*/) }); }
+  if (!byKey[key]) { const z = Object.keys(ZH).find((k) => LED[k].source.replace(/#.*$/, '') === key); docs.push(byKey[key] = { n: docs.length + 1, pub: (z ? ZH[z][1] : BY[key] ? c.publisher.replace(/ \(CTS\)$/, '') : c.publisher) + (/\(Venkat Somala\)$/.test(c.title) ? ' (Venkat Somala)' : BY[key] && !c.publisher.includes(BY[key]) ? ' (' + BY[key] + ')' : ''), title: (z ? ZH[z][0] : c.title).replace(/ \(Venkat Somala\)$/, '').replace(/\.$/, ''), zh: !!z, read: READ.some((r) => LED[r].source.replace(/#.*$/, '') === key), dates: [], urls: urls, pubs: c.publisher.split(/,\s*/) }); }
   const d = byKey[key]; if (!d.dates.includes(c.date)) d.dates.push(c.date);
   const at = urls.length > 1 ? '' : (/#page=(\d+)/.exec(c.source) || [])[1]; // the page inside the document, where the ledger has it
   SRC.push({ d: d, urls: urls, at: PAGES[id] || (at ? 'page ' + at : ''), note: NOTES[id] || '' }); used[id] = 1; return (srcOf[id] = { n: d.n, i: SRC.length - 1 });
