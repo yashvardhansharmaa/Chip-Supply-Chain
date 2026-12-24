@@ -9219,5 +9219,17 @@
     "publisher": "MPI Corporation",
     "type": "pdf",
     "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffervacuum.com/global/en/product/hipace-700.html": {
+    "title": "HiPace 700",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
+  },
+  "https://www.pfeiffervacuum.com/ie/en/knowledge/vacuum-technology/knowledge-book/4-vacuum-generation/4_9_turbomolecular_pumps/": {
+    "title": "Vacuum Technology Know-How, 4.9 Turbomolecular pumps",
+    "publisher": "Pfeiffer Vacuum",
+    "type": "page",
+    "accessed": "2026-12-23"
   }
 }
