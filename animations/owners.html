@@ -16,6 +16,13 @@ const STEPS = [
   { k: 'The renter', t0: 9.8, t1: 14.6, cap: 'An AI lab rents the computing time of those chips, on a contract that usually runs one to six years.' },
   { k: 'The money', t0: 14.6, t1: 20.0, cap: 'The lab pays for all the time it booked, used or not. The cloud company pays the developer rent.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The points of light go on moving while the drawing stands, so they take the film's time (now).
+const HOLDS = [[13.9, 0.2]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
   { t0: 0.4, t1: 4.7, h: 'The building', s: 'Owned by a developer' },
@@ -55,7 +62,7 @@ const DEV = A.labels ? [40, 236, 120, 80] : [19, 236, 141, 80], HALL = [236, 168
 const TIE = [[160, 276], [236, 276]], RENT = [[236, 276], [160, 276]];
 const COMPUTE = [[488, 262], [616, 262]], PAY = [[616, 296], [488, 296]];
 
-function render(ctx, t) {
+function render(ctx, t, now) {
   ctx.fillStyle = PAL.bg; ctx.fillRect(0, 0, W, H);
   heads(ctx, t);
   ctx.save(); ctx.translate(0, 16); // the drawing sits a little lower, centered in the room under the headline
@@ -97,17 +104,17 @@ function render(ctx, t) {
   label('Computing time', LAB[0] + LAB[2] / 2, 350, PAL.ink2, { align: 'center', alpha: aLab });
   const run = ease((q[2] - 0.2) / 0.3), flow = ease((q[2] - 0.45) / 0.2);
   if (run > 0) line(ctx, grow(COMPUTE[0], COMPUTE[1], run), C.line, 1.4, 1);
-  glowDots(ctx, COMPUTE, t, C.amp, 4, 0.45, flow, 5);
+  glowDots(ctx, COMPUTE, now, C.amp, 4, 0.45, flow, 5);
   text('Computing time', 552, 252, '400 14px "Source Serif 4"', PAL.ink2, { align: 'center', alpha: flow });
   mark(ctx, LAB, ease((q[2] - 0.4) / 0.2) * (1 - ease(q[3] / 0.15)));
   // 4. the money, the other way: the lab pays the cloud company, the cloud company pays the developer rent
   const pay = ease(q[3] / 0.25), paid = ease((q[3] - 0.2) / 0.2), rent = ease((q[3] - 0.45) / 0.2);
   if (pay > 0) line(ctx, grow(PAY[0], PAY[1], pay), `rgba(${C.money},0.55)`, 1.4, 1);
-  glowDots(ctx, PAY, t, C.money, 4, 0.45, paid, 5);
+  glowDots(ctx, PAY, now, C.money, 4, 0.45, paid, 5);
   text('Payments', 552, 316, '400 14px "Source Serif 4"', PAL.ink2, { align: 'center', alpha: paid });
-  glowDots(ctx, RENT, t, C.money, 3, 0.45, rent, 5);
+  glowDots(ctx, RENT, now, C.money, 3, 0.45, rent, 5);
   text('Rent', 198, 266, '400 14px "Source Serif 4"', PAL.ink2, { align: 'center', alpha: rent });
   ctx.restore();
 }
-A.start({ W, H, duration: 20.8, fade: 0.8, steps: STEPS, render, fonts: ['400 17px "Source Serif 4"', '400 14px "Source Serif 4"'] });
+A.start({ W, H, duration: film(20.8), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t), t), fonts: ['400 17px "Source Serif 4"', '400 14px "Source Serif 4"'] });
 </script></body></html>

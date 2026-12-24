@@ -23,12 +23,19 @@ const STEPS = [
   { k: 'Earned', t0: 17.4, t1: 22.8, cap: "The lab's full revenue from that capacity comes later. Its payments are committed in advance, and its revenue depends on what customers use." },
   { k: 'The gap', t0: 22.8, t1: 28.4, cap: 'The cloud company spends before the lab starts to pay it, and the lab pays before its full revenue arrives. Cash, borrowing and sales of shares cover both waits.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The headline of the next step waits for its caption at both stops.
+const HOLDS = [[5.79, 2.1], [22.79, 0.4]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const HEADS = [
-  { t0: 0.4, t1: 5.5, h: 'Signed', s: 'A contract, ahead of the capacity' },
-  { t0: 5.5, t1: 11.3, h: 'Bought', s: 'The cloud company spends ahead' },
+  { t0: 0.4, t1: 6.2, h: 'Signed', s: 'A contract, ahead of the capacity' },
+  { t0: 6.2, t1: 11.3, h: 'Bought', s: 'The cloud company spends ahead' },
   { t0: 11.3, t1: 17.1, h: 'Switched on', s: 'The lab starts to pay' },
-  { t0: 17.1, t1: 22.5, h: 'Earned', s: 'The full revenue comes later' },
-  { t0: 22.5, h: 'The gap', s: 'Both firms spend ahead', red: 1 },
+  { t0: 17.1, t1: 23.2, h: 'Earned', s: 'The full revenue comes later' },
+  { t0: 23.2, h: 'The gap', s: 'Both firms spend ahead', red: 1 },
 ];
 function heads(ctx, t) {
   HEADS.forEach(({ t0, t1, h, s, red }) => {
@@ -264,5 +271,5 @@ function render(ctx, t) {
     if (named[i] > 0) text(n, x, PB + BAND + 31, SERIF, PAL.garnet, { align: 'center', alpha: named[i] });
   });
 }
-A.start({ W, H, duration: DUR, fade: 0.8, steps: STEPS, render, fonts: [SERIF, NOTE] });
+A.start({ W, H, duration: film(DUR), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)), fonts: [SERIF, NOTE] });
 </script></body></html>

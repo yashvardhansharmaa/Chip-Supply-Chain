@@ -17,11 +17,18 @@ const { PAL, clamp, ease, easeOut, mix, label, text } = A, dark = A.theme === 'd
 // exaggerated, and the light's path through the scanner's mirrors is shortened to one bounce.
 const STEPS = [
   { k: 'The scanner', t0: 0.4, t1: 4.8, cap: 'A photomask is the stencil that lithography prints from, at least one for each layer of a chip. Inside the scanner, light bounces off the mask and carries its pattern down to the wafer.' },
-  { k: 'A mirror', t0: 4.8, t1: 9.6, cap: 'No glass lets extreme ultraviolet (EUV) light through. So the mask for EUV layers is a mirror, built up from about forty pairs of very thin layers laid on glass, and the light bounces off it.' },
+  { k: 'A mirror', t0: 4.8, t1: 9.6, cap: 'No glass lets extreme ultraviolet (EUV) light through. So the mask for EUV layers is a mirror, built up from about forty pairs of very thin layers laid on glass.' },
   { k: 'The pattern', t0: 9.6, t1: 13.6, cap: 'A dark pattern drawn on the mirror soaks up the light wherever no line should print. The light that bounces back carries the pattern of one layer.' },
   { k: 'Wafer after wafer', t0: 13.6, t1: 17.6, cap: 'The same mask prints its layer on wafer after wafer, so one plate shapes millions of chips.' },
   { k: 'One speck', t0: 17.6, t1: 22.4, cap: 'A speck of dust on the mask prints on every wafer, until someone finds it. So a thin membrane on a frame, called a pellicle, covers the mask\'s patterned side and catches dust where it is too far out of focus to print.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The first stop is on the whole scanner, before it moves to the corner.
+const HOLDS = [[2.25, 4.1], [9.4, 2.7], [13.4, 2.8], [17.58, 0.3]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 // one headline at a time; each fades out before the next fades in
 const HEADS = [
   { t0: 0.4, t1: 2.6, h: 'Inside a lithography scanner', s: 'Seen from the side' },
@@ -236,5 +243,5 @@ function render(ctx, t) {
   readout(ctx, String(pairs), 'layer pairs', 'In the mirror', ease((p[1] - 0.3) / 0.12) * (1 - swap));
   readout(ctx, '1', 'mask', 'On wafer after wafer', ease((p[3] - 0.15) / 0.15));
 }
-A.start({ W, H, duration: 23.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(23.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)) });
 </script></body></html>

@@ -1,5 +1,5 @@
 {
- "duration": 29.2,
+ "duration": 31.7,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,22 +11,22 @@
   },
   {
    "k": "Bought",
-   "t0": 5.8,
+   "t0": 7.9,
    "cap": "The cloud company buys the chips and the buildings before it earns anything from them."
   },
   {
    "k": "Switched on",
-   "t0": 11.6,
+   "t0": 13.7,
    "cap": "The capacity comes online. From then on the lab pays the cloud company until the contract ends."
   },
   {
    "k": "Earned",
-   "t0": 17.4,
+   "t0": 19.5,
    "cap": "The lab's full revenue from that capacity comes later. Its payments are committed in advance, and its revenue depends on what customers use."
   },
   {
    "k": "The gap",
-   "t0": 22.8,
+   "t0": 25.3,
    "cap": "The cloud company spends before the lab starts to pay it, and the lab pays before its full revenue arrives. Cash, borrowing and sales of shares cover both waits."
   }
  ]

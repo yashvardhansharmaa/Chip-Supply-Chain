@@ -1,5 +1,5 @@
 {
- "duration": 24.6,
+ "duration": 27.2,
  "fade": 0.8,
  "width": 760,
  "height": 420,
@@ -11,22 +11,22 @@
   },
   {
    "k": "Many wafers",
-   "t0": 6.7,
+   "t0": 8.2,
    "cap": "A fab runs many wafers at once, so every material is always in use. Deliveries keep each stock topped up."
   },
   {
    "k": "One runs out",
-   "t0": 11.1,
+   "t0": 13.2,
    "cap": "If one material stops arriving, the fab works through its stock."
   },
   {
    "k": "The fab stops",
-   "t0": 14.1,
+   "t0": 16.2,
    "cap": "When the stock runs out, wafers pile up at that step, and the rest of the fab stands idle."
   },
   {
    "k": "A new supplier",
-   "t0": 18.4,
+   "t0": 21,
    "cap": "A new supplier\u2019s resist goes through round after round of tests in the fab. Even one that passes the first time takes seven to 17 months to approve."
   }
  ]

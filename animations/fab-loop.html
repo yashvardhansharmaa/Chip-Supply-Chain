@@ -24,6 +24,12 @@ const STEPS = [
   { k: 'Next layer', t0: 10.9, cap: 'Then the loop starts again for the next layer. The transistors come first, then the wiring above them.' },
   { k: 'Finished', t0: 15.3, cap: 'Making one chip takes 1,000 to 1,500 steps, the Semiconductor Industry Association estimated in 2025.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+const HOLDS = [[2.79, 1.1], [4.08, 0.7], [5.88, 0.5], [7.68, 0.5], [10.78, 0.6]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const DURATION = 19.6, W = 760, H = 420;
 const ss = (u) => (u = clamp(u), u * u * (3 - 2 * u));
 const C = {
@@ -363,6 +369,6 @@ function render(ctx, t) {
   }
   readouts(ctx, t, T);
 }
-A.start({ W, H, duration: DURATION, fade: 0.8, steps: STEPS, render, fonts: ['600 13.5px "Instrument Sans"', '500 19px Fraunces', '500 18px Fraunces', '300 46px Fraunces'] });
+A.start({ W, H, duration: film(DURATION), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)), fonts: ['600 13.5px "Instrument Sans"', '500 19px Fraunces', '500 18px Fraunces', '300 46px Fraunces'] });
 window.INFO = { tau, LT };
 </script></body></html>

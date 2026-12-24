@@ -19,6 +19,13 @@ const STEPS = [
   { k: 'Strip', t0: 15.7, t1: 17.7, cap: 'The leftover resist is removed. The pattern now sits in the film.' },
   { k: 'Repeat', t0: 17.7, t1: 22.8, cap: 'Insulator fills the gaps and the next layer goes on. Making one chip takes 1,000 to 1,500 steps, the Semiconductor Industry Association estimated in 2025.' },
 ];
+// The drawing keeps its own clock, in which every time in this file is given. HOLDS stops it on a finished picture, [its
+// moment, seconds], until the caption has been read, about a second for every four words (24 Dec 2026). film() gives the film's
+// time for a moment of the drawing, and drawn() the way back. The last caption stays when the film rests, so it needs no stop.
+// The first stop is on the whole wafer, whose one label leaves as the zoom begins. animations/phone/dep-etch.js holds the film's time at which Etch begins.
+const HOLDS = [[1.05, 0.8], [10.2, 0.2], [12.65, 0.8], [15.68, 0.3], [17.65, 1.0]];
+const film = (d) => +HOLDS.reduce((t, [at, s]) => t + (at < d ? s : 0), d).toFixed(2);
+const drawn = (t) => +HOLDS.reduce((d, [at, s]) => (d <= at ? d : Math.max(at, d - s)), t).toFixed(6);   // rounded, so that a headline's last moment stays its last
 const P = (i, t) => clamp((t - STEPS[i].t0) / (STEPS[i].t1 - STEPS[i].t0));
 
 const W = 760, H = 380, X0 = 20, X1 = 740, SW = X1 - X0, SUB_TOP = 318, SUB_BOT = 372, FILM = 34, RES = 28;
@@ -201,5 +208,5 @@ function render(ctx, t) {
     label('Insulator', X0, base - 10, PAL.muted, { alpha: clamp((pRep - 0.55) / 0.2) });
   }
 }
-A.start({ W, H, duration: 24.2, fade: 0.8, steps: STEPS, render });
+A.start({ W, H, duration: film(24.2), fade: 0.8, steps: STEPS.map((s) => Object.assign({}, s, { t0: film(s.t0) })), render: (ctx, t) => render(ctx, drawn(t)) });
 </script></body></html>
