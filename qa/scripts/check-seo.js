@@ -33,8 +33,8 @@
  * address; its sitemap entry and date.
  * The home page holds neither the walk, nor Suppliers, nor AI Chips.
  * And for the site: the sitemap lists each address once, leaves out the forwarding pages (a merged chapter's old address and the
- * view pages /home/, /intro/, /chain/, and /summary/), the book (/book/, for print) and the PDFs; robots.txt names the sitemap,
- * blocks no chapter and blocks the book, which is also noindex; the home page's JSON-LD parses, its HTML, before any script runs,
+ * view pages /home/, /intro/, /chain/, and /summary/), the book (/book/, for print) and the PDFs; robots.txt names the sitemap
+ * and blocks nothing, and the book is noindex; the home page's JSON-LD parses, its HTML, before any script runs,
  * links every chapter's page and the Introduction's by href, and it holds no chapter.
  * The length of each <title> (with " · Chip Supply Chain") and description is checked against a hard range (30 to 70 and 70 to
  * 170 characters, a failure outside it) and the range search results show whole (50 to 60 and 120 to 160, a note outside it;
@@ -369,7 +369,7 @@ if (require('../../pages/index.js').PAGES.includes('china')) {
   if (!html) fail('/book/', 'missing; run node build/build.js');
   else {
     if (!/<meta name="robots" content="noindex">/.test(html)) fail('/book/', 'is not noindex');
-    if (!disallow.includes('/book/')) fail('/book/', 'is not disallowed in robots.txt');
+    if (disallow.length) fail('robots.txt', `blocks ${disallow.join(', ')}. A blocked address can still be listed, since its noindex is never read (23 Dec 2026)`);
     const n = (html.match(/<article class="chapter[^"]*" id="/g) || []).length;
     if (n !== chapters.length) fail('/book/', `holds ${n} chapters, not ${chapters.length}`);
   }

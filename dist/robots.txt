@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /book/
-Disallow: /chip-supply-chain-the-chain.pdf
-Disallow: /pdf/transistors-and-front-end.pdf
 
 Sitemap: https://chipsupplychain.org/sitemap.xml

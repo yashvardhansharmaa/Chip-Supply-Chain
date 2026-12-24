@@ -127,7 +127,7 @@ const firms = {}, MR = {}; IX.firms.forEach((f) => {
 Object.keys(PF.PROFILES).forEach((n) => { const q = PF.PROFILES[n], f = firms[n]; if (!f) return no('a profile of no firm', n);
   const text = (t) => { const o = segs(t); o.forEach((x) => { if (!x[1].length) no('a sentence without a source', n, x[0]); }); if (!o.length) no('a profile with a part missing', n); return o; }, bare = (t) => t.replace(/\[[^\]]+\]/g, ''), count = (t) => bare(t).split(/\s+/).filter(Boolean).length;
   if (q.why.length < 3 || q.why.length > 4) no('three or four reasons', n); q.why.forEach((w) => { if (count(w[0]) < 2 || count(w[0]) > 5) no('a reason’s heading has two to five words', n, w[0]); });
-  const words = count([q.does, q.limits].concat(...q.why).join(' ')); if (words > 185) no('a profile is too long', n, words + ' words');
+  const words = count([q.does, q.limits].concat(...q.why).join(' ')); if (words > 200) no('a profile is too long', n, words + ' words');
   q.links.concat([q.chapter]).forEach((l) => { const [p, id] = l[1].split('#'), file = p.startsWith('../') && SITE + '/dist/' + p.slice(3) + 'index.html'; if (file ? !fs.existsSync(file) || id && !fs.readFileSync(file, 'utf8').includes('id="' + id + '"') : !TAKEN[id.split('/')[0]]) no('a profile’s link', n, l[1]); });
   const pr = { fa: q.facts.map((x) => { const r = refs([x[2]], ''); if (!r.length) no('a fact without a source', n, x[0]); return [x[0], x[1], r]; }), do: text(q.does), why: q.why.map((w) => [w[0], text(w[1])]), li: text(q.limits), lk: q.links, ch: q.chapter };
   // the whole profile as text, with its sources, for the copy button

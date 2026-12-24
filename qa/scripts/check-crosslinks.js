@@ -190,9 +190,12 @@ const MARKS = `(() => {
 const family = (m) => (m.term === 'country groups' ? (/A:\d/.test(m.text) && !/D:\d/.test(m.text) ? 'A' : 'D') : '');
 // (stay: the page is not scrolled to the mark first. By date the board follows the list as the page scrolls and redraws its rows, so its marks are read where they stand)
 const panelOf = (i, stay) => `(() => { const m = document.querySelector('[data-ck="${i}"]'); if (!m) return 'MARK GONE'; ${stay ? '' : "m.scrollIntoView({ block: 'center' });"} return new Promise((res) => setTimeout(() => { m.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-  setTimeout(() => { const t = document.getElementById('gl-tip'); if (!t || t.hidden) return res('NO PANEL'); const b = m.getBoundingClientRect(), r = t.getBoundingClientRect(), mast = document.querySelector('.masthead').getBoundingClientRect().bottom, a = t.querySelector('a');
+  const by = performance.now() + 3000, read = () => { const t = document.getElementById('gl-tip'); if (!m.isConnected) return res('MARK GONE'); if (!t || t.hidden) return performance.now() < by ? setTimeout(read, 60) : res('NO PANEL'); const b = m.getBoundingClientRect(), r = t.getBoundingClientRect(), mast = document.querySelector('.masthead').getBoundingClientRect().bottom, a = t.querySelector('a');
     res(JSON.stringify({ head: t.querySelector('b').textContent, text: t.querySelector('p').textContent, link: a ? a.getAttribute('href') : '', sheet: t.classList.contains('is-sheet'), below: r.top >= b.bottom, above: r.bottom <= b.top, clearOfMast: r.top >= mast, inWindow: r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1, scrolls: t.scrollHeight > t.clientHeight + 1 }));
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }, 120); }, 350)); })()`;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }; setTimeout(read, 120); }, 350)); })()`;
+// the board redraws its rows as the list scrolls, so a mark can be replaced between reading and hovering (a slow computer shows it): find the same one again
+const again = async (p, m) => { const n = JSON.parse(await p.ev(MARKS)).find((x) => x.view === m.view && x.term === m.term && x.text === m.text); return n ? n.i : null; };
+const standing = (i) => `(() => { const m = document.querySelector('[data-ck="${i}"]'); if (!m) return 'GONE'; const r = m.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight ? 'IN' : 'OUT'; })()`;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 async function readMarks(p, where, w, seen, o = {}) {
   const all = JSON.parse(await p.ev(MARKS)), once = {};
@@ -209,8 +212,11 @@ async function readMarks(p, where, w, seen, o = {}) {
     if (!entry || CODE_ENTRY[m.term] !== entry.term) { fail(`terms ${where} ${w}: "${m.text}" names the entry "${m.term}", which ${entry ? 'is not one of the codes\' entries' : 'the Glossary does not hold'}`); continue; }
     seen[m.term + family(m)] = 1;
     const stay = o.board === 'stay' && m.view === 'board';
-    if (stay && !(await p.ev(`(() => { const r = document.querySelector('[data-ck="${m.i}"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()`))) { ok(`terms ${where} ${w}: board · "${m.text}" is below the window here, read further down the list`); continue; }
-    const raw = await p.ev(panelOf(m.i, stay));
+    let i = m.i, at = stay ? await p.ev(standing(i)) : 'IN';
+    if (at === 'GONE') { i = await again(p, m); at = i === null ? 'IN' : await p.ev(standing(i)); }
+    if (at === 'OUT') { ok(`terms ${where} ${w}: board · "${m.text}" is below the window here, read further down the list`); continue; }
+    let raw = i === null ? 'MARK GONE' : await p.ev(panelOf(i, stay));
+    if (raw === 'MARK GONE' && (i = await again(p, m)) !== null) raw = await p.ev(panelOf(i, stay));
     if (/^(MARK GONE|NO PANEL)$/.test(raw)) { fail(`terms ${where} ${w}: "${m.text}" (${m.view}): ${raw}`); continue; }
     const t = JSON.parse(raw);
     if (t.head !== entry.term || t.text !== entry.plain) fail(`terms ${where} ${w}: "${m.text}" opens "${t.head}", whose text is ${t.text === entry.plain ? 'the entry\'s' : 'not the entry\'s'}; expected ${entry.term}`);

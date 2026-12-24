@@ -30,10 +30,10 @@ const SRC = {
 const PROFILES = {
   ASML: {
     facts: [['Founded', '1984, by Philips and ASM International', 'AHIS'], ['Based', 'Veldhoven, Netherlands, where it assembles its scanners', 'p31'], ['Employees', 'More than 44,000 in 2025', 'A4'], ['Sales', 'EUR 32.7 billion in 2025', 'A4']],
-    does: 'Its EUV scanners print the most critical layers of the most advanced chips.[asml16] Its DUV scanners print the majority of layers in chips.[A17]',
+    does: 'Its EUV scanners print the most critical layers of the most advanced chips.[asml16] DUV scanners, which it also makes, print the majority of layers.[A17]',
     why: [
       ['Rivals fell away', 'In 1999 ASML joined the US consortium developing EUV, which the US government stopped from licensing Japanese toolmakers.[C17] Canon left EUV by 2009 and Nikon, facing rising costs, in 2011.[WHYC] In immersion scanners Canon never reached viable production, and Nikon lost substantial share.[WHYN]'],
-      ['Costs shared with customers', 'ASML says it invested more than EUR 6 billion in EUV over 17 years.[AEUV] In 2012 Intel, Samsung and TSMC agreed to help pay, in exchange for shares.[WHYC]'],
+      ['Decades of shared cost', 'EUV took more than 30 years to reach commercial use.[ctse] ASML says it invested more than EUR 6 billion in EUV over 17 years.[AEUV] In 2012 Intel, Samsung and TSMC agreed to help pay, in exchange for shares.[WHYC]'],
       ['An exclusive optics supplier', 'Zeiss of Germany sells its optical columns for lithography to ASML alone.[AF322]'],
     ],
     limits: 'ASML says Zeiss’s output of optics limits how many scanners it can build.[asml68] The Netherlands keeps ASML’s EUV and newest immersion scanners out of China, and licenses many older ones.[WHYN] Under a bill the US Congress passed in December 2026, licenses for immersion scanners to Chinese-owned fabs would normally be refused.[S6088] The Netherlands would have 150 days, extendable once, to match that before US rules covered ASML’s machines.[S6088]',
