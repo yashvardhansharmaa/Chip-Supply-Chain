@@ -28,12 +28,12 @@
   // f: { a, b, wafer } in millimetres, or null where the maker has not published the package
   var box = function (f, cx, cy) { var x = KX * (cx - cy), y = KY * (cx + cy), R = f.a / 2 * 1.02, w = f.wafer ? R : KX * (f.a + f.b) / 2, h = f.wafer ? R * KY / KX : KY * (f.a + f.b) / 2; return { x: x, y: y, l: x - w, r: x + w, t: y - h, b: y + h }; };
   /* One table, seen from above at an angle: back edges on one line, GAP apart, the first chip at the upper left. A wafer is a
-     circle 300 mm across. o: { phone, wa, wb, lh, eh } the widths of the two names, their height, the height of the estimate line */
+     circle 300 mm across. o: { phone, wa, wb, lh, eh, most } the widths of the two names, their height, the height of the estimate line, the most pixels to a millimeter */
   WN.LAY = function (A, B, w, h, o) {
     var both = A && B, p = o.phone, one = p ? 92 : 122, res = {}, top = 7, foot = 5, a = A && box(A, A.a / 2, A.b / 2), b = B && box(B, (both ? A.a + GAP : 0) + B.a / 2, B.b / 2), l = Math.min(a ? a.l : 1e9, b ? b.l : 1e9), r = Math.max(a ? a.r : -1e9, b ? b.r : -1e9), t = Math.min(a ? a.t : 1e9, b ? b.t : 1e9), d = Math.max(a ? a.b : -1e9, b ? b.b : -1e9);
     // a chip with no drawing takes a line of its own, above or below the other
     var bare = !A && !B, y0 = 0, est = bare ? 0 : o.eh; if (bare) { res.h = p ? 2 * one + 40 : h; res.na = [0, p ? 12 : 40]; res.nb = p ? [0, one + 32] : [Math.round(w / 2) + 10, 40]; return res; }
-    var room = p ? 1e9 : h - est - 10 - (both ? 0 : one + 20), k = Math.min(w / (r - l), room / (d - t + top + foot), p ? (both ? 3.6 : 2.9) : 6); if (!both && !A) y0 = one + 20;
+    var room = p ? 1e9 : h - est - 10 - (both ? 0 : one + 20), k = Math.min(w / (r - l), room / (d - t + top + foot), p ? (both ? 3.6 : 2.9) : o.most || 6); if (!both && !A) y0 = one + 20;
     var ox, oy, less = 0, put = function () { ox = p && !less ? (w - (l + r) * k) / 2 : both || !A ? w - r * k : -l * k; oy = y0 + (top - t) * k; res.k = k; }; put();
     // how low a chip reaches on the page at x: along its two front edges, or along the wafer's rim. The left edge can be run on past the corner
     var low = function (q, f, x, on) { x = (x - ox) / k; var hw = q.r - q.x, hh = q.b - q.y, fx = q.x + KX * (f.a - f.b) / 2, y; if (x < q.l || x > q.r) return -1e9; if (f.wafer) y = on && x > q.x ? q.b : q.y + hh * Math.sqrt(1 - Math.pow((x - q.x) / hw, 2)); else y = x < fx ? q.b - (fx - x) * KY / KX : on ? q.b : q.b - (x - fx) * KY / KX; return oy + (y + 2.2) * k; };
@@ -55,15 +55,18 @@
   };
   // reads the first screen, puts its chips, names and estimate line where they belong, and sets the height of the picture
   WN.SET = function (pic) {
-    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
+    var q = function (s) { return pic.querySelector(s); }, A = q('.ch.a:not(.out)'), B = q('.ch.b:not(.out)'), na = q('.d-lab.a'), nb = q('.d-lab.b'), est = q('.est'), p = WN.innerWidth < 900, big = WN.innerWidth >= 1280, foot = function (n) { if (!n) return null; var f = n.getAttribute('data-f').split(','); return { a: +f[0], b: +f[1], wafer: +f[2] }; };
     var wide = function (n) { var b = n.querySelector('b'); return b ? b.offsetWidth : 0; }, mv = function (x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; };
-    var g = WN.LAY(foot(A), foot(B), pic.clientWidth, Math.max(386, Math.min(515, (WN.innerHeight - 296) * 0.92)), { phone: p, wa: wide(na), wb: wide(nb), lh: p ? 38 : 48, eh: est.textContent ? est.offsetHeight : 0 });
+    // from 1280 px the picture is as high as what the section has left under the question (page.css), and lower in a window too short for it
+    var css = function (n, k) { return parseFloat(WN.getComputedStyle(n)[k]) || 0; }, d = pic.parentNode, high = big ? Math.min(WN.innerHeight * 1.25 - 455, WN.innerHeight - 64 - css(d, 'paddingTop') - css(d, 'paddingBottom') - d.querySelector('.d-q').offsetHeight - css(pic, 'marginTop') - 1) : Math.min(515, (WN.innerHeight - 296) * 0.92);
+    var g = WN.LAY(foot(A), foot(B), pic.clientWidth, Math.max(386, high), { phone: p, wa: wide(na), wb: wide(nb), lh: p ? 38 : big && na.querySelector('b') ? 2 * css(na.querySelector('b'), 'fontSize') : 48, most: big ? Math.min(7, 6 * Math.max(1, pic.clientWidth / 723)) : 6 /* past 7 the pictures of small chips turn soft on a sharp screen */, eh: est.textContent ? est.offsetHeight : 0 });
     [[A, g.a], [B, g.b]].forEach(function (z) { if (!z[0]) return; var s = g.k / +z[0].getAttribute('data-ref'), o = z[0].getAttribute('data-o').split(','); z[0].style.transform = mv(z[1][0] - o[0] * s, z[1][1] - o[1] * s) + ' scale(' + s.toFixed(4) + ')'; });
     [[na, g.la, g.na], [nb, g.lb, g.nb]].forEach(function (z) { var bare = !z[1], at = z[1] || z[2]; z[0].classList.toggle('bare', bare); z[0].style.width = !A && !B && !p ? Math.floor(pic.clientWidth / 2 - 20) + 'px' : ''; z[0].classList.toggle('left', bare || !!at[2]); z[0].style.transform = mv(at[0], at[1]); });
     pic.style.height = Math.ceil(g.h) + 'px'; return g;
   };
-  // the question on one line from 1280 px up, in the largest of these sizes that fits. The line keeps its height
-  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280) return; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = l[i] + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
+  // the question on one line from 1280 px up, in the largest of these sizes that fits, each larger by what the page's own size is larger than
+  // the first (page.css). The line keeps its height
+  WN.ASK = function (n) { var l = [47, 42, 40, 37, 34], i, z; n.style.fontSize = ''; n.style.whiteSpace = ''; if (WN.innerWidth < 1280) return; z = parseFloat(WN.getComputedStyle(n).fontSize) / 47; n.style.whiteSpace = 'nowrap'; for (i = 0; i < l.length; i++) { n.style.fontSize = (l[i] * z).toFixed(2) + 'px'; if (n.scrollWidth <= n.clientWidth) return l[i]; } n.style.whiteSpace = ''; return 0; };
 })(typeof window === 'undefined' ? module.exports : window);
 
 /* chips6: the chips, drawn by the chapters' own plate kit (/assets/kit.js) from data/landscape-layouts.json, as round four's
@@ -826,7 +829,7 @@
       if (job === 'training') { var f = F.filter(function (q) { return n(q[0]) === cs.length; })[0] || F.slice().sort(function (x, y) { return n(y[0]) - n(x[0]); })[0], bf = cs.filter(function (c) { return c.f16 != null && c.n16; }).map(function (c) { return c.n16; }); k = f[0]; word = 'Compute in ' + (k !== 'f16' ? f[1] : bf.indexOf('BF16') >= 0 ? (bf.indexOf('FP16') >= 0 ? '16-bit formats' : 'BF16') : 'FP16'); unit = 'TFLOPS'; }
       var v = cs.map(function (c) { return c[k]; }), has = v.filter(function (x) { return x != null; }), m = Math.max.apply(null, has.concat(0)), top = has.length > 1 && has.filter(function (x) { return x === m; }).length === 1 ? v.indexOf(m) : -1, step = m ? W.sheet(m) : 1, mark = letters(r, cs);
       return { cs: cs, v: v, max: m, top: top, step: step, title: word + ', ' + unit, note: m ? 'Each sheet is ' + nf(step) + ' ' + unit + '.' : '', names: cs.map(function (c, i) {
-        return '<div data-c' + (i === top ? ' class="is-key"' : '') + ' style="left:calc(50% + ' + (i - (cs.length - 1) / 2) + ' * min(' + (100 / cs.length).toFixed(2) + '%, 270px))">' + (v[i] == null ? '<b class="nil6">Not published</b>' : '<b>' + nf(v[i]) + '<sup>' + mark(c, k).replace(/<\/?sup>/g, '') + '</sup></b>') + '<strong>' + esc(c.s) + '</strong><span>' + esc(c.maker) + '</span></div>'; }).join('') };
+        return '<div data-c' + (i === top ? ' class="is-key"' : '') + ' style="left:calc(50% + ' + (i - (cs.length - 1) / 2) + ' * min(' + (100 / cs.length).toFixed(2) + '%, var(--gap, 270px)))">' + (v[i] == null ? '<b class="nil6">Not published</b>' : '<b>' + nf(v[i]) + '<sup>' + mark(c, k).replace(/<\/?sup>/g, '') + '</sup></b>') + '<strong>' + esc(c.s) + '</strong><span>' + esc(c.maker) + '</span></div>'; }).join('') };
     };
     V.next = '<nav class="nx" aria-label="More on this page"><a href="#china">Can they be sold to China?</a> <a href="#ahead">How much faster is Nvidia’s newest chip?</a> <a href="#all">All 38 chips</a></nav>';
     var cell = function (s, who, v, sub, w) { return '<div class="d-n ' + (w ? 'd-w ' : '') + s + '"><span>' + who + '</span><b>' + v + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
@@ -1053,7 +1056,7 @@
   var words = function () { $$('#job [data-for]').forEach(function (n) { n.hidden = n.getAttribute('data-for') !== S.job; }); $$('#job [data-job]').forEach(function (n) { n.setAttribute('aria-selected', n.getAttribute('data-job') === S.job); }); };
   var build = function () {
     var P = WN.PAIR && WN.PAIR.S; if (!P || !P.r) return; WN.cancelAnimationFrame(raf); var J = {}; ['training', 'answers'].forEach(function (j) { var d = J[j] = V.job(P.r, P.c, j), q = function (s) { return fig.querySelector(s + ' [data-for="' + j + '"]'); }; q('.sk-t').textContent = d.title; q('.sk-n').innerHTML = d.names; q('figcaption').textContent = d.note; });
-    var d = J[S.job], n = d.cs.length, w = st.clientWidth, s = Math.min(wide() ? 176 : 118, w / n - 12), gap = Math.min(w / n, 270), v = d.v.map(function (x) { return x || 0; }), id = S.job + d.cs.map(function (c) { return c.slug; }).join(); if (!w || !d.max) { st.innerHTML = ''; return; }
+    var d = J[S.job], n = d.cs.length, w = st.clientWidth, z = WN.innerWidth >= 1280 ? st.clientHeight / 540 : 1 /* the piles grow whole with the section (page.css) */, s = Math.min((wide() ? 176 : 118) * z, w / n - 12), gap = Math.min(w / n, 270 * z), v = d.v.map(function (x) { return x || 0; }), id = S.job + d.cs.map(function (c) { return c.slug; }).join(); if (!w || !d.max) { st.innerHTML = ''; return; }
     var pile = new Pile(st, d.cs.map(function (c, i) { return { id: c.id, key: i === d.top, x: w / 2 + (i - (n - 1) / 2) * gap }; }), { sheet: s, max: d.max * 1.1, step: d.step }), box = st.getBoundingClientRect(), seen = box.top < WN.innerHeight && box.bottom > 0;
     if (was === id || STILL || !seen) { was = id; pile.draw(v); return; } was = id;
     var t0 = null, step = function (m) { if (t0 === null) t0 = m; var t = Math.min(1, (m - t0) / 800), k = 0.35 + 0.65 * ease(t); pile.draw(v.map(function (x) { return x * k; })); if (t < 1) raf = WN.requestAnimationFrame(step); }; step(WN.performance.now()); raf = WN.requestAnimationFrame(step);
@@ -1276,7 +1279,8 @@
   };
 
   /* ================= the questions: closed on arrival, open in place, one at a time ================= */
-  var mini = function (n) { var k = phone() ? +n.getAttribute('data-kp') : +n.getAttribute('data-k'); if (n._k === k) return; n._k = k; var c = CK.byId(n.getAttribute('data-id')), l = c.layout ? CK.mini(c.id, c.layout.waferScale ? k * 0.36 : k) : null; n.innerHTML = l ? l.svg : ''; };
+  // from 1280 px a chip beside a row of blocks is as large as page.css makes its place, which is 126 px wide at first
+  var mini = function (n) { var k = phone() ? +n.getAttribute('data-kp') : +n.getAttribute('data-k'); if (WN.innerWidth >= 1280 && n.closest('.ln')) k *= parseFloat(WN.getComputedStyle(n).width) / 126 || 1; if (n._k === k) return; n._k = k; var c = CK.byId(n.getAttribute('data-id')), l = c.layout ? CK.mini(c.id, c.layout.waferScale ? k * 0.36 : k) : null; n.innerHTML = l ? l.svg : ''; };
   var eye = WN.IntersectionObserver ? new WN.IntersectionObserver(function (l) { l.forEach(function (q) { if (q.isIntersecting) { eye.unobserve(q.target); mini(q.target); } }); }, { rootMargin: '500px 0px' }) : null;
   // the list's pictures load as they come near
   var minis = function (box) { $$('.mini', box).forEach(function (n) { if (n._k || !eye) mini(n); else eye.observe(n); }); };
@@ -1316,11 +1320,12 @@
     if (WN.STACKS.S.job !== S.job) WN.STACKS.set(S.job, still); how(S.how); question(S.q, S.sub); if (S.q === 'all' && /^by-/.test(S.sub)) order(S.sub); if (S.q === 'all' && !S.chip) shut();
     return S.q === 'all' && S.chip ? openChip(S.chip) : Promise.resolve(null);
   };
-  /* The page moves by its own steps. The browser's smooth scroll was dropped now and then on the first click of a visit, while the
+  /* From 1280 px a section that fills the screen lands with the rule over it under the masthead's own, and the others 12 px below it.
+     The page moves by its own steps. The browser's smooth scroll was dropped now and then on the first click of a visit, while the
      drawings below were still being made. The place is measured again at every step, a reader's own wheel, touch or key stops it,
      and after 0.7 seconds the page is put there if it has not arrived */
   var run = 0, top = function (n, smooth) {
-    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
+    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
     if (!smooth || STILL) { go(at()); return; }
     var step = function (t) { if (id !== run) return; t0 = t0 || t; var q = Math.min(1, (t - t0) / 460), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; go(y0 + (at() - y0) * e); if (q < 1) WN.requestAnimationFrame(step); else run++; }; WN.requestAnimationFrame(step);
     WN.setTimeout(function () { if (id === run) { run++; go(at()); } }, 700);
@@ -1364,7 +1369,8 @@
     var h = decodeURIComponent(WN.location.hash.slice(1)), o = parse(h), k, st = WN.history.state; if (st && st.s) o = st.s; for (k in o) if (k in S) S[k] = o[k];
     WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); if (st && st.y != null) WN.scrollTo(0, st.y); else land(o, tr); PAGE.ready = true; });
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
-    var lw = WN.innerWidth, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw) return; lw = WN.innerWidth; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
+    // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
+    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
     // light or dark, by the site's own switch (build/masthead.js), which keeps the choice. Everything drawn is drawn again in the page's colors
     var html = D.documentElement;
     WN.CP_FLIP = function (flip) {
@@ -1401,14 +1407,15 @@
 })();
 
 /* AI Chips on paper: every question opens and its clocks are drawn just before the browser prints, and all goes back after. The
-   questions share a name, so that one closes another on screen; the name is off while they are all open */
+   questions share a name, so that one closes another on screen; the name is off while they are all open. The pictures that grow with a
+   laptop's window go back to their first size (page.css, .paper) */
 (function (WN) {
   'use strict';
-  var D = document, was = [];
+  var D = document, was = [], size = function (on) { if (WN.innerWidth < 1280 || !WN.PAIR || !WN.STACKS) return; D.documentElement.classList.toggle('paper', on); WN.PAIR.redraw(); WN.STACKS.build(); };
   WN.addEventListener('beforeprint', function () {
-    if (was.length) return;
+    if (was.length) return; size(true);
     [].forEach.call(D.querySelectorAll('.pp details:not([open])'), function (d) { was.push([d, d.getAttribute('name')]); d.removeAttribute('name'); });
     was.forEach(function (x) { x[0].open = true; }); if (WN.PAIR) WN.PAIR.clocks(D.getElementById('main'));
   });
-  WN.addEventListener('afterprint', function () { was.forEach(function (x) { x[0].open = false; if (x[1]) x[0].setAttribute('name', x[1]); }); was = []; });
+  WN.addEventListener('afterprint', function () { was.forEach(function (x) { x[0].open = false; if (x[1]) x[0].setAttribute('name', x[1]); }); was = []; size(false); });
 })(window);

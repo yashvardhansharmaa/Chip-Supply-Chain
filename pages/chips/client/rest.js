@@ -120,7 +120,8 @@
   };
 
   /* ================= the questions: closed on arrival, open in place, one at a time ================= */
-  var mini = function (n) { var k = phone() ? +n.getAttribute('data-kp') : +n.getAttribute('data-k'); if (n._k === k) return; n._k = k; var c = CK.byId(n.getAttribute('data-id')), l = c.layout ? CK.mini(c.id, c.layout.waferScale ? k * 0.36 : k) : null; n.innerHTML = l ? l.svg : ''; };
+  // from 1280 px a chip beside a row of blocks is as large as page.css makes its place, which is 126 px wide at first
+  var mini = function (n) { var k = phone() ? +n.getAttribute('data-kp') : +n.getAttribute('data-k'); if (WN.innerWidth >= 1280 && n.closest('.ln')) k *= parseFloat(WN.getComputedStyle(n).width) / 126 || 1; if (n._k === k) return; n._k = k; var c = CK.byId(n.getAttribute('data-id')), l = c.layout ? CK.mini(c.id, c.layout.waferScale ? k * 0.36 : k) : null; n.innerHTML = l ? l.svg : ''; };
   var eye = WN.IntersectionObserver ? new WN.IntersectionObserver(function (l) { l.forEach(function (q) { if (q.isIntersecting) { eye.unobserve(q.target); mini(q.target); } }); }, { rootMargin: '500px 0px' }) : null;
   // the list's pictures load as they come near
   var minis = function (box) { $$('.mini', box).forEach(function (n) { if (n._k || !eye) mini(n); else eye.observe(n); }); };
@@ -160,11 +161,12 @@
     if (WN.STACKS.S.job !== S.job) WN.STACKS.set(S.job, still); how(S.how); question(S.q, S.sub); if (S.q === 'all' && /^by-/.test(S.sub)) order(S.sub); if (S.q === 'all' && !S.chip) shut();
     return S.q === 'all' && S.chip ? openChip(S.chip) : Promise.resolve(null);
   };
-  /* The page moves by its own steps. The browser's smooth scroll was dropped now and then on the first click of a visit, while the
+  /* From 1280 px a section that fills the screen lands with the rule over it under the masthead's own, and the others 12 px below it.
+     The page moves by its own steps. The browser's smooth scroll was dropped now and then on the first click of a visit, while the
      drawings below were still being made. The place is measured again at every step, a reader's own wheel, touch or key stops it,
      and after 0.7 seconds the page is put there if it has not arrived */
   var run = 0, top = function (n, smooth) {
-    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
+    if (!n) return; var id = ++run, y0 = WN.scrollY, t0 = 0, at = function () { return Math.max(0, n.getBoundingClientRect().top + WN.scrollY - ($('.masthead').offsetHeight + (n.tagName === 'TR' && !phone() ? $('thead', ref).offsetHeight : WN.innerWidth >= 1280 && /^(job|how)$/.test(n.id) ? -1 : 12))); }, go = function (y) { WN.scrollTo({ top: y, behavior: 'instant' }); };
     if (!smooth || STILL) { go(at()); return; }
     var step = function (t) { if (id !== run) return; t0 = t0 || t; var q = Math.min(1, (t - t0) / 460), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; go(y0 + (at() - y0) * e); if (q < 1) WN.requestAnimationFrame(step); else run++; }; WN.requestAnimationFrame(step);
     WN.setTimeout(function () { if (id === run) { run++; go(at()); } }, 700);
@@ -208,7 +210,8 @@
     var h = decodeURIComponent(WN.location.hash.slice(1)), o = parse(h), k, st = WN.history.state; if (st && st.s) o = st.s; for (k in o) if (k in S) S[k] = o[k];
     WN.STACKS.build(); drawIn($('#how')); apply(true).then(function (tr) { D.documentElement.classList.remove('wait'); if (st && st.y != null) WN.scrollTo(0, st.y); else land(o, tr); PAGE.ready = true; });
     var again = function () { WN.PAIR.redraw(); WN.STACKS.build(); drawIn($('#how')); if (S.q) drawIn(D.getElementById(S.q)); if (S.chip) openChip(S.chip); };
-    var lw = WN.innerWidth, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw) return; lw = WN.innerWidth; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
+    // a phone's bars come and go and change the height alone, which moves nothing there. From 1280 px the drawings follow the height too
+    var lw = WN.innerWidth, lh = WN.innerHeight, tm; WN.addEventListener('resize', function () { if (WN.innerWidth === lw && (lw < 1280 || WN.innerHeight === lh)) return; lw = WN.innerWidth; lh = WN.innerHeight; WN.clearTimeout(tm); tm = WN.setTimeout(again, 120); });
     // light or dark, by the site's own switch (build/masthead.js), which keeps the choice. Everything drawn is drawn again in the page's colors
     var html = D.documentElement;
     WN.CP_FLIP = function (flip) {

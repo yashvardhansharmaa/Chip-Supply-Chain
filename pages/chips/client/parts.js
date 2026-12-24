@@ -143,7 +143,8 @@
     ways.some(function (w) { var c = put.apply(0, w); if (c < best[0]) best = [c, w]; return !c; }); put.apply(0, best[1]); low.classList.toggle('says', !best[1][4]); return !best[0];
   };
   // the page makes room under the picture for a label that needs it
-  var room = function () { var P = pic.getBoundingClientRect().bottom, d = Math.max.apply(0, $$('.d-pt.on', pic).map(function (n) { return n.getBoundingClientRect().bottom - P; }).concat(0)); $('#duel').style.paddingBottom = d > 4 ? Math.ceil(d) + 6 + 'px' : ''; };
+  // From 1280 px the section fills the screen and has that room, and only a label that hangs out of it moves what comes after
+  var room = function () { var big = WN.innerWidth >= 1280, s = $('#duel').style; if (big) s.marginBottom = ''; var P = big ? $('#duel').getBoundingClientRect().bottom - 10 : pic.getBoundingClientRect().bottom, d = Math.max.apply(0, $$('.d-pt.on', pic).map(function (n) { return n.getBoundingClientRect().bottom - P; }).concat(0)); s[big ? 'marginBottom' : 'paddingBottom'] = d > 4 ? Math.ceil(d) + 6 + 'px' : ''; };
   var chips = function () {
     var was = [duo.a, duo.b].map(function (s) { return s && s.host; }), now = ['a', 'b'].map(function (z) { return $('.ch.' + z + ':not(.out)', pic); }); if (was[0] == now[0] && was[1] == now[1]) return; clear();
     ['a', 'b'].forEach(function (z, x) {
@@ -175,7 +176,7 @@
 
   /* ================= a tap elsewhere lets go, and the sign that the chips answer ================= */
   D.addEventListener('pointerup', function (e) { if (held && !(e.target.closest && e.target.closest('.hit, .d-pt, .tip'))) clear(); });
-  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) clear(); }); var ww = WN.innerWidth; WN.addEventListener('resize', function () { if (WN.innerWidth !== ww && cur) clear(); ww = WN.innerWidth; });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) clear(); }); var ww = WN.innerWidth, wh = WN.innerHeight; WN.addEventListener('resize', function () { if (cur && (WN.innerWidth !== ww || ww >= 1280 && WN.innerHeight !== wh)) clear(); ww = WN.innerWidth; wh = WN.innerHeight; });
   // once, when the chips are first in view and at rest, the memory of both takes the light and gives it back
   if (!STILL && WN.IntersectionObserver) { var eye = new WN.IntersectionObserver(function (l) { if (!l[0].isIntersecting) return; eye.disconnect(); WN.setTimeout(function () { if (cur) return; ['a', 'b'].forEach(function (z) { var s = duo[z], n = 0; if (!s) return; awake(s, true); WN.setTimeout(function () { if (cur !== s && !s.host.classList.contains('lit')) awake(s, false); }, 2600); s.B.forEach(function (p, i) { if (p.k !== 'hbm') return; s.lamps[i].style.animationDelay = n++ * 60 + 'ms'; s.lamps[i].classList.add('hint'); }); }); }, 500); }, { threshold: 0.6 }); eye.observe(pic); }
   WN.PARTS = { mount: mount, light: light, duo: duo, label: label, says: says };
