@@ -4,8 +4,8 @@
 //   - its readable page, /<id>/, becomes a small static page that forwards to the merged chapter's (build/modules/social.js
 //     retiredHTML: a canonical link, a meta refresh and a plain link; a script carries a section's anchor along). The sitemap
 //     leaves it out;
-//   - its PDF, /pdf/<id>.pdf, is a copy of the merged chapter's PDF, which robots.txt asks search engines to skip (build.js,
-//     as for the two book PDFs' first names);
+//   - its PDF, /pdf/<id>.pdf, is a copy of the merged chapter's PDF (build.js, as for the two book PDFs'
+//     first names);
 //   - in the app, #<id> and its deeper anchors land in the merged chapter: src/preroute.js reads ANCHORS (the build writes it
 //     in) and swaps the address before the page paints, and the router does the same for a link followed later.
 // ANCHORS maps each old anchor to the nearest one in the merged chapter: a section to the section that took in its text (see
