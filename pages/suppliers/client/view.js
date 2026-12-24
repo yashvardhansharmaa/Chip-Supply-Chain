@@ -40,7 +40,7 @@
        about, why 0 to leave the question out, all a link to a country's full list, [words, address] */
     var say = function (o) {
       var p = o.p && D.P[o.p], y = p && o.why !== 0 && p.y, uid = 'w' + (o.u || ''), ask = o.all ? '<a class="fl" href="' + o.all[1] + '">' + esc(o.all[0]) + '</a>' : '', docs = []; o.r.forEach(function (x) { x[0].forEach(function (i) { docs.push(S[i][1] + (S[i][2] ? ', ' + S[i][2] : '')); }); });
-      if (y) ask += '<button type="button" class="yb" aria-expanded="false" aria-controls="' + uid + '">' + (o.p === 'euv-drive-laser' ? 'Why Trumpf?' : p.n === 1 ? 'Why only one?' : p.n ? 'Why so few?' : 'What makes it hard?') + '</button>';
+      if (y) ask += '<button type="button" class="yb" aria-expanded="false" aria-controls="' + uid + '">' + (p.n === 1 ? 'Why only one?' : p.n ? 'Why so few?' : 'What makes it hard?') + '</button>';
       var e = o.e !== undefined ? o.e : p && p.e; if (e) ask += '<a href="../export-controls/' + (e[0] ? '#' + e[0] : '') + '">' + e[1] + ' export controls</a>';
       return '<p class="s">' + put(o.s, o.r, function (x) { return terms(o.f ? link(x, o.f, o.lp) : esc(x), 0, 3); }) + '</p><p class="so">' + ask + '<button type="button" class="cp" data-t="' + esc(o.s + ' Source: ' + uniq(docs).join('; ') + '.') + '">Copy with source</button></p>'
         + (y ? '<div class="why" id="' + uid + '" hidden><p>' + '\uF8F0' + (late.push(function () { return seg(y.q, 1); }) - 1) + ';' + '</p><p><a href="' + esc(y.l) + '">Read it in the chapter</a></p></div>' : '');
@@ -51,7 +51,7 @@
       var at = function (x, y) { return 'left:' + +(x / w * 100).toFixed(2) + '%;top:' + +(y / h * 100).toFixed(2) + '%'; }, way = function (c) { return l.map(function (x) { return '<path class="' + c + '" d="M' + x[2].join(' ') + 'L' + x[3].join(' ') + '"/>'; }).join(''); };
       return '<svg class="lb" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' + way('lh') + way('ld') + l.map(function (x) { return '<circle cx="' + x[3][0] + '" cy="' + x[3][1] + '" r="9"/>'; }).join('') + '</svg><ul class="lb">' + l.map(function (x) { return '<li style="' + at(x[1][0], x[1][1]) + '">' + x[0].map(esc).join('<br>') + '</li>'; }).join('') + '</ul>';
     };
-    var pic = function (d, lazy) { var q = D.I[d]; return '<div class="p">' + img(d, lazy, 1) + (q[4] ? labels(q[0], q[1], q[4]) : '') + '</div>'; }, pan = function (d, on, n, cap, lazy) { return '<div class="pn' + (on ? ' on' : '') + '"' + (n === null ? '' : ' data-n="' + n + '"') + ' style="--a:' + (D.I[d][0] / D.I[d][1]).toFixed(3) + ';--u:' + D.I[d][2] + '">' + pic(d, lazy) + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</div>'; };
+    var pic = function (d, lazy) { var q = D.I[d]; return '<div class="p' + (q[5] ? ' lw' : '') + '">' + img(d, lazy, 1) + (q[4] ? labels(q[0], q[1], q[4]) : '') + '</div>'; }, pan = function (d, on, n, cap, lazy) { return '<div class="pn' + (on ? ' on' : '') + '"' + (n === null ? '' : ' data-n="' + n + '"') + ' style="--a:' + (D.I[d][0] / D.I[d][1]).toFixed(3) + ';--u:' + D.I[d][2] + '">' + pic(d, lazy) + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</div>'; };
     var row = function (href, a, b, c) { return '<li><a class="rw" href="' + href + '"><b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : '') + (c ? '<span class="ot">' + esc(c) + '</span>' : '') + '</a></li>'; };
     var h1 = function (t, html) { return '<h1 tabindex="-1"' + (t.length > 18 ? ' class="lg"' : '') + '>' + (html || esc(t)) + '</h1>'; };
     var fnames = function (a) { return a.map(function (f) { return D.F[f] ? D.F[f].sh : f.split(',')[0]; }); };
@@ -98,10 +98,16 @@
     // a country with no answer of its own: the rest of the world
     V.world = function (c) { var pl = D.PL[c]; if (pl) return { h1: N[c], html: wrap('<div class="t">' + h1(N[c]) + '<div class="st"><div class="sx on">' + say({ s: pl[0], r: pl[1], f: pl[2] ? [pl[2]] : [], u: 'w' }) + '</div></div></div>', pl[3] ? '<figure>' + pan(pl[3], 1, null, '<p>' + esc(pl[4]) + '</p>') + '</figure>' : '', '', pl[3] ? 'ct' : 'tx'), rest: '' }; return { h1: N[c], html: wrap('<div class="t">' + h1(N[c]) + '<p class="s">None of the ' + Object.keys(D.F).length + ' firms is based in ' + esc(the(c)) + '.</p></div>', '', '', 'tx'), rest: '' }; };
 
+    /* how a part works (HOW in content.js): steps with a small picture each, then what makes it hard. The words on a small picture show at every width */
+    var works = function (w) {
+      return '<section class="pw hw"><h2>How it works</h2><div class="n' + w.st.length + '">' + w.st.map(function (x) { var q = D.I[x[0]]; return '<div><div class="hp">' + img(x[0], 1, 1) + (q[4] ? labels(q[0], q[1], q[4]) : '') + '</div><h3>' + esc(x[1]) + '</h3><p>' + seg(x[2]) + '</p></div>'; }).join('') + '</div><p class="hn">' + esc(w.no) + '</p></section>'
+        + '<section class="pl hd"><h2>' + esc(w.hd[0]) + '</h2><p>' + seg(w.hd[1]) + '</p><p class="so"><a href="' + esc(w.lk[1]) + '">' + esc(w.lk[0]) + '</a></p></section>';
+    };
     V.part = function (id, all) {
+      met[hp(id)] = 1; // a term whose box leads to this very screen needs no box here
       var p = D.P[id], m = p.m, few = m.length <= 4, fig = ''; if (few) all = 0; // a short list has no second screen
-      var h = all ? '' : '<div class="t">' + h1(p.h, pname(id)) + '<div class="st"><div class="sx on">' + say({ s: p.s, r: p.r, p: id, u: 'p' }) + '</div></div>', w = all ? '' : seg(p.w);
-      if (!all) { if (!p.d) h += '<p class="wh">' + w + '</p>'; h += '</div>'; if (p.d) fig = '<figure>' + pan(p.d, 1, null, (w ? '<p>' + w + '</p>' : '') + (p.c ? '<p>' + terms(esc(p.c)) + '</p>' : '')) + '</figure>'; }
+      var h = all ? '' : '<div class="t">' + h1(p.h, pname(id)) + '<div class="st"><div class="sx on">' + say({ s: p.s, r: p.r, p: id, u: 'p', why: p.hw ? 0 : 1 }) + '</div></div>', w = all ? '' : seg(p.w);
+      if (!all) { if (p.hw) { h = h.split('<p class="so">').join('<p class="wh">' + w + '</p><p class="so">'); w = ''; } else if (!p.d) h += '<p class="wh">' + w + '</p>'; h += '</div>'; if (p.d) fig = '<figure>' + pan(p.d, 1, null, (w ? '<p>' + w + '</p>' : '') + (p.c ? '<p>' + terms(esc(p.c)) + '</p>' : '')) + '</figure>'; }
       // where every figure shown has the same source, it stands once, beside the heading
       var lab = function (l) { return uniq(l.filter(function (x) { return x[3].length; }).map(function (x) { return x[3][0][1]; })); }, shown = few ? m : m.slice(0, 3);
       // the only figure in the list, and the sentence above has just given it with its source
@@ -119,7 +125,7 @@
       if (p.no) l += '<p class="nn">' + esc(p.no) + '</p>'; if (!few) l += '<p class="more"><a href="' + hp(id) + '/all">' + every + ks.map(function (k) { return ', and ' + word(m.filter(function (x) { return x[7] === k; }).length) + ' of ' + esc(low(k)); }).join('') + '</a></p>';
       // the shares of the countries, where a report gives them
       var sh = p.sh ? '<div class="full sh"><h2>' + esc(p.sh[0]) + src(p.sh[2]) + '</h2><table><tbody>' + p.sh[1].map(function (r) { return '<tr><th scope="row">' + (r[2] ? '<a href="#' + r[2] + '">' + esc(r[0]) + '</a>' : esc(r[0])) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
-      return { h1: p.h, html: wrap(h, fig, l, p.d ? 'pt' : 'tx'), rest: sh };
+      return { h1: p.h, html: wrap(h, fig, l, p.d ? 'pt' + (p.hw ? ' ex' : '') : 'tx', p.hw && !all ? works(p.hw) : ''), rest: sh };
     };
 
     /* a leading firm (profiles.js): who it is, what it does, why it leads, what limits it, then its parts and its buyers. A firm that a sentence
@@ -130,10 +136,12 @@
       var fig = f.d ? '<figure>' + pan(f.d, 1, null, f.cap ? '<p>' + terms(esc(f.cap)) + src(f.cr) + '</p>' : '') + '</figure>' : '';
       var fa = '<dl class="pf">' + q.fa.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + named(x[1]) + src(x[2]) + '</dd></div>'; }).join('') + '</dl>';
       var why = '<section class="pw"><h2>Why ' + esc(f.sh) + ' leads</h2><div class="n' + q.why.length + '">' + q.why.map(function (w) { return '<div><h3>' + esc(w[0]) + '</h3>' + para(w[1]) + '</div>'; }).join('') + '</div><p class="so"><a href="' + esc(q.ch[1]) + '">More in the ' + esc(q.ch[0]) + ' chapter</a></p></section>';
-      var lim = '<section class="pl"><h2>What limits it</h2>' + para(q.li) + (q.lk.length ? '<p class="so">' + q.lk.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }).join('') + '</p>' : '') + '</section>', pm = makes(id, f.p, all ? f.p.length : 2), buy = sells(f); // in reading order, for the numbers
+      var lim = '<section class="pl"><h2>What limits it</h2>' + para(q.li) + (q.lk.length ? '<p class="so">' + q.lk.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }).join('') + '</p>' : '') + '</section>', pm = q.by && q.by.t.some(function (x) { return x[3]; }) ? '' : makes(id, f.p, all ? f.p.length : 2), buy = q.by ? bought(q.by, para) : sells(f); // in reading order, for the numbers
       late.push(function () { return docs.slice(1).map(function (k, n) { return '<span>' + (n + 1) + ' ' + k.map(function (i) { return '<a href="' + esc(S[i][3]) + '">' + esc(S[i][1] + (S[i][2] ? ', ' + S[i][2] : '')) + '</a>'; }).join('; ') + '</span>'; }).join(''); });
-      return { h1: f.n, html: '<div class="g pr' + (buy ? '' : ' ns') + '">' + t + fig + fa + why + '<div class="l">' + lim + '<section class="pm">' + pm + '</section></div>' + buy + '<p class="so pc"><button type="button" class="cp" data-t="' + esc(q.tx) + '">Copy with sources</button></p><div class="pr-so">' + '\uF8F0' + (late.length - 1) + ';</div></div>', rest: '' };
+      return { h1: f.n, html: '<div class="g pr' + (buy ? '' : ' ns') + '">' + t + fig + fa + why + '<div class="l">' + lim + (pm ? '<section class="pm">' + pm + '</section>' : '') + '</div>' + buy + '<p class="so pc"><button type="button" class="cp" data-t="' + esc(q.tx) + '">Copy with sources</button></p><div class="pr-so">' + '\uF8F0' + (late.length - 1) + ';</div></div>', rest: '' };
     };
+    /* its businesses with their sales, by the firm's own figures, then who buys. A row leads to the firm's part, where the site has it */
+    function bought(b, para) { return '<section class="sell bu"><h2>' + esc(b.h) + src(b.r) + '</h2><table><caption>' + esc(b.c) + '</caption><tbody>' + b.t.map(function (x) { return '<tr><th scope="row">' + (x[3] ? '<a href="' + esc(x[3]) + '">' + esc(x[0]) + '</a>' : terms(esc(x[0]))) + src(x[2]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>' + para(b.x) + '</section>'; }
     V.firm = function (id, all) {
       if (D.F[id].pr) return profile(id, all);
       var f = D.F[id], p0 = f.p[0], q0 = D.P[p0],  counted = q0.n && q0.m.slice(0, q0.n).some(function (m) { return m[0] === id; }), about = q0.y && q0.y.q.some(function (x) { return x[0].indexOf(f.sh) >= 0; }) || id === 'Lasertec';
@@ -170,7 +178,7 @@
       var h = q[1].map(function (g, n) { return '<section' + (many ? ' class="gp"' : '') + '>' + (many ? '<h2><button type="button" class="gb" aria-expanded="false" aria-controls="by' + n + '">' + esc(g[0]) + ' <span>' + g[1].length + (g[1].length === 1 ? ' firm' : ' firms') + '</span></button></h2><p class="gn">' + by(g[1]) + '</p>' : '') + '<ul' + (many ? ' id="by' + n + '" hidden' : '') + '>' + g[1].map(function (r, i) { var off = !many && i >= cap; if (off) k++; return '<li' + (off ? ' hidden' : '') + '><a href="' + hf(r[0]) + '">' + esc(D.F[r[0]].n) + '</a><i>' + esc(N[D.F[r[0]].c]) + '</i><p>' + terms(esc(r[1])) + src(r[2]) + '</p></li>'; }).join('') + '</ul></section>'; }).join('');
       return { h1: t, html: '<div class="g tx by"><div class="t">' + h1(t) + '<p class="s">Named in public documents.</p></div>' + h + (k ? '<p class="more"><button type="button" class="ab" aria-expanded="false">' + up(word(q[2])) + ' firms</button></p>' : '') + '</div>', rest: '' }; };
     V.off = function (name) { var o = D.OFF.filter(function (x) { return x[0] === name; })[0]; if (!o) return null; return { h1: o[0], html: wrap('<div class="t">' + h1(o[0]) + '<p class="s">' + put(o[1], o[4], function (x) { return terms(esc(x), 0, 3); }) + '</p>' + '</div>', o[6] ? '<figure>' + pan(o[6], 1, null, '<p>' + esc(o[7]) + '</p>') + '</figure>' : '', '<ul>' + row(/^(\.\.|#)/.test(o[2]) ? o[2] : '#' + o[2], o[3], '') + '</ul>', o[6] ? 'ct' : 'tx'), rest: '' }; };
-    function wrap(t, fig, l, cls) { return '<div class="g' + (cls ? ' ' + cls : '') + '">' + t + fig + '<div class="l">' + l + '</div></div>'; }
+    function wrap(t, fig, l, cls, more) { return '<div class="g' + (cls ? ' ' + cls : '') + '">' + t + fig + '<div class="l">' + l + '</div>' + (more || '') + '</div>'; }
 
     V.state = function (hash) {
       var h = String(hash || '').replace(/^#/, ''); try { h = decodeURIComponent(h); } catch (e) { } var p = h.split('/'); p[0] = { 'gpu-link-chips': 'ai-chip-links', 'hon-hai-precision': 'foxconn', 'northern-cyprus': 'cyprus', somaliland: 'somalia', vatican: 'vatican-city', 'sells-to-foxconn-hon-hai': 'sells-to-foxconn', 'mks-instruments': 'mks', 'ferrotec-holdings': 'ferrotec', 'siemens-energy': 'omterra', 'sells-to-xai': 'sells-to-spacexsi-formerly-xai' }[p[0]] || p[0]; h = p.join('/'); var r = REV[p[0]]; if (!h) return { k: '' }; if (/^(few|where|list)$/.test(p[0])) return { k: p[0] }; if (p[0] === 'europe') return { k: 'e', id: 'EU', n: /^\d+$/.test(p[1] || '') ? +p[1] - 1 : 0, slug: 'europe' };
