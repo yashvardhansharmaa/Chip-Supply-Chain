@@ -70,7 +70,7 @@ ${G.makers()}
 ${G.ascends(P("Huawei's leading chip of 2025.", "the 910C's packaging."), P("The cheaper of Huawei's two", 'calls the memory its own.'))}`, more('what-tsmc-and-huawei-say', 'what TSMC and Huawei say', P('Since 2020 TSMC has needed', 'for Sophgo.')) + more('smics-process', "SMIC's leading process", P("SMIC's leading process, N+3", 'Reuters reported.')) + more('chips-shipped', 'chips shipped in China', P('Nvidia supplied 55 percent', 'Hygon 3.'))));
 
 /* ---------- 5. how they perform ---------- */
-S.push(sec('how-they-perform', `${ask('how-they-perform', "How well do Huawei's chips work?", "In two hours of DeepSeek's own service", "a competitor's.", [['token', 'tokens']])}
+S.push(sec('how-they-perform', `${ask('how-they-perform', "How well do Huawei's chips work?", "In two hours of DeepSeek's own service", "an Nvidia chip.", [['token', 'tokens']])}
 ${G.writing()}
 ${tx(P('DeepSeek ran one model on both kinds of chip', 'kinds of chip.') + P('SemiAnalysis tested one 950PR', "Nvidia's CUDA.") + P('Huawei makes up for weaker chips', 'with Nvidia today".'), 'duo tri')}`, more('large-systems', "Huawei's large systems", P('SemiAnalysis put CloudMatrix', 'one of up to 8,192.')) + more('bits', 'the 950DT and the H100 on paper', P('The 950DT has about half', 'the H100 does not.'))));
 
@@ -89,7 +89,7 @@ ${lim('wafers', 'Wafers', P('For the cheaper 950PR the limit', 'in December 2020
 ${lim('machines', 'Machines', P('In 2019, after pressure from the United States', 'would normally be refused.'))}</ol>`, more('the-memory-cxmt-makes', 'the memory CXMT makes', P('CXMT gave HBM about 5,000', 'class it as HBM.')) + more('smics-capacity', "SMIC's capacity", P('SMIC had capacity for 26,000', 'establish their capacity.')) + more('how-many-work', 'yields', P("In early 2025 SMIC's yield", 'above 40 percent, Reuters reported.'))));
 
 /* ---------- 7. suppliers ---------- */
-S.push(sec('suppliers', `${ask('suppliers', 'What do suppliers outside China sell there?', 'Five big toolmakers sell more there', 'since fiscal 2024.')}
+S.push(sec('suppliers', `${ask('suppliers', 'What do suppliers outside China sell there?', 'Chipmaking tools and AI chips.', 'than in fiscal 2024.')}
 ${G.toolmakers()}
 ${folds(fold('amounts-by-year', L('The amounts for each year'), G.amountsAll()))}
 ${tx(P('Nvidia sold $4.6 billion of its H20', 'data center chips to China.'))}`, more('all-24-firms', '24 firms that report how much of their revenue comes from China', G.all24(), 'full')));

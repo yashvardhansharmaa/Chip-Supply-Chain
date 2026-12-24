@@ -34,10 +34,10 @@ function writing() {
   const A = 7409, B = 17840, N = Math.ceil(B / 100), w = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 12; i++) rnd();
   for (let i = 0; i < N; i++) w.push(Math.round(7 + 27 * Math.pow(rnd(), 1.5)));
   const text = (n) => { const k = Math.floor(n / 100), part = n / 100 - k; const l = w.slice(0, k + 1).map((x, i) => (i < k ? x : Math.round(x * part))); if (l[k] < 6) { const r = l.pop(); l[k - 1] += r; } return l.map((x, i) => `<i style="--i:${i};width:${x}px"></i>`).join(''); }; // a last piece too short to be seen as a word lengthens the word before it
-  const t = T('Huawei Ascend 950DT, 7,409.', '7,409.').replace(/\.$/, '').split(', '), u = T("A competitor's chip, 17,840.", '17,840.').replace(/\.$/, '').split(', ');
+  const t = T('Huawei Ascend 950DT, 7,409.', '7,409.').replace(/\.$/, '').split(', '), u = T('Nvidia chip, 17,840.', '17,840.').replace(/\.$/, '').split(', ');
   const side = (nm, v, n) => `<div class="wr-c"><p class="wr-n">${smart(nm)}<b>${v}</b></p><p class="wr-t" style="--n:${f2(n / 100)}" aria-hidden="true">${text(n)}</p></div>`;
-  return `<figure class="wr" id="figure-6" aria-labelledby="fig-n-6">${name(6, dot(inline(T('Tokens a second from each chip writing answers, for all its users together, 1 December 2026.', '2026.'))), plain(T("**In two hours of DeepSeek's own service", "a competitor's.")) + ' Tokens a second: 7,409 against 17,840.', 'perf-70')}
-<div class="wr-w">${side(t[0], t[1], A)}${side(u[0], u[1], B)}</div><p class="under">${inline(T("DeepSeek did not name the competitor's chip.", 'of late 2024.'))}</p></figure>`;
+  return `<figure class="wr" id="figure-6" aria-labelledby="fig-n-6">${name(6, dot(inline(T('Tokens a second from each chip writing answers, for all its users together, 1 December 2026.', '2026.'))), plain(T("**In two hours of DeepSeek's own service", "an Nvidia chip.")) + ' Tokens a second: 7,409 against 17,840.', 'perf-70')}
+<div class="wr-w">${side(t[0], t[1], A)}${side(u[0], u[1], B)}</div><p class="under">${inline(T('DeepSeek did not name the second chip.', 'of late 2024.'))}</p></figure>`;
 }
 
 /* ---------- the four main makers, one for each step, with no figure number (23 December 2026) ---------- */
