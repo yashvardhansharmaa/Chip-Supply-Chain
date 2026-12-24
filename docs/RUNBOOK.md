@@ -7,8 +7,10 @@ One page for the weekly update of chipsupplychain.org. Every command runs from t
 | To change | Edit |
 |---|---|
 | A chapter's text, card or charts | `content/NN-<chapter>.md` (the JSON block at the top holds the card and the figures) |
-| Suppliers, chips, the China revenue panels | `data/suppliers.json`, `data/landscape.json`, `data/exposure.json` |
+| Suppliers, chips, the firms' China revenue | `data/suppliers.json`, `data/landscape.json`, `data/exposure.json` (drawn on the China page, each firm at `china/#ex-<firm>`, and small on its Glossary entry) |
 | The AI Chips page (/chips/): its sentences and tests | `pages/chips/client/words.js` and `page.js`; every chip's figures come from `data/landscape.json` |
+| The Suppliers page (/suppliers/): who makes each part, and the sentences | `pages/suppliers/records.js`, `content.js` and `words.js`. A firm's plants, owner and shares are also in `data/suppliers.json`, which the Glossary prints, so change both; the build warns when their sources differ. Named customers: `data/customers.json` |
+| The China page (/china/) | the words in `pages/china/data/words.md`, each claim's source in `pages/china/data/claims.json`; firms' China revenue in `data/exposure.json`. `pages/index.js` lists the pages that are on the site |
 | Export Controls | `data/export-controls-timeline.json`, `data/control-flows.json` |
 | The Glossary and the flashcards | `data/glossary.json`, `data/flashcards.json` |
 | Which chapters open on their explainer | `"openOnExplainer": true` in the chapter's JSON block moves its first explainer up to follow In plain terms (seven chapters since 21 Nov 2026). Delete the line and the chapter keeps its order. Run `node qa/redesign/check-openings.js <base>` after a change |

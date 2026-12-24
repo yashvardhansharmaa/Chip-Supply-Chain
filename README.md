@@ -8,9 +8,10 @@
 
 - **The Chain.** Sixteen chapters. Fourteen follow one accelerator through the supply chain, from design software and silicon wafers through lithography, fabrication, memory and packaging to the rack and the data center. Two more look across the whole chain, at the economics of AI chips and at who controls the chain.
 - **In every chapter.** A 3D specimen beside the text, a chokepoint card that rates the stage, charts and animations, flashcards, and a PDF to download. Every number links to its source.
-- **Export Controls.** The main rules since 2018 from the US, China, Japan, the Netherlands, the EU and others, what can still be sold to China on any date, and China's share of revenue at 24 firms.
-- **Suppliers.** 224 firms on a map and by stage, with the latest revenue for 170 of them, as filed and in US dollars.
-- **AI Chips.** 38 chips compared side by side, from the A100 of 2020 to the parts shipping in 2026.
+- **Export Controls.** The main rules since 2018 from the US, China, Japan, the Netherlands, the EU and others, and what can still be sold to China on any date.
+- **Suppliers.** 223 firms, by country and by part: who makes what, and who else does.
+- **AI Chips.** Any two of 38 chips compared side by side, from the A100 of 2020 to the parts shipping in 2026.
+- **China.** How far China's AI models and chips trail the best US ones, what limits them, and China's share of revenue at 24 firms, from their filings.
 - **Glossary.** Every term, firm, chip and country, with the passages that use them.
 - **PDFs.** Each chapter on its own, the whole chain as a book, and a four-page summary.
 
@@ -35,15 +36,12 @@ Charts put red on the largest figure. Animations show how a step works.
 </p>
 
 ### Suppliers
-Where the 224 firms sit, and which countries supply which stages. Red marks the firms with a Dominant market position.
+Pick a country to see what it makes in the AI chip supply chain, or search for a part or a firm.
 
-<p>
-  <img src="docs/readme/suppliers-map.jpg" width="49%" alt="The Suppliers map with Taiwan's panel open">
-  <img src="docs/readme/ribbons.jpg" width="49%" alt="Ribbons from eight countries to twenty stages, with the Critical firms in red">
-</p>
+![The first screen of Suppliers: a world map with the countries that make something for AI chips drawn as pieces of a wafer](docs/readme/suppliers.jpg)
 
 ### Export Controls
-The board shows what can be sold to China on any date. Each panel shows China's share of a firm's revenue, year by year, from its filings.
+The board shows what can be sold to China on any date. On the China page, each panel shows China's share of a firm's revenue, year by year, from its filings.
 
 <p>
   <img src="docs/readme/board.gif" width="49%" alt="The export controls board moving from 2018 to 2026">

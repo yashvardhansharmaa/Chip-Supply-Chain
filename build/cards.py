@@ -59,7 +59,7 @@ if '--out' in args:
 VIEW_TITLE = {'intro': 'Start here', 'introduction': 'Introduction', 'chain': 'Supply Chain', 'chips': 'AI Chips', 'suppliers': 'Suppliers', 'china': 'China',
               'export-controls': 'Export Controls', 'glossary': 'Glossary', 'summary': 'Summary'}
 VIEW_LINE = {
-    'suppliers': 'What each of the {firms} firms makes, where it is based and its position in its market.',
+    'suppliers': 'What each of the {firms} firms makes, where it makes it, and who else does.',
     'export-controls': 'A timeline of the main chip export rules since 2018 and what can still be sold to China.',
 }
 

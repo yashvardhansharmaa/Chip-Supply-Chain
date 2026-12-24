@@ -86,23 +86,6 @@ SCENARIOS = {
     ("__type('#gl-search', '', 60).then(function(){ return __type('#gl-search', 'Applied Materials', 90); })", 2.6),
     ("__moveTo('.lk-card .lk-facts')", 1.8),
   ]),
-  # Suppliers: a country lights its ribbons, a stage filters the ladder
-  'suppliers': dict(url='/?theme=light#/suppliers', gl=False, settle=5, steps=[
-    ("__scrollTo(document.querySelector('#sup-pipe').getBoundingClientRect().top + window.scrollY - 90, 600)", 0.8),
-    ("__hover('.sup-rib[data-c=\"NL\"]')", 1.6),
-    ("__click('.sup-rib[data-c=\"NL\"]')", 2.0),
-    ("__scrollTo(document.querySelector('#sup-ladder').getBoundingClientRect().top + window.scrollY - 90, 900)", 2.2),
-    ("__scrollTo(document.querySelector('#sup-pipe').getBoundingClientRect().top + window.scrollY - 90, 700).then(function(){ return __click('#sup-allstages'); })", 1.2),
-  ]),
-  # the home page: the route, a stop's tooltip, a country's leverage panel
-  'home': dict(url='/?theme=light#/', gl=False, settle=5, steps=[
-    ("__scrollTo(document.querySelector('.sa-map, .sa-route, .sa-strip').getBoundingClientRect().top + window.scrollY - 150, 700)", 0.8),
-    ("__hover('.sa-stop[data-cc=\"NL\"]')", 1.8),
-    ("__hover('.sa-stop[data-cc=\"TW\"]')", 1.8),
-    ("__scrollTo(document.querySelector('.sa-role[data-cc=\"TW\"]').getBoundingClientRect().top + window.scrollY - 160, 800)", 0.8),
-    ("__click('.sa-role[data-cc=\"TW\"]')", 2.2),
-    ("__click('.sa-role[data-cc=\"NL\"]')", 2.2),
-  ]),
   # The Chain: read down a chapter while the specimen turns beside it (software WebGL)
   'chain': dict(url='/lithography/?only=lithography&theme=light', gl=True, settle=7, steps=[
     ("location.hash = '#lithography'; new Promise(function(r){ setTimeout(r, 1500); })", 1.5),

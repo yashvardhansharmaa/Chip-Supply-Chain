@@ -29,8 +29,8 @@
   var reduce = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
   var here = function () { return !!CP.Router && CP.Router.current === 'glossary'; };
   var KIND = { term: 'Term', firm: 'Firm', chip: 'AI chip', country: 'Country' };
-  // a firm's market position in the reader's word (src/app.js Suppliers.POSITION; the data keeps Critical, Important, ...)
-  var posWord = function (lv) { var P = (CP.Suppliers || {}).POSITION || {}; return P[lv] || lv || ''; };
+  // a firm's market position in the reader's word (src/app.js Firms.POSITION; the data keeps Critical, Important, ...)
+  var posWord = function (lv) { var P = (CP.Firms || {}).POSITION || {}; return P[lv] || lv || ''; };
   // each kind: its key, its button in the index, its plural and its singular for the count line
   var KINDS = [['all', 'All', 'entries', 'entry'], ['term', 'Terms', 'terms', 'term'], ['firm', 'Firms', 'firms', 'firm'], ['chip', 'AI chips', 'AI chips', 'AI chip'], ['country', 'Countries', 'countries', 'country']];
   var LETTERS = ['0-9'].concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
@@ -87,10 +87,6 @@
     counts = { all: L.items.length, term: 0, firm: 0, chip: 0, country: 0 };
     L.items.forEach(function (it) { counts[it.kind]++; });
     $$('#lk-items > .gl-g').forEach(function (g) { groupEl[g.getAttribute('data-l')] = g; });
-    // a firm's small China chart is a copy of its panel on Export Controls (Suppliers.exMini), which is the home page's: the
-    // panels come with glossary.js and wait here, hidden
-    var G = window.CP_GLOSSARY || {};
-    if (G.charts && !$('#gl-ex')) { var hold = document.createElement('div'); hold.id = 'gl-ex'; hold.hidden = true; hold.innerHTML = G.charts; view.appendChild(hold); }
     wire();
     setKind('all');
     view.setAttribute('data-gl', 'ready');
@@ -161,24 +157,24 @@
 
   var facts = function (rows) { return rows.length ? '<dl class="gl-facts">' + rows.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + (f[2] ? f[1] : esc(f[1])) + '</dd>'; }).join('') + '</dl>' : ''; };
 
-  /* a firm: the Suppliers row's facts, its revenue as filed and linked to the filing, and the share of it from China with the
-     firm's small China chart, as the Suppliers panel draws it (Suppliers.revenueHTML and exMini in src/app.js) */
+  /* a firm: its facts, its revenue as filed and linked to the filing, and the share of it from China with the
+     firm's small China chart (Firms.revenueHTML and exMini in src/app.js) */
   function firmHTML(it, used) {
-    var r = it.data || {}, rows = [], S = CP.Suppliers || {};
+    var r = it.data || {}, rows = [], S = CP.Firms || {};
     var pl = S.parentLine ? S.parentLine(r) : '', where = [r.city, cname(r.country)].filter(Boolean).join(', ') + (pl ? ', ' + pl : ''); // a parent based abroad beside the firm's own home (Suppliers.parentLine)
-    // its market position, in the Suppliers page's word, and what that position means (Suppliers.POSITION and POSITION_DEF)
+    // its market position, in the reader's word, and what that position means (Firms.POSITION and POSITION_DEF)
     if (r.chokepoint) rows.push(['Market position', '<span class="gl-chk gl-chk--' + esc(String(r.chokepoint).toLowerCase()) + '">' + esc(posWord(r.chokepoint)) + '</span>' +
       ((S.POSITION_DEF || {})[r.chokepoint] ? '<span class="gl-chk-def">' + esc(S.POSITION_DEF[r.chokepoint]) + '</span>' : ''), true]);
-    if (S.domHTML && S.domLine && S.domLine(r)) rows.push(['Dominant in', S.domHTML(r), true]); // what a dominant firm dominates (Suppliers.domLine)
+    if (S.domHTML && S.domLine && S.domLine(r)) rows.push(['Dominant in', S.domHTML(r), true]); // what a dominant firm dominates (Firms.domLine)
     if (where) rows.push(['Based in', where]);
+    if (r.plants) rows.push(['Plants', esc(r.plants.text) + '. <a href="' + CP.safeUrl(r.plants.source) + '" target="_blank" rel="noopener">' + esc(r.plants.label) + '</a>', true]); // where it makes what it sells (data/suppliers.json "plants")
     if (r.founded) rows.push(['Founded', String(r.founded)]);
     if (r.ownership || r.ticker) rows.push(['Ownership', [r.ownership, r.ticker && !/^private$/i.test(r.ticker) ? 'ticker ' + r.ticker : ''].filter(Boolean).join(', ')]);
-    if (r.customers && r.customers.length) rows.push(['Named customers', r.customers.join(', ')]);
     var rs = r.revenueShown, rev = rs && S.revenueHTML ? S.revenueHTML(rs) : '';
     if (rev) rows.push(['Revenue', rev, true]);
     else if (r.revenueUSDb != null) rows.push(['Revenue', '$' + (Math.round(r.revenueUSDb * 10) / 10).toLocaleString('en-US') + 'bn' + (r.revenueYear ? ', ' + r.revenueYear : '')]);
     // safeUrl escapes what it returns, so it is not escaped again
-    if (r.china && r.china.href) rows.push(['From China', '<a href="' + CP.safeUrl(r.china.href) + '">' + esc(String(r.china.label).replace(/^China /, '')) + ' <span aria-hidden="true">→</span></a>' + (S.exMini ? S.exMini(r.china.href) : ''), true]);
+    if (r.china && r.china.href) rows.push(['From China', '<a href="' + esc(CP.addr(r.china.href)) + '">' + esc(String(r.china.label).replace(/^China /, '')) + ' <span aria-hidden="true">→</span></a>' + (S.exMini ? S.exMini(r.china.href) : ''), true]);
     var meta = [r.category, r.subcategory].filter(Boolean).join(' · ');
     return '<p class="label gl-kind">Firm' + (r.country ? ' · ' + esc(cname(r.country)) : '') + '</p>' +
       '<h2 class="gl-hw" id="gl-hw" tabindex="-1">' + esc(r.name || it.name) + (r.nativeName ? '<span class="gl-native">' + esc(r.nativeName) + '</span>' : '') + '</h2>' +
@@ -189,7 +185,7 @@
       facts(rows) +
       // the filing's note (build/build.js leaves out the lines meant for the editors)
       (rev && rs.note ? '<p class="gl-note"><b>About the revenue figure.</b> ' + esc(rs.note) + '</p>' : '') +
-      '<p class="gl-links"><a href="#/suppliers" data-sup="' + esc(r.name || it.name) + '">In the supplier list →</a>' + (r.source && CP.safeUrl(r.source) !== '#' ? '<a href="' + CP.safeUrl(r.source) + '" target="_blank" rel="noopener">Company page ↗</a>' : '') + '</p>';
+      '<p class="gl-links"><a href="' + esc(CP.addr(r.at)) + '">On Suppliers →</a>' + (r.source && CP.safeUrl(r.source) !== '#' ? '<a href="' + CP.safeUrl(r.source) + '" target="_blank" rel="noopener">Company page ↗</a>' : '') + '</p>';
   }
 
   // how a chip reached its users, in the word its source supports (shippingKind in data/landscape.json; the kinds are listed at the
@@ -237,7 +233,7 @@
     var cp = led.filter(function (ch) { return ch.chokepoint; }).length; // the stages it leads that are chokepoints (build/build.js isChoke)
     var firms = (DATA.suppliers || []).filter(function (r) { return r.country === cc; });
     var critical = firms.filter(function (r) { return r.chokepoint === 'Critical'; }).length, meta = []; // the dominant firms
-    // counts in words, as the Suppliers page gives them ("leads five stages, two of them chokepoints"; build/modules/summary-a.js)
+    // counts in words, as the Suppliers page gives them ("leads five stages, two of them chokepoints")
     var W = function (n) { return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'][n] || String(n); };
     if (led.length === 1) meta.push('leads one stage' + (cp ? ', a chokepoint' : ''));
     else if (led.length) meta.push('leads ' + W(led.length) + ' stages' + (!cp ? '' : cp === led.length ? ', all of them chokepoints' : cp === 1 ? ', one of them a chokepoint' : ', ' + W(cp) + ' of them chokepoints'));
@@ -251,7 +247,7 @@
     var segs = (DATA.matrix || []).filter(function (r) { return r.shares && r.shares[cc] != null; }).map(function (r) {
       var rank = Object.keys(r.shares).filter(function (c) { return /^[A-Z]{2}$/.test(c); }).sort(function (a, b) { return r.shares[b] - r.shares[a]; }).indexOf(cc) + 1; // among countries: Other and Other EU are groups
       var basis = r.basis === 'relayed' ? 'reported by ' + (r.relayedVia || 'a third party') : r.basis === 'derived' ? 'computed' : (r.basis || '');
-      return { seg: r.segment === 'Photomasks' ? 'Merchant photomasks' : r.segment === 'DRAM manufacturing' ? 'DRAM' : r.segment, v: r.shares[cc], rank: rank, basis: basis, // CSET's photomask split covers merchant mask shops only (SHORTSEG in build/modules/supplier-shares.js)
+      return { seg: r.segment === 'Photomasks' ? 'Merchant photomasks' : r.segment === 'DRAM manufacturing' ? 'DRAM' : r.segment, v: r.shares[cc], rank: rank, basis: basis, // CSET's photomask split covers merchant mask shops only
         year: String(r.asOf || r.year || ''), method: r.method || '', capacity: /^capacity/i.test(r.metric || '') };
     }).sort(function (a, b) { return b.v - a.v; });
     var big = segs.filter(function (s) { return s.rank === 1 || s.v >= 1; }), small = segs.filter(function (s) { return s.rank !== 1 && s.v < 1; });
@@ -278,11 +274,11 @@
         var rows = cats[cat], crit = rows.filter(function (r) { return r.chokepoint === 'Critical'; });
         return '<li><span>' + esc(cat) + '</span><span class="gl-cat-c">' + rows.length + '</span>' + (crit.length ? '<span class="gl-cat-f">' + crit.map(function (r) { var x = firmItem[r.name]; return x ? '<a href="#' + esc(x.id) + '" data-id="' + esc(x.id) + '">' + esc(r.name) + '</a>' : esc(r.name); }).join(' ') + '</span>' : '') + '</li>';
       }).join('') + '</ul>';
-      // a member of the EU-27: the bloc's firms counted together, as the Suppliers firm list can filter them (the member list is app.js's)
-      var EU27 = (CP.Suppliers && CP.Suppliers.EU27) || [];
+      // a member of the EU-27: the bloc's firms counted together (the member list is app.js's)
+      var EU27 = (CP.Firms || {}).EU27 || [];
       if (EU27.indexOf(cc) >= 0) {
         var eu = (DATA.suppliers || []).filter(function (r) { return EU27.indexOf(r.country) >= 0; }), euCrit = eu.filter(function (r) { return r.chokepoint === 'Critical'; }).length;
-        h += '<p class="gl-small">Across the EU-27, the supplier list has ' + eu.length + ' firms' + (euCrit ? ', ' + euCrit + ' of them ' + posWord('Critical').toLowerCase() : '') + '. <a href="#/suppliers?group=eu">See them together on the Suppliers page →</a></p>';
+        h += '<p class="gl-small">Across the EU-27, the supplier list has ' + eu.length + ' firms' + (euCrit ? ', ' + euCrit + ' of them ' + posWord('Critical').toLowerCase() : '') + '.</p>';
       }
       h += '</section>';
     }
@@ -296,7 +292,7 @@
       (SPLIT_BY[cc] || []).forEach(function (k) { note.push(SPLITS[k]); });
       h += '<p class="gl-note">' + esc(note.join(' ')) + '</p>';
     }
-    h += '<p class="gl-links">' + (c.panel ? '<a href="#/suppliers?country=' + esc(cc) + '">See what it makes on the Suppliers page →</a>' : '') + (firms.length ? '<a href="#/suppliers" data-supcc="' + esc(cc) + '">Its firms in the supplier list →</a>' : '') + '</p>';
+    h += '<p class="gl-links">' + (c.at ? '<a href="' + esc(CP.addr(c.at)) + '">See what it makes on the Suppliers page →</a>' : '') + '</p>';
     return h;
   }
 
@@ -368,12 +364,12 @@
     (Array.isArray(DATA.timeline) ? DATA.timeline : ((DATA.timeline || {}).events || [])).forEach(function (e) { var t = [e.gist || '', e.title || '', e.summary || ''].join(' '); if (!test(t)) return; var s = sentence(e.gist && test(e.gist) ? e.gist : (e.summary || e.title), re) || e.title; hits.push({ src: 'Export Controls', sub: e.date, html: mark(s), href: e.id ? '#/controls/' + encodeURIComponent(e.id) : '#/controls' }); }); // the entry's own address opens it
     (Array.isArray(DATA.flows) ? DATA.flows : ((DATA.flows || {}).flows || [])).forEach(function (f) { (f.states || []).forEach(function (st) { if (st.label && test(st.label)) hits.push({ src: 'Export Controls', sub: f.name, html: mark(st.label), href: st.event ? '#/controls/' + encodeURIComponent(st.event) : '#/controls' }); }); }); // a board state links to the entry that set it
     (DATA.landscape || []).forEach(function (c) { if (kind === 'chip' && c.id === key) return; var s = sentence([c.notes || '', c.exportStatus || ''].join(' '), re); if (s) hits.push({ src: 'AI Chips', sub: c.vendor + ' ' + c.name, html: mark(s), href: CP.addr('chips/#all/' + c.slug) }); });
-    (DATA.suppliers || []).forEach(function (r) { if (kind === 'firm' && r.name === key) return; var s = sentence([r.role || '', r.shareNote || '', r.aiRelevance || ''].join(' '), re); if (s) hits.push({ src: 'Suppliers', sub: r.name, html: mark(s), href: '#/suppliers', sup: r.name }); });
+    (DATA.suppliers || []).forEach(function (r) { if (kind === 'firm' && r.name === key) return; var s = sentence([r.role || '', r.shareNote || '', r.aiRelevance || ''].join(' '), re); if (s) hits.push({ src: 'Suppliers', sub: r.name, html: mark(s), href: CP.addr(r.at) }); });
     return hits;
   }
   var LIMIT = 6, lastHits = [];
   var rowHTML = function (h) {
-    var attrs = h.para != null ? ' data-para="' + h.para + '"' : h.sup ? ' data-sup="' + esc(h.sup) + '"' : '';
+    var attrs = h.para != null ? ' data-para="' + h.para + '"' : '';
     return '<li><a href="' + esc(h.href) + '"' + attrs + '><span class="gl-src"><b>' + esc(h.src) + '</b> ' + esc(h.sub) + '</span><span class="gl-txt">' + h.html + '</span></a></li>';
   };
   function passagesHTML(hits, kind) {
@@ -702,11 +698,6 @@
         setTimeout(function () { CP.scrollToEl(para.el, false); if (CP.Router && CP.Router.settle) CP.Router.settle(para.el); para.el.classList.add('lk-flash'); setTimeout(function () { para.el.classList.remove('lk-flash'); }, 2600); }, 140);
         return;
       }
-      // the supplier list takes the whole filter from the link (a firm's name, or a country), so an older search cannot narrow it.
-      // The supplier list is another page's: the link goes there with what it should do (CP.go, src/app.js Router.after)
-      var out = function (a, act) { if (CP.go && CP.go(a.getAttribute('href'), act)) { e.preventDefault(); return true; } return false; };
-      var s = e.target.closest('a[data-sup]'); if (s) { var q = s.getAttribute('data-sup'); if (!out(s, { q: q })) setTimeout(function () { if (CP.Suppliers && CP.Suppliers.show) CP.Suppliers.show({ q: q }); }, 60); return; }
-      var sc = e.target.closest('a[data-supcc]'); if (sc) { var cc = sc.getAttribute('data-supcc'); if (!out(sc, { country: cc })) setTimeout(function () { if (CP.Suppliers && CP.Suppliers.show) CP.Suppliers.show({ country: cc }); }, 60); return; }
       var more = e.target.closest('[data-rest]');
       if (more) { var rest = more.parentNode.querySelector('.gl-rest'); rest.hidden = false; more.parentNode.removeChild(more); focusEl(rest.querySelector('a')); return; }
       var all = e.target.closest('[data-all]');

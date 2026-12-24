@@ -108,6 +108,12 @@
     "shareNote": null,
     "aiRelevance": "To design advanced AI chips without US software, China has to finish Empyrean's tool chain.",
     "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225217315.PDF",
+    "moreSources": [
+      {
+        "label": "CSIS, 2025, The Double-Edged Sword of Semiconductor Export Controls: Electronic Design Automation, October 2025, page 32",
+        "url": "https://csis-website-prod.s3.amazonaws.com/s3fs-public/2025-10/251006_Reinsch_Semiconductor_Export_0.pdf#page=32"
+      }
+    ],
     "revenue": {
       "amount": 1324976566.63,
       "unit": "one",
@@ -134,7 +140,7 @@
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "A Chinese AI chip designer cut off from foreign tools needs device models first.",
-    "source": "https://www.primarius-tech.com/en/",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-04-16/1225108676.PDF#page=23",
     "revenue": {
       "amount": 483670553.41,
       "unit": "one",
@@ -245,10 +251,10 @@
     "category": "IP and architecture",
     "subcategory": "High-speed SerDes and chiplet connectivity IP",
     "country": "GB",
-    "city": "London",
+    "city": "Cambridge",
     "founded": 2017,
     "ticker": "Private",
-    "ownership": "Acquired by Qualcomm in a deal announced in 2025 and no longer separately listed",
+    "ownership": "Owned by Qualcomm, which completed the purchase in December 2025",
     "parent": {
       "name": "Qualcomm",
       "country": "US",
@@ -340,7 +346,12 @@
     "founded": 1993,
     "ticker": "NVDA",
     "ownership": "Public",
-    "role": "Designs the Blackwell and Rubin GPUs, the NVLink connections that join many GPUs into one system, and the NVL72 rack systems. Most AI training and a large share of inference run on this hardware. It also makes the CUDA software stack that ties developers to its hardware.",
+    "role": "Designs the Blackwell and Rubin GPUs, the NVLink connections that join many GPUs into one system, and the NVL72 rack systems. Epoch AI estimates that Nvidia chips supplied over 66 percent of the AI computing capacity in use at the end of 2025. It also makes the CUDA software stack that ties developers to its hardware.",
+    "plants": {
+      "text": "TSMC makes some of the wafers for its AI chips in Arizona",
+      "label": "Nvidia, 2026",
+      "source": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "high-end AI accelerators",
@@ -503,7 +514,7 @@
     "aiRelevance": "Trainium is Amazon's in-house alternative to Nvidia in its own cloud, and Amazon builds its capacity plans around it.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://aws.amazon.com/ai/machine-learning/trainium/"
+    "source": "https://www.aboutamazon.com/news/aws/take-a-look-inside-the-lab-where-aws-makes-custom-chips"
   },
   {
     "name": "Microsoft Azure Silicon",
@@ -526,7 +537,7 @@
     "aiRelevance": "Maia gives Microsoft its own chip for its inference work, so it can depend less on Nvidia's pricing and allocation.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://azure.microsoft.com/en-us/blog/azure-maia-for-the-era-of-ai-from-silicon-to-software-to-systems/"
+    "source": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
   },
   {
     "name": "Meta Platforms",
@@ -538,7 +549,7 @@
     "founded": 2004,
     "ticker": "META",
     "ownership": "Public",
-    "role": "Designs the MTIA family of AI accelerators with Broadcom. The family began with ranking and recommendation inference, now also trains those models, and is being extended to generative AI. Its first two generations were made at TSMC. Meta is also one of the largest buyers of GPUs from outside chip vendors.",
+    "role": "Designs the MTIA family of AI accelerators with Broadcom. The family began with ranking and recommendation inference, now also trains those models, and is being extended to generative AI. Its first two generations were made at TSMC. Meta also buys GPUs from other firms, AMD among them.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "MTIA shows how much inference work a single app company can move off outside vendors' GPUs and onto its own chip.",
@@ -570,7 +581,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Broadcom designs custom accelerators and also supplies the Ethernet networking chips that connect them in an AI cluster.",
-    "source": "https://www.broadcom.com/",
+    "source": "https://investors.broadcom.com/static-files/5868c796-2455-4855-9f02-3410b11e99e1#page=4",
     "moreSources": [
       {
         "label": "Broadcom: indium phosphide lasers",
@@ -603,7 +614,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Gives hyperscalers an alternative to Broadcom for designing custom AI chips.",
-    "source": "https://www.marvell.com/company/investor-relations.html",
+    "source": "https://www.marvell.com/products/custom-asic.html",
     "moreSources": [
       {
         "label": "Marvell annual report (10-K), fiscal 2026, competition",
@@ -636,7 +647,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Design service capacity on advanced nodes is scarce, and Alchip is one of the handful of firms that can deliver an AI chip in TSMC's CoWoS packaging.",
-    "source": "https://www.alchip.com/en/",
+    "source": "https://www.alchip.com/en/Newsroom",
     "revenue": {
       "amount": 30926092,
       "unit": "thousand",
@@ -663,7 +674,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Global Unichip is the fastest route from an AI chip design to a finished chip on a leading-edge TSMC process with CoWoS packaging.",
-    "source": "https://www.guc-asic.com/en/",
+    "source": "https://www.guc-asic.com/en/news/all/PR_20260526",
     "revenue": {
       "amount": 34140978,
       "unit": "thousand",
@@ -690,7 +701,7 @@
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "MediaTek is the third credible custom AI silicon partner alongside Broadcom and Marvell.",
-    "source": "https://corp.mediatek.com/investor-relations",
+    "source": "https://www.mediatek.com/products/data-center",
     "moreSources": [
       {
         "label": "MediaTek data center custom chips",
@@ -723,7 +734,7 @@
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Qualcomm is targeting inference, the running of trained models, where memory capacity per dollar matters more than the peak compute that training needs.",
-    "source": "https://www.qualcomm.com/",
+    "source": "https://www.qualcomm.com/news/releases/2025/10/qualcomm-unveils-ai200-and-ai250-redefining-rack-scale-data-cent",
     "revenue": {
       "amount": 44284,
       "unit": "million",
@@ -770,7 +781,7 @@
     "category": "AI accelerator vendors",
     "subcategory": "Deterministic inference accelerators (LPU)",
     "country": "US",
-    "city": "Mountain View",
+    "city": "",
     "founded": 2016,
     "ticker": "Private",
     "ownership": "Private, venture-backed, and licensed its inference technology to Nvidia on a non-exclusive basis in December 2025",
@@ -862,15 +873,21 @@
     "category": "AI accelerator vendors",
     "subcategory": "x86 server CPUs and DCU accelerators",
     "country": "CN",
-    "city": "Tianjin",
+    "city": "Beijing",
     "founded": 2014,
     "ticker": "688041.SS",
     "ownership": "Public (Shanghai STAR Market), state-linked, and its planned merger with Sugon was terminated in December 2025",
-    "role": "Makes x86-compatible server CPUs, derived from an AMD license, and the Deep Computing Unit (DCU) accelerator line. It supplies Chinese government and state enterprise data centers.",
+    "role": "Makes x86-compatible server CPUs, derived from an AMD license, and the Deep Computing Unit (DCU) accelerator line. Its accelerators are used by Chinese tax and customs agencies, state-owned banks, telecom carriers and internet firms.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Hygon supplies the domestic host CPUs that Chinese AI clusters need alongside domestic accelerators.",
-    "source": "https://www.hygon.cn/",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-04-08/1225083088.PDF#page=22",
+    "moreSources": [
+      {
+        "label": "Hygon, 2022, Listing prospectus, page 11, in Chinese, August 2022",
+        "url": "https://static.cninfo.com.cn/finalpage/2022-08-09/1214251824.PDF#page=11"
+      }
+    ],
     "revenue": {
       "amount": 14376889476.95,
       "unit": "one",
@@ -893,11 +910,11 @@
     "founded": 2020,
     "ticker": "688795.SS",
     "ownership": "Public (Shanghai STAR Market), on the US Entity List",
-    "role": "Builds full-function GPUs with a CUDA-like software layer, aimed at replacing Nvidia in Chinese workstations and training clusters. It listed on Shanghai's STAR Market after being placed on the US Entity List.",
+    "role": "Builds full-function GPUs with a CUDA-like software layer, from graphics cards to clusters for training AI models. It listed on Shanghai's STAR Market after being placed on the US Entity List.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Moore Threads is one of the Chinese firms trying to build a general-purpose GPU, for graphics as well as AI.",
-    "source": "https://www.mthreads.com/",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197717.PDF#page=21",
     "revenue": {
       "amount": 1505525060.52,
       "unit": "one",
@@ -1027,7 +1044,7 @@
     "category": "AI accelerator vendors",
     "subcategory": "Reconfigurable dataflow accelerators",
     "country": "US",
-    "city": "Palo Alto",
+    "city": "San Jose",
     "founded": 2017,
     "ticker": "Private",
     "ownership": "Private, venture-backed",
@@ -1063,7 +1080,7 @@
     "category": "AI accelerator vendors",
     "subcategory": "Inference chips and racks",
     "country": "US",
-    "city": "Cupertino",
+    "city": "San Jose",
     "founded": 2022,
     "ticker": "Private",
     "ownership": "Private, venture-backed",
@@ -1085,7 +1102,7 @@
     "founded": 2020,
     "ticker": "Private",
     "ownership": "Private, merged with SK Telecom's Sapeon in 2024, with SK Group and Arm as investors",
-    "role": "An AI chip startup building the Rebel inference accelerator with Samsung Foundry and SK hynix HBM. It is the national champion for Korean AI silicon.",
+    "role": "An AI chip startup building the Rebel inference accelerator with Samsung Foundry. It is the national champion for Korean AI silicon.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Rebellions is a test of whether Korea's strength in memory chips can extend to designing AI accelerators.",
@@ -1168,7 +1185,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Wafer supply is the first physical limit on how many AI dies can be made. Siltronic says the five largest wafer makers, itself included, meet roughly 75 percent of global demand.",
-    "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-10-22/688783_20251022_UYMD.pdf",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-10-22/1224723727.PDF#page=145",
     "moreSources": [
       {
         "label": "Siltronic annual report 2025 (p. 20)",
@@ -1205,11 +1222,17 @@
     "founded": 2011,
     "ticker": "6488.TWO",
     "ownership": "Public, controlled by Sino-American Silicon Products",
-    "role": "The third-largest wafer maker, with fabs in Taiwan, Japan, the US and Europe. It built a new 300 mm plant in Sherman, Texas, with CHIPS Act support. In its annual report for 2025 it ranked itself third and put its shipments at about 15 to 20 percent of global semiconductor wafer output. It also supplies silicon-on-insulator (SOI) and compound semiconductor substrates.",
+    "role": "The third-largest wafer maker, with fabs in Taiwan, Japan, South Korea, the US and Europe. It built a new 300 mm plant in Sherman, Texas, with CHIPS Act support. In its annual report for 2025 it ranked itself third and put its shipments at about 15 to 20 percent of global semiconductor wafer output. It also supplies silicon-on-insulator (SOI) and compound semiconductor substrates.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "The main non-Japanese source of leading-edge wafers and the one adding capacity inside the United States.",
     "source": "https://www.sas-globalwafers.com/wp-content/uploads/2026/04/GlobalWafers_2025-Annual-Report-EN.pdf",
+    "moreSources": [
+      {
+        "label": "Annual Report 2025, its plants",
+        "url": "https://www.sas-globalwafers.com/wp-content/uploads/2026/04/GlobalWafers_2025-Annual-Report-EN.pdf#page=75"
+      }
+    ],
     "revenue": {
       "amount": 60597938,
       "unit": "thousand",
@@ -1232,7 +1255,7 @@
     "founded": 1968,
     "ticker": "WAF.DE",
     "ownership": "Public, with Wacker Chemie holding a large minority stake",
-    "role": "Europe's silicon wafer maker, with 300 mm capacity in Germany and a newer fab in Singapore. Its planned sale to GlobalWafers lapsed in 2022 when the German government did not grant investment clearance before the deadline.",
+    "role": "Europe's silicon wafer maker, with 300 mm capacity in Germany and a newer fab in Singapore. It also has a plant in Portland, Oregon. Its planned sale to GlobalWafers lapsed in 2022 when the German government did not grant investment clearance before the deadline.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the top five wafer makers, which Siltronic says meet roughly 75 percent of global demand, and the only European one among them.",
@@ -1241,6 +1264,10 @@
       {
         "label": "GlobalWafers offer lapse, Annual Report 2021",
         "url": "https://www.siltronic.com/fileadmin/investorrelations/Archiv/2022/Quartal_1/20220309_Siltronic_Annual_Report_2021_01.pdf#page=25"
+      },
+      {
+        "label": "Annual Report 2025, its sites",
+        "url": "https://www.siltronic.com/fileadmin/investorrelations/Archiv/2025/Q4/260420_Siltronic_Annual_Report_2025_safe.pdf#page=114"
       }
     ],
     "revenue": {
@@ -1270,7 +1297,7 @@
       "country": "KR",
       "kind": "division"
     },
-    "role": "Korea's silicon wafer maker, supplying 300 mm wafers largely to Samsung and SK hynix. It also makes silicon carbide substrates for power devices at a US plant in Michigan.",
+    "role": "Korea's silicon wafer maker, supplying 300 mm wafers. Samsung and SK hynix are among its buyers.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Supplies the wafer substrate for a large share of the world's DRAM and HBM output.",
@@ -1316,10 +1343,15 @@
     "ticker": "688126.SS",
     "ownership": "Public (Shanghai STAR Market) and state-backed, with the National IC Fund as an investor",
     "role": "China's state-backed silicon wafer group, which owns Shanghai Zing Semiconductor (300 mm wafers) and Okmetic in Finland (specialty wafers). It is China's domestic alternative to Japanese wafer supply.",
+    "plants": {
+      "text": "Makes silicon wafers in Shanghai and Taiyuan",
+      "label": "National Silicon Industry Group, 2026",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114274.PDF#page=20"
+    },
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "A Chinese supply chain that does not depend on Japanese exports needs domestic wafer supply first.",
-    "source": "https://web.archive.org/web/20250809220519/http://nsig.com/en/about",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114274.PDF#page=20",
     "revenue": {
       "amount": 3716030112.23,
       "unit": "one",
@@ -1376,6 +1408,12 @@
     "shareNote": null,
     "aiRelevance": "Along with Hemlock and Tokuyama it supplies the feedstock for the wafers used in leading-edge logic and memory.",
     "source": "https://www.wacker.com/cms/en-us/products/product-groups/polysilicon/polysilicon.html",
+    "moreSources": [
+      {
+        "label": "Polysilicon and its sites",
+        "url": "https://wacker.com/cms/en-cn/products/brands/polysilicon/polysilicon.html"
+      }
+    ],
     "revenue": {
       "amount": 5485.3,
       "unit": "million",
@@ -1394,7 +1432,7 @@
     "category": "Silicon and wafers",
     "subcategory": "Semiconductor-grade polysilicon and IPA",
     "country": "JP",
-    "city": "Tokyo",
+    "city": "Shunan",
     "founded": 1918,
     "ticker": "4043.T",
     "ownership": "Public",
@@ -1431,7 +1469,7 @@
     "founded": 1959,
     "ticker": "010060.KS",
     "ownership": "Public",
-    "role": "A Korean chemical group that makes polysilicon and fab chemicals, including high-purity hydrogen peroxide and phosphoric acid. Most of its polysilicon goes to solar customers.",
+    "role": "A Korean chemical group that makes polysilicon and fab chemicals, including high-purity hydrogen peroxide and phosphoric acid. It makes polysilicon for solar cells in Malaysia and for chips in South Korea.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Supplies the bulk wet chemicals Korean memory fabs consume in HBM production.",
@@ -1547,7 +1585,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Supplies both the lithography chemicals for the die and the polyimide dielectrics used in advanced packaging.",
-    "source": "https://www.fujifilm.com/us/en/business/semiconductor-materials",
+    "source": "https://www.fujifilm.com/jp/en/news/hq/13138",
     "revenue": {
       "amount": 3356969,
       "unit": "million",
@@ -1649,7 +1687,7 @@
     "category": "Photoresist and materials",
     "subcategory": "Photoresist and thinner for Korean fabs",
     "country": "KR",
-    "city": "Seoul",
+    "city": "Incheon",
     "founded": 1967,
     "ticker": "005290.KQ",
     "ownership": "Public (KOSDAQ)",
@@ -1659,7 +1697,7 @@
     "aiRelevance": "Domestic resist supply makes Korean HBM output less exposed to Japanese export policy.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://web.archive.org/web/20260911215719/https://www.dongjin.com/en/business/semiconductor.php",
+    "source": "https://kind.krx.co.kr/external/2026/05/15/002008/20260515004450/11013.htm",
     "moreSources": [
       {
         "label": "Korea's trade ministry on Dongjin's photoresist expansion, January 2020 (in Korean)",
@@ -1714,7 +1752,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Gate-all-around transistors and DRAM capacitors depend on precursor chemistry as much as on the deposition tool.",
-    "source": "https://www.adeka.co.jp/",
+    "source": "https://www.adeka.co.jp/ir/library/pdf/yuhou_164-4.pdf#page=42",
     "revenue": {
       "amount": 416563,
       "unit": "million",
@@ -1765,14 +1803,12 @@
     "ticker": "5016.T",
     "ownership": "Public, listed in Tokyo in 2025 after being spun out of ENEOS",
     "role": "Supplies the ultra-high-purity copper, tantalum and titanium sputtering targets used to deposit the metal interconnect on a chip, along with high-purity treated rolled copper foil for substrates. It also makes indium phosphide wafers, which lasers for optical links are grown on, at its Isohara works in Japan. In June 2026 it said it would raise their output capacity 7 to 10 times.",
-    "chokepoint": "Critical",
-    "dominantIn": {
-      "product": "sputtering targets for semiconductors",
-      "share": "about 65 percent",
-      "year": "fiscal 2026",
-      "by": "the company's own estimate",
-      "source": "https://www.jx-nmm.com/english/company/glance/"
+    "plants": {
+      "text": "Melts and forges its metal only in Ibaraki, Japan, and finishes targets there and in the United States, South Korea and Taiwan",
+      "label": "JX Advanced Metals, 2025",
+      "source": "https://www.jx-nmm.com/english/ir/integrated/pdf/report2025_e_full_interactive.pdf#page=27"
     },
+    "chokepoint": "Critical",
     "shareNote": null,
     "aiRelevance": "Copper purity sets the resistance of the dense wiring on an AI die and how long it lasts before electromigration wears it out. Electromigration is the slow drift of metal atoms pushed by electric current.",
     "source": "https://www.jx-nmm.com/english/products/",
@@ -1808,7 +1844,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Advanced logic and DRAM need hundreds of qualified chemistries, and Merck supplies a large fraction of them.",
-    "source": "https://www.emdgroup.com/",
+    "source": "https://reports.emdgroup.com/en/annualreport/2025/_assets/downloads/entire-emd-ar25.pdf#page=24",
     "revenue": {
       "amount": 21102,
       "unit": "million",
@@ -1918,11 +1954,17 @@
     "founded": 1940,
     "ticker": "APD",
     "ownership": "Public",
-    "role": "Supplies bulk nitrogen, oxygen, hydrogen and helium to fabs through on-site generation, and specialty gases for etch and deposition. It says it has been a leading global supplier of high-purity process gases to the electronics industry for more than 40 years.",
+    "role": "Supplies bulk nitrogen, oxygen, hydrogen and helium to fabs through on-site generation, and high-purity process gases and rare gases, neon for lithography lasers among them. It says it has been a leading global supplier of high-purity process gases to the electronics industry for more than 40 years.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A leading-edge fab uses hundreds of thousands of cubic meters of nitrogen an hour.",
     "source": "https://www.airproducts.com/industries/electronics",
+    "moreSources": [
+      {
+        "label": "Its rare gases: neon, krypton, xenon",
+        "url": "https://www.airproducts.com/-/media/files/en/345/345-16-026-glb-rare-gases-neon-krypton-xenon.pdf"
+      }
+    ],
     "revenue": {
       "amount": 12037.3,
       "unit": "million",
@@ -1949,7 +1991,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "The fabs and packaging houses that build most AI memory and packages rely on Japanese gas supply.",
-    "source": "https://www.nipponsanso-hd.co.jp/",
+    "source": "https://jp.nipponsanso.com/en/",
     "moreSources": [
       {
         "label": "Name change to Nippon Sanso Corporation, 1 April 2026",
@@ -2078,7 +2120,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Its packaging materials go into the CoWoS and fan-out packages that AI accelerators are built in.",
-    "source": "https://www.resonac.com/",
+    "source": "https://www.resonac.com/sites/default/files/2026-03/%E6%9C%89%E4%BE%A1%E8%A8%BC%E5%88%B8%E5%A0%B1%E5%91%8A%E6%9B%B8_20260325.pdf#page=45",
     "moreSources": [
       {
         "label": "Resonac: film for stacking HBM, March 2024",
@@ -2108,6 +2150,11 @@
     "ticker": "ASML",
     "ownership": "Public",
     "role": "The only maker of extreme ultraviolet (EUV) lithography scanners, the machines that print circuit patterns onto wafers. It also makes immersion deep ultraviolet (DUV) scanners. Chipmakers use its EUV systems for the most critical layers on the most advanced logic and memory chips.",
+    "plants": {
+      "text": "Puts its scanners together in Veldhoven",
+      "label": "ASML, 2026",
+      "source": "https://www.asml.com/en/careers/teams/manufacturing"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "EUV lithography scanners",
@@ -2205,7 +2252,7 @@
     "founded": 2002,
     "ticker": "Private",
     "ownership": "State-backed. Shanghai Electric, a group controlled by the city of Shanghai, lists it as an affiliate",
-    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest kind of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
+    "role": "A Chinese maker of lithography scanners, founded in 2002 in Shanghai's Zhangjiang park. Its measured sales are in i-line, the coarsest of the main kinds of lithography tool, where it held 4.2 percent of the world market in 2025, by CSET's analysis of TechInsights data. Reports of a domestic immersion ArF tool in production have not been independently confirmed.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "China's AI chips depend on immersion scanners that it still imports, the more advanced of them under Dutch export license. In September 2026 the Center for Technology & Statecraft found that no Chinese scanner had yet been shown fit to make advanced chips.",
@@ -2299,6 +2346,11 @@
       "kind": "division"
     },
     "role": "Makes the multilayer mirrors and projection optics inside every EUV scanner, polished to atomic-scale flatness, plus the larger anamorphic optics for High-NA EUV scanners. Zeiss SMT exclusively supplies the optics for ASML's EUV scanners. It also makes AIMS EUV, which checks how a mask will print under the scanner's own imaging conditions, and MeRiT systems that repair masks.",
+    "plants": {
+      "text": "Makes its optics for EUV scanners in Oberkochen",
+      "label": "Zeiss, 2022",
+      "source": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2022/kretschmann.html"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "the lenses, mirrors and other critical optics in ASML's scanners",
@@ -2324,6 +2376,11 @@
     "ticker": "Private",
     "ownership": "Private, family-owned",
     "role": "Builds the multi-kilowatt CO2 laser amplifier chain that vaporizes tin droplets to create EUV light. Trumpf describes the laser system as internationally unique, and its work with ASML as a \"close and exclusive partnership.\"",
+    "plants": {
+      "text": "The Trumpf company that makes the laser is in Ditzingen",
+      "label": "German Future Prize, 2020",
+      "source": "https://www.deutscher-zukunftspreis.de/en/team-1-2020"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "the drive lasers in ASML's EUV scanners",
@@ -2353,7 +2410,7 @@
     "founded": 1953,
     "ticker": "Private",
     "ownership": "Private, family-owned",
-    "role": "A Dutch precision manufacturing group that builds modules and systems for lithography machines, including frames that hold the Zeiss mirrors in ASML's EUV machines. ASML calls it one of its largest suppliers.",
+    "role": "A Dutch precision manufacturing group that builds modules and systems for lithography machines, and in 2019 won a contract to build the frames that hold the Zeiss mirrors in ASML's next generation of EUV scanners. ASML calls it one of its largest suppliers.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "ASML can ship scanners only as fast as the supply cluster around it builds modules.",
@@ -2422,7 +2479,7 @@
     "source": "https://www.edwardsvacuum.com/"
   },
   {
-    "name": "MKS Instruments",
+    "name": "MKS",
     "nativeName": null,
     "category": "Equipment subsystems and components",
     "subcategory": "RF power, flow control, lasers and plating chemistry",
@@ -2446,7 +2503,10 @@
       "fyStart": "2025-01",
       "fyEnd": "2025-12",
       "source": "https://www.sec.gov/Archives/edgar/data/1049502/000119312526066820/R4.htm"
-    }
+    },
+    "folded": [
+      "MKS Instruments"
+    ]
   },
   {
     "name": "Advanced Energy Industries",
@@ -2540,6 +2600,11 @@
     "ticker": "VACN.SW",
     "ownership": "Public",
     "role": "Makes the high-vacuum isolation and control valves that seal and gate every process chamber. How many particles a valve sheds and how many cycles it lasts directly affect tool uptime and wafer defect counts.",
+    "plants": {
+      "text": "Makes its valves in Haag, and in Penang, Malaysia",
+      "label": "TechInsights, printed by VAT, 2026",
+      "source": "https://www.vatgroup.com/files/live/sites/vat/files/Investor%20relations/annual-report/2025/full-year-2025-results-presentation.pdf"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "vacuum valves for chipmaking and related industries",
@@ -2582,7 +2647,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Pfeiffer lists ion implantation, lithography, etch and deposition among the semiconductor uses of its turbopumps, which pump chambers down to high vacuum.",
-    "source": "https://www.pfeiffer-vacuum.com/",
+    "source": "https://www.pfeiffervacuum.com/us/en/",
     "moreSources": [
       {
         "label": "Pfeiffer HiPace 700 turbopump, markets and applications",
@@ -2656,7 +2721,7 @@
     }
   },
   {
-    "name": "Ferrotec Holdings",
+    "name": "Ferrotec",
     "nativeName": "フェローテックホールディングス",
     "category": "Equipment subsystems and components",
     "subcategory": "Quartz, ceramics, ferrofluidic seals and thermoelectrics",
@@ -2670,6 +2735,12 @@
     "shareNote": null,
     "aiRelevance": "Fabs replace chamber consumables on a schedule, so the supply of consumables limits how much a fab can run.",
     "source": "https://www.ferrotec.com/products/",
+    "moreSources": [
+      {
+        "label": "Quartz, and where it is made",
+        "url": "https://quartz.ferrotec.com/about"
+      }
+    ],
     "revenue": {
       "amount": 288933,
       "unit": "million",
@@ -2680,7 +2751,10 @@
       "fyStart": "2025-04",
       "fyEnd": "2026-03",
       "source": "https://ircms.irstreet.com/contents/data_file.php?template=2158&brand=85&data=491586&filename=pdf_file.pdf#page=76"
-    }
+    },
+    "folded": [
+      "Ferrotec Holdings"
+    ]
   },
   {
     "name": "Hoya",
@@ -2693,6 +2767,11 @@
     "ticker": "7741.T",
     "ownership": "Public",
     "role": "Makes the ultra-flat low-thermal-expansion glass blanks, coated with molybdenum-silicon multilayers, that become EUV photomasks. Hoya says it holds an exceptionally high share of the EUV mask blank market.",
+    "plants": {
+      "text": "Makes a large share of its EUV mask blanks in Singapore, and does not say where the rest are made",
+      "label": "Hoya, with Singapore’s investment agency, 2025",
+      "source": "https://www.edb.gov.sg/ja/news-and-insights/success-stories/hoya-electronics-singapore"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "EUV mask blanks",
@@ -2768,10 +2847,21 @@
     "ticker": "PLAB",
     "ownership": "Public",
     "role": "A merchant photomask maker, writing and inspecting masks for logic and display customers from plants in the US, Taiwan, Korea, China and Europe. The foundries make most leading-edge masks in-house.",
+    "plants": {
+      "text": "Has plants in the United States, Taiwan, South Korea, China and Europe",
+      "label": "Photronics, 2025",
+      "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036125045801/ef20057458_10k.htm"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Merchant mask supply matters most for the mature-node and analog parts around AI systems.",
     "source": "https://www.photronics.com/products/",
+    "moreSources": [
+      {
+        "label": "Form 10-K, fiscal 2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/810136/000114036125045801/ef20057458_10k.htm"
+      }
+    ],
     "revenue": {
       "amount": 849294,
       "unit": "thousand",
@@ -2821,7 +2911,7 @@
     "founded": 1876,
     "ticker": "7912.T",
     "ownership": "Public",
-    "role": "Makes photomasks, including EUV masks, plus lead frames and other electronic components. Like Toppan, it applied the precision of commercial printing to semiconductor patterning.",
+    "role": "Makes photomasks, and is developing EUV masks for mass production, plus lead frames and other electronic components. Like Toppan, it applied the precision of commercial printing to semiconductor patterning.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the few merchant sources able to write and repair EUV masks outside the foundries.",
@@ -2859,7 +2949,13 @@
     "aiRelevance": "Leading-edge EUV masks for AI chips are written on multi-beam tools. In 2023 Intel called IMS the established industry leader in making them.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-to-sell-minority-stake-in-ims-nanofabrication-business-to-tsmc.pdf"
+    "source": "https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-to-sell-minority-stake-in-ims-nanofabrication-business-to-tsmc.pdf",
+    "moreSources": [
+      {
+        "label": "Intel: Press release on selling about 10 percent of IMS to TSMC, September 2023",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1645/intel-to-sell-minority-stake-in-ims-nanofabrication"
+      }
+    ]
   },
   {
     "name": "NuFlare Technology",
@@ -2878,11 +2974,17 @@
     },
     "role": "Makes variable-shaped-beam and multi-beam electron mask writers and mask inspection systems. Its MBM series competes with IMS Nanofabrication in multi-beam mask writing.",
     "chokepoint": "Important",
-    "shareNote": null,
+    "shareNote": "39.2 percent of the 2025 market for all electron-beam mask writers, behind IMS Nanofabrication at 46.6 percent, by CSET's analysis of TechInsights data",
     "aiRelevance": "The time it takes to write masks limits how quickly new AI chip designs can reach production.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.nuflare.co.jp/"
+    "source": "https://www.nuflare.co.jp/",
+    "moreSources": [
+      {
+        "label": "CSET, from TechInsights data for 2025",
+        "url": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+      }
+    ]
   },
   {
     "name": "Mitsui Chemicals",
@@ -2933,7 +3035,7 @@
     "aiRelevance": "Chinese merchant masks cover the mature-node chips around AI systems, but not the EUV layers of an AI die.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036125045801/ef20057458_10k.htm",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-04-10/1223045054.PDF#page=44",
     "moreSources": [
       {
         "label": "CSET ETO Chip Explorer: photomask inspection and repair tools, 2025",
@@ -2957,7 +3059,7 @@
     "aiRelevance": "Chinese merchant masks cover the mature-node chips around AI systems, but not the EUV layers of an AI die.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036125045801/ef20057458_10k.htm",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-06-09/1225356563.PDF#page=31",
     "moreSources": [
       {
         "label": "CSET ETO Chip Explorer: photomask inspection and repair tools, 2025",
@@ -2976,6 +3078,11 @@
     "ticker": "KLAC",
     "ownership": "Public",
     "role": "Supplies process control equipment: optical and electron beam wafer inspection, reticle inspection, overlay and film metrology. Its tools find the defects that determine yield on large dies.",
+    "plants": {
+      "text": "Makes its products in the United States, Singapore, Israel, China and Europe",
+      "label": "KLA, 2026",
+      "source": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf#page=9"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "process control tools",
@@ -2984,9 +3091,15 @@
       "by": "CSET's analysis of TechInsights data",
       "source": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N60"
     },
-    "shareNote": "56.8 percent of the process control market in 2025 on CSET's count, against 11.2 percent for Applied Materials, the next largest. Gartner data in KLA's 2026 investor day put it at 56.5 percent in 2024, 6.5 times the nearest competitor.",
+    "shareNote": "56.8 percent of the process control market in 2025 on CSET's count, against 11.2 percent for Applied Materials, the next largest. Gartner data in KLA's 2026 investor day put it at 56.5 percent in 2024, 6.5 times the nearest competitor. In wafer inspection tools alone it had 85.9 percent in 2025, by CSET's count.",
     "aiRelevance": "A reticle-sized AI die has so much area that a small change in defect density swings yield and cost sharply.",
     "source": "https://d1io3yog0oux5.cloudfront.net/_7791115a123b86b3f10b1a5eb5210224/klatencor/db/1167/10630/presentation/2026+Investor+Day_Khan_Final_IR+copy.pdf",
+    "moreSources": [
+      {
+        "label": "CSET, wafer inspection tools, 2025",
+        "url": "https://chipexplorer.eto.tech/?parentNode=N118&selectedNode=N67"
+      }
+    ],
     "revenue": {
       "amount": 13579476,
       "unit": "thousand",
@@ -3010,6 +3123,11 @@
     "ticker": "6920.T",
     "ownership": "Public",
     "role": "Makes actinic inspection tools, which use EUV light to inspect EUV mask blanks and patterned masks. Lasertec says its ACTIS A150, launched in 2019, was the world's first actinic EUV patterned mask inspection system. In October 2025 it launched the ACTIS A200HiT series, which it says triples the A150's inspection speed. Its ABICS E120 tool finds printable phase defects, flaws inside the reflective multilayer of an EUV mask blank.",
+    "plants": {
+      "text": "Other firms build much of what it sells, and it does not say where",
+      "label": "Lasertec, 2026",
+      "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z32V.pdf#page=7"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "EUV masks for AI chips need inspection that can find phase defects. Lasertec says it built the first actinic tool for patterned masks.",
@@ -3048,6 +3166,11 @@
       "kind": "subsidiary"
     },
     "role": "The largest supplier of critical dimension scanning electron microscopes (CD-SEMs), which measure feature widths after lithography and etch. It also makes plasma etch systems and electron beam review tools.",
+    "plants": {
+      "text": "Makes its CD-SEMs in Hitachinaka",
+      "label": "Hitachi, 2022",
+      "source": "https://www.hitachi.com/content/dam/hitachi/global/en/insights/media/hitachihyoron/2022/r2022_04/activities.pdf#page=4"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "critical dimension metrology tools (CD-SEMs)",
@@ -3186,13 +3309,13 @@
     "founded": 2014,
     "ticker": "688361.SS",
     "ownership": "Public (Shanghai STAR Market), with state-backed investors",
-    "role": "A Shenzhen maker of wafer defect inspection and film metrology tools, aiming to replace KLA systems in Chinese fabs. Its coverage is strongest at mature nodes.",
+    "role": "A Shenzhen maker of wafer defect inspection and film metrology tools. In 2023 it said they were in use on Chinese production lines at 28 nm and above.",
     "chokepoint": "Contested",
     "shareNote": "2,053,298,171.74 yuan of revenue in 2025, up 48.75 percent on 2024, per its 2025 annual report summary.",
     "aiRelevance": "CSET counts Chinese makers at 0.7 percent of process control tools in 2025.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.skyverse.cn/"
+    "source": "https://static.cninfo.com.cn/finalpage/2023-05-16/1216821050.PDF#page=76"
   },
   {
     "name": "Wuhan Jingce Electronic",
@@ -3208,7 +3331,7 @@
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Wuhan Jingce is part of China's effort to make its own process control tools.",
-    "source": "https://www.wuhanjingce.com/en/",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-02-28/1215990361.PDF#page=110",
     "moreSources": [
       {
         "label": "Jingce 2025 annual report, subsidiaries (in Chinese)",
@@ -3242,6 +3365,11 @@
     "ticker": "AMAT",
     "ownership": "Public",
     "role": "Makes tools for physical and chemical vapor deposition, epitaxy, ion implantation, chemical mechanical planarization and electron beam inspection. Applied says it has the industry's broadest range of chipmaking tools.",
+    "plants": {
+      "text": "Builds its machines in the United States, Singapore, Taiwan, Italy and Israel",
+      "label": "Applied Materials, 2026",
+      "source": "https://ir.appliedmaterials.com/static-files/0fc05645-c9dc-4413-91ff-c7c654827cbd#page=24"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Applied says that as AI GPUs grow to hundreds of billions of transistors and thousands of miles of interconnect wiring, new materials and processes become essential. It says gate-all-around transistors need several critical new steps, including epitaxy, selective removal and electron beam metrology.",
@@ -3283,10 +3411,25 @@
     "ticker": "LRCX",
     "ownership": "Public",
     "role": "The largest supplier of plasma etch systems. According to CSET, it had 41.1 percent of the $21.9 billion dry etch tool market in 2025, against 23.4 percent for Tokyo Electron. Its line includes the high aspect ratio etch used to drill 3D NAND channels and DRAM capacitors, plus atomic layer deposition, electroplating and cryogenic etch tools.",
+    "plants": {
+      "text": "Said in 2021 that it would open a factory in Sherwood, Oregon, and in 2024 that its largest factory is in Batu Kawan, Penang, Malaysia",
+      "label": "Lam Research, 2021",
+      "source": "https://www.globenewswire.com/en/news-release/2021/09/09/2294500/0/en/Lam-Research-to-Open-New-Semiconductor-Equipment-Manufacturing-Facility-in-Oregon.html"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "HBM depends on deep silicon vias and dense DRAM capacitors, and Lam makes etch tools for both.",
     "source": "https://chipexplorer.eto.tech/?parentNode=N46&selectedNode=N103",
+    "moreSources": [
+      {
+        "label": "MIDA: Semiconductor industry offers Malaysia chance for exponential growth, 2024",
+        "url": "https://www.mida.gov.my/mida-news/semiconductor-industry-offers-malaysia-chance-for-exponential-growth-deputy-minister/"
+      },
+      {
+        "label": "Lam Research, 2024, Lam Research Enhances Its Batu Kawan, Penang Operations With State-of-the-Art Automated Warehouse, 2024",
+        "url": "https://investpenang.gov.my/press-release-lam-research-enhances-its-batu-kawan-penang-operations-with-state-of-the-art-automated-warehouse/"
+      }
+    ],
     "revenue": {
       "amount": 23232690,
       "unit": "thousand",
@@ -3310,6 +3453,11 @@
     "ticker": "8035.T",
     "ownership": "Public",
     "role": "Makes the coater/developer track, which applies photoresist, develops it after exposure and is physically linked to every scanner in a fab. It also makes etch, deposition, cleaning and wafer bonding systems, and wafer probers for chip testing.",
+    "plants": {
+      "text": "Makes its coater/developers in Koshi and Ozu, Kumamoto",
+      "label": "Tokyo Electron, 2026",
+      "source": "https://www.tel.com/news/ir/2026/20260522_001.html"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "coater/developer tracks",
@@ -3344,6 +3492,11 @@
     "ticker": "ASM.AS",
     "ownership": "Public",
     "role": "Makes atomic layer deposition (ALD) tools, which grow films one atomic layer at a time. Chipmakers use ALD to build gate-all-around transistors and high-k dielectrics. ASM also makes epitaxy and plasma-enhanced ALD tools.",
+    "plants": {
+      "text": "Makes about 80 percent of all its machines in Singapore, by volume",
+      "label": "ASM International, 2026",
+      "source": "https://www.asm.com/media/3skhiimk/asm-2025-annual-report.pdf#page=61"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "atomic layer deposition tools",
@@ -3381,7 +3534,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "How fast batch tools deposit films directly affects how many DRAM wafers, and so how many HBM stacks, fabs can produce.",
-    "source": "https://www.kokusai-electric.com/",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YJUA.pdf#page=9",
     "revenue": {
       "amount": 235079,
       "unit": "million",
@@ -3437,11 +3590,11 @@
     "founded": 2004,
     "ticker": "688012.SS",
     "ownership": "Public (Shanghai STAR Market)",
-    "role": "Advanced Micro-Fabrication Equipment makes capacitively and inductively coupled plasma etch systems used at Chinese logic and memory fabs, plus MOCVD reactors for LEDs.",
+    "role": "Advanced Micro-Fabrication Equipment makes capacitively and inductively coupled plasma etch systems used at Chinese logic and memory fabs, deposition tools for chips, and MOCVD reactors for LEDs.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "AMEC says its etchers run on lines making chips at 3 nm and below, including lines outside China.",
-    "source": "https://www.amec-inc.com/en/",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062431.PDF#page=239",
     "moreSources": [
       {
         "label": "AMEC's 2025 annual report (in Chinese)",
@@ -3499,7 +3652,7 @@
     "ownership": "Public",
     "role": "Makes the single-wafer and batch cleaning systems that remove particles and residues between almost every process step. Cleaning is the most frequently repeated operation in a fab. SCREEN also makes coater/developers, where it had 2.6 percent of the 2025 market, second to Tokyo Electron at 92.6, by CSET's analysis of TechInsights data.",
     "chokepoint": "Important",
-    "shareNote": null,
+    "shareNote": "32 percent of the 2025 market for wet wafer cleaning tools, by CSET's analysis of TechInsights data",
     "aiRelevance": "Defects left by cleaning add up across hundreds of steps and show up as yield loss on large AI dies.",
     "source": "https://www.screen.co.jp/spe/en/products",
     "moreSources": [
@@ -3541,7 +3694,7 @@
     "aiRelevance": "Supplies a meaningful share of the tools inside the fabs that make most of the world's HBM.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.semes.com/en/company/management-information/view"
+    "source": "https://www.semes.com/en/product/product/view"
   },
   {
     "name": "ACM Research",
@@ -3557,7 +3710,7 @@
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Cleaning is one of the segments where Chinese fabs have found a workable non-Japanese supplier.",
-    "source": "https://www.acmrcsh.com/",
+    "source": "https://www.acmr.com/",
     "revenue": {
       "amount": 901309,
       "unit": "thousand",
@@ -3581,6 +3734,11 @@
     "ticker": "2330.TW",
     "ownership": "Public, with the Taiwanese state holding a minority stake",
     "role": "Manufactures almost every leading-edge AI accelerator, including those of Nvidia, AMD and Broadcom and the custom chips of large cloud companies, on its N4, N3 and N2 processes. It also owns CoWoS and SoIC advanced packaging, and its packaging capacity is a tighter constraint than its wafer capacity.",
+    "plants": {
+      "text": "Makes its newest chips in Taiwan. Has plants in the United States, Japan and China too",
+      "label": "TSMC, 2026",
+      "source": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2330&filename=2025_2330_20260604FE4.pdf#page=10"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "CoWoS packaging",
@@ -3610,7 +3768,7 @@
     "category": "Foundry",
     "subcategory": "Leading-edge logic foundry",
     "country": "KR",
-    "city": "Hwaseong",
+    "city": "Suwon",
     "founded": 2005,
     "ticker": "Private",
     "ownership": "Division of Samsung Electronics (005930.KS)",
@@ -3620,6 +3778,11 @@
       "kind": "division"
     },
     "role": "A foundry running its 2 nm class SF2 process in Korea. In December 2026 it said its first fab in Taylor, Texas, was in operation, with mass production planned for 2027. Its gate-all-around transistors, introduced at 3 nm, are in production. Large AI customers keep qualifying it as a second source.",
+    "plants": {
+      "text": "Has plants in Giheung, Hwaseong and Pyeongtaek in South Korea, and in Austin and Taylor in the United States. Mass production at Taylor is planned for 2027",
+      "label": "Samsung, 2026",
+      "source": "https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites/"
+    },
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "A credible second leading-edge foundry is the main hedge against the concentration of leading-edge production in Taiwan.",
@@ -3649,6 +3812,11 @@
       "kind": "division"
     },
     "role": "Intel's manufacturing arm, running the 18A process with RibbonFET gate-all-around and PowerVia backside power, plus EMIB and Foveros packaging. Most of its output is still Intel's own chips. Outside customers provided only $293 million of its $5.765 billion of segment revenue in the quarter to 27 June 2026.",
+    "plants": {
+      "text": "Is ramping up its newest process in Oregon and Arizona. Assembles and tests chips in China, Malaysia, Vietnam and New Mexico, and is adding advanced packaging capacity in New Mexico and Malaysia for 2027",
+      "label": "Intel, October 2026",
+      "source": "https://d1io3yog0oux5.cloudfront.net/_47986fe477a6ac84fe34efbcbf38dd13/intel/db/887/9273/prepared_remarks/Q3%2726_Prepared_Remarks.pdf#page=3"
+    },
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "18A gives AI chip designers a leading-edge process from a US-owned foundry on US soil, and 14A will too once Intel completes its development.",
@@ -3671,6 +3839,18 @@
       {
         "label": "Intel and the US government, equity agreement of 22 August 2025",
         "url": "https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement-to"
+      },
+      {
+        "label": "Intel: How many manufacturing fabs does Intel have?, 2025",
+        "url": "https://www.intel.com/content/www/us/en/support/articles/000089875/programs/intel-corporation.html"
+      },
+      {
+        "label": "Intel: Prepared remarks, third quarter 2026, page 3",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_47986fe477a6ac84fe34efbcbf38dd13/intel/db/887/9273/prepared_remarks/Q3%2726_Prepared_Remarks.pdf#page=3"
+      },
+      {
+        "label": "Intel, annual report 2025, Annual report for 2025, page 12",
+        "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000011/intc-20251227.htm"
       }
     ]
   },
@@ -3685,6 +3865,11 @@
     "ticker": "0981.HK",
     "ownership": "Public (Hong Kong and Shanghai), state-backed, with the National IC Fund as an investor",
     "role": "China's largest foundry, producing 7 nm class logic using multipatterning on immersion DUV because it cannot buy EUV. CSET reported in June 2024 that Huawei's Ascend 910B AI chip is believed to be made on its N+2 process. But SemiAnalysis judged in April 2025 that most 910B and 910C chips were made at TSMC. It is on the US Entity List.",
+    "plants": {
+      "text": "Makes its chips in Shanghai, Beijing, Tianjin and Shenzhen",
+      "label": "SMIC, 2026",
+      "source": "https://www.smics.com/en/site/about_summary"
+    },
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "SMIC's yield and capacity at 7 nm cap how many Chinese AI accelerators can be made at home.",
@@ -3737,11 +3922,11 @@
     "founded": 1996,
     "ticker": "1347.HK",
     "ownership": "Public (Hong Kong and Shanghai), state-backed",
-    "role": "A foundry focused on mature-node specialty processes, including power management, embedded memory and analog. It is mainland China's second largest pure-play foundry and the world's fifth largest by 2025 sales. It does not make leading-edge logic.",
+    "role": "A foundry focused on mature-node specialty processes, including power management, embedded memory and analog. It is mainland China's second largest pure-play foundry and the world's fifth largest by 2025 sales. Huali, a foundry of the same group, planned to make a few thousand 7 nm wafers a month in Shanghai by the end of 2026, Reuters reported in March 2026.",
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Supplies the power management and analog parts that surround AI processors.",
-    "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-05-15/688347_20260515_XRZ3.pdf",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-05-15/1225307974.PDF#page=183",
     "revenue": {
       "amount": 2402064,
       "unit": "thousand",
@@ -3764,7 +3949,7 @@
     "founded": 2009,
     "ticker": "GFS",
     "ownership": "Public, with Mubadala of Abu Dhabi as the largest shareholder",
-    "role": "Runs mature and specialty processes for RF, automotive, power and silicon photonics from fabs in New York, Vermont, Germany and Singapore. It stopped developing leading-edge processes in 2018.",
+    "role": "Runs mature and specialty processes for RF, automotive, power and silicon photonics from fabs in New York, Vermont, Germany and Singapore. A partner in Guangzhou, China, also makes chips for it. It stopped developing leading-edge processes in 2018.",
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Its silicon photonics process is used for optical interconnect components in AI data centers.",
@@ -3792,6 +3977,11 @@
     "ticker": "2303.TW",
     "ownership": "Public",
     "role": "Taiwan's second largest foundry, running processes of 14 nm and above for display drivers, power management, connectivity and automotive parts. With Intel it is developing a 12 nm process, to be made at Intel's Ocotillo site in Arizona.",
+    "plants": {
+      "text": "Makes chips in Hsinchu and Tainan, in Suzhou and Xiamen in China, in Kuwana in Japan, and in Pasir Ris, Singapore",
+      "label": "UMC, 2026",
+      "source": "https://www.umc.com/upload/media/08_Investors/Annual_Reports/Form-20_pdf_eng/Form_20-F_December_31_2025.pdf#page=28"
+    },
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Its mature-node fabs make the power management and interface chips a rack of accelerators needs.",
@@ -3878,6 +4068,11 @@
     "ticker": "000660.KS",
     "ownership": "Public, part of SK Group",
     "role": "The largest supplier of high bandwidth memory (HBM), with a large conventional DRAM and NAND business that includes Solidigm. HBM is a stack of DRAM chips connected by through-silicon vias, copper columns that run through the chips.",
+    "plants": {
+      "text": "Makes some of its HBM in Cheongju",
+      "label": "SK hynix, 2026",
+      "source": "https://news.skhynix.com/en/q3-2026-business-results/"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "HBM",
@@ -3889,6 +4084,12 @@
     "shareNote": null,
     "aiRelevance": "How SK hynix, Samsung and Micron allocate their HBM capacity sets how many accelerators ship.",
     "source": "https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/",
+    "moreSources": [
+      {
+        "label": "SK hynix, 2022, Release on its M15X plant in Cheongju, 6 September 2022",
+        "url": "https://news.skhynix.com/en/sk-hynix-to-build-m15x-fab-in-cheongju-in-october/"
+      }
+    ],
     "revenue": {
       "amount": 97146675,
       "unit": "million",
@@ -3907,7 +4108,7 @@
     "category": "Memory",
     "subcategory": "DRAM, HBM and NAND",
     "country": "KR",
-    "city": "Hwaseong",
+    "city": "Suwon",
     "founded": 1983,
     "ticker": "Private",
     "ownership": "Division of Samsung Electronics (005930.KS)",
@@ -3917,6 +4118,11 @@
       "kind": "division"
     },
     "role": "Samsung Electronics' memory business, supplying DRAM, NAND and HBM. It began mass production of HBM4 in 2026 and says it was the first to ship commercial HBM4, at 11.7 Gbps per pin.",
+    "plants": {
+      "text": "Makes memory chips in Hwaseong and Pyeongtaek, South Korea, and in Xi’an, China. It does not say where it makes its HBM",
+      "label": "Samsung, 2026",
+      "source": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=8"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Samsung says it is the only chip company whose AI offering spans memory, logic, foundry and advanced packaging.",
@@ -3927,6 +4133,10 @@
       {
         "label": "Samsung Global Newsroom, 17 March 2026",
         "url": "https://news.samsung.com/global/samsung-unveils-hbm4e-showcasing-comprehensive-ai-solutions-nvidia-partnership-and-vision-at-nvidia-gtc-2026"
+      },
+      {
+        "label": "Samsung Electronics: Business report for the third quarter of 2026, 30 November 2026",
+        "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=8"
       }
     ]
   },
@@ -3977,7 +4187,7 @@
     "founded": 2016,
     "ticker": "688825.SS",
     "ownership": "Public (Shanghai STAR Market), state-backed, with the National IC Fund as an investor",
-    "role": "China's leading DRAM maker, producing DDR5 and LPDDR5X memory and working toward HBM.",
+    "role": "China's leading DRAM maker, producing DDR5 and LPDDR5X memory. It began mass production of HBM3E, a recent kind of stacked memory, in November 2026, Reuters reported, citing Morgan Stanley.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Epoch AI said in September 2026 that CXMT was only beginning to ramp up HBM production and that China's own supply could not meet demand from its chip designers.",
@@ -3990,6 +4200,10 @@
       {
         "label": "SemiAnalysis on CXMT, June 2026",
         "url": "https://newsletter.semianalysis.com/p/chinas-cxmt-is-set-to-challenge-dram"
+      },
+      {
+        "label": "Reuters, 18 December 2026",
+        "url": "https://www.reuters.com/world/china/huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal-2026-12-18/"
       }
     ],
     "revenue": {
@@ -4021,7 +4235,7 @@
     "aiRelevance": "NAND goes into the storage of AI systems, well away from the accelerator. But Xtacking gives YMTC a real wafer-bonding capability.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.ymtc.com/en/",
+    "source": "https://www.ymtc.com/en/technicalintroduction.html",
     "moreSources": [
       {
         "label": "BIS Entity List rule, 19 December 2022 (87 FR 77505)",
@@ -4039,7 +4253,7 @@
     "founded": 2017,
     "ticker": "285A.T",
     "ownership": "Public, listed in Tokyo in December 2024, with a Bain-led consortium retaining a stake",
-    "role": "The former Toshiba Memory, making 3D NAND at Yokkaichi and Kitakami in a long-running joint venture with SanDisk. Its BiCS8 generation targets enterprise SSDs.",
+    "role": "The former Toshiba Memory, making 3D NAND at Yokkaichi and Kitakami in a long-running joint venture with Sandisk. Its BiCS8 generation targets enterprise SSDs.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Enterprise SSD demand from AI clusters has become the strongest part of the NAND market.",
@@ -4057,7 +4271,7 @@
     }
   },
   {
-    "name": "SanDisk",
+    "name": "Sandisk",
     "nativeName": null,
     "category": "Memory",
     "subcategory": "3D NAND flash and SSDs",
@@ -4081,7 +4295,10 @@
       "fyStart": "2025-07",
       "fyEnd": "2026-06",
       "source": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/sndk-20260703.htm"
-    }
+    },
+    "folded": [
+      "SanDisk"
+    ]
   },
   {
     "name": "Nanya Technology",
@@ -4093,7 +4310,7 @@
     "founded": 1995,
     "ticker": "2408.TW",
     "ownership": "Public, part of the Formosa Plastics Group",
-    "role": "Taiwan's DRAM maker, producing commodity and specialty DRAM at mature nodes. It does not make HBM and is a generation or more behind the three leading DRAM makers.",
+    "role": "Taiwan's DRAM maker, producing DDR5 and older kinds of commodity and specialty DRAM.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Supplies commodity DRAM whose price is set by the same shortage that constrains HBM supply.",
@@ -4148,6 +4365,11 @@
     "ticker": "3711.TW",
     "ownership": "Public, and includes Siliconware Precision Industries (SPIL)",
     "role": "Packages and tests chips for fabless firms and foundries, and is adding 2.5D and fan-out capacity for AI parts. It calls itself the leading provider of semiconductor assembly and testing services. It absorbed Siliconware Precision Industries (SPIL) in 2018.",
+    "plants": {
+      "text": "Packages and tests chips in Kaohsiung and Chungli, among other places",
+      "label": "ASE, 2026",
+      "source": "https://www.aseglobal.com/plants-offices"
+    },
     "chokepoint": "Important",
     "shareNote": "Revenue is for the whole group. About 59 percent of 2025 revenue came from packaging and test (NT$389.2 billion) and about 40 percent from electronics manufacturing services, per its Q4 2025 6-K filing.",
     "aiRelevance": "When TSMC's CoWoS capacity is full, ASE takes overflow assembly and test work for AI packages.",
@@ -4202,10 +4424,25 @@
     "ticker": "600584.SS",
     "ownership": "Public (Shanghai), with state-linked shareholders",
     "role": "A leading Chinese assembly and test firm, offering wire bond, flip chip, fan-out and system-in-package assembly. Its revenue reached a record RMB 38.87 billion in 2025. It acquired STATS ChipPAC in 2015 to gain advanced packaging capability.",
+    "plants": {
+      "text": "Packages and tests chips in Jiangyin, Shanghai, Chuzhou and Suqian. Does the same in Yishun, Singapore, through STATS ChipPAC, which it owns, and in South Korea",
+      "label": "JCET, 2026",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225091498.PDF#page=12"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "With domestic packaging capacity, China can assemble its AI chips without Taiwanese or Korean facilities.",
     "source": "https://www.jcetglobal.com/en/",
+    "moreSources": [
+      {
+        "label": "JCET: Annual report 2025, in Chinese, page 181",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225091498.PDF#page=181"
+      },
+      {
+        "label": "STATS ChipPAC, 2026, Its contact page, read 22 December 2026",
+        "url": "https://www.statschippac.com/contact-us"
+      }
+    ],
     "revenue": {
       "amount": 38871348331.23,
       "unit": "one",
@@ -4256,10 +4493,21 @@
     "ticker": "002156.SZ",
     "ownership": "Public (Shenzhen), with AMD holding a stake in its Suzhou and Penang plants",
     "role": "A Chinese OSAT that packages a large share of AMD's CPUs and GPUs through joint venture plants acquired from AMD in 2016. It is developing 2.5D chiplet packaging.",
+    "plants": {
+      "text": "Packages and tests chips in Nantong, Suzhou, Hefei and Xiamen, China. Does so for AMD and others in Penang, Malaysia",
+      "label": "Tongfu Microelectronics, 2026",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-07-04/1225408715.PDF#page=34"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the few Chinese OSATs with real experience packaging large multi-die processors.",
-    "source": "https://www.tfme.com/",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-07-04/1225408715.PDF#page=83",
+    "moreSources": [
+      {
+        "label": "Tongfu Microelectronics: Share sale prospectus, July 2026, in Chinese, page 33",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-07-04/1225408715.PDF#page=33"
+      }
+    ],
     "revenue": {
       "amount": 27921424656.15,
       "unit": "one",
@@ -4282,11 +4530,17 @@
     "founded": 2003,
     "ticker": "002185.SZ",
     "ownership": "Public (Shenzhen), state-linked",
-    "role": "A Chinese OSAT that ranks among the ten largest in the world. It provides wire bond, flip chip and fan-out packaging from plants in Tianshui, Xi'an, Kunshan and Nanjing. It also packages chips through Unisem, a Malaysian firm it acquired in 2019.",
+    "role": "A Chinese OSAT that ranks among the ten largest in the world. It provides wire bond, flip chip and fan-out packaging from plants in Tianshui, Xi'an, Kunshan and Nanjing. It also packages chips through Unisem, a Malaysian firm it controls with a stake of 44.44 percent at the end of 2025.",
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Hua Tian provides domestic packaging capacity that Chinese AI accelerators depend on.",
     "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/a0209878-88e7-443c-b062-6a33047d9c98.PDF",
+    "moreSources": [
+      {
+        "label": "Hua Tian annual report 2025, on Unisem (Chinese)",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059982.PDF#page=62"
+      }
+    ],
     "revenue": {
       "amount": 17213915293.79,
       "unit": "one",
@@ -4362,14 +4616,20 @@
     "city": "Singapore",
     "founded": 1997,
     "ticker": "Private",
-    "ownership": "Private, owned by Wise Road Capital",
+    "ownership": "Private, bought by Wise Road Capital in 2020",
     "role": "A Singapore-based OSAT providing assembly and test for analog, mixed-signal, automotive and memory devices from plants across Southeast Asia and China.",
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Provides assembly capacity in Southeast Asia, away from the concentration in Taiwan and China.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.utacgroup.com/services/"
+    "source": "https://www.utacgroup.com/services/",
+    "moreSources": [
+      {
+        "label": "Its locations",
+        "url": "https://www.utacgroup.com/"
+      }
+    ]
   },
   {
     "name": "BE Semiconductor Industries",
@@ -4382,6 +4642,11 @@
     "ticker": "BESI.AS",
     "ownership": "Public",
     "role": "Makes die attach, flip chip and thermocompression bonders, and says it has a leadership position in hybrid bonding tools, which join dies copper pad to copper pad without solder. Hybrid bonding is how logic dies are stacked in TSMC's SoIC and future HBM.",
+    "plants": {
+      "text": "Builds die bonders in Shah Alam, Malaysia",
+      "label": "Besi, 2026",
+      "source": "https://www.besi.com/fileadmin/data/Investor_Relations/_Semi__Annual_Reports/Annual_Report_2025.pdf#page=200"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "3D stacked AI logic and next-generation HBM both depend on how accurately hybrid bonders place each die.",
@@ -4423,10 +4688,21 @@
     "ticker": "0522.HK",
     "ownership": "Public (Hong Kong listed), part-owned by ASM International",
     "role": "Supplies die bonders, thermocompression bonders, wire bonders and surface mount equipment, and is one of the firms competing to supply hybrid bonders for advanced packaging.",
+    "plants": {
+      "text": "Makes chip-packaging machines in Singapore, and chip-packaging and circuit-board assembly machines in Malaysia",
+      "label": "ASMPT, 2026",
+      "source": "https://www.asmpt.com/site/assets/files/84854/e_00522ar-20260405.pdf#page=166"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Bonder throughput determines how many HBM stacks and 2.5D packages can be assembled per day.",
     "source": "https://www.asmpt.com/",
+    "moreSources": [
+      {
+        "label": "ASMPT: Annual report 2025, page 165",
+        "url": "https://www.asmpt.com/site/assets/files/84854/e_00522ar-20260405.pdf#page=165"
+      }
+    ],
     "revenue": {
       "amount": 13736243,
       "unit": "thousand",
@@ -4450,13 +4726,19 @@
     "founded": 1980,
     "ticker": "042700.KS",
     "ownership": "Public",
-    "role": "Makes the thermocompression bonders used to stack HBM dies, including dual-head models, and supplies SK hynix and Micron.",
+    "role": "Makes the thermocompression bonders used to stack HBM dies, including dual-head models, and supplies SK hynix and Micron. It said in October 2024 that it was first in bonders for HBM.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "HBM stacking capacity cannot grow faster than thermocompression bonder deliveries.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.hanmisemi.com/en/product/index.html"
+    "source": "https://www.hanmisemi.com/en/product/index.html",
+    "moreSources": [
+      {
+        "label": "Hanmi, October 2024",
+        "url": "https://www.hanmisemi.com/en/news/news_view_20241017.html"
+      }
+    ]
   },
   {
     "name": "Disco Corporation",
@@ -4469,6 +4751,11 @@
     "ticker": "6146.T",
     "ownership": "Public",
     "role": "Makes the dicing saws, laser dicers and back-grinders that cut wafers into dies and thin them for stacking. HBM and other 3D stacks need wafers thinned to tens of micrometers.",
+    "plants": {
+      "text": "Makes its machines in Kure and Chino",
+      "label": "Disco, 2026",
+      "source": "https://disco.co.jp/eg/ir/mginfo/bg_business.html"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "dicing saws and grinders",
@@ -4479,7 +4766,7 @@
     },
     "shareNote": "87 percent of the $1.9 billion market for dicing saws and wafer grinders in 2025, on CSET's analysis of TechInsights data",
     "aiRelevance": "Every AI die must be diced and every HBM layer thinned, and Disco makes the saws and grinders that do both.",
-    "source": "https://www.disco.co.jp/eg/ir/library/doc/fr/fr20260422.pdf",
+    "source": "https://www.disco.co.jp/eg/products/index.html",
     "revenue": {
       "amount": 436889,
       "unit": "million",
@@ -4498,11 +4785,16 @@
     "category": "Advanced packaging and OSAT",
     "subcategory": "Wire bonders and advanced assembly",
     "country": "SG",
-    "city": "Singapore",
+    "city": "Singapore and Fort Washington",
     "founded": 1951,
     "ticker": "KLIC",
     "ownership": "Public",
     "role": "Makes wire bonders, the standard tool of low-cost packaging, and is developing thermocompression and fluxless bonding systems for advanced packages.",
+    "plants": {
+      "text": "Makes its wire bonders in Singapore",
+      "label": "Kulicke and Soffa, 2026",
+      "source": "https://investor.kns.com/download/KulickeSoffa_2025_AR.pdf#page=24"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "wire bonding tools",
@@ -4537,12 +4829,23 @@
     "ticker": "Private",
     "ownership": "Private, family-owned",
     "role": "Makes wafer bonding systems, including the fusion and hybrid bonding tools used for 3D integration, plus lithography systems for advanced packaging and photonics.",
+    "plants": {
+      "text": "Builds its machines in St. Florian am Inn",
+      "label": "EV, 2019",
+      "source": "https://www.evgroup.com/company/news/detail/ev-group-invests-30-million-euros-for-capacity-expansion-at-corporate-headquarters-in-austria-1561360823/"
+    },
     "chokepoint": "Important",
-    "shareNote": null,
+    "shareNote": "47.9 percent of the 2025 market for tools that bond and align whole wafers, by CSET's analysis of TechInsights data",
     "aiRelevance": "Wafer-to-wafer hybrid bonding is the way to stack logic on logic in future AI accelerators.",
     "revenueUSDb": null,
     "revenueYear": null,
-    "source": "https://www.evgroup.com/products/"
+    "source": "https://www.evgroup.com/products/",
+    "moreSources": [
+      {
+        "label": "CSET, from TechInsights data for 2025",
+        "url": "https://raw.githubusercontent.com/georgetown-cset/eto-chip-explorer/main/data/provision.csv"
+      }
+    ]
   },
   {
     "name": "SUSS MicroTec",
@@ -4582,6 +4885,11 @@
     "ticker": "2802.T",
     "ownership": "Public",
     "role": "Makes Ajinomoto Build-up Film (ABF), the insulating layer between the copper layers of flip-chip package substrates. Ajinomoto, a food company, developed the material from its amino acid chemistry. It told investors in June 2026 that ABF has held over 95 percent of its market since its launch.",
+    "plants": {
+      "text": "Makes the resin for its film in Gunma and Kawasaki",
+      "label": "Ajinomoto, 2026",
+      "source": "https://www.ajinomoto.co.jp/company/en/ir/event/business_briefing/main/011117/teaserItems1/01/linkList/03/link/20260630_presentation_E.pdf#page=20"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "build-up film (ABF) for package substrates",
@@ -4615,6 +4923,11 @@
     "ticker": "4062.T",
     "ownership": "Public",
     "role": "Makes high-layer-count flip-chip BGA substrates, the multilayer boards a processor die sits on. It supplies substrates for large AI packages and is expanding capacity, first mainly at its Gama plant, which it said in August 2026 would start operating in stages from the end of fiscal 2027.",
+    "plants": {
+      "text": "Makes package substrates in Gifu, in Batangas, Philippines, and in Penang, Malaysia",
+      "label": "Ibiden, 2025",
+      "source": "https://www.ibiden.com/ir/items/IntegratedReport2025_en.pdf#page=24"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Substrate size and layer count for AI packages have grown faster than the industry can add capacity.",
@@ -4623,6 +4936,10 @@
       {
         "label": "Ibiden capital investment plan for high-performance IC package substrates, February 2026",
         "url": "https://www.ibiden.com/company/2026/02/notice-regarding-capital-investment-plan-for-high-performance-ic-package-substrates.html"
+      },
+      {
+        "label": "Ibiden, 2026, Annual report for the year to March 2026, in Japanese, page 8",
+        "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YC4B.pdf#page=8"
       }
     ],
     "revenue": {
@@ -4646,12 +4963,18 @@
     "city": "Nagano",
     "founded": 1946,
     "ticker": "Private",
-    "ownership": "Taken private in 2025 by a consortium led by the Japan Investment Corporation",
-    "role": "Makes high-end flip-chip BGA substrates, plus lead frames and interposers. Other Japanese makers of high-end substrates include Ibiden and Toppan. It was taken private in 2025 by a company owned mainly by funds of JIC Capital, a subsidiary of Japan Investment Corporation. In September 2026 Shinko agreed to buy Japan Display's Mobara plant in Chiba as a new core plant for its flip-chip package substrates. Production there is scheduled for fiscal 2028.",
+    "ownership": "Taken private in 2025. Under the plan, funds of the state-backed Japan Investment Corporation hold 80 percent, Dai Nippon Printing 15 and Mitsui Chemicals 5",
+    "role": "Makes high-end flip-chip BGA substrates, plus lead frames, interposers and the ceramic chucks that hold wafers inside chipmaking machines. Other Japanese makers of high-end substrates include Ibiden and Toppan. It was taken private in 2025 by a company owned mainly by funds of JIC Capital, a subsidiary of Japan Investment Corporation. In September 2026 Shinko agreed to buy Japan Display's Mobara plant in Chiba as a new core plant for its flip-chip package substrates. Production there is scheduled for fiscal 2028.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "High-layer-count substrates are one of the tighter capacity constraints in AI packaging, along with CoWoS.",
     "source": "https://www.shinko.co.jp/english/product/",
+    "moreSources": [
+      {
+        "label": "JIC Capital, February 2025: who holds the shares",
+        "url": "https://www.jiccapital.co.jp/en/news/.assets/E_20250217_JIC_JICC_PressRelease.pdf"
+      }
+    ],
     "revenue": {
       "amount": 215022,
       "unit": "million",
@@ -4674,7 +4997,7 @@
     "city": "Taoyuan",
     "founded": 1990,
     "ticker": "3037.TW",
-    "ownership": "Public, part of the United Microelectronics group",
+    "ownership": "Public. United Microelectronics is its largest shareholder, with 13 percent",
     "role": "Calls itself a world-leading circuit board company. It makes IC substrates of the ABF and BT types plus high density interconnect boards. ABF substrates were 52 percent of its sales in the second quarter of 2026.",
     "chokepoint": "Important",
     "shareNote": null,
@@ -4712,11 +5035,11 @@
     "founded": 2000,
     "ticker": "3189.TW",
     "ownership": "Public, affiliated with Pegatron",
-    "role": "Makes flip-chip and wire bond IC substrates and flexible printed circuits, supplying processor and networking chip customers from plants in Taiwan and China.",
+    "role": "Makes flip-chip and wire bond IC substrates for processors, graphics chips and other data center chips, from plants in Taiwan and China.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Another source of ABF substrate capacity in a segment that has been supply-limited since 2021.",
-    "source": "https://www.kinsus.com.tw/en/",
+    "source": "https://www.kinsus.com.tw/en/product/products/technologies/fcbga",
     "revenue": {
       "amount": 39351096,
       "unit": "thousand",
@@ -4743,7 +5066,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Supplies both the package substrate and the server boards that carry AI accelerators.",
-    "source": "https://www.nanyapcb.com.tw/",
+    "source": "https://www.nanyapcb.com.tw/nypcb/english/index",
     "revenue": {
       "amount": 40172990,
       "unit": "thousand",
@@ -4766,10 +5089,10 @@
     "founded": 1987,
     "ticker": "ATS.VI",
     "ownership": "Public",
-    "role": "Makes IC substrates and advanced PCBs, with ABF substrate plants in Chongqing, China, and Kulim, Malaysia. Its center for IC substrate research and production in Leoben, Austria, began series production in the 2025/26 financial year. It is the only European firm in high-end IC substrates.",
+    "role": "Makes IC substrates and advanced PCBs, with ABF substrate plants in Chongqing, China, and Kulim, Malaysia. Its center for IC substrate research and production in Leoben, Austria, began series production in the 2025/26 financial year. It also has a plant in Nanjangud, India. It is the only European firm in high-end IC substrates.",
     "chokepoint": "Important",
     "shareNote": null,
-    "aiRelevance": "The only substrate capacity for AI packages that is European-owned. Its plants are in China and Malaysia, and since 2025/26 also in Leoben, Austria.",
+    "aiRelevance": "The only substrate capacity for AI packages that is European-owned. Its substrate plants are in China and Malaysia, and since 2025/26 also in Leoben, Austria.",
     "source": "https://ats.net/",
     "moreSources": [
       {
@@ -4779,6 +5102,14 @@
       {
         "label": "EIB, May 2023: the only European maker of high-end IC substrates",
         "url": "https://www.eib.org/en/press/all/2023-191-austria-eib-grants-eur250-million-loan-to-ats"
+      },
+      {
+        "label": "AT&S: AT&S expands Kulim site, 15 June 2026",
+        "url": "https://ats.net/en/press/ats-expands-kulim-site-to-support-long-term-customer-demand-and-deepen-strategic-technology-partnerships/"
+      },
+      {
+        "label": "AT&S: AT&S starts High Volume Manufacturing at new plant in Kulim/Malaysia, 2025",
+        "url": "https://ats.net/en/press/ats-starts-high-volume-manufacturing-at-new-plant-in-kulim-malaysia/"
       }
     ],
     "revenue": {
@@ -4803,11 +5134,17 @@
     "founded": 1973,
     "ticker": "009150.KS",
     "ownership": "Public, part of the Samsung group",
-    "role": "Makes flip-chip BGA substrates for processors and AI accelerators, plus multilayer ceramic capacitors (MLCCs) used in dense server power delivery. It is expanding FC-BGA capacity in Busan and Vietnam.",
+    "role": "Makes flip-chip BGA substrates for processors and AI accelerators, plus multilayer ceramic capacitors (MLCCs) used in dense server power delivery. It makes package substrates in Busan and Sejong, South Korea, and in Vietnam.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Supplies both the substrate under the package and thousands of MLCCs around each accelerator.",
     "source": "https://www.samsungsem.com/",
+    "moreSources": [
+      {
+        "label": "Package substrates and where they are made",
+        "url": "https://www.samsungsem.com/global/product/substrate/package-substrate.do"
+      }
+    ],
     "revenue": {
       "amount": 11314459238100,
       "unit": "one",
@@ -4904,7 +5241,7 @@
     "category": "Substrates and PCBs",
     "subcategory": "Copper-clad laminates and electronic materials",
     "country": "JP",
-    "city": "Osaka",
+    "city": "Tokyo",
     "founded": 1918,
     "ticker": "Private",
     "ownership": "Division of Panasonic Holdings",
@@ -4999,7 +5336,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the Taiwanese PCB makers that build the boards inside AI server racks.",
-    "source": "https://www.gce.com.tw/en/",
+    "source": "https://www.gce.com.tw/en/product.html",
     "moreSources": [
       {
         "label": "GCE 2025 annual report (English)",
@@ -5085,6 +5422,11 @@
     "ticker": "6857.T",
     "ownership": "Public",
     "role": "Makes automated test equipment for logic and memory, including the V93000 platform used to test AI accelerators and the testers used for HBM.",
+    "plants": {
+      "text": "Has test equipment plants in Gunma, and in Cheonan, South Korea. Outside firms build part of its output. Makes test handlers or related equipment in Penang, Malaysia",
+      "label": "Advantest, 2026",
+      "source": "https://www.advantest.com/document/en/investors/ir-library/report/IR_SecuritiesandBusinessReport_84th_en.pdf#page=57"
+    },
     "chokepoint": "Critical",
     "dominantIn": {
       "product": "chip test tools",
@@ -5104,6 +5446,14 @@
       {
         "label": "Advantest T5503HS2 memory tester, for HBM",
         "url": "https://www.advantest.com/en/products/semiconductor-test-system/memory/t5503hs2/"
+      },
+      {
+        "label": "Advantest: Annual securities report for the year to March 2022, page 7",
+        "url": "https://www.advantest.com/document/en/investors/ir-library/report/IR_SecuritiesReport_80th_en.pdf#page=7"
+      },
+      {
+        "label": "Advantest, 2022, Annual securities report for the year to March 2022, page 10",
+        "url": "https://www.advantest.com/document/en/investors/ir-library/report/IR_SecuritiesReport_80th_en.pdf#page=10"
       }
     ],
     "revenue": {
@@ -5186,7 +5536,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Vertical probes make it possible to test AI accelerators, which have very high pad counts.",
-    "source": "https://www.technoprobe.com/",
+    "source": "https://www.technoprobe.com/wp-content/uploads/2025/04/PR-CMD-2025.pdf",
     "moreSources": [
       {
         "label": "Technoprobe: technologies and products",
@@ -5219,11 +5569,11 @@
     "founded": 1970,
     "ticker": "6871.T",
     "ownership": "Public",
-    "role": "Makes probe cards specialized for memory wafer test, including cards that test many DRAM and HBM dies in parallel, plus display test equipment.",
+    "role": "Makes probe cards, mostly for memory chips, and display test equipment.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "HBM requires testing each die before stacking, which multiplies memory probe card demand.",
-    "source": "https://www.mjc.co.jp/en/products/",
+    "source": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XTD8.pdf#page=24",
     "revenue": {
       "amount": 70173,
       "unit": "million",
@@ -5269,7 +5619,7 @@
     "category": "Test",
     "subcategory": "Test handlers, contactors and interface",
     "country": "US",
-    "city": "Poway",
+    "city": "San Diego",
     "founded": 1947,
     "ticker": "COHU",
     "ownership": "Public",
@@ -5331,7 +5681,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "System-level test has become standard for AI accelerators because wafer test cannot catch every failure mode.",
-    "source": "https://www.chromaate.com/",
+    "source": "https://www.chromaate.com/en/products_list/ic_pick_place_handler",
     "revenue": {
       "amount": 28310935,
       "unit": "thousand",
@@ -5403,7 +5753,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Copper links inside a rack are cheaper and use less power than optics, and the savings add up across a cluster.",
-    "source": "https://www.credosemi.com/products/",
+    "source": "https://credosemi.com/products/zeroflapaec/800g-span-osfp-to-osfp-rhs/",
     "revenue": {
       "amount": 1335116,
       "unit": "thousand",
@@ -5494,7 +5844,7 @@
     "founded": 1988,
     "ticker": "2345.TW",
     "ownership": "Public",
-    "role": "A leading contract maker of white-box data center switches, building the hardware that hyperscalers run their own network software on. Its products include 800G switches for AI networks.",
+    "role": "A leading contract maker of white-box data center switches, designing and building switches for hyperscalers. Its products include 800G switches for AI networks.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "AI clusters are linked by data center switches. SemiAnalysis counts Accton, with Arista and Celestica, among the companies that lead in switch system design and manufacturing.",
@@ -5558,7 +5908,7 @@
     "chokepoint": "Contested",
     "shareNote": null,
     "aiRelevance": "Provides high-volume cable and connector capacity for AI racks at Chinese manufacturing costs.",
-    "source": "https://www.luxshare-ict.com/en/",
+    "source": "https://www.luxshare-ict.com/en/solution/data-communicate/data-centers.html",
     "revenue": {
       "amount": 332344443143.39,
       "unit": "one",
@@ -5623,6 +5973,11 @@
     "ticker": "300502.SZ",
     "ownership": "Public (Shenzhen ChiNext)",
     "role": "A major supplier of 400G, 800G and 1.6T optical transceivers to cloud and AI data center operators, and one of the fastest growing Chinese optics firms.",
+    "plants": {
+      "text": "Lists sites in Chonburi and Rayong, Thailand",
+      "label": "Eoptolink, 2026",
+      "source": "https://www.eoptolink.com/about-us/contacts"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A second high-volume Chinese source for the optics that connect AI clusters.",
@@ -5654,6 +6009,12 @@
     "shareNote": null,
     "aiRelevance": "Every optical module needs laser chips, and very few firms have indium phosphide fabs.",
     "source": "https://www.coherent.com/networking",
+    "moreSources": [
+      {
+        "label": "Nvidia on its partners’ US plants, August 2026",
+        "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/"
+      }
+    ],
     "revenue": {
       "amount": 7118181,
       "unit": "thousand",
@@ -5676,7 +6037,7 @@
     "founded": 2015,
     "ticker": "LITE",
     "ownership": "Public",
-    "role": "Supplies indium phosphide lasers, electro-absorption modulated lasers and optical modules for data center and telecom links, and is expanding capacity for AI cluster demand. It makes laser chips at a wafer fab in Sagamihara, Japan. Its quality certificate also lists fabrication in San Jose and at Caswell in the United Kingdom.",
+    "role": "Supplies indium phosphide lasers, electro-absorption modulated lasers and optical modules for data center and telecom links, and is expanding capacity for AI cluster demand. It makes laser chips at a wafer fab in Sagamihara, Japan. Its quality certificate also lists factories in the United States, Thailand, China, the United Kingdom and Slovenia.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of a few Western makers of the laser chips in the optics that link AI accelerators.",
@@ -5713,11 +6074,11 @@
     "founded": 2000,
     "ticker": "FN",
     "ownership": "Public, incorporated in the Cayman Islands with operations in Thailand",
-    "role": "A contract manufacturer of optical modules and photonic assemblies, building transceivers and optical engines for the largest networking and AI vendors from plants in Thailand.",
+    "role": "A contract manufacturer of optical modules and photonic assemblies, building transceivers and optical engines for other firms, mostly at plants in Thailand.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A large share of the world's AI-cluster optics is assembled in a small number of buildings in Thailand.",
-    "source": "https://www.fabrinet.com/",
+    "source": "https://investor.fabrinet.com/static-files/d870bde9-055d-4439-af1a-11170ba3d4b1",
     "revenue": {
       "amount": 4641097,
       "unit": "thousand",
@@ -5834,6 +6195,11 @@
     "ticker": "2317.TW",
     "ownership": "Public, trades as Foxconn",
     "role": "Builds AI servers and rack-scale systems, and is building a factory in Houston, Texas, to make Nvidia's AI systems. Its chairman calls it the world's largest AI server provider, and cloud and networking products were its largest product category in the fourth quarter of 2025.",
+    "plants": {
+      "text": "Makes AI servers in Taoyuan, Taiwan",
+      "label": "Foxconn, 2023",
+      "source": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1172"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A handful of Taiwanese firms assemble and burn in rack-scale AI systems, and Hon Hai (Foxconn) says it is the world's largest AI server provider.",
@@ -5870,11 +6236,15 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Quanta and its peers turn accelerators into racks ready to deploy, and their capacity limits how fast AI hardware goes into service.",
-    "source": "https://www.qct.io/solution/index/AI-Solutions",
+    "source": "https://www.quantatw.com/Quanta/english/esg/ESG2024/ch01.html",
     "moreSources": [
       {
         "label": "Quanta 2025 annual report (English)",
         "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2382&filename=2025_2382_20260529FE4.pdf#page=116"
+      },
+      {
+        "label": "Quanta 2025 annual report, on Thailand (English)",
+        "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2382&filename=2025_2382_20260529FE4.pdf#page=78"
       },
       {
         "label": "SemiAnalysis on AI server assembly, April 2025",
@@ -5899,15 +6269,26 @@
     "category": "Systems and servers",
     "subcategory": "AI server and GPU baseboard manufacturing",
     "country": "TW",
-    "city": "New Taipei",
+    "city": "Taipei",
     "founded": 2001,
     "ticker": "3231.TW",
     "ownership": "Public, parent of Wiwynn",
     "role": "Builds GPU baseboards and AI servers, and grew quickly during the 2025 AI build-out. It also supplies liquid cooling loops and rack integration.",
+    "plants": {
+      "text": "Has factories in Taiwan, and is expanding its AI work in Hsinchu. Has a plant in Fort Worth, Texas",
+      "label": "Wistron, 2026",
+      "source": "https://www.wistron.com/en/Newsroom/2026-03-12"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "GPU baseboard assembly is a specialized step with few qualified suppliers worldwide.",
     "source": "https://www.wistron.com/en/Product&Services/Enterprise&Networking",
+    "moreSources": [
+      {
+        "label": "Nvidia: NVIDIA and Partners Build in America, for America, 5 August 2026",
+        "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/"
+      }
+    ],
     "revenue": {
       "amount": 2186522636,
       "unit": "thousand",
@@ -5937,6 +6318,11 @@
       "stake": "35.46 percent"
     },
     "role": "Designs and builds hyperscale servers, storage and rack systems to Open Compute designs for cloud operators, including liquid-cooled AI racks.",
+    "plants": {
+      "text": "Has factories in Taiwan, Malaysia, Mexico, the United States and Czechia",
+      "label": "Wiwynn, 2026",
+      "source": "https://www.wiwynn.com/about-wiwynn/global-operations"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Hyperscalers use Open Compute rack designs to deploy AI capacity built to their own specifications.",
@@ -5973,11 +6359,17 @@
     "founded": 1975,
     "ticker": "2356.TW",
     "ownership": "Public",
-    "role": "Builds AI and general purpose servers for cloud operators and OEMs, with manufacturing in Taiwan, Mexico, the Czech Republic and Malaysia.",
+    "role": "Builds AI and general purpose servers for cloud operators and OEMs. It has plants in Taiwan, China, Mexico, Czechia and Thailand, among other places.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the Taiwanese ODMs that build AI servers for cloud operators.",
     "source": "https://www.inventec.com/",
+    "moreSources": [
+      {
+        "label": "Inventec annual report 2025, on Thailand",
+        "url": "https://www.inventec.com/inventec-uploads/upload/202605/investor_2026051911135105.pdf#page=166"
+      }
+    ],
     "revenue": {
       "amount": 691190326,
       "unit": "thousand",
@@ -6000,11 +6392,17 @@
     "founded": 1993,
     "ticker": "SMCI",
     "ownership": "Public",
-    "role": "Designs and builds AI servers and complete liquid-cooled racks, with final assembly in California, Taiwan and Malaysia. It was among the first to ship direct-to-chip liquid cooling at volume.",
+    "role": "Designs and builds AI servers and complete liquid-cooled racks, in the United States, Taiwan, Malaysia and the Netherlands. It was among the first to ship direct-to-chip liquid cooling at volume.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "One of the few US-based firms that integrate AI racks in-house.",
     "source": "https://www.supermicro.com/en/products/gpu",
+    "moreSources": [
+      {
+        "label": "Super Micro Computer: Annual report for the year to June 2026, page 9",
+        "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001375365/136c312a-7976-4aee-8013-dedb2763f464.pdf#page=9"
+      }
+    ],
     "revenue": {
       "amount": 39063072,
       "unit": "thousand",
@@ -6077,15 +6475,21 @@
     "category": "Systems and servers",
     "subcategory": "AI servers and liquid cooling",
     "country": "CN",
-    "city": "Beijing",
+    "city": "Beijing and Morrisville",
     "founded": 1984,
     "ticker": "0992.HK",
     "ownership": "Public (Hong Kong)",
-    "role": "Builds AI servers and its Neptune warm-water liquid cooling systems, selling into enterprises and research computing worldwide from plants in China, Hungary, Mexico and the US.",
+    "role": "Builds AI servers and its Neptune warm-water liquid cooling systems, and sells them to enterprises and research computing worldwide.",
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Warm-water cooling avoids chillers entirely, which matters as rack power passes 100 kW.",
     "source": "https://www.lenovo.com/",
+    "moreSources": [
+      {
+        "label": "Its manufacturing sites, March 2020",
+        "url": "https://static.lenovo.com/ww/docs/sustainability/list-of-lenovo-mfg-sites-and-suppliers-2020Aug.pdf"
+      }
+    ],
     "revenue": {
       "amount": 83074555,
       "unit": "thousand",
@@ -6139,7 +6543,7 @@
     "chokepoint": "Diversified",
     "shareNote": null,
     "aiRelevance": "Cold plate and manifold manufacturing has become a capacity constraint for liquid-cooled racks.",
-    "source": "https://www.jabil.com/",
+    "source": "https://www.jabil.com/industries/data-center/data-center-infrastructure.html",
     "revenue": {
       "amount": 29802,
       "unit": "million",
@@ -6166,7 +6570,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Vertiv's reference design for Nvidia's GB200 NVL72, the rack before the GB300, sets eight racks at 132 kW each. Its cooling is 76 percent direct-to-chip liquid, fed by a Vertiv coolant distribution unit, and 24 percent air.",
-    "source": "https://www.vertiv.com/",
+    "source": "https://s205.q4cdn.com/554782763/files/doc_financials/2025/ar/Vertiv-2025-Annual-Report.pdf",
     "moreSources": [
       {
         "label": "Vertiv 360AI reference design #0019",
@@ -6199,7 +6603,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "AI data center schedules now depend on lead times for electrical equipment, especially transformers and switchgear.",
-    "source": "https://www.se.com/us/en/work/solutions/for-business/data-centers-and-networks/",
+    "source": "https://www.se.com/us/en/work/solutions/data-centers-and-networks/liquid-cooling/",
     "revenue": {
       "amount": 40152,
       "unit": "million",
@@ -6222,11 +6626,11 @@
     "founded": 1911,
     "ticker": "ETN",
     "ownership": "Public",
-    "role": "Makes switchgear, busway, transformers, UPS systems and power distribution units for data centers, a segment that has become supply constrained as AI campuses scale.",
+    "role": "Makes switchgear, busway, transformers, UPS systems, power distribution units and, since it bought Boyd Thermal in 2026, liquid cooling for data centers, a segment that has become supply constrained as AI campuses scale.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A grid connection and on-site electrical gear now take longer to obtain than the GPUs themselves.",
-    "source": "https://www.eaton.com/us/en-us/markets/data-centers.html",
+    "source": "https://www.eaton.com/us/en-us/products/thermal-management-solutions/eaton-and-boyd-thermal.html",
     "revenue": {
       "amount": 27448,
       "unit": "million",
@@ -6253,7 +6657,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "A small number of Taiwanese suppliers dominate efficient power conversion for racks of 100 kW and above.",
-    "source": "https://www.deltaww.com/",
+    "source": "https://www.deltaww.com/en-US/products/data-center",
     "revenue": {
       "amount": 554885168,
       "unit": "thousand",
@@ -6319,7 +6723,7 @@
     ]
   },
   {
-    "name": "Siemens Energy",
+    "name": "Omterra",
     "nativeName": null,
     "category": "Power and cooling",
     "subcategory": "Turbines, grid technology and transformers",
@@ -6327,12 +6731,12 @@
     "city": "Munich",
     "founded": 2020,
     "ticker": "ENR.DE",
-    "ownership": "Public",
-    "role": "Supplies gas turbines, grid transmission equipment and transformers. Its orders are booked years ahead because data center and electrification demand exceeds its manufacturing capacity.",
+    "ownership": "Public. The listed company is still called Siemens Energy AG",
+    "role": "Called Siemens Energy until December 2026. Supplies gas turbines, grid transmission equipment and transformers. Its orders are booked years ahead because data center and electrification demand exceeds its manufacturing capacity.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "The AI buildout now includes new generating capacity, both on site and on the grid.",
-    "source": "https://www.siemens-energy.com/global/en/home/products-services/product-offerings.html",
+    "source": "https://www.omterra.com/global/en/home/press-releases/omterra-brand-announcement.html",
     "revenue": {
       "amount": 39077,
       "unit": "million",
@@ -6343,7 +6747,10 @@
       "fyStart": "2024-10",
       "fyEnd": "2025-09",
       "source": "https://assets.siemens-energy.com/dam/32b27e9a-af91-4915-8b51-b3af012d0d98/A-Siemens_Energy_Annual_Report_2025-pdf_Original%20file.pdf#page=148"
-    }
+    },
+    "folded": [
+      "Siemens Energy"
+    ]
   },
   {
     "name": "GE Vernova",
@@ -6359,7 +6766,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Its gas power equipment backlog and reserved factory slots grew from 116 GW to 122 GW in the third quarter of 2026.",
-    "source": "https://www.gevernova.com/gas-power",
+    "source": "https://www.gevernova.com/electrification/",
     "moreSources": [
       {
         "label": "GE Vernova, second quarter 2026 results",
@@ -6392,7 +6799,7 @@
     "category": "Power and cooling",
     "subcategory": "Point-of-load power management ICs",
     "country": "US",
-    "city": "Kirkland",
+    "city": "West Palm Beach",
     "founded": 1997,
     "ticker": "MPWR",
     "ownership": "Public",
@@ -6430,10 +6837,29 @@
     "ticker": "IFX.DE",
     "ownership": "Public",
     "role": "Supplies the MOSFETs, gallium nitride devices and power stages used from the grid connection through the rack power shelf to the point-of-load regulator. It is the largest power semiconductor maker, according to Omdia figures Infineon published in August 2026. Those figures give it 17.3 percent of the $32.5 billion market for power discretes and modules in 2025, against 7.2 percent for onsemi.",
+    "plants": {
+      "text": "Makes power semiconductors and analog chips in Dresden. Makes power semiconductors in Villach, Austria. Also makes them in Kulim, Malaysia, silicon carbide ones among them. Packages and tests chips in Melaka, Malaysia",
+      "label": "Infineon, 2026",
+      "source": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=10"
+    },
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Nvidia's move to 800-volt DC rack power distribution depends on power semiconductors from a handful of suppliers.",
     "source": "https://www.infineon.com/assets/row/public/documents/corporate/investors/presentations/2026/2026-08-05-q3-fy26-investor-presentation-v01-00-en.pdf",
+    "moreSources": [
+      {
+        "label": "Infineon: Infineon opens high-tech chip factory for power electronics on 300-millimeter thin wafers, 17 September 2021",
+        "url": "https://www.infineon.com/regional/austria/press-release/2021/mission-future"
+      },
+      {
+        "label": "Infineon: Infineon opens the world’s largest and most efficient SiC power semiconductor fab in Malaysia, 2024",
+        "url": "https://www.infineon.com/press-release/2024/infxx202408-133"
+      },
+      {
+        "label": "Infineon: Annual report 2026, map of manufacturing sites as of 30 September 2026, page 26",
+        "url": "https://www.infineon.com/assets/row/public/documents/corporate/investors/annual-reports/2026/2026-annual-report-v01-00-en.pdf#page=26"
+      }
+    ],
     "revenue": {
       "amount": 14662,
       "unit": "million",
@@ -6460,7 +6886,7 @@
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Liquid-cooled racks still need fans and pumps, and motor supply is concentrated in a few Japanese firms.",
-    "source": "https://www.nidec.com/en/product/search/category/B101/",
+    "source": "https://www.nidec.com/en/products/liquid-cooling-line-up/",
     "revenue": {
       "amount": 2708705,
       "unit": "million",
@@ -6484,7 +6910,7 @@
     "founded": null,
     "ticker": "7011.T",
     "ownership": "Brand of Mitsubishi Heavy Industries",
-    "role": "Makes gas turbines from the 30 MW class to the 563 MW class. It is the power systems brand of Mitsubishi Heavy Industries. In its 2025 annual report, GE Vernova names Mitsubishi Power and Siemens Energy among the key competitors of its power generation business.",
+    "role": "Makes gas turbines from the 30 MW class to the 563 MW class. It is the power systems brand of Mitsubishi Heavy Industries. In its 2025 annual report, GE Vernova names Mitsubishi Power and Omterra (formerly Siemens Energy) among the key competitors of its power generation business.",
     "chokepoint": "Important",
     "shareNote": null,
     "aiRelevance": "Gas turbines are one of the ways new AI campuses get power, and only a few firms build the largest ones.",

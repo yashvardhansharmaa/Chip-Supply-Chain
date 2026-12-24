@@ -134,7 +134,7 @@ A few firms held most of the markets for wet chemicals and polishing slurries in
 
 The slurry businesses of both leaders CSET named have since moved to other companies. Cabot Microelectronics renamed itself CMC Materials in October 2020 ([source](https://www.sec.gov/Archives/edgar/data/1102934/000110293420000048/ccmp-20201001xex991.htm)). The American firm Entegris completed its purchase of CMC Materials on 6 July 2022 ([source](https://www.sec.gov/Archives/edgar/data/1101302/000114036122025275/ny20004647x3_ex99-1.htm)). DuPont separated its electronics business into an independent company, Qnity Electronics, on 1 November 2025 ([source](https://www.dupont.com/news/dupont-completes-separation-of-qnity-electronics.html)). Qnity sells polishing slurries and pads ([source](https://www.qnityelectronics.com/semiconductor-cmp.html)).
 
-In sputtering targets for semiconductors, JX Advanced Metals puts its own share of the world market at about 65 percent as of fiscal 2026 ([source](https://www.jx-nmm.com/english/company/glance/)).
+Japanese firms took 60 percent of world sales of target materials in 2023, by Fuji Keizai data that Japan's trade ministry published ([source](https://www.meti.go.jp/policy/mono_info_service/joho/conference/semicon_digital/0014/handeji14-4.pdf#page=8)). JX Advanced Metals puts its own share of the world market for semiconductor sputtering targets at about 65 percent as of fiscal 2026 ([source](https://www.jx-nmm.com/english/company/glance/)).
 
 ## The narrowest step
 

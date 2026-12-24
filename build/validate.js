@@ -18,7 +18,7 @@
    - a figure with no data: a bars, stack or timeline figure with no rows, an animation with no rendered steps in media/,
      or a figure of a type the build cannot draw;
    - a chapter's link to a place on the data pages that does not exist (30 Nov 2026, the links in the sentence): a rule's
-     entry on the Export Controls timeline, [..](#/controls/<entry id>), a firm's China revenue chart, [..](#/exposure/<firm>),
+     entry on the Export Controls timeline, [..](#/controls/<entry id>), a firm's China revenue chart, [..](china/#ex-<firm>),
      or a chip's card, [..](#/landscape?pick=<chip id>), in the body or the front matter (a figure's note).
    The allowed words match BANDS and SUBS in build/build.js; change both together.
    One more check only warns and never stops a build: sentences that look forward to a period that has ended ("due in the
@@ -123,7 +123,7 @@ function checkData(root, problems) {
 function safeParse(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; } }
 
 // the places on the data pages a chapter's sentence may link to: the timeline's entries, the firms with a China revenue
-// chart (named as build/exposure.js names their charts) and the chips with a card
+// chart (on the China page, named as build/exposure.js names them) and the chips with a card
 function dataPlaces(root) {
   const J = (f) => safeParse(path.join(root, 'data', f));
   const tl = J('export-controls-timeline.json'), ex = J('exposure.json'), chips = J('landscape.json');
@@ -140,12 +140,13 @@ function dataLinks(src, rel, places, problems) {
     for (const m of line.matchAll(VIEW_LINK)) {
       const at = `${rel} line ${i + 1}`, view = m[1], id = m[2], q = m[3] || '';
       if (view === 'controls' && id && !places.controls.has(id)) problems.push(`${at}: the link to #/controls/${id} names no entry in data/export-controls-timeline.json`);
-      if (view === 'exposure' && id && !places.exposure.has(id)) problems.push(`${at}: the link to #/exposure/${id} names no firm with a China revenue chart (data/exposure.json)`);
+      if (view === 'exposure') problems.push(`${at}: the China revenue charts are on the China page; link to china/#ex-${id || '<firm>'}, not #/exposure${id ? '/' + id : ''}`);
       if (view === 'landscape') {
         const pick = /(?:^|&)pick=([^&]*)/.exec(q);
         (pick ? pick[1].split(',') : []).forEach((c) => { if (!places.landscape.has(c)) problems.push(`${at}: the link to #/landscape?pick=${c} names no chip in data/landscape.json`); });
       }
     }
+    for (const m of line.matchAll(/\]\(china\/#ex-([^)\s]*)\)/g)) if (!places.exposure.has(m[1])) problems.push(`${rel} line ${i + 1}: the link to china/#ex-${m[1]} names no firm with a China revenue chart (data/exposure.json)`);
   });
 }
 

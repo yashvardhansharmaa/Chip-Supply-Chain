@@ -1,0 +1,9 @@
+/* Suppliers on paper: the screen that shows, without what only works on a screen */
+@media print {
+  .su { padding-top: 0; } .find, .su .back, .su .cp, .su .az, .pop, .su .ft, .su .more { display: none !important; }
+  .su li, .su tr { break-inside: avoid; }
+  /* Dominant firms: the firm at the left, then the part, its share and, in small type, what the box on a screen says */
+  .few > .so { display: none; } .few h3 { break-after: auto; } .few .tm, .few .sf-s b, .few h3 a, .few .fw-x a, .few .fw-so a { text-decoration: none; } .few .fw-r { display: grid; grid-template-columns: 54mm minmax(0, 1fr); align-items: baseline; padding: 1.6mm 0 2mm; } .few .fw-p { grid-row: 1 / span 3; } .few .fw-p span { display: block; margin: .4mm 0 0; } .few .fw-n { font-size: 14pt; line-height: 1.2; } .few .fw-r h3 { margin: 0; padding-right: 32mm; }
+  .few .fw-b { grid-column: 2; max-width: none; margin-top: .4mm; padding: 0 32mm 0 0; } .few .fw-w .fw-b { padding: 0; } .few .fw-v { top: 1.6mm; right: 0; bottom: auto; line-height: 1.4; } .few .fw-x { display: block; grid-column: 2; margin-top: .8mm; padding: 0; font-size: 7.4pt; line-height: 1.4; } .fw-l { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .few .fw-so { display: block; columns: 2; column-gap: 8mm; margin: 8mm 0 0; padding: 0 0 0 5mm; font-size: 7.4pt; line-height: 1.4; } .few .fw-so li { margin: 0 0 1mm; }
+}

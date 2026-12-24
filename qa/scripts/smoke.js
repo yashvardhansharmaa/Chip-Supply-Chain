@@ -8,7 +8,7 @@
  *     two chapters across the chain, since 24 Nov 2026) and no walk under it (the
  *     Introduction's page holds the walk since 23 Nov 2026, and an old /#/walk/<chapter> link lands there), AI Chips' own page with its
  *     pair drawn and its rows (old links to a chip land on it), Suppliers' own page
- *     with the route map first (an old /#/suppliers link lands there), The Chain's contents with a row per chapter and no chapter held in the home page, a
+ *     with its countries and a firm's screen (old /#/suppliers links land there), The Chain's contents with a row per chapter and no chapter held in the home page, a
  *     chapter's own page, /<id>/, showing that chapter alone with its card, its live drawing and its door, an old /#<chapter>
  *     link landing there, the print-only book holding every chapter, a row per flow on the board, and so on);
  *   - a page that follows the device's dark setting: with prefers-color-scheme: dark and no saved choice, the main page,
@@ -84,6 +84,12 @@ const CHAIN_STATE = `(function () {
     downloads: dl.join() === '../pdf/how-ai-chips-are-made.pdf,../pdf/summary.pdf', howToRead: !!document.querySelector('.howto-read, #howto-read') };
 })()`;
 const CHAIN_OK = `(function (s) { return s.at === '/supply-chain/' && s.stages >= 14 && s.rows && s.drawn === s.chapters && s.groups && s.across >= 2 && s.marks && s.ink && s.chokes > 0 && s.flat && s.cols && s.label && s.standfirst && s.list && s.downloads && !s.howToRead; })(${CHAIN_STATE})`;
+// the 24 firms' China revenue on the China page: its part open with its link on the screen, or one firm's chart
+const FIRMS_AT = (hash) => `location.pathname === '/china/' && location.hash === '#${hash}' && document.getElementById('all-24-firms').open && ${count('#all-24-firms .sh[id^="ex-"]')} === 24`;
+const inView = (id) => `((r) => r.height > 0 && r.top >= 40 && r.top < innerHeight)(document.getElementById('${id}').getBoundingClientRect())`;
+const FIRMS_OK = `${FIRMS_AT('all-24-firms')} && ${inView('all-24-firms')}`;
+const firmOk = (f) => `${FIRMS_AT('ex-' + f)} && ${inView('ex-' + f)} && document.getElementById('ex-${f}').getBoundingClientRect().bottom <= innerHeight`;
+const FIRMS_SAY = `'at ' + location.pathname + location.hash + ((e) => (e ? ', top ' + Math.round(e.getBoundingClientRect().top) : ''))(document.getElementById(location.hash.slice(1)))`;
 // the counts below follow the chain since the merge of chapters 8 and 9 (27 Oct 2026): 14 stages, 16 chapters
 const ROUTES = [
   // the home is the drawing alone (23 Nov 2026): fourteen objects drawn, a callout per stage and one for final test, and no walk
@@ -117,16 +123,25 @@ const ROUTES = [
   { name: 'chips-term', url: '/chips/#910c-and-h100', ready: `(() => { const l = document.querySelectorAll('.ansb .gl-term'), t = document.getElementById('tip'); if (!(window.PAGE && PAGE.ready) || !l.length || l.length > 3) return false; return [].every.call(l, (b) => { b.click(); return !t.hidden && t.querySelector('span').textContent.length > 40; }); })()`, detail: `'terms in the answer: ' + [].map.call(document.querySelectorAll('.ansb .gl-term'), (b) => b.textContent).join(', ')` },
   { name: 'chips-old', url: '/#/landscape?pick=nvidia-h20', ready: `location.pathname === '/chips/' && location.hash === '#all/h20' && (document.querySelector('.plr h3') || {}).textContent === 'H20'`, detail: `'at ' + location.pathname + location.hash` },
   { name: 'chips-pair', url: '/#/landscape?pick=nvidia-h100,nvidia-h200-china', ready: `location.pathname === '/chips/' && location.hash === '#h100-and-h200' && /H100/.test(document.title) && ${shown('.yes')}`, detail: `'at ' + location.pathname + location.hash + ', title ' + document.title` },
-  // Suppliers is a page of its own (23 Nov 2026), the route map first under the title; an old link to it on the home page lands there
-  { name: 'suppliers-old', url: '/#/suppliers', ready: `location.pathname === '/suppliers/' && ${view('suppliers')}`, detail: `'at ' + location.pathname + location.hash` },
-  { name: 'suppliers', url: '/suppliers/', ready: `${view('suppliers')} && (function () { var v = document.querySelector('.view[data-view="suppliers"]'), m = v.querySelector('.atlas'), r = v.querySelector('#sup-reg'); return !!m && !!r && m.getBoundingClientRect().height > 0 && !!(m.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING); })() && !/interactive page/i.test(document.body.textContent) && /\\d/.test((document.getElementById('sup-count') || {}).textContent || '') && document.querySelector('#sup-ladder') && document.querySelector('#sup-ladder').children.length > 0`, detail: `'count: ' + ((document.getElementById('sup-count') || {}).textContent || 'none') + ', ladder parts: ' + (document.querySelector('#sup-ladder') ? document.querySelector('#sup-ladder').children.length : 0)` },
+  // Suppliers is a page of its own that does not load the app either (22 Dec 2026; pages/suppliers/): the search box and every country on
+  // its first screen, and a firm's own screen at its address. Old links to the page, a country, a segment and a firm land on theirs
+  { name: 'suppliers', url: '/suppliers/', ready: `!!window.SUP && ${shown('#v-home h1')} && ${shown('#q')} && ['US', 'JP', 'TW', 'KR', 'CN', 'NL', 'DE'].every((c) => [].some.call(document.querySelectorAll('#v-home a[href="#' + SUPDATA.L['c:' + c] + '"]'), (a) => a.getClientRects().length)) && Object.keys(SUPDATA.C).every((c) => document.querySelector('#v-list a[href="#' + SUPDATA.L['c:' + c] + '"]')) && ${count('#v-list .azl li')} >= Object.keys(SUPDATA.F).length`, detail: `'countries: ' + new Set([].filter.call(document.querySelectorAll('#v-home a[data-c]'), (a) => a.getClientRects().length).map((a) => a.hash)).size + ', lines in A to Z: ' + ${count('#v-list .azl li')}` },
+  { name: 'suppliers-firm', url: '/suppliers/#tsmc', ready: `${shown('#an h1')} && document.querySelector('#an h1').textContent === 'TSMC' && [].every.call(document.querySelectorAll('#an img'), (i) => !i.getClientRects().length || i.complete && i.naturalWidth > 0)`, detail: `'screen: ' + (document.querySelector('#an h1') || {}).textContent` },
+  { name: 'suppliers-old', url: '/#/suppliers', ready: `location.pathname === '/suppliers/' && !location.hash && ${shown('#v-home h1')}`, detail: `'at ' + location.pathname + location.hash` },
+  { name: 'suppliers-old-country', url: '/#/suppliers?country=JP', ready: `location.pathname === '/suppliers/' && location.hash === '#japan' && document.querySelector('#an h1').textContent === 'Japan'`, detail: `'at ' + location.pathname + location.hash` },
   // China, once pages/index.js lists it (22 Dec 2026; pages/china/): its opening's picture, its sections, and an address inside a folded part, which opens it
   ...(require('../../pages/index.js').PAGES.includes('china') ? [
-    { name: 'china', url: '/china/', ready: `!!window.CXDATA && ${shown('#opening h1')} && ${count('section.s')} === 9 && [].some.call(document.querySelectorAll('.cxo-i img, img.cxo-i'), (i) => i.getClientRects().length && i.complete && i.naturalWidth > 0)`, detail: `'sections: ' + ${count('section.s')}` },
-    { name: 'china-fold', url: '/china/#all-24-firms', ready: `document.getElementById('all-24-firms').open && ${shown('#all-24-firms .sh')}`, detail: `'at ' + location.pathname + location.hash` },
+    { name: 'china', url: '/china/', ready: `!!window.CXDATA && ${shown('#opening h1')} && ${count('section.s')} > 5 && ${count('section.s')} === ${count('#bar-l a')} && [].some.call(document.querySelectorAll('.cxo-i img, img.cxo-i'), (i) => i.getClientRects().length && i.complete && i.naturalWidth > 0)`, detail: `'sections: ' + ${count('section.s')}` },
+    { name: 'china-fold', url: '/china/#all-24-firms', ready: FIRMS_OK, detail: FIRMS_SAY },
+    // each of the 24 firms has an address of its own, which opens the part and lands on the firm's chart, whole and clear of the bars
+    { name: 'china-firm', url: '/china/#ex-asml', ready: firmOk('asml'), detail: FIRMS_SAY },
+    // the firms' China revenue was a tab of Export Controls and a section of /export-controls/ until 22 Dec 2026: their addresses land here
+    { name: 'exposure-old', url: '/#/exposure', ready: FIRMS_OK, detail: FIRMS_SAY },
+    { name: 'exposure-old-firm', url: '/#/exposure/asml', ready: firmOk('asml'), detail: FIRMS_SAY },
+    { name: 'china-revenue-old', url: '/export-controls/#china-revenue', ready: FIRMS_OK, detail: FIRMS_SAY },
+    { name: 'china-revenue-old-firm', url: '/export-controls/#ex-asml', ready: firmOk('asml'), detail: FIRMS_SAY },
   ] : []),
   { name: 'controls', url: '/#/controls', ready: `${view('controls')} && ${count('.cf-row')} >= (window.CP_DATA && CP_DATA.flows && CP_DATA.flows.flows ? CP_DATA.flows.flows.length : 1)`, detail: `'board rows: ' + ${count('.cf-row')}` },
-  { name: 'exposure-asml', url: '/#/exposure/asml', ready: `${view('controls')} && !!document.getElementById('ex-asml') && document.getElementById('ex-asml').getBoundingClientRect().height > 0 && Math.abs(document.getElementById('ex-asml').getBoundingClientRect().top) < innerHeight`, detail: `'ASML chart: ' + (document.getElementById('ex-asml') ? 'top ' + Math.round(document.getElementById('ex-asml').getBoundingClientRect().top) + ', height ' + Math.round(document.getElementById('ex-asml').getBoundingClientRect().height) : 'missing')` },
   // the Glossary is a page of its own (30 Oct 2026), its rows in its HTML; an old link to it on the home page lands there, in place
   { name: 'glossary', url: '/glossary/', ready: `${view('glossary')} && ${count('#lk-items li.gl-r')} === +(/\\d+/.exec(document.getElementById('gl-search').placeholder) || [0])[0] && document.querySelector('.view[data-view="glossary"]').getAttribute('data-gl') === 'ready'`, detail: `'entries: ' + ${count('#lk-items li.gl-r')}` },
   { name: 'glossary-old', url: '/#gl-euv', ready: `location.pathname === '/glossary/' && location.hash === '#gl-euv' && ${view('glossary')} && (document.getElementById('gl-hw') || {}).textContent === 'EUV'`, detail: `'at ' + location.pathname + location.hash + ', entry: ' + (document.getElementById('gl-hw') || {}).textContent` },
@@ -137,7 +152,7 @@ const ROUTES = [
   { name: 'summary', url: '/summary/?print', ready: `${count('.ladder li')} === 14 && ${count('.grid .card')} >= 14`, detail: `'ladder rows: ' + ${count('.ladder li')} + ', cards: ' + ${count('.grid .card')}` },
 ];
 // the theme default: these three page types, with the device set to dark
-const THEMED = [['main page', '/#/', '/?theme=dark#/'], ['Introduction page', '/introduction/', '/introduction/?theme=dark'], ['contents page', '/supply-chain/', '/supply-chain/?theme=dark'], ['chapter page', '/lithography/', '/lithography/?theme=dark'], ['AI Chips page', '/chips/', '/chips/?theme=dark'], ['summary', '/summary/?print', '/summary/?print&theme=dark']];
+const THEMED = [['main page', '/#/', '/?theme=dark#/'], ['Introduction page', '/introduction/', '/introduction/?theme=dark'], ['contents page', '/supply-chain/', '/supply-chain/?theme=dark'], ['chapter page', '/lithography/', '/lithography/?theme=dark'], ['AI Chips page', '/chips/', '/chips/?theme=dark'], ['Suppliers page', '/suppliers/', '/suppliers/?theme=dark'], ...(require('../../pages/index.js').PAGES.includes('china') ? [['China page', '/china/', '/china/?theme=dark']] : []), ['summary', '/summary/?print', '/summary/?print&theme=dark']];
 
 /* ---------- a static server for dist/ ---------- */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.txt': 'text/plain', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };

@@ -1,16 +1,14 @@
-/* REFERENCE PAGES: /export-controls/ as a real page of its own, and the heads and crawlable parts of /suppliers/ and
-   /glossary/, which are the interactive pages themselves, for search engines,
-   for citation and for anyone who reads without scripts. (/chips/ was the fourth until 22 Dec 2026; it is made by pages/chips/ now,
-   and takes its head's words and tags from here, ctx.refs.) Until 21 Oct 2026 these four addresses were forwarding pages
+/* REFERENCE PAGES: /export-controls/ as a real page of its own, and the head and crawlable parts of /glossary/, which is the
+   interactive page itself, for search engines, for citation and for anyone who reads without scripts. (/chips/ and /suppliers/
+   were the other two until 22 Dec 2026.) Until 21 Oct 2026 these four addresses were forwarding pages
    (build/modules/social.js) whose canonical was the hash route, so a search engine read them as the home page.
 
-   Each page is the view's content as plain HTML, generated from data/ through the same helpers the main page uses (the
-   revenue as build.js prints it, the China share as build/exposure.js names it, the board's states as src/app.js reads
-   them), so a weekly data edit updates it with the next build. Nothing here types a figure, rounds one or computes one:
-   every number is printed as the main page prints it, with the source link and date the main page gives it. The words
+   Each page is the view's content as plain HTML, generated from data/ with the board's states read as
+   src/app.js reads them, so a weekly data edit updates it with the next build. Nothing here types a figure, rounds one or
+   computes one: every number is printed as the main page prints it, with the source link and date the main page gives it. The words
    that are the main page's own (deks, labels, the board's key, the notes) are read from where the main page keeps them:
    build.js passes its strings on ctx, the template's static text is read from src/template.html, and the few client
-   constants (country names, the stage order) are read from src/app.js.
+   constants (the board's states) are read from src/app.js.
 
    The pages share the readable chapter pages' head, masthead, footer, type and tokens (social.js exports them, and
    build/assets/chapter-page.css is inlined with build/assets/reference-page.css after it). They open light; ?theme=dark or
@@ -23,23 +21,16 @@
    writes it from src/template.html, as it writes the chapter pages, and this module gives it its head (ctx.glossaryHead)
    and the chapters each term is read in (DATA.glossaryRefs). The static copy, its columns and its lists, went with it.
 
-   Since 23 Nov 2026 /suppliers/ is the interactive Suppliers page too (owner: "when somebody clicks on supplier, the map to be
-   the actual first thing which they see. It should not be optional"): build/build.js writes it from src/template.html, with
-   the route map first under the title, and this module gives it its head (ctx.suppliersHead: the approved title and
-   description, the canonical, the Suppliers card and the Dataset), the four market positions and what each means, under
-   the list's key (SUPPLIERS_DEFS), and every firm in the page's HTML for search engines and for anyone who reads without
-   scripts, after the interactive parts (SUPPLIERS_STATIC; the app hides it once its own list is built). The static page's
-   anchors (#stage-<segment>, #<firm>, #countries, #country-<cc>, #pos-k) are kept on those parts as data-old, and the app
-   lands an old link on the same firm, segment or country (src/app.js Suppliers.landOld). */
+   Suppliers' head, like AI Chips', takes its words and tags from here (ctx.refs) and is made in pages/ since 22 Dec 2026. */
 'use strict';
 const vm = require('vm');
 const S = require('./social.js');
 const SITE_CONFIG = require('../site.js');
 const keepRanges = require('../keep-ranges.js');
-const EXPOSURE = require('../exposure.js');
 const PAGE_TITLES = require('../page-titles.js');
 const LATEST = require('../latest-rule.js');
 const STRIP = require('../ec-strip.js');
+const PRE = require('../../src/preroute.js'); // the China page's folder and its part on the firms
 
 const BASE = S.BASE;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -68,21 +59,11 @@ module.exports = function (ctx) {
     warn(`reference pages: could not read ${name} from src/app.js, so a fallback is used`);
     return null;
   };
-  const COUNTRY = Object.assign({}, ctx.COUNTRY || {}, literal('COUNTRY', /var COUNTRY = (\{[^;]*?\});/) || {});
-  const cname = (c) => COUNTRY[c] || c;
-  const ORDER = literal('Suppliers.ORDER', /\bORDER: (\[[^\]]*\])/) || [];
-  const RANK = literal('Suppliers.RANK', /\bRANK: (\{[^}]*\})/) || { Critical: 0, Important: 1, Contested: 2, Diversified: 3 };
-  // each firm's market position as readers see it, and what each means (the data keeps its four values)
-  const POSITION = literal('Suppliers.POSITION', /\bPOSITION: (\{[^}]*\})/) || { Critical: 'Critical', Important: 'Important', Contested: 'Contested', Diversified: 'Diversified' };
-  const POSITION_DEF = literal('Suppliers.POSITION_DEF', /\bPOSITION_DEF: (\{[^}]*\})/) || {};
-  const pos = (lv) => POSITION[lv] || lv || '';
-  const SHORT = literal('Suppliers.SHORT', /\bSHORT: (\{[^}]*\})/) || {};
   const STATE = literal('Geo.STATE', /\bSTATE: (\{[^}]*\})/) || { open: 'No license', restricted: 'Restricted', case: 'Case by case', denial: 'Presumption of denial', prohibited: 'Prohibited', policy: 'Policy' };
   const OLD_STATE = literal('Geo.OLD_STATE', /\bOLD_STATE: (\{[^}]*\})/) || {};
   const INSTRUMENT = literal('Geo.INSTRUMENT', /\bINSTRUMENT: (\{[^}]*\})/) || {};
   // static text in src/template.html
   const tmpl = (re, name) => { const m = re.exec(template); if (!m) { warn(`reference pages: ${name} is missing from src/template.html`); return ''; } return m[1].trim(); };
-  const ladderLabel = tmpl(/id="sup-ladder-h">([^<]*)</, 'the Suppliers ladder heading');
   const LEGEND = [];
   (tmpl(/<ul class="cf-legend"[^>]*>([\s\S]*?)<\/ul>/, 'the board key').match(/<li>[\s\S]*?<\/li>/g) || []).forEach((li) => {
     const m = /<span class="(cf-pill is-([a-z]+)|cf-susp)">([^<]*)<\/span><span>([\s\S]*?)<\/span>/.exec(li);
@@ -129,7 +110,7 @@ ${o.body}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(o.title)}</title>
+${o.headFirst || ''}<title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 <link rel="canonical" href="${esc(url)}">
 <meta name="author" content="${esc(S.AUTHOR.name)}">
@@ -174,115 +155,6 @@ ${body}
   ctx.refs = { titled, dataset, manifest, versions, person, org, BASE };
   // an id used twice on one page is renamed and reported, so every anchor lands where it says
   const idsFor = () => { const seen = new Set(); return (want, what) => { let id = want || 'x', k = 2; while (seen.has(id)) id = `${want}-${k++}`; if (id !== want) warn(`reference pages: two ${what} share the anchor #${want}; the second is #${id}`); seen.add(id); return id; }; };
-
-  /* ================= /suppliers/ ================= */
-  const suppliers = (data.suppliers || []).slice();
-  const firmIds = new Map(); // firm name -> its anchor on /suppliers/, for the Glossary's links
-  const countryIds = new Map();
-  function suppliersPage() {
-    const uid = idsFor();
-    // the stages as the ladder groups and ranks them (Suppliers.groupStages and ladderOrder in src/app.js): fewest firms first,
-    // then the stage with more dominant (Critical) firms, then chain order
-    const by = {};
-    suppliers.forEach((r) => { const s = by[r.category] || (by[r.category] = { name: r.category, rows: [], crit: 0 }); s.rows.push(r); if (r.chokepoint === 'Critical') s.crit++; });
-    const order = ORDER.filter((c) => by[c]);
-    Object.keys(by).sort().forEach((c) => { if (order.indexOf(c) < 0) order.push(c); });
-    const stages = order.map((c, i) => Object.assign(by[c], { i, id: uid('stage-' + slug(c), 'stages') }));
-    const ladder = stages.slice().sort((a, b) => a.i - b.i); // the list's own order, from design to power, as the app's ladder
-    const rank = (r) => (RANK[r.chokepoint] != null ? RANK[r.chokepoint] : 9);
-    suppliers.forEach((r) => firmIds.set(r.name, uid(slug(r.name), 'firms')));
-
-    // a firm's revenue as the drawer prints it (Suppliers.revenueHTML): the filed figure linked to the filing, the fiscal year,
-    // and about how much in dollars for a firm that does not file in dollars, with the rates behind it as the figure's title
-    const revenue = (r) => {
-      const s = r.revenueShown;
-      if (s && s.filed) {
-        return (s.href ? ext(s.href, esc(s.filed), ' class="rev-filed"') : esc(s.filed)) + (s.year ? ` (${s.group ? 'group revenue, ' : ''}${esc(s.year)})` : '')
-          + (s.about ? `, <span class="rev-usd"${r.revenueUSDBasis ? ` title="${esc(r.revenueUSDBasis)}"` : ''}>${esc(s.about)}</span>` : '');
-      }
-      if (r.revenueUSDb != null) { const v = (r.revenueUSDb >= 10 ? r.revenueUSDb.toFixed(1) : r.revenueUSDb.toFixed(2)).replace(/0+$/, '').replace(/\.$/, ''); return '$' + v + 'B' + (r.revenueYear ? ' (' + esc(r.revenueYear) + ')' : ''); }
-      return '';
-    };
-    const exHref = (h) => { const m = /#\/exposure\/([a-z0-9-]+)/.exec(String(h || '')); return m ? `../export-controls/#ex-${m[1]}` : '../export-controls/#china-revenue'; };
-    const firm = (r) => {
-      const facts = [];
-      // what a dominant firm dominates (src/app.js Suppliers.domLine, the same words)
-      const d = r.chokepoint === 'Critical' && r.dominantIn && r.dominantIn.product ? r.dominantIn : null;
-      if (d) facts.push(['Dominant in', esc(`${d.product}, ${d.only ? 'as its only supplier' : d.share} (${[d.year, d.by].filter(Boolean).join(', ')})`) + (d.source ? ' ' + ext(d.source, 'Source') : '')]);
-      if (r.shareNote) facts.push(['Share', esc(r.shareNote)]);
-      if (r.founded) facts.push(['Founded', esc(r.founded)]);
-      if (r.ownership) facts.push(['Ownership', esc(r.ownership)]);
-      const rev = revenue(r); if (rev) facts.push(['Revenue', rev]);
-      if (r.china) facts.push(['From China', `<a href="${esc(exHref(r.china.href))}">${esc(String(r.china.label).replace(/^China /, ''))}</a>`]);
-      // a parent based abroad beside the firm's own home (src/app.js Suppliers.parentLine), and the sources after the first
-      const par = r.parent && r.parent.country && r.parent.country !== r.country ? `, parent ${r.parent.name} (${cname(r.parent.country)})` : '';
-      const where = [cname(r.country) + (r.city ? ', ' + r.city : '') + par, /^private$/i.test(r.ticker || '') ? '' : r.ticker].filter(Boolean).join(' · ');
-      const more = (r.moreSources || []).filter((s) => s && s.url).map((s) => ' ' + ext(s.url, esc(s.label || 'Source'))).join('');
-      const note = r.revenueShown && r.revenueShown.note ? `<p class="row-fine"><b>About the revenue figure.</b> ${esc(r.revenueShown.note)}</p>` : '';
-      return `<li class="row" id="${firmIds.get(r.name)}"><div><h3 class="row-h">${esc(r.name)}${r.nativeName ? `<span class="native" lang="${/[\u3040-\u30ff]/.test(r.nativeName) ? 'ja' : /[\uac00-\ud7af]/.test(r.nativeName) ? 'ko' : /[\u4e00-\u9fff]/.test(r.nativeName) ? 'zh' : 'en'}">${esc(r.nativeName)}</span>` : ''}</h3>`
-        + `<p class="row-meta">${esc(where)}</p>${r.chokepoint ? `<p class="row-meta"><span class="sr-only">Market position: </span><span class="lv lv-${esc(r.chokepoint)}"${POSITION_DEF[r.chokepoint] ? ` title="${esc(POSITION_DEF[r.chokepoint])}"` : ''}>${esc(pos(r.chokepoint))}</span></p>` : ''}</div>`
-        + `<div class="row-body">${r.subcategory ? `<p class="row-lead">${esc(r.subcategory)}</p>` : ''}${r.role ? `<p>${esc(r.role)}</p>` : ''}`
-        + (facts.length ? `<dl class="facts">${facts.map((f) => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '') + note
-        + (r.source ? `<p class="row-src">${ext(r.source, 'Source', ` aria-label="Source for ${esc(r.name)}"`)}${more}</p>` : '') + '</div></li>';
-    };
-    // what each country makes: the Suppliers atlas's own lines (build/modules/summary-a.js HOME_MAP), in its order, with the
-    // number of firms each has in the supplier list, as the Glossary's country card counts them
-    let roles = [];
-    try {
-      const out = require('./summary-a.js')(Object.assign({}, ctx, { warn: () => { } })) || {};
-      String(out.HOME_MAP || '').replace(/class="sa-role" data-cc="([^"]+)"[^>]*><span class="sa-role-name">([\s\S]*?)<\/span><span class="sa-role-meta">([\s\S]*?)<\/span><span class="sa-role-line">([\s\S]*?)<\/span>/g, (m, cc, name, meta, line) => { roles.push({ cc, name, meta, line }); return m; });
-    } catch (e) { warn('reference pages: the Suppliers atlas did not build, so /suppliers/ has no country summary: ' + e.message); }
-    if (!roles.length) warn('reference pages: no country lines found in the Suppliers atlas');
-    roles.forEach((c) => countryIds.set(c.cc, uid('country-' + c.cc.toLowerCase(), 'countries')));
-    const countries = roles.length ? `<section class="ref-sec" aria-labelledby="countries"><h2 class="ref-h2" id="countries">What each country makes</h2><p class="ref-sub">Each country's firms are counted under the country of the firm's own headquarters.</p><dl class="cards">${roles.map((c) => {
-      const n = suppliers.filter((r) => r.country === c.cc).length;
-      return `<div class="card" id="${countryIds.get(c.cc)}"><dt>${c.name}</dt><dd><p class="row-meta">${c.meta}${n ? ` · ${n} ${n === 1 ? 'firm' : 'firms'} in the supplier list` : ''}</p>${c.line}.</dd></div>`;
-    }).join('')}</dl></section>` : '';
-
-    const withRev = suppliers.filter((r) => r.revenueShown && r.revenueShown.filed).length;
-    /* the interactive page's own parts (23 Nov 2026). The list for search engines and for reading without scripts: the
-       segments in the ladder's order, each firm as the static page had it, and what each country makes. Its ids carry the
-       sup- prefix the page's other ids have (src/preroute.js OWN), and data-old the static page's own anchor, with what it
-       named: data-stage, data-firm or data-cc (src/app.js Suppliers.landOld) */
-    const old = (id) => ` id="sup-x-${esc(id)}" data-old="${esc(id)}"`;
-    // a firm folded into this one keeps its old anchor here, so /suppliers/#ansys and #zt-systems land on Synopsys and AMD
-    const folded = (r) => (r.folded || []).map((n) => `<span${old(slug(n))} data-firm="${esc(r.name)}" hidden></span>`).join('');
-    const sxFirm = (r) => firm(r).replace(/^<li class="row" id="([^"]+)">/, (m, id) => `<li class="sx-row"${old(id)} data-firm="${esc(r.name)}">${folded(r)}`)
-      .replace(/class="row-h"/g, 'class="sx-h"').replace(/class="row-meta"/g, 'class="sx-meta"').replace(/class="row-body"/g, 'class="sx-body"').replace(/class="row-lead"/g, 'class="sx-lead"')
-      .replace(/class="row-fine"/g, 'class="sx-fine"').replace(/class="row-src"/g, 'class="sx-src"').replace(/class="facts"/g, 'class="sx-facts"').replace(/class="native"/g, 'class="sx-native"')
-      .replace(/<span class="lv lv-([A-Za-z]+)"/g, '<span class="chk $1"');
-    const sxStage = (st) => {
-      const rows = st.rows.slice().sort((x, y) => (rank(x) - rank(y)) || String(x.name).localeCompare(String(y.name)));
-      return `<section class="sx-sec" aria-labelledby="sup-x-${esc(st.id)}"><h3 class="sx-seg"${old(st.id)} data-stage="${esc(st.name)}">${esc(st.name)} <small>${st.rows.length} ${st.rows.length === 1 ? 'firm' : 'firms'}${st.crit ? ` · ${st.crit} ${esc(pos('Critical').toLowerCase())}` : ''}</small></h3><ol class="sx-list">${rows.map(sxFirm).join('')}</ol></section>`;
-    };
-    const sxCountries = roles.length ? `<section class="sx-sec" aria-labelledby="sup-x-countries"><h3 class="sx-seg"${old('countries')} data-at="atlas">What each country makes</h3><dl class="sx-cards">${roles.map((c) => {
-      const n = suppliers.filter((r) => r.country === c.cc).length;
-      return `<div${old(countryIds.get(c.cc))} data-cc="${esc(c.cc)}"><dt>${c.name}</dt><dd><p class="sx-meta">${c.meta}${n ? ` · ${n} ${n === 1 ? 'firm' : 'firms'} in the supplier list` : ''}</p>${c.line}.</dd></div>`;
-    }).join('')}</dl></section>` : '';
-    const STATIC = `<section class="sup-static" aria-labelledby="sup-x-h"><h2 class="label sup-x-h" id="sup-x-h">${esc(ladderLabel || 'Segments from chip design to power')}</h2>${ladder.map(sxStage).join('')}${sxCountries}</section>`;
-    /* the four market positions and what each means (owner, 23 Nov 2026: "the new definition seems fine"), one calm band under
-       the list's key, in the interface type; the static page's anchor #pos-k lands on it */
-    const DEFS = `<dl class="sup-defs" id="sup-defs" data-old="pos-k" aria-label="Market position">${['Critical', 'Important', 'Contested', 'Diversified'].map((lv) => `<div><dt class="k-${lv}">${esc(pos(lv))}</dt><dd>${esc(POSITION_DEF[lv] || '')}</dd></div>`).join('')}</dl>`;
-    // the page's head: the approved words, the canonical, the Suppliers card and the Dataset, dated by the page (build/build.js)
-    const t = titled('suppliers', [[/(\d+) firms/, suppliers.length, 'firms']], `What each of the ${suppliers.length} firms in the AI chip supply chain makes, where it is based and its position in its market.`);
-    const p0 = manifest.get('suppliers') || { slug: 'suppliers', kind: 'view', title: 'Suppliers', eyebrow: S.SITE, line: t.description, description: t.description, route: '#/suppliers' };
-    const p = Object.assign({}, p0, { seo: { title: t.shareTitle, description: t.description } }); // the share tags say what the search result says
-    const url = BASE + 'suppliers/';
-    const ds = dataset('Suppliers to the AI chip supply chain', `The ${suppliers.length} firms in the AI chip supply chain across ${stages.length} segments: what each makes, where it is based, its position in its market, and the latest annual revenue of ${withRev} of them as filed, each with its source.`,
-      ['suppliers.json', 'fx-rates.json'], ['Segment', 'Country', 'Market position', 'Revenue as filed', 'Revenue in US dollars', 'China share of revenue']);
-    ctx.suppliersHead = (dates) => {
-      const ld = Object.assign({ '@context': 'https://schema.org' }, ds(url), { url, inLanguage: 'en', datePublished: dates.published, dateModified: dates.modified, isPartOf: { '@type': 'WebSite', name: S.SITE, url: BASE } });
-      return `<title>${esc(t.title)}</title>
-<meta name="description" content="${esc(t.description)}">
-<link rel="canonical" href="${esc(url)}">
-<meta name="author" content="${esc(S.AUTHOR.name)}">
-${S.shareTags(p, versions)}
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
-    };
-    sup.STATIC = STATIC; sup.DEFS = DEFS;
-    return null; // build/build.js writes the page
-  }
-  const sup = { STATIC: '', DEFS: '' };
 
   /* ================= /export-controls/ ================= */
   const timeline = (Array.isArray(data.timeline) ? data.timeline : ((data.timeline || {}).events || [])).slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
@@ -368,39 +240,6 @@ ${S.shareTags(p, versions)}
       + `<nav class="jump" aria-label="Years"><ol>${years.map((g) => `<li><a href="#year-${g.y}">${esc(g.y)}</a><span class="n">${g.rows.length}</span></li>`).join('')}</ol></nav>`
       + years.map((g) => `<h3 class="ref-h3" id="${uid('year-' + g.y, 'years')}">${esc(g.y)}<small>${g.rows.length} ${g.rows.length === 1 ? 'move' : 'moves'}</small></h3><ol class="ledger">${g.rows.map(entry).join('')}</ol>`).join('') + '</section>' : '';
 
-    // China's share of revenue by fiscal year, one cell a filing (Controls.build in src/app.js, the table behind the charts)
-    const ex = (data.exposure || []).filter((r) => r && r.firm);
-    const firms = {}, yrs = {}, meta = {};
-    ex.forEach((r) => { (firms[r.firm] = firms[r.firm] || {})[r.fiscalYear] = r; yrs[r.fiscalYear] = 1; meta[r.firm] = r; });
-    const ys = Object.keys(yrs).sort(), lastY = ys[ys.length - 1];
-    const fOrder = Object.keys(firms).sort((a, b) => ((firms[b][lastY] || {}).chinaShare || 0) - ((firms[a][lastY] || {}).chinaShare || 0));
-    const basisShort = (b) => { b = String(b || '').toLowerCase(); if (!b) return ''; if (/ship-to|ship to|destination|fab\)/.test(b)) return 'counted where it ships'; if (/bill|invoice/.test(b)) return 'counted where it is billed'; if (/headquarters/.test(b)) return 'counted by headquarters'; if (/seat|licen/.test(b)) return 'counted by license seats'; if (/used|usage/.test(b)) return 'counted where it is used'; if (/own operating|operating units|own units/.test(b)) return 'counted by own units'; return 'counted by customer location'; };
-    const firstLine = (b) => { const t = String(b || ''), i = t.indexOf('. '); return i > 0 ? t.slice(0, i + 1) : t; };
-    const exRow = (f) => {
-      const m = meta[f], segs = [];
-      ys.forEach((y) => { const r = firms[f][y]; if (!r || r.chinaShare == null || !r.basis) return; const k = basisShort(r.basis), l = segs[segs.length - 1]; if (!l || l.k !== k) segs.push({ k, from: y, to: y, text: firstLine(r.basis) }); else l.to = y; });
-      const starts = {}; segs.forEach((sg, i) => { if (i) starts[sg.from] = 1; });
-      const label = segs.length > 1 ? segs.map((sg, i) => { const w = i ? sg.k.replace(/^counted /, '') : sg.k; return i === segs.length - 1 ? w + ' from ' + sg.from : (i ? w + ' ' + sg.from + ' to ' + sg.to : w + ' to ' + sg.to); }).join(', ') : (m.basis ? basisShort(m.basis) : '');
-      const rowTitle = segs.length > 1 ? segs.map((sg) => sg.from + (sg.to !== sg.from ? ' to ' + sg.to : '') + ': ' + sg.text).join(' ') : (m.basis || '');
-      // the highest year among those counted the way the firm counts now, as the panels mark it (exposureViz in build/build.js)
-      const since = segs.length ? segs[segs.length - 1].from : ys[0];
-      let peak = 0; ys.forEach((y) => { const r = firms[f][y]; if (y >= since && r && r.chinaShare != null) peak = Math.max(peak, r.chinaShare); });
-      const pnote = ys.map((y) => firms[f][y]).filter((r) => r && r.panelNote).map((r) => r.panelNote).pop() || ''; // what the share measures (final QA B10)
-      return `<tr id="${uid('ex-' + EXPOSURE.slug(f), 'China revenue rows')}"><th scope="row" title="${esc(rowTitle)}">${esc(f)}<span class="sub">${esc([m.category, cname(m.country), label].filter(Boolean).join(' · '))}</span>${pnote ? `<span class="sub">${esc(pnote)}</span>` : ''}</th>` + ys.map((y) => {
-        const r = firms[f][y];
-        if (!r || r.chinaShare == null) return '<td><span class="sh none" aria-hidden="true">·</span><span class="sr-only">Not filed for this year</span></td>';
-        const brk = starts[y], basis = r.basis ? 'Counted: ' + firstLine(r.basis) : '';
-        const tip = [r.chinaRevenue != null ? r.chinaRevenue.toLocaleString('en-US') + ' of ' + (r.totalRevenue || 0).toLocaleString('en-US') + ' ' + (r.currency || '') : '', r.note || '', (brk ? 'New basis from this year. ' : '') + basis].filter(Boolean).join(' · ');
-        const v = (r.chinaRevenue != null ? Number(r.chinaShare).toFixed(1) : String(r.chinaShare)) + '%'; // as build/exposure.js shareText prints it
-        return `<td${brk ? ' class="brk"' : ''}>${brk ? '<span class="sr-only">The firm counts China differently from this year. </span>' : ''}${ext(r.source, esc(v), ` class="sh${y >= since && r.chinaShare === peak ? ' peak' : ''}" title="${esc(tip)}" aria-label="${esc(f)} ${esc(y)}: ${esc(String(r.chinaShare))} percent from China, opens the filing"`)}</td>`;
-      }).join('') + '</tr>';
-    };
-    const exNote = String(ctx.exposureNote || '').replace(/^The charts cover/, 'The table covers');
-    const exposure = fOrder.length ? `<section class="ref-sec" aria-labelledby="china-revenue"><h2 class="ref-h2" id="china-revenue">China share of revenue, from company filings <small>${fOrder.length} firms · ${esc(ys[0])} to ${esc(lastY)}</small></h2>`
-      + `<p class="ex-key"><span>Each share links to the firm's filing for that year.</span><span><i class="k-peak" aria-hidden="true"></i>The year it peaked, by the firm's current way of counting</span><span><i class="k-brk" aria-hidden="true"></i>The firm changed how it counts China</span></p>`
-      + `<p class="tbl-cue" aria-hidden="true">Scroll the table sideways to see every year.</p><div class="tbl ex" role="region" aria-labelledby="china-revenue" tabindex="0"><table><thead><tr><th scope="col">Firm</th>${ys.map((y) => `<th scope="col">${esc(y)}</th>`).join('')}</tr></thead><tbody>${fOrder.map(exRow).join('')}</tbody></table></div>`
-      + (exNote ? `<p class="ref-note">${esc(exNote)}</p>` : '') + '</section>' : '';
-
     // the latest rule and the next date, under the button (build/latest-rule.js): each row links to its entry in the timeline below
     const lr = LATEST.rows(LATEST.pick(data, today), { esc, safe, cls: 'latest', nextToken: NEXT, entryHref: (e) => '#' + esc(evIds.get(e)) });
     // the history strip from 2018 to today, as the interactive page has it under its standfirst (build/ec-strip.js), drawn by the
@@ -416,13 +255,16 @@ ${S.shareTags(p, versions)}
         + `<script>(function(){var o=[];addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.law-d:not([open])'),function(d){d.open=true;o.push(d)})});addEventListener('afterprint',function(){o.splice(0).forEach(function(d){d.open=false})})})()</script>`,
       css: S.minCSS((ctx.read(path.join(root, 'src', 'modules', 'ec-strip.css')) || '') + '\n.ref .ch-head { max-width: none; }\n.ref .ch-head > :not(.ec-a) { max-width: 52rem; }\n.ref .ch-head .ec-a { margin: 30px 0 34px; }'),
       headAfter: lr.html ? lr.html + LATEST.SCRIPT : '', next: lr.next,
-      ...titled('export-controls', [[/since (\d{4})/g, +first, 'as the first year'], [/at (\d+) firms/, fOrder.length, 'firms']], ctx.controlsDek || ''),
+      ...titled('export-controls', [[/since (\d{4})/g, +first, 'as the first year']], ctx.controlsDek || ''),
       dekHTML: esc(ctx.controlsDek || ''),
-      facts: [`${flows.length} rows on the board`, `${timeline.length} entries`, `${fOrder.length} firms`],
-      ctaNote: `The interactive page moves the board to any date since ${first} and draws each firm's China share as a chart.`,
-      body: board + tl + exposure,
-      ld: dataset('AI chip export controls and China revenue shares', `The main export-control moves on AI chips and chipmaking since ${first} (${timeline.length} entries, each with its legal citation and source), the state of ${flows.length} kinds of trade under them, and China's share of revenue at ${fOrder.length} firms by fiscal year, from their filings.`,
-        ['export-controls-timeline.json', 'control-flows.json', 'exposure.json'], ['Date', 'Actor', 'Legal citation', 'License outcome', 'China share of revenue']),
+      facts: [`${flows.length} rows on the board`, `${timeline.length} entries`],
+      ctaNote: `The interactive page moves the board to any date since ${first}.`,
+      // the firms' China revenue was this page's last section until 22 Dec 2026 (#china-revenue, a firm at #ex-<slug>): its old
+      // addresses go to the China page before anything paints, by the rule src/preroute.js away() has for the home page's
+      headFirst: `<script>(function(){var go=function(){var f=/^#ex-([a-z0-9-]+)$/i.exec(location.hash);if(f||location.hash==='#china-revenue')location.replace('../${PRE.CHINA}/'+location.search+'#'+(f?'ex-'+f[1].toLowerCase():'${PRE.FIRMS}'));};go();addEventListener('hashchange',go);})();</script>\n`,
+      body: board + tl,
+      ld: dataset('AI chip export controls', `The main export-control moves on AI chips and chipmaking since ${first} (${timeline.length} entries, each with its legal citation and source), and the state of ${flows.length} kinds of trade under them.`,
+        ['export-controls-timeline.json', 'control-flows.json'], ['Date', 'Actor', 'Legal citation', 'License outcome']),
     });
   }
 
@@ -495,14 +337,14 @@ ${S.shareTags(p, versions)}
   }
 
   /* ---------------- write ---------------- */
-  // Suppliers first (its anchors are made first); Suppliers, the pages in pages/ and the Glossary are written by build/build.js
-  const built = [['suppliers', suppliersPage], ['export-controls', controlsPage], ['chips', () => null], ['glossary', glossaryPage]].concat(require('../../pages/index.js').PAGES.filter((d) => d !== 'chips').map((d) => [d, () => null]));
+  // the pages in pages/ (AI Chips, Suppliers, China) and the Glossary are written by build/build.js
+  const built = require('../../pages/index.js').PAGES.map((d) => [d, () => null]).concat([['export-controls', controlsPage], ['glossary', glossaryPage]]);
   ctx.referencePages = [];
   const sizes = [];
   for (const [s, make] of built) {
     const html = make();
     ctx.referencePages.push('/' + s + '/');
-    if (html === null) continue; // build/build.js writes them (suppliersPage, glossaryPage, pages/chips/)
+    if (html === null) continue; // build/build.js writes them (glossaryPage, pages/)
     const dir = path.join(root, 'dist', s);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), keepRanges(html));
@@ -513,5 +355,5 @@ ${S.shareTags(p, versions)}
     if (/\{\{REF:/.test(html)) warn(`reference page /${s}/ kept a placeholder`);
   }
   console.log('reference pages: ' + sizes.join(' · '));
-  return { SUPPLIERS_STATIC: sup.STATIC, SUPPLIERS_DEFS: sup.DEFS };
+  return {};
 };

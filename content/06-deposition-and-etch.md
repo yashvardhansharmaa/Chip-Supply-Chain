@@ -105,7 +105,7 @@ Radio-frequency generators supply the power that ignites the plasma and keeps it
 
 The wafer rests on an electrostatic chuck, a ceramic holder that grips the wafer by electric attraction. Shinko, a Japanese firm, designs ceramic electrostatic chucks used in etching and deposition equipment ([source](https://www.shinko.co.jp/english/product/equipment/esc.php)).
 
-Below the chamber, a turbomolecular pump, or turbopump, empties it. Its blades spin fast and push the gas molecules out of the chamber ([source](https://www.pfeiffer-vacuum.com/ie/en/knowledge/vacuum-technology/knowledge-book/4-vacuum-generation/4_9_turbomolecular_pumps/)). Edwards, a British firm, makes turbopumps for etch tools ([source](https://www.edwardsvacuum.com/en-us/semiconductor/our-products/turbomolecular-pumps)). So does Pfeiffer Vacuum, a German firm ([source](https://www.pfeiffer-vacuum.com/global/en/product/hipace-700.html)).
+Below the chamber, a turbomolecular pump, or turbopump, empties it. Its blades spin fast and push the gas molecules out of the chamber ([source](https://www.pfeiffervacuum.com/ie/en/knowledge/vacuum-technology/knowledge-book/4-vacuum-generation/4_9_turbomolecular_pumps/)). Edwards, a British firm, makes turbopumps for etch tools ([source](https://www.edwardsvacuum.com/en-us/semiconductor/our-products/turbomolecular-pumps)). So does Pfeiffer Vacuum, a German firm ([source](https://www.pfeiffervacuum.com/global/en/product/hipace-700.html)).
 
 ## Variants and trade-offs
 

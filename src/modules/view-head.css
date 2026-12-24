@@ -1,0 +1,42 @@
+/* What Export Controls, The Chain's top and the Glossary's firm entries share. Until 22 Dec 2026 it stood in the Suppliers sheet,
+   which left with the old Suppliers page (pages/suppliers/ has its own). */
+
+/* ---------- the view head, shared by Export Controls and The Chain's top ---------- */
+.view-head.vh {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end;
+  padding: clamp(40px, 7vh, 64px) 0 0;
+}
+.view-head.vh h1, .view-head.vh .vt {
+  grid-column: 1 / -1; margin: 0 0 0 -0.045em;
+  font-family: var(--font-display); font-weight: 400; font-variation-settings: var(--opsz-title);
+  font-size: var(--t-title); line-height: 0.92; letter-spacing: -0.03em;
+}
+.view-head.vh .dek {
+  grid-column: 1 / 7; margin: 24px 0 0; max-width: 31em;
+  font-family: var(--font-body); font-size: var(--t-lead); line-height: 1.38; color: var(--ink-2);
+}
+@media (max-width: 1199px) { .view-head.vh .dek { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .view-head.vh { display: block; padding-top: 32px; }
+  .view-head.vh h1, .view-head.vh .vt { font-size: var(--t-title); }
+  .view-head.vh .dek { margin-top: 16px; font-size: var(--t-text); line-height: 1.35; }
+}
+
+/* revenue as filed, on the Glossary's firm entry: the filed figure never breaks inside */
+.rev-filed { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rev-usd { white-space: nowrap; } /* "about $122 billion" stays on one line */
+
+/* under the From China line of the Glossary's firm entry, the firm's China revenue by year, small (chinaMinis in build/build.js,
+   src/app.js Firms.exMini). The figure beside it is the text, so the chart is hidden from screen readers. The chart rule: the peak
+   year in wine, the other years in the light tint; the US rules' dates are solid hairlines, and the dashed line alone marks a
+   change in how the firm counts China */
+.sup-ex-mini { display: block; width: 240px; max-width: 100%; margin: 6px 0 2px; }
+.sup-ex-mini svg { display: block; width: 240px; max-width: 100%; height: auto; }
+.sup-ex-mini .bar { fill: var(--ctx); }
+.sup-ex-mini .bar.top { fill: var(--accent-fill); }
+.sup-ex-mini .share, .sup-ex-mini .tick { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.sup-ex-mini .share { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.sup-ex-mini .share.top { fill: var(--accent-ink); font-weight: 700; }
+.sup-ex-mini .rule { stroke: var(--ink); opacity: 0.22; }
+.sup-ex-mini .axis { stroke: var(--line-2); }
+.sup-ex-mini .basis { stroke: var(--ink-2); stroke-width: 1.8; }

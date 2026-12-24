@@ -88,6 +88,7 @@ Text drafted by a language model has tells that readers notice even when they ca
 - **Stacked clauses:** a sentence that chains three clauses with "and", ", which" or "while" is two or three sentences. Over about 30 words, split it, keeping one citation at the end of each sentence that carries a sourced fact.
 - **Semicolons and colons that stitch two sentences:** use a period.
 - **Vague time:** "now", "today", "recently", "currently". Give the month or year.
+- **Overexplaining:** a key to the page's own labels ("Measured: Someone ran the job and published the result. Claimed: A figure with no published test behind it."), a definition of a plain word, how to read a picture ("Shorter is faster"), how a list was made or "on this list", the same caution twice, a caution as a saying ("Size is not speed"). Explain a technical term once and stop. The owner, 22 December 2026: "you don't need to overexplain things." Reviews put these back in, so sweep for them last. If something can be misread, change the thing itself.
 - **Rhythm tics:** three-part lists of abstract nouns, every paragraph ending on a quotable line, a summary sentence that restates the paragraph. Cut them.
 
 Do not over-correct. Plain writing still links its facts with "because", "so" and "but", explains a term the first time a non-specialist meets it, and keeps the calibrated hedges that make it accurate ("about", "by its own estimate", "Reuters reported"). A run of five-word sentences reads as badly as one sentence of sixty words.

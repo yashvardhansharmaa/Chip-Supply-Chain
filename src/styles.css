@@ -181,7 +181,7 @@ button.cpk { margin: 0; padding: 0; border: 0; background: none; text-align: lef
 /* ---------- display type: Source Serif 4, its optical size following the size, never bold ---------- */
 .wk-title, .ch-title, .view-head h1, .view-head h2, .view-head .vt, .thesis, .contents h2, .chapter .prose h2, .chapter .prose h3, .wk-t, .wk-end-t,
 .brief-head .t, .gl-entry dt, .timeline h4, .sources-list h3, .prevnext .pn .t, .fig-title,
-.ct-tip b, .gl-tip b, .cp-search-results b, .sheet-head b, .ex-rank .name, .ex-panel figcaption b, .ex-tip b {
+.ct-tip b, .gl-tip b, .cp-search-results b, .sheet-head b {
   font-family: var(--font-display); font-weight: 500; font-variation-settings: var(--opsz-title); letter-spacing: 0;
 }
 
@@ -493,64 +493,20 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .view-head h1, .view-head h2, .view-head .vt { font-weight: 400; font-size: var(--t-title); line-height: 1; text-transform: none; letter-spacing: -0.015em; margin-bottom: 14px; }
 .view-head .dek { font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-2); max-width: 30em; }
 
-/* ---------- suppliers ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 14px; }
-.filters input, .filters select { font: inherit; font-family: var(--font-mono); font-size: 13px; padding: 8px 10px; border: 1px solid var(--control-edge); border-radius: 0; background: var(--bg); color: var(--ink); min-width: 180px; }
-.filters input::placeholder { color: var(--muted); }
-/* the selects drop the browser's rounded arrow for a hairline chevron, square like the inputs beside them */
-.filters select {
-  -webkit-appearance: none; appearance: none; padding-right: 30px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
-  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
-}
-.filters input:focus-visible, .filters select:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+/* ---------- chips, buttons and counts ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .chips button { font-family: var(--font-ui); font-weight: 400; font-size: 13.5px; line-height: 1; letter-spacing: 0; padding: 8px 12px; min-height: 32px; border: 1px solid var(--control-edge); border-radius: 999px; background: none; color: var(--ink); }
 .chips button:hover { border-color: var(--ink); }
 .chips button b { font-family: var(--font-ui); font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chips button[aria-pressed="true"] b { color: var(--bg); opacity: 0.7; }
-.sup-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-weight: 500; font-size: 14px; line-height: 1.2; letter-spacing: 0; text-transform: none; padding: 9px 16px; min-height: 38px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-ink); }
 .btn:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--bg); }
 .btn.ghost:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
-.sup-wrap { overflow-x: auto; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); border-radius: 0; margin-bottom: 40px; }
-.sup { border-collapse: collapse; width: 100%; font-size: var(--fs-note); line-height: 1.4; }
-.sup th { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); background: var(--bg); text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line-2); white-space: nowrap; position: sticky; top: 0; }
-.sup th button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
-.sup th[aria-sort="ascending"] button::after { content: " \25B2"; color: var(--accent); }
-.sup th[aria-sort="descending"] button::after { content: " \25BC"; color: var(--accent); }
-.sup td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.sup td.name b { font-weight: 600; display: block; }
-.sup td.name span { font-family: var(--font-mono); font-size: var(--fs-ui-s); color: var(--muted); }
-.sup td.role { min-width: 380px; max-width: 640px; color: var(--ink-2); font-size: var(--fs-note); }
-.sup td .cc { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; }
-.chk { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap-s); letter-spacing: 0; padding: 2px 7px; border-radius: 0; border: 1px solid var(--line-2); white-space: nowrap; }
-.chk.Critical { border-color: var(--accent); color: var(--accent); background: none; }
-.chk.Important { color: var(--ink-2); }
-.chk.Contested { border-style: dashed; color: var(--ink-2); }
-.chk.Diversified { color: var(--muted); }
-.sup tr:hover td { background: var(--bg-2); }
 .count { font-family: var(--font-mono); font-size: var(--fs-ui-s); color: var(--muted); letter-spacing: 0.01em; }
 
 /* ---------- geopolitics ---------- */
-.matrix-wrap { overflow-x: auto; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); border-radius: 0; margin: 18px 0 8px; }
-.matrix { border-collapse: collapse; width: 100%; font-size: var(--fs-note); font-variant-numeric: tabular-nums; }
-.matrix th { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line-2); background: none; text-align: center; }
-.matrix th:first-child { text-align: left; }
-.matrix td { padding: 0; border-bottom: 1px solid var(--line); text-align: center; }
-.matrix td:first-child { text-align: left; padding: 8px 10px 8px 0; font-weight: 500; font-size: var(--fs-note); white-space: nowrap; max-width: 260px; }
-#exposure-table td:first-child { white-space: normal; min-width: 200px; width: 28%; }
-/* the China revenue table shades in ink (AA on every cell, both themes) and marks each firm's highest year in garnet, as its panel does */
-#exposure-table td .cell { background: color-mix(in srgb, var(--ink) calc(var(--v) * 0.3%), transparent); }
-#exposure-table td .cell.is-peak { color: var(--accent-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent-fill); }
-:root[data-theme="dark"] #exposure-table td .cell.is-peak { color: var(--ink); } /* dark: the red figure fell to 3.0:1 on its heat cell, so the peak keeps its weight and garnet rule in ink */
-.matrix td:first-child small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0.04em; }
-.matrix td .cell { display: block; padding: 9px 6px; color: var(--ink); background: color-mix(in srgb, var(--ctx) calc(min(var(--v), 60) * 1.66%), transparent); } /* a light tint that deepens with the share; never the accent */
-.matrix td .cell[data-hi="1"] { font-weight: 700; }
-.matrix td .cell.zero { color: var(--muted); }
-.matrix-note { font-family: var(--font-mono); font-size: var(--fs-ui-s); color: var(--muted); margin: 8px 0 30px; line-height: 1.5; }
 .timeline { list-style: none; margin: 18px 0 40px; padding: 0; }
 .timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
 .timeline .d { font-family: var(--font-ui); font-size: 12px; color: var(--muted); letter-spacing: 0.01em; padding-top: 3px; font-variant-numeric: tabular-nums; }
@@ -603,8 +559,6 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .tier-key { font-family: var(--font-mono); font-size: var(--fs-cap); color: var(--muted); margin: 6px 0 10px; }
 
 /* ---------- controls view ---------- */
-.matrix td .cell { text-decoration: none; }
-.matrix td a.cell:hover { outline: 1px solid var(--accent); }
 .controls-intro { max-width: 66ch; color: var(--ink-2); font-size: var(--t-text); }
 
 /* ---------- research tools ---------- */
@@ -713,13 +667,7 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
 
-/* ---------- sub-tabs inside a view (Controls: what the rules did / China revenue share) ---------- */
-/* sub-tabs (Export Controls): Hanken words over a hairline, the current one on a 2 px wine rule, the reader's place */
-.subtabs { display: flex; gap: 28px; margin: 40px 0 0; border-bottom: 1px solid var(--line-2); }
-.subtabs a { font-family: var(--font-ui); font-weight: 400; font-size: 17px; line-height: 1; letter-spacing: 0; color: var(--ink-2); text-decoration: none; padding: 12px 0 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.subtabs a:hover { color: var(--ink); }
-.subtabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-@media (max-width: 760px) { .subtabs { gap: 22px; margin-top: 28px; } .subtabs a { font-size: 16px; } }
+/* ---------- the masthead's tabs between a phone and a wide laptop ---------- */
 @media (min-width: 901px) and (max-width: 1100px) { .tabs a { padding: 0 6px; font-size: 14px; } .tabs { gap: 2px; } }
 @media (min-width: 901px) and (max-width: 960px) { .tabs a { padding: 0 4px; } } /* the phone strip (900 px and below) sets its own size */
 
@@ -738,62 +686,6 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
 .howto .howto-lede { font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-2); max-width: 30em; margin: 0 0 26px; }
 @media (max-width: 640px) { .howto .howto-lede { font-size: var(--fs-plain); } }
 .howto p { font-size: var(--fs-plain); line-height: 1.5; }
-
-/* ---------- China exposure charts ---------- */
-.ex-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap-s); letter-spacing: 0; color: var(--muted); margin: 14px 0 6px; }
-.ex-legend i { display: inline-block; vertical-align: middle; margin-right: 7px; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
-/* the context bars recede to a mid gray, so the peak year differs from them in lightness as well as hue (3.0:1 against the
-   garnet in light; dark already separates, 3.5:1 against the wine) */
-.ex-legend, .ex-panel { --ex-bar: var(--ctx); } /* the chart rule: each firm's peak year in wine, the other years in the light tint */
-.ex-legend .lg-bar { width: 10px; height: 12px; border-radius: 0; background: var(--ex-bar); }
-.ex-legend .lg-top { width: 10px; height: 12px; border-radius: 0; background: var(--accent-fill); }
-.ex-legend .lg-rule { width: 1px; height: 12px; border-radius: 0; border-left: 1px solid var(--ink); background: none; opacity: 0.4; }
-.ex-cat { grid-column: 1 / -1; margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap); letter-spacing: 0; color: var(--ink-2); }
-.ex-cat:first-child { margin-top: 4px; }
-.ex-panel .tick { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
-.ex-pnote { margin: 4px 0 0; font-family: var(--font-ui); font-size: 12px; line-height: 1.4; color: var(--muted); } /* what the share measures, where it differs from the firm's other published share (final QA B10) */
-.ex-panel .bar { fill: var(--ex-bar); }
-.ex-panel .bar.top { fill: var(--accent-fill); }
-/* a hovered bar darkens; the peak keeps its wine */
-.ex-panel a:hover rect, .ex-panel a:hover circle { fill: var(--ink-2); stroke: none; }
-.ex-panel a:hover rect.top { fill: var(--accent-fill); }
-.ex-panel .share { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
-.ex-panel .share.top { fill: var(--accent-ink); font-weight: 700; }
-.ex-panel .val { font-family: var(--font-mono); font-size: 11px; font-weight: 500; fill: var(--ink); }
-.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px 22px; margin: 6px 0 12px; }
-/* each category is a group (exposureViz in build/build.js). Where subgrid works, a group spans as many columns as it has panels,
-   up to the grid's own, and the grid packs densely, so the one-firm categories share a row. Without it the groups dissolve
-   into the grid and every category takes its own row */
-.ex-group { display: contents; }
-.ex-group .ex-cat { margin-top: 18px; }
-.ex-group:first-child .ex-cat { margin-top: 4px; }
-@supports (grid-template-columns: subgrid) {
-  #exposure-viz { container: exv / inline-size; }
-  .ex-grid { --cols: 1; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: row dense; gap: 18px 22px; }
-  @container exv (min-width: 500px) { .ex-grid { --cols: 2; } }
-  @container exv (min-width: 760px) { .ex-grid { --cols: 3; } }
-  @container exv (min-width: 1010px) { .ex-grid { --cols: 4; } }
-  @container exv (min-width: 1260px) { .ex-grid { --cols: 5; } }
-  .ex-group { display: grid; grid-template-columns: subgrid; row-gap: 14px; align-content: start; grid-column: span min(var(--n), var(--cols)); }
-  .ex-group .ex-cat, .ex-group:first-child .ex-cat { grid-column: 1 / -1; margin: 10px 0 0; }
-}
-.ex-panel { margin: 0; padding: 10px 0 6px; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
-.ex-panel figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 4px; }
-.ex-panel figcaption b { font-size: 15px; white-space: nowrap; } /* fitted to the small multiples: 16.5 px wraps the peak line beside it */
-.ex-panel figcaption span { font-family: var(--font-mono); font-size: var(--fs-cap-s); letter-spacing: 0; color: var(--muted); text-align: right; }
-@media (min-width: 600px) { .ex-panel figcaption, .ex-panel figcaption b { display: block; } .ex-panel figcaption span { display: block; margin-top: 2px; text-align: left; } } /* the longest peak line (184 px) fits the narrowest panel (234 px) */
-.ex-panel svg { display: block; width: 100%; height: auto; }
-.ex-panel .grid { stroke: var(--line); stroke-dasharray: 2 3; }
-.ex-panel .rule { stroke: var(--ink); stroke-dasharray: none; opacity: 0.22; } /* the rule dates are solid hairlines; the counting-basis change is the only dashed line */
-.ex-panel .axis { stroke: var(--line-2); }
-.ex-panel .area { fill: var(--ink); fill-opacity: 0.07; }
-.ex-panel .line { fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linejoin: round; }
-.ex-panel .pt { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
-.ex-panel .pt.peak { fill: var(--ink); stroke: var(--ink); }
-.ex-tip { position: absolute; z-index: 40; max-width: 320px; padding: 8px 10px; background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: var(--fs-ui-s); line-height: 1.45; border-radius: 0; pointer-events: none; }
-@media (hover: hover) { .ex-tip { pointer-events: auto; } } /* a mouse can move onto the tip and it stays (WCAG 1.4.13); a tap still reaches the bar */
-.ex-tip b { display: block; font-size: 14px; margin-bottom: 2px; }
-.table-view > summary { cursor: pointer; font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-cap); letter-spacing: 0; color: var(--muted); margin: 10px 0 4px; }
 
 /* ---------- chain strip: every stage, scored, always in the same order ---------- */
 .chain { padding: 18px 0 20px; border-top: 1px solid var(--line); }
@@ -1257,8 +1149,6 @@ sup.cite a::before, .ch-copy::before, .permalink::before, .fc-more::before, .gl-
   #app { padding-top: 0; } .column { width: 100%; padding: 0; } body { font-size: 11pt; background: #fff; color: #000; }
   .chapter { break-before: page; }
 }
-.ex-panel .dot { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.5; }
-.ex-panel .dot.last { fill: var(--ink); }
 
 /* print keeps the scale the PDFs were set in (20 / 18.5 of the Literata sizes) */
 /* a phone's reading text at 16 px everywhere, where the desktop has 18: Source Serif's large lowercase reads at 16 px about as

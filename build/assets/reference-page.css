@@ -1,8 +1,7 @@
 /* The reference pages (dist/suppliers/, dist/export-controls/, dist/chips/, dist/glossary/, written by
    build/modules/reference-pages.js). Inlined after build/assets/chapter-page.css, whose tokens, type, masthead, footer and
    rules they share, and minified the same way, so keep it short and free of commas inside strings.
-   A wider column for the ledgers and tables; running text keeps the reading measure. Wide tables scroll inside their own
-   frame with the first column pinned, so the page itself never scrolls sideways. */
+   A wider column for the ledgers; running text keeps the reading measure. */
 .page.ref { max-width: calc(1160px + 2 * var(--gutter)); }
 .ref .ch-head { max-width: 52em; }
 /* the head as the views' (redesign stage 3): the title in the display face, 400, at display size over its standfirst */
@@ -92,46 +91,6 @@
 .ev .row-body p.sum { color: var(--ink-2); }
 .host { color: var(--muted); font-weight: 400; margin-left: 6px; }
 
-/* tables: in a frame that scrolls sideways when it must, the first column pinned */
-.tbl { overflow-x: auto; margin: 10px 0 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); -webkit-overflow-scrolling: touch; }
-.tbl table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--fs-note); line-height: 1.4; font-variant-numeric: tabular-nums; }
-.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
-.tbl thead th { font-family: var(--font-label); font-size: var(--fs-cap-s); font-weight: 500; letter-spacing: 0; color: var(--muted); vertical-align: bottom; border-bottom-color: var(--line-2); }
-.tbl tbody tr:last-child > * { border-bottom: 0; }
-.tbl th:first-child, .tbl td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-left: 0; padding-right: 14px; box-shadow: inset -1px 0 0 var(--line); }
-.tbl tbody th { font-weight: 500; font-family: var(--font-body); font-size: var(--fs-note); color: var(--ink); }
-.tbl .num { text-align: right; white-space: nowrap; }
-.tbl .sub { display: block; font-family: var(--font-label); font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-.tbl .nil { color: var(--muted); font-style: italic; white-space: nowrap; }
-.tbl tr:target > * { background: var(--accent-soft); }
-.tbl tr:target > :first-child { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
-.tbl tr { scroll-margin-top: 16px; }
-.tbl-cue { display: none; margin: 0 0 4px; font-family: var(--font-label); font-size: var(--fs-ui-s); color: var(--muted); }
-.tbl-cue.always { display: block; }
-@media (max-width: 760px) { .tbl-cue { display: block; } }
-
-/* China's share of revenue: one cell a filing */
-.ex th:first-child { min-width: 11em; max-width: 15em; white-space: normal; }
-.ex td { padding: 0; text-align: center; min-width: 4.6em; }
-.ex thead th { text-align: center; padding-right: 0; }
-.ex thead th:first-child { text-align: left; }
-.ex .sh { display: block; padding: 9px 6px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.ex a.sh:hover { background: var(--bg-2); }
-.ex .sh.none { color: var(--muted); }
-.ex .sh.peak { color: var(--accent-ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); } /* the chart rule: the peak in wine, as the app's table marks it */
-.ex td.brk { box-shadow: inset 2px 0 0 var(--ink-2); }
-.ex-key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 4px 0 0; font-family: var(--font-label); font-size: var(--fs-ui-s); color: var(--muted); }
-.ex-key i { display: inline-block; vertical-align: -2px; margin-right: 7px; width: 18px; height: 12px; }
-.ex-key .k-peak { box-shadow: inset 0 -2px 0 var(--accent); }
-.ex-key .k-brk { width: 2px; background: var(--ink-2); }
-
-/* the chips: one row a chip */
-.chips-t td, .chips-t th { min-width: 7.5em; }
-.chips-t th:first-child { min-width: 9.5em; max-width: 12em; }
-.chips-t td.wide { min-width: 11em; }
-.chips-t tbody th a { color: var(--ink); text-decoration: none; }
-.chips-t tbody th a:hover { color: var(--accent); }
-.chips-t sup.cite { font-size: max(11px, 0.75em); }
 .srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22em, 100%), 1fr)); gap: 0 40px; }
 .srcs section { padding: 14px 0 12px; border-top: 1px solid var(--line); scroll-margin-top: 16px; min-width: 0; }
 .srcs section:target { box-shadow: inset 3px 0 0 var(--accent); padding-left: 12px; background: var(--accent-soft); }
@@ -245,9 +204,7 @@ a.latest-row:hover .latest-go { text-decoration-color: var(--accent); }
 }
 
 @media print {
-  .tbl { overflow: visible; }
-  .tbl th:first-child, .tbl td:first-child { position: static; box-shadow: none; }
-  .jump, .refnav, .tbl-cue, .gl-thumb { display: none !important; }
+  .jump, .refnav, .gl-thumb { display: none !important; }
   .gl-cols { column-rule: 0; }
   .row, .card, .srcs section { break-inside: avoid; }
 }

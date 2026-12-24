@@ -4,7 +4,7 @@ const fs = require('fs');
 process.chdir(require('path').resolve(__dirname, '..', '..')); // reads dist/, data/ and content/ from the repository root, wherever it is run from
 // Known problems that are accepted on purpose, each with its reason. A problem goes here only when the data is right as it is.
 const ALLOWED = {
-  'exposure row for Veeco Instruments has no supplier entry': 'Veeco files a China share, so it has a China revenue panel, but it is not in the supplier list. data/exposure-notes.md classes it as Deposition & Etch.',
+  'exposure row for Veeco Instruments has no supplier entry': 'Veeco files a China share, so it has a China revenue chart, but it is not in the supplier list. data/exposure-notes.md classes it as Deposition & Etch.',
 };
 /* The pages: the home page, the Glossary's page, dist/glossary/ (since 30 Oct 2026, with its rows and every entry's words
    in its HTML; until then the home page's, filled from dist/assets/glossary.js), the contents page, dist/supply-chain/,
@@ -25,7 +25,7 @@ const views = new Set((html.match(/data-view="([^"]+)"/g) || []).map((m) => m.sl
 const problems = [];
 // 1. internal hrefs: a fragment on its own page, a route on the home page, and a link to another page (a chapter's, at an
 //    anchor) to a page in dist/ that holds the anchor
-const routes = new Set(['/', '/home', '/stack', '/chain', '/intro', '/walk', '/briefing', '/suppliers', '/geopolitics', '/controls', '/export-controls', '/thresholds', '/exposure', '/glossary', '/sources']); // Router VIEWS in src/app.js
+const routes = new Set(['/', '/home', '/stack', '/chain', '/intro', '/walk', '/briefing', '/suppliers', '/geopolitics', '/controls', '/export-controls', '/thresholds', '/glossary', '/sources']); // Router VIEWS in src/app.js
 const badHref = {};
 const bad = (p, h) => { const k = `${h} on ${p.path}`; badHref[k] = (badHref[k] || 0) + 1; };
 const routeOk = (b) => routes.has('/' + b.split('?')[0].split('/')[1]);
@@ -75,7 +75,7 @@ termRefs.forEach((t) => { if (!termNames.has(t.toLowerCase())) problems.push(`po
 // country codes
 const COUNTRY = new Set(['US', 'NL', 'JP', 'TW', 'KR', 'CN', 'DE', 'GB', 'IL', 'AT', 'MY', 'SG', 'FR', 'CH', 'IE', 'IN', 'VN', 'TH', 'PH', 'MX', 'CA', 'BE', 'IT', 'SE', 'FI', 'DK', 'AE', 'SA', 'AU', 'HK', 'NO', 'CZ', 'HU', 'ES', 'RU', 'UA', 'BR']);
 suppliers.forEach((s) => { if (!COUNTRY.has(s.country)) problems.push(`supplier ${s.name}: country ${s.country}`); if (s.revenueUSDb != null && (s.revenueUSDb <= 0 || s.revenueUSDb > 1000)) problems.push(`supplier ${s.name}: revenue ${s.revenueUSDb}`); });
-// a firm on the China revenue panel is in the supplier list under its own name, an alias or a division of it (Cadence Design
+// a firm with a China revenue chart is in the supplier list under its own name, an alias or a division of it (Cadence Design
 // Systems, Samsung Memory), joined by build/exposure.js as the site joins them; one line for each firm that is not
 const exJoin = require('../../build/exposure.js').exposureIndex(exposure);
 const supNames = new Set(suppliers.map((s) => s.name).concat(suppliers.map((s) => exJoin.firmOf(s.name)).filter(Boolean)));
@@ -167,8 +167,9 @@ if (/undefined|\bNaN\b|\[object Object\]/.test(html)) problems.push('the page te
   }
   cardWarn.forEach((w) => console.log('warn: ' + w));
 }
-// 5. The pages' own checks: the figures AI Chips prints against data/landscape.json, and its answers to all 703 pairs
-for (const f of ['chips-agree.js', 'chips-pairs.js']) {
+// 5. The pages' own checks: the figures AI Chips prints against data/landscape.json, its answers to all 703 pairs, and every screen of
+//    Suppliers against its record of makers, its sources and CSET's table
+for (const f of ['chips-agree.js', 'chips-pairs.js', 'suppliers-agree.js']) {
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, f)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
   catch (e) { problems.push(`${f}: ${String(e.stdout || e.message).trim().split('\n').slice(-12).join(' / ')}`); }
 }
