@@ -125,7 +125,7 @@ Epoch AI's estimate includes 430,000 of the older 910C, made with foreign HBM le
 
 *Figure 7. Huawei's AI chips a year, in millions, estimated and forecast.* "Epoch AI", 2025: 0.8. 2026: 1.5. "AEI", 2026: 1.35. 2027: 1.1, 2.1 and 3.2. 2028: 3.3, 6.7 and 10. Under each bar of 2027 and 2028 stands "25%", "50%" or "75%", and under AEI's name "by share of the memory and packaging China gets".
 
-Beside it: Two researchers at the American Enterprise Institute (AEI), a Washington think tank, make three forecasts for 2027 and three for 2028. In them China gets 25, 50 or 75 percent of the memory and packaging it needs. Their 2026 figure is Huawei's reported production target. [out-02] Even in the highest case, they say, the chips Huawei makes in 2028 would have 13 percent of the computing power of those Nvidia, Google and Amazon make that year. [out-05]
+Beside it: In a working paper for the American Enterprise Institute (AEI), a Washington think tank, Ryan Fedasiuk and Satvik Pendyala make three forecasts for 2027 and three for 2028. In them China gets 25, 50 or 75 percent of the memory and packaging it needs. Their 2026 figure is Huawei's reported production target. [out-02] Even in the highest case, they say, the chips Huawei makes in 2028 would have 13 percent of the computing power of those Nvidia, Google and Amazon make that year. [out-05]
 
 *Figure 8. Compute sold worldwide each year, in millions of Nvidia B300 equivalents.* "Compute in US-designed chips" 2026: 17. 2027: 47. 2028: 76. 2029: 108. 2030: 150. "Compute in chips with logic made in China" 2026: 0.3. 2027: 1.1. 2028: 1.6. 2029: 5.4. 2030: 19.
 

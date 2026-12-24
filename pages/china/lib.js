@@ -37,12 +37,22 @@ const ZH = {
 const PAGES = { 'tools-materials-x02': 'pages 29 and 30', 'out-01': 'page 43', 'out-02': 'pages 18 and 19', 'v2-18': 'section 2', 'v2-20': 'section 3' }; // the makers' names stand on both
 const NOTES = { 'ascend-29': 'Epoch AI calls the photograph of the 950PR “purported”.' }; // a word of the source on what it rests on
 const docs = [], byKey = {}, SRC = [], srcOf = {};
+/* who wrote a document that the ledger files under its publisher alone, from the document's own byline, read 24 December 2026 */
+const BY = {
+  'https://epoch.ai/data-insights/us-vs-china-eci': 'Luke Emberson',
+  'https://epoch.ai/data-insights/open-closed-eci-gap': 'Jack Edwards and Luke Emberson',
+  'https://epoch.ai/publications/evidence-of-distillation': 'Samuel Prieto and Vanessa Bates Ramirez',
+  'https://ifp.org/how-to-increase-americas-ai-lead-over-china/': 'Tim Fist, Georgia Adamson and Konstantin Pilz',
+  'https://techstatecraft.org/duv/': 'Nicholas Brown and Saif M. Khan',
+  'https://cset.georgetown.edu/article/inside-beijings-chipmaking-offensive/': 'Jacob Feldgoise and Hanna Dohmen',
+  'https://www.aei.org/wp-content/uploads/2026/07/Voltcraft-Industrial-Competition-in-the-Age-of-AI-Working-Paper.pdf': 'Ryan Fedasiuk and Satvik Pendyala',
+};
 function src(id) {
   if (REFUSED.includes(id)) throw new Error('refused source ' + id);
   if (srcOf[id]) return srcOf[id];
   const c = LED[id]; if (!c) throw new Error('no claim ' + id);
   const urls = c.source.split(/\s*;\s*/), key = urls.map((u) => u.replace(/#.*$/, '')).join('|');
-  if (!byKey[key]) { const z = Object.keys(ZH).find((k) => LED[k].source.replace(/#.*$/, '') === key); docs.push(byKey[key] = { n: docs.length + 1, pub: (z ? ZH[z][1] : c.publisher) + (/\(Venkat Somala\)$/.test(c.title) ? ' (Venkat Somala)' : ''), title: (z ? ZH[z][0] : c.title).replace(/ \(Venkat Somala\)$/, '').replace(/\.$/, ''), zh: !!z, read: READ.some((r) => LED[r].source.replace(/#.*$/, '') === key), dates: [], urls: urls, pubs: c.publisher.split(/,\s*/) }); }
+  if (!byKey[key]) { const z = Object.keys(ZH).find((k) => LED[k].source.replace(/#.*$/, '') === key); docs.push(byKey[key] = { n: docs.length + 1, pub: (z ? ZH[z][1] : c.publisher) + (/\(Venkat Somala\)$/.test(c.title) ? ' (Venkat Somala)' : BY[key] && !c.publisher.includes(BY[key]) ? ' (' + BY[key] + ')' : ''), title: (z ? ZH[z][0] : c.title).replace(/ \(Venkat Somala\)$/, '').replace(/\.$/, ''), zh: !!z, read: READ.some((r) => LED[r].source.replace(/#.*$/, '') === key), dates: [], urls: urls, pubs: c.publisher.split(/,\s*/) }); }
   const d = byKey[key]; if (!d.dates.includes(c.date)) d.dates.push(c.date);
   const at = urls.length > 1 ? '' : (/#page=(\d+)/.exec(c.source) || [])[1]; // the page inside the document, where the ledger has it
   SRC.push({ d: d, urls: urls, at: PAGES[id] || (at ? 'page ' + at : ''), note: NOTES[id] || '' }); used[id] = 1; return (srcOf[id] = { n: d.n, i: SRC.length - 1 });
