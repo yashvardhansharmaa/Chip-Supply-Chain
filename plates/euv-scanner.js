@@ -1,6 +1,6 @@
 /* =====================================================================================================
    04 Lithography: an EUV scanner with the middle of its front and roof taken off (24 Dec 2026; the owner: "having that figure as
-   the main figure would be great"). It is the machine of the former figure 04.6 (media/euv-parts-scanner-*.webp, scene
+   the main figure would be great"). It is the machine of the former figure 04.6 (its picture left the site that day, scene
    qa/dominant-firms/euv/a/scanner.py in the main checkout, checked by two engineers on 23 Dec 2026), drawn anew in the plate kit
    at the same places. One unit is a hundredth of the machine's height; x runs along the front, y up, z toward the reader.
    WHAT IT WAS DRAWN AFTER: ASML's pictures of the NXE:3400, the closed machine from the corner and its front open
@@ -10,14 +10,18 @@
    TRUE: the order of the light, from the source over four mirrors to the mask and over six more to the wafer; which mirrors face up
    and which down; the illuminator's mirrors in metal, the projection's in brown glass-ceramic (Zeiss, slide 6 of
    https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf); the light crosses no solid, and it is one flat line, a mark.
-   DRAWN LARGER: the wafers 1.4 times and the mask 3.2 times (the caption says so), the mirrors 1.2 times (on the home page only
-   the four of metal, so that the light between the others stays open).
+   DRAWN LARGER: the wafers 1.4 times (1.5 on the home page) and the mask 2.1 times, so that the mask is no wider than the wafer (the caption says both).
+   DRAWN SMALLER: the mirrors. The largest of the projection's is about 0.7 of its real width, 450 mm on a Starlith 3400
+   (Zeiss, slide 22 of https://www.euvlitho.com/2019/P24.pdf), and about 0.6 on the home page, so that the light between them stays open.
    LEFT OUT: the laser, most electronics, pipes and cables, the robot, whatever stands deeper in. The mask hangs under its stage; the
    lid of the optics' chamber is cut away in front of it, so it can be seen (on the home page along its whole front).
    No name and no logo stands on the machine.
    Order: a machine one looks into cannot be sorted by the depth of its parts' centres. spec.solve sorts it by the planes between its
    parts (arrange, below), so it holds at every turn. params.home is the home page's version, fewer and larger details.
-   Its labels stand in rows at every width (spec.rows, plates/wafer-cost.js). */
+   The home page's drawing also has a thinner light, and its outline on the ground stands spec.padOut further out than the machine
+   (src/modules/frontispiece.js). Its colours are the chapter's.
+   Its labels stand in rows at every width (spec.rows, plates/wafer-cost.js), and as numbers alone too, on a phone (spec.rowsNum, the
+   gap between two numbers there), so the machine keeps the full width and no leader crosses the light. */
 (function (P) {
   var X = P && P.REAL; if (!X) return;
   // the machine's own materials. The white panels keep one tone a side (kMin), so the machine stays white on its shade sides
@@ -44,24 +48,32 @@
   for (var a in add) X[a] = add[a];
 
   /* the painter's order of a model one looks into (spec.solve). Two parts that a plane parallel to the axes parts have a true order:
-     the one on the reader's side of it is never hidden by the other. Where no plane parts them, the one built later stands in
-     front. The order depends only on which way each axis points, so it is worked out once for each eighth of the view */
+     the one on the reader's side of it is never hidden by the other. A slanted part needs planes of its own slant, which the model
+     names by their normals (spec.planes). Where no plane parts two, the one built later stands in front. Turned past straight on, an
+     item is painted over the parts in its list it.over, whatever the planes say. Which way each normal points settles most pairs, and the
+     parts' depth at the angle settles the rest, so the order is worked out again every few degrees of a turn (PP.paint, key) */
   var PP = P.Plate.prototype;
   if (PP._solveFlag) return; PP._solveFlag = true;
+  function normals(m) { return [[1, 0, 0], [0, 1, 0], [0, 0, 1]].concat(m.spec.planes || []); }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function boxes(m) {
+    var N = normals(m);
     return m.S.map(function (it) {
-      var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], put = function (x, y, z) { var p = [x, y, z]; for (var i = 0; i < 3; i++) { if (p[i] < lo[i]) lo[i] = p[i]; if (p[i] > hi[i]) hi[i] = p[i]; } };
+      var lo = N.map(function () { return 1e9; }), hi = N.map(function () { return -1e9; }), put = function (x, y, z) { for (var i = 0; i < N.length; i++) { var p = N[i][0] * x + N[i][1] * y + N[i][2] * z; if (p < lo[i]) lo[i] = p; if (p > hi[i]) hi[i] = p; } };
       if (it.kind === 'solid') for (var f = it.f0; f < it.f1; f++) m.F[f].v.forEach(function (v) { put(m.V[v * 3], m.V[v * 3 + 1], m.V[v * 3 + 2]); });
       else it.pts.forEach(function (p) { put(p[0], p[1], p[2]); });
       return { it: it, lo: lo, hi: hi, part: it.part };
     });
   }
-  function order(B, O, v) {
-    var n = B.length, i, j, k, behind = [], left = [], out = [], TOL = 1.1;
+  // v: how each normal points to the reader, o: how far each part stands out along each normal
+  function order(B, o, v) {
+    var n = B.length, i, j, k, behind = [], left = [], out = [], TOL = 1.1, over = function (p, q) { return v[0] < 0 && !!p.over && p.over.indexOf(q) >= 0; };
     for (i = 0; i < n; i++) { behind.push([]); left.push(0); }
     for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
-      var a = B[i], b = B[j], oa = O[a.part], ob = O[b.part], fa = false, fb = false, parted = false;
-      for (k = 0; k < 3; k++) {
+      var a = B[i], b = B[j], oa = o[a.part], ob = o[b.part], fa = false, fb = false, parted = false;
+      if (over(a.it, b.it)) { behind[j].push(i); left[i]++; continue; }
+      if (over(b.it, a.it)) { behind[i].push(j); left[j]++; continue; }
+      for (k = 0; k < v.length; k++) {
         var ab = a.hi[k] + oa[k] - b.lo[k] - ob[k], ba = b.hi[k] + ob[k] - a.lo[k] - oa[k];  // how far they run into each other
         if (Math.min(ab, ba) > TOL) continue;
         parted = true;
@@ -72,7 +84,7 @@
       if (!parted) fb = true;
       if (fb) { behind[i].push(j); left[j]++; } else { behind[j].push(i); left[i]++; }
     }
-    var dep = B.map(function (b) { var o = O[b.part], d = 0; for (var q = 0; q < 3; q++) d += v[q] * ((b.lo[q] + b.hi[q]) / 2 + o[q]); return d; }), done = new Array(n);
+    var dep = B.map(function (b) { var d = 0; for (var q = 0; q < 3; q++) d += v[q] * ((b.lo[q] + b.hi[q]) / 2 + o[b.part][q]); return d; }), done = new Array(n);
     for (var r = 0; r < n; r++) {
       var best = -1;
       for (i = 0; i < n; i++) if (!done[i] && (best < 0 || left[i] < left[best] || (left[i] === left[best] && dep[i] < dep[best]))) best = i;
@@ -80,15 +92,23 @@
     }
     return out;
   }
+  // numbers alone stand in the rows too where the model asks (spec.rowsNum): the kit would set them in columns, on leaders across the drawing
+  // (they stand closer than words do, each over its own dot: the gap is set here, since the kit asks for the rows before it lays them out)
+  var rowsOn = PP.rowsOn;
+  PP.rowsOn = function (w) {
+    var m = this.m, n = m.spec.rowsNum;
+    if (n) m.spec.rowGap = { t: this.labelStyle(w).numbersOnly ? n : m.spec.rowsGap };
+    return rowsOn.call(this, w) || !!(n && w < 560 && this.lod === 'full' && !this.o.noLabels && m.callouts.length);
+  };
   var paint = PP.paint;
   PP.paint = function (st) {
     var m = this.m;
     if (m.spec.solve) {
       var bx = m._bx || (m._bx = boxes(m)), lod = st.lod || this.lod, O = this.offsets(st.k == null ? 1 : st.k, lod === 'thumb').o, R = P.viewM(m.yaw0 + (st.dyaw || 0), m.elev + (st.delev || 0));
-      var v = [R[6], R[7], R[8]], key = v.map(function (q) { return Math.abs(q) < 0.012 ? 0 : q > 0 ? 1 : -1; }).join() + '|' + O.map(function (o) { return o.map(function (q) { return Math.round(q * 4); }).join(); }).join(';');
+      var N = m._nrm || (m._nrm = normals(m)), v = N.map(function (n) { return dot(n, [R[6], R[7], R[8]]); }), key = v.map(function (q) { return (Math.abs(q) < 0.012 ? 0 : q > 0 ? 1 : -1) + ':' + Math.round(q * 20); }).join() + '|' + O.map(function (o) { return o.map(function (q) { return Math.round(q * 4); }).join(); }).join(';');
       if (m._ordKey !== key) {
         m._ordKey = key;
-        var all = order(bx, O, v);
+        var all = order(bx, O.map(function (o) { return N.map(function (n) { return dot(n, o); }); }), v);
         m.parts.forEach(function (p, i) { p.items = i ? [] : all; }); m.parts[0].mode = 'fixed';
       }
     }
@@ -99,7 +119,7 @@
 R('euv-scanner', function (m, params) {
   var HOME = !!(params && params.home);
   var L = 241, H0 = 100, F = 93, X0 = 0.254 * L, X1 = 0.911 * L, BAY0 = 0.065 * L, BAY1 = 0.197 * L, MID = 0.474 * H0, DEEP = F - 52;
-  var d = function (k) { return F - k; }, S = 1 / 39.3, AT = function (x, y) { return [131.5 + x * S, 33.4 + y * S]; }, OPT = d(16);
+  var d = function (k) { return F - k; }, S = 1 / 39.3, AT = function (x, y) { return [131.5 + x * S, 33.4 + y * S]; }, OPT = d(16), SRC = d(19);
   var cx = L / 2, cz = F / 2;                                        // the model stands on the middle of its own footprint
   var P3 = function (p) { return [p[0] - cx, p[1], p[2] - cz]; };
   var fm = function (r) { return { d: 0.1, real: r }; };
@@ -119,6 +139,13 @@ R('euv-scanner', function (m, params) {
   var mark = function (pts, real) { return { pts: pts, closed: true, lw: 0, real: real, fill: fm(real) }; };
   var slotZ = function (x, y, w, h, z, real) { return mark([[x - w / 2, y - h / 2, z], [x + w / 2, y - h / 2, z], [x + w / 2, y + h / 2, z], [x - w / 2, y + h / 2, z]], real || 'scSeam'); };
   var slotX = function (z, y, w, h, x, real) { return mark([[x, y - h / 2, z - w / 2], [x, y - h / 2, z + w / 2], [x, y + h / 2, z + w / 2], [x, y + h / 2, z - w / 2]], real || 'scSeam'); };
+  // a solid given face by face, each a normal and its corners in the machine's own coordinates
+  function form(faces, real) {
+    var at = {}, v = function (p) { var k = p.join(); return at[k] == null ? (at[k] = m.v(P3(p))) : at[k]; };
+    m.real(real); m.begin('light', { noCast: true });
+    faces.forEach(function (f) { m.face(f[1].map(v), f[0]); });
+    return m.end();
+  }
   // a tube along a path, one solid
   function tube(path, r, real, n) {
     m.real(real); n = n || 12;
@@ -211,8 +238,18 @@ R('euv-scanner', function (m, params) {
   // ---- the optics: the chamber, open in front, the two backs, ten mirrors
   var opt = m.part('optics', { ex: [0, 0, 80], seq: 2 });
   var c0 = 107.5, c1 = 182, cy = 82, cf = d(9), cb = d(48), MX = AT(113, 1650)[0], MY = AT(113, 1650)[1], n0 = MX - 13, n1 = MX + 13;
-  box(c0 + 3.2, 36, cb, c1 - 7, cy - 5.6, d(43), 'scHollow', { noCast: true, skip: ['py'] });
-  box(c0, 47, cb, c0 + 3.2, cy - 5.6, cf, 'scPale', { noCast: true, skip: HOME ? [] : ['py'] }); box(c1 - 7, 31, cb, c1, cy - 5.6, cf, 'scPale', { noCast: true, skip: HOME ? [] : ['py'] });
+  var wall = box(c0 + 3.2, 36, cb, c1 - 7, cy - 5.6, d(43), 'scHollow', { noCast: true, skip: ['py'] });
+  box(c0, 47, cb, c0 + 3.2, cy - 5.6, cf, 'scPale', { noCast: true, skip: HOME ? [] : ['py'] }); var post = rightPost();
+  /* the right post stands against the back wall and on the sill in front of the source. Turned past straight on, the source stands
+     behind the post, the wall behind the source, and the post, by its side, behind the wall: a ring that no order of whole parts can
+     paint. So there the post is painted over the wall and the sill over the post, and neither has a face where the two touch */
+  function rightPost() {
+    var x0 = c1 - 7, yt = cy - 5.6, yw = 36, zw = d(43), f = [[[0, 0, 1], [[x0, 31, cf], [c1, 31, cf], [c1, yt, cf], [x0, yt, cf]]], [[0, 0, -1], [[x0, 31, cb], [x0, yt, cb], [c1, yt, cb], [c1, 31, cb]]],
+      [[1, 0, 0], [[c1, 31, cb], [c1, yt, cb], [c1, yt, cf], [c1, 31, cf]]], [[0, -1, 0], [[x0, 31, cb], [c1, 31, cb], [c1, 31, cf], [x0, 31, cf]]],
+      [[-1, 0, 0], [[x0, yw, zw], [x0, yw, cb], [x0, 31, cb], [x0, 31, cf], [x0, yt, cf], [x0, yt, zw]]]];
+    if (HOME) f.push([[0, 1, 0], [[x0, yt, cb], [x0, yt, cf], [c1, yt, cf], [c1, yt, cb]]]);
+    var it = form(f, 'scPale'); it.over = [wall]; return it;
+  }
   // the lid, cut away over the mask
   box(n0, cy - 5.6, cb, n1, cy, d(26), 'scPale'); var lf = HOME ? d(26) : cf; box(c0, cy - 5.6, cb, n0, cy, lf, 'scPale'); box(n1, cy - 5.6, cb, c1, cy, lf, 'scPale', { on: { py: HOME ? [] : [0.36, 0.7].map(function (t) { var x = n1 + (c1 - n1) * t; return { pts: [[x, cy, cb + 3], [x, cy, cf - 3]], lw: 0.8 }; }) } });
   var hull = function (q) { return q.map(function (p) { var o = AT(p[0], p[1]); return [o[0], Math.min(o[1], cy - 5.7)]; }); };
@@ -222,7 +259,7 @@ R('euv-scanner', function (m, params) {
     I1: [696, 1286, 228, 15.5, -1], I2: [721, 325, 274, 16.9, 1], I3: [421, 1289, 189, 18.4, -1], I4: [533, 449, 117, 15.1, 1] };
   // a mirror: a bright, slightly hollow face on a block, turned in the plane of the front, on an arm from the back
   function mirror(k) {
-    var q = LAY[k], at = AT(q[0], q[1]), ill = k[0] === 'I', r = q[2] * S / 2 * (!HOME ? 1.2 : ill ? 1.2 : 0.95), th = r * (HOME ? 0.36 : 0.5), an = -q[3] * Math.PI / 180, up = q[4];
+    var q = LAY[k], at = AT(q[0], q[1]), ill = k[0] === 'I', r = q[2] * S / 2 * (!HOME ? 1.2 : ill ? 1.2 : 0.95), th = r * (HOME ? 0.26 : 0.5), an = -q[3] * Math.PI / 180, up = q[4];
     var ax = [Math.sin(an) * up, Math.cos(an) * up], bx0 = at[0] - ax[0] * th * 0.7, by0 = at[1] - ax[1] * th * 0.7;
     if (!HOME) box(bx0 - r * 0.45, by0 - th * 0.28, d(25), bx0 + r * 0.45, by0 + th * 0.28, OPT - r * 0.55, 'scGray', { noCast: true });
     var sag = r * 0.08, prof = [[0, -th], [r, -th], [r, sag], [r * 0.93, sag, 2], [0, 0, 0]];
@@ -233,10 +270,11 @@ R('euv-scanner', function (m, params) {
   ['M1', 'M3', 'M5', 'I2', 'I4'].forEach(mirror);
   // the way of the light: from the source over the illuminator's four mirrors to the mask, over six more to the wafer. The mirrors that
   // look up are built before it and those that look down after it, so that each end of the line lies on a face
-  var path = [[1073, 338]].concat(['I1', 'I2', 'I3', 'I4'].map(function (k) { return LAY[k]; }), [[113, 1650]], ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'].map(function (k) { return LAY[k]; }), [[0, 0]]).map(function (p) { var o = AT(p[0], p[1]); return [o[0], o[1], OPT]; });
+  // (the source stands d(3) deeper in than the mirrors, so the first leg starts in the middle of its exit and runs forward to the first mirror)
+  var path = [[1073, 338]].concat(['I1', 'I2', 'I3', 'I4'].map(function (k) { return LAY[k]; }), [[113, 1650]], ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'].map(function (k) { return LAY[k]; }), [[0, 0]]).map(function (p, i) { var o = AT(p[0], p[1]); return [o[0], o[1], i ? OPT : SRC]; });
   for (i = 0; i + 1 < path.length; i++) for (var j = 0; j < 4; j++) {
     var at = function (t) { return P3([0, 1, 2].map(function (q) { return path[i][q] + (path[i + 1][q] - path[i][q]) * t; })); };
-    m.wire([at(j / 4), at((j + 1) / 4)], { real: 'scLight', col: 'acc', lw: HOME ? 2 : 2.4, dash: [4000, 0] });
+    m.wire([at(j / 4), at((j + 1) / 4)], { real: 'scLight', col: 'acc', lw: HOME ? 1.3 : 2.4, dash: [4000, 0] });
   }
   ['M2', 'M4', 'M6', 'I1', 'I3'].forEach(mirror);
   // the row of electronics over the chamber, with its cables
@@ -247,16 +285,16 @@ R('euv-scanner', function (m, params) {
   });
 
   // ---- the mask, hanging under its stage, the pattern down
-  var ret = m.part('mask', { ex: [0, 46, 0], seq: 3 }), MW = HOME ? 7.4 : 6.2;
+  var ret = m.part('mask', { ex: [0, 46, 0], seq: 3 }), MW = 4.1, MF = HOME ? 3.5 : 4.8;
   m.tag('mask');
   box(MX - MW, MY, OPT - MW, MX + MW, MY + 1.1, OPT + MW, 'scMask', { f: { ny: 'mlm' } });
   m.tag(null);
-  box(MX - MW + 1.8, MY + 1.1, OPT - MW, MX + MW - 1.8, cy - 1.6, OPT + MW - 2, 'granite', { noCast: true, skip: ['py'] });
-  var mw = HOME ? 9.4 : 11.4; box(MX - mw, cy - 1.6, d(37), MX + mw, cy + (HOME ? 5 : 6.4), OPT + (HOME ? 3.5 : MW - 1.4), 'scGray');
+  box(MX - MW + 1, MY + 1.1, OPT - MW, MX + MW - 1, cy - 1.6, OPT + MW - 1, 'granite', { noCast: true, skip: ['py'] });
+  var mw = HOME ? 9.4 : 11.4; box(MX - mw, cy - 1.6, d(37), MX + mw, cy + (HOME ? 5 : 6.4), OPT + MF, 'scGray');
 
   // ---- the light source: a drum with its ports, a cone that narrows to the exit
   var src = m.part('source', { ex: [0, 0, 90], seq: 4 });
-  var E = AT(1073, 338), t0 = 33 * Math.PI / 180, sax = [-Math.sin(t0), Math.cos(t0)], ssd = [Math.cos(t0), Math.sin(t0)], sz = d(19);
+  var E = AT(1073, 338), t0 = 33 * Math.PI / 180, sax = [-Math.sin(t0), Math.cos(t0)], ssd = [Math.cos(t0), Math.sin(t0)], sz = SRC;
   var on = function (s, r, z) { return P3([E[0] + sax[0] * s + ssd[0] * r, E[1] + sax[1] * s + ssd[1] * r, sz + (z || 0)]); };
   var turn = function (prof, seg) { return m.revolve(prof, 'turned', { seg: seg || 30, rot: [0, 0, t0], pos: on(0, 0), sortFaces: true }); };
   m.real('scSteel');
@@ -275,16 +313,21 @@ R('euv-scanner', function (m, params) {
 
   // ---- right: the sill in front of the source, a cabinet on its stand, blue cables
   m.part('right', { ex: [0, 0, 70], seq: 2 });
-  box(b1 + 0.5, 27.2, d(12), c1, 31, cf, 'scPale', { noCast: true });
+  var x0s = b1 + 0.5, xp = c1 - 7, zs = d(12);
+  form([[[0, 0, 1], [[x0s, 27.2, cf], [c1, 27.2, cf], [c1, 31, cf], [xp, 31, cf], [x0s, 31, cf]]], [[0, 0, -1], [[x0s, 27.2, zs], [x0s, 31, zs], [xp, 31, zs], [c1, 31, zs], [c1, 27.2, zs]]],
+    [[0, 1, 0], [[x0s, 31, zs], [x0s, 31, cf], [xp, 31, cf], [xp, 31, zs]]], [[0, -1, 0], [[x0s, 27.2, zs], [c1, 27.2, zs], [c1, 27.2, cf], [x0s, 27.2, cf]]],
+    [[1, 0, 0], [[c1, 27.2, zs], [c1, 31, zs], [c1, 31, cf], [c1, 27.2, cf]]], [[-1, 0, 0], [[x0s, 27.2, zs], [x0s, 27.2, cf], [x0s, 31, cf], [x0s, 31, zs]]]], 'scPale').over = [post];
   box(190, 5, d(47), 203, 56, d(35), 'scGray', { skip: ['py'] });
   box(189, 56, d(46), 204, 86, d(16), 'scPale', { noCast: true, on: { pz: HOME ? [] : [slotZ(198, 78, 3.4, 1.4, d(16)), slotZ(196, 63, 2.4, 3, d(16), 'scYellow')] } });
   for (i = 0; i < (HOME ? 3 : 5); i++) { var kk = HOME ? i * 2 : i; m.wire(way([[c1, 66 - 2 * kk, d(11 + 0.6 * kk)], [c1 + 5, 65 - 2.2 * kk, d(9 + 0.5 * kk)], [196, 50 - kk, d(8 + 0.5 * kk)], [207, 46 + 1.5 * kk, d(9 + 0.8 * kk)], [217, 56 + 2 * kk, d(14 + 0.8 * kk)]], 8).map(P3), { real: 'scBlue', col: 'acc2', lw: HOME ? 1.5 : 2.3, lod: 1 }); }
 
   m.anchor(1, 'Light source', on(-28, 0, 12.4), src.idx);
-  var M = function (k, up) { var o = AT(LAY[k][0], LAY[k][1]); return P3([o[0], o[1] + up, OPT + 1]); };
+  var M = function (k, up) { var o = AT(LAY[k][0], LAY[k][1]); return P3([o[0] + 2.2, o[1] + up, OPT + 1]); }; // (beside the spot the light falls on, and far enough from the mask's for two balloons)
   m.anchor(2, 'Mirrors', M('I1', 1), opt.idx);
-  m.anchor(3, 'Mask', P3([MX - 2, MY + 0.8, OPT + MW]), ret.idx);
+  m.anchor(3, 'Mask', P3([MX - 3, MY + 0.8, OPT + MW]), ret.idx);
   m.anchor(4, 'Wafer', P3([131.5 - 2, 33.4, OPT + 2]), 2);
-  return { solve: true, rest: 0, start: 1, rows: true, elev: PLATE.DIM.elev, yaw: PLATE.DIM.yaw, calloutOpts: { 2: { tag: 'mirror', row: 't' }, 3: { tag: 'mask', row: 't' }, 4: { tag: 'wafer', row: 'b' }, 1: { row: 'b' } },
+  // planes that part the source from what stands round it: square to its axis, and along its cone's two sides (0.289 the cone's slope)
+  var slant = function (k) { var x = ssd[0] * k + sax[0] * 0.289, y = ssd[1] * k + sax[1] * 0.289, l = Math.hypot(x, y); return [x / l, y / l, 0]; };
+  return { solve: true, padOut: 9, rowsNum: 8, rowsGap: 16, planes: [[sax[0], sax[1], 0], slant(1), slant(-1)], rest: 0, start: 1, rows: true, elev: PLATE.DIM.elev, yaw: PLATE.DIM.yaw, calloutOpts: { 2: { tag: 'mirror', row: 't' }, 3: { tag: 'mask', row: 't' }, 4: { tag: 'wafer', row: 'b' }, 1: { row: 'b' } },
     accent: [106, 72, 242], accentDark: [154, 134, 255], accent2: [111, 139, 166], accent2Dark: [195, 211, 226] };
 });

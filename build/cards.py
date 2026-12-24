@@ -324,19 +324,27 @@ def page_html(p, ch, row, home):
 def shrink(path, colors=256):
     """Quantize a PNG to a palette with Pillow, median cut, no dither: the drawings' colours over a flat white ground."""
     src = Image.open(path).convert('RGB')
-    im = src.quantize(colors=min(colors, 248), method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    # the logo's one red chip is a few dozen pixels, too few for the median cut to keep: its reds get places of their own (22 Dec 2026;
-    # until then the chip came out gray on most cards). Only the wordmark's strip is looked at, so no drawing's red moves
+    im = src.quantize(colors=min(colors, 240), method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # two colours stand in too few pixels for the median cut to keep, so their shades get places of their own: the logo's one red chip
+    # (22 Dec 2026; until then it came out gray on most cards. Only the wordmark's strip is looked at, so no drawing's red moves) and the
+    # violet that marks the light in the scanner (24 Dec 2026: it came out blue)
     a, idx = np.asarray(src).astype(int), np.asarray(im).copy()
-    red = np.zeros(idx.shape, bool)
-    red[:110] = (a[:110, :, 0] - a[:110, :, 1] > 40) & (a[:110, :, 0] - a[:110, :, 2] > 30)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    red = (r - g > 40) & (r - b > 30)
+    red[110:] = False
     red[:, 700:] = False  # (a chapter's large drawing begins right of the wordmark)
-    if red.any():
-        own = Image.fromarray(a[red].astype(np.uint8).reshape(1, -1, 3), 'RGB').quantize(colors=8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-        pal = im.getpalette()[:3 * 248] + [0] * (3 * 248 - len(im.getpalette()[:3 * 248])) + (own.getpalette() + [0] * 24)[:24]
-        idx[red] = 248 + np.asarray(own).reshape(-1)
-        im = Image.fromarray(idx, 'P')
-        im.putpalette(pal)
+    violet = (b - g > 80) & (r - g > 12)
+    pal, at = (im.getpalette()[:3 * 240] + [0] * (3 * 240))[:3 * 240], 240
+    for own_mask in (red, violet):
+        own_pal = [0] * 24
+        if own_mask.any():
+            own = Image.fromarray(a[own_mask].astype(np.uint8).reshape(1, -1, 3), 'RGB').quantize(colors=8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+            own_pal = (own.getpalette() + [0] * 24)[:24]
+            idx[own_mask] = at + np.asarray(own).reshape(-1)
+        pal += own_pal
+        at += 8
+    im = Image.fromarray(idx, 'P')
+    im.putpalette(pal)
     im.save(path, optimize=True)
     return os.path.getsize(path)
 

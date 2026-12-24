@@ -73,6 +73,8 @@ html.fx-on .fx-head .wk-meta { margin: calc(12px * var(--fx-s)) 0 0 -18px; }
 .fx-cos .fx-co.is-ft .fx-co-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .fx-co-t { display: block; font-family: var(--font-ui); font-size: calc(13.5px * clamp(0.9, var(--fx-s), 1.1)); line-height: 17px; margin-top: calc(var(--b) * 0.5 - 8.5px); width: max-content; max-width: calc(156px * clamp(0.86, var(--fx-s), 1.12)); }
 .fx-co.is-narrow .fx-co-t { max-width: calc(104px * clamp(0.86, var(--fx-s), 1.12)); }
+/* (24 Dec 2026: "Deposition / and etch" no wider than its words, so the scanner's line runs past it) */
+.fx-co[data-n="06"].is-narrow .fx-co-t { width: min-content; }
 .fx-co-nm { font-family: var(--font-ui); font-size: calc(13.5px * clamp(0.9, var(--fx-s), 1.1)); font-weight: 400; line-height: 17px; letter-spacing: 0; color: var(--ink-2);
   background: var(--bg); box-shadow: 0 0 0 2px var(--bg); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .fx-co.is-ft .fx-co-nm { font-size: calc(12.5px * clamp(0.9, var(--fx-s), 1.1)); color: var(--muted); }

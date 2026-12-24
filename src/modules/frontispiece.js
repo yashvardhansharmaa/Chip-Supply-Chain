@@ -81,7 +81,7 @@
        chapter's name, and the full name, rating, firms and one sentence come with the lit row. ?labels=full or ?labels=num shows
        the other densities tried (the full names, or the numbers alone with the name on point) */
     var LAB = (location.search.match(/[?&]labels=(full|short|num)/) || [])[1] || 'short';
-    var SHORT = { '01': 'Design', '02': 'Wafers', '03': 'Chemicals', '04': 'Lithography', '05': 'Masks', '06': 'Deposition and etch', '07': 'Inspection',
+    var SHORT = { '01': 'Design', '02': 'Wafers', '03': 'Chemicals', '04': 'Lithography', '05': 'Masks', '06': 'Deposition and\u00a0etch', '07': 'Inspection',
       '08': 'Fabs', '09': 'Memory', '10': 'Packaging', '11': 'Substrates', '12': 'Test', '13': 'Systems', '14': 'Data centers',
       // (the two across the chain, faithful to their chapters' titles, "The Economics of the AI Buildout" and "Who Controls the Chain")
       '15': 'Economics of the buildout', '16': 'Who controls the chain' };
@@ -182,10 +182,10 @@
       var feed = function (n, t, side, d) { J[n] = tr(t); A[n] = mv(J[n], 'Q', side * d); feeds.push({ n: n, pts: [A[n], J[n]] }); };
       // (24 Nov 2026: plate 01 became a wafer with its die lifted over it, and its wafer touched the ingot; the design moves 11
       // units up the trunk and the ingot's junction 11 down, so the two stand about 10 px apart at 1440, as the old die did)
-      // (24 Dec 2026: 04 became a whole scanner, wider and lower than the plate before it, so its junction moves 16 units up the trunk
-      // and it stands 8 further out, clear of Deposition and etch and of Memory's label)
+      // (24 Dec 2026: 04 became a whole scanner, wider and lower than the plate before it, so its junction moves 37 units up the trunk
+      // and it stands 33 further out: clear of 06 and 09, with its line clear of 06's name)
       A['01'] = tr(-11);
-      feed('02', 176, -1, 140); feed('03', 292, -1, 165); feed('04', 332, 1, 298); feed('05', 412, -1, 168); feed('06', 486, 1, 146); feed('07', 562, -1, 150);
+      feed('02', 176, -1, 140); feed('03', 292, -1, 165); feed('04', 311, 1, 323); feed('05', 412, -1, 168); feed('06', 486, 1, 146); feed('07', 562, -1, 150);
       A['08'] = tr(652);
       var B = function (u) { return mv(A['08'], 'Q', u); };
       A['12'] = B(186);
@@ -209,7 +209,7 @@
       var feed = function (n, t, side, d) { J[n] = tr(t); A[n] = mv(J[n], 'Q', side * d); feeds.push({ n: n, pts: [A[n], J[n]] }); };
       // (24 Nov 2026: the same nudge for the new plate 01, half as far: about 11 px clear at 1024)
       A['01'] = tr(-6);
-      feed('02', 156, -1, 120); feed('03', 262, -1, 140); feed('04', 310, 1, 254); feed('05', 372, -1, 140); feed('06', 430, 1, 132); feed('07', 500, -1, 128);
+      feed('02', 156, -1, 120); feed('03', 262, -1, 140); feed('04', 288, 1, 274); feed('05', 372, -1, 140); feed('06', 430, 1, 132); feed('07', 500, -1, 128);
       A['08'] = tr(580);
       var B = function (u) { return mv(A['08'], 'Q', u); };
       A['12'] = B(160);
@@ -233,7 +233,7 @@
       var xl = 116, xr = 242, step = (xr - xl) / C30, y0 = top + 78, b = [xl, y0], left = true;
       // (two plain bends before the rack give its height room under the final test)
       var seq = ['01', 'j02', 'j03', 'j04', 'j05', 'j06', 'j07', '08', '12', 'j09', 'j11', '10', 'ft', '13', 'b1', 'b2', '14'];
-      var spur = { '02': 58, '04': 50 };
+      var spur = { '02': 58, '04': 43 };
       seq.forEach(function (id, k) {
         if (k) { b = left ? mv(b, 'P', step) : mv(b, 'Q', -step); left = !left; }
         chain.push([id, b]);
@@ -248,7 +248,7 @@
         co[n] = isFeed ? (l ? ['s', 'n', 'e'] : ['s', 'n', 'w']) : (l ? ['e', 'ne', 'se'] : ['w', 'nw', 'sw']);
       });
       return { W: 358, H: b[1] + 58, A: A, chain: chain, feeds: feeds, narrow: true,
-        size: { '01': { w: 104 }, '02': { h: 100 }, '03': { h: 98 }, '04': { w: 130 }, '05': { w: 92 }, '06': { h: 92 }, '07': { h: 112 },
+        size: { '01': { w: 104 }, '02': { h: 100 }, '03': { h: 98 }, '04': { w: 128 }, '05': { w: 92 }, '06': { h: 92 }, '07': { h: 112 },
           '08': { h: 118 }, '09': { h: 84 }, '10': { w: 116 }, '11': { w: 100 }, '12': { w: 98 }, '13': { w: 122 }, '14': { h: 160 } },
         co: co, head: { x: 0, y: 0, w: 358 } };
     }
@@ -260,20 +260,22 @@
     function across(L) {
       var A = L.A, fx = L.coFix = {}, H0 = L.H;
       var put = function (n, at, sz) { A[n] = at; L.size[n] = sz; L.co[n] = []; };
-      // a callout set here: its side, its gap and whether its name takes two lines
-      var fixCo = function (n, d, g, nw) { fx[n] = { d: d, g: g, nw: nw }; };
+      // a callout set here: its side, its gap, whether its name takes two lines, and how much lower and further right it stands
+      var fixCo = function (n, d, g, nw, dy, dx) { fx[n] = { d: d, g: g, nw: nw, dy: dy || 0, dx: dx || 0 }; };
       if (L.narrow) {
         // a phone: past the rack (the trunk's foot, H0), a thin rule across the page, the label over it, then the two side by side
         var y = H0 + 4;
         L.across = { x: 179, y: y, align: 'c', rule: 358 };
         L.base = y + 124; put('15', [112, y + 124], { h: 82 }); put('16', [246, y + 124], { w: 84 });
         fixCo('15', 's', 10, 1); fixCo('16', 's', 10, 1);
+        fixCo('04', 'n', 4, 0, 2, 31); // (over the machine's low side: at its left the name stood on the trunk, 24 Dec 2026)
         L.H = y + 190;
       } else if (L.mid) {
         // 900 to 1199 px: the rack's box is (992, 191) to (1088, 369); the head ends at 239
         L.across = { x: 1060, y: 0, align: 'r', rule: 250 }; L.base = 112;
         put('15', [852, 112], { h: 64 }); put('16', [1010, 112], { w: 62 });
         fixCo('15', 's', 10, 1); fixCo('16', 's', 10, 1);
+        fixCo('06', 'w', 10, 1, 16); // (on two lines and a little lower, so the scanner's line passes it: 24 Dec 2026)
       } else {
         // the wide sheet: past the rack (its box (1134, 182) to (1244, 386)), in the corner, smaller than the stages
         // (24 Nov 2026: plate 15 became a wide, shallow drawer that ran under 16's label; its cell is smaller, h 88 to 72, and
@@ -425,8 +427,9 @@
         if (!o.cv) { o.cv = document.createElement('canvas'); o.cv.className = 'fx-o'; o.cv.setAttribute('data-n', n); OBJS.appendChild(o.cv); o.ctx = o.cv.getContext('2d'); }
         o.cv.width = Math.max(1, Math.round(w * dpr)); o.cv.height = Math.max(1, Math.round(h * dpr));
         o.cv.style.width = w + 'px'; o.cv.style.height = h + 'px'; o.cv.style.left = o.left.toFixed(1) + 'px'; o.cv.style.top = o.top.toFixed(1) + 'px';
-        var k = 0.8165 * s;
-        o.pad = { hp: (o.hi[0] - o.lo[0]) / 2 * k, hq: (o.hi[2] - o.lo[2]) / 2 * k };
+        // (a machine that covers its whole footprint asks for its outline that much further out, spec.padOut, so that it shows)
+        var k = 0.8165 * s, po = o.pl.m.spec.padOut || 0;
+        o.pad = { hp: ((o.hi[0] - o.lo[0]) / 2 + po) * k, hq: ((o.hi[2] - o.lo[2]) / 2 + po) * k };
         o.box = boxAt(o, e0, 1, 0);
         o.obox = boxAt(o, U, G, LIFT());
       });
@@ -574,6 +577,7 @@
             else if (d === 'se') { x0 = cx + 0.22 * bw; y0 = b.y1 - 0.1 * bh + g; }
             else if (d === 'sw') { x0 = cx - 0.22 * bw - lw; y0 = b.y1 - 0.1 * bh + g; }
             else { x0 = cx - 0.22 * bw - lw; y0 = b.y0 + 0.1 * bh - g - lh; }
+            if (fix) { x0 += px(fix.dx); y0 += px(fix.dy); }
             var q = [x0, y0, x0 + lw, y0 + lh], sc = pi * 4 + gi * 7 + nw * 10, A0 = lw * lh;
             if (q[0] < 0 || q[1] < 0 || q[2] > Wpx || q[3] > Hpx) sc += 20000;
             if (hulls.some(function (z) { return clash(rectPoly(q), z); }) || ov(q, cores[cores.length - 1]) > 4) sc += 20000;
