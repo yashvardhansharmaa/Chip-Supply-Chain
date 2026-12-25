@@ -1,4 +1,4 @@
-built 2026-12-25T04:18:46.617Z
+built 2026-12-25T08:44:19.977Z
 source tiers: A 899 · B 45 · disallowed 0 · unclassified 0
 chapters: 15 + geopolitics
 words: 46204
@@ -23,4 +23,4 @@ size: home 83 KB · introduction 128 KB · glossary 606 KB · chips 98 KB · sup
   15 component-costs: 5295 words, 119 sources (D 0, ? 0), 7 figures
   16 geopolitics: 4330 words, 102 sources (D 0, ? 0), 4 figures
 WARN plate stills: the plate of lithography changed since its stills were drawn (run node build/plate-stills.js)
-forward dates that have passed: none by 2026-12-24
+forward dates that have passed: none by 2026-12-25

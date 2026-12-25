@@ -866,7 +866,9 @@
         var far = contentsEl ? contentsEl.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight * 0.8;
         // on a phone the pill sat over the text: there it shows only while the reader heads back up, and goes after 3 s at rest
         // or on the next move down (28 Oct 2026); a wide screen keeps it in its empty corner
-        if (narrow()) {
+        // (beside the Export Controls board, below 1600 px, there is no empty corner either: 25 Dec 2026)
+        var beside = Router.current === 'controls' && window.innerWidth < 1600 && !!document.querySelector('.cf[data-mode="date"]');
+        if (narrow() || beside) {
           var y = window.scrollY, dy = y - (this.lastY == null ? y : this.lastY), self2 = this; this.lastY = y;
           if (!far || dy > 6) this.upShow = false;
           else if (dy < -6) { this.upShow = true; clearTimeout(this.upT); this.upT = setTimeout(function () { self2.upShow = false; var b = $('.to-top'); if (b && document.activeElement !== b) b.setAttribute('data-show', '0'); }, 3000); }
@@ -1318,7 +1320,9 @@
     setMode: function (m, remember) {
       var self = this, host = $('#cf');
       if (!this.flows) m = 'date';
+      var was = this.mode, keep = m === 'date' ? this.keepAt : this.at; // the entry being read, kept while By subject shows
       this.mode = m === 'date' ? 'date' : 'subject';
+      if (was === 'date' && this.mode === 'subject') this.keepAt = keep;
       if (host) host.setAttribute('data-mode', this.mode);
       $$('#cf-modes .cf-mode').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === self.mode ? 'true' : 'false'); });
       // the compact board in By date is a read-out, not a set of drawers
@@ -1333,6 +1337,7 @@
       this.at = -1;
       this.terms(); // the order decides what shows (the list or the board's full rows), so each code's first place is found again
       this.sync();
+      if (was === 'subject' && this.mode === 'date' && remember && keep >= 0) { this.keepAt = -1; this.toEntry(keep); }
     },
     /* Term help on the codes (owner, 30 Nov 2026; Codes, below): the chapters' term mark on each code's first place in a view.
        The views are the dated list as it reads closed (each entry's date line, title and sentence), each opened entry, and
@@ -1570,7 +1575,7 @@
       return '<span class="cf-pills">' +
         this.polHTML(st.status, st.scope, st.suspended && !st.suspends ? ' is-suspended' : '', st.brief) +
         (st.also || []).map(function (a) { return self.polHTML(a.status, a.scope, '', a.brief); }).join('') +
-        (stay ? '<span class="cf-susp' + (st.unconfirmed ? ' is-unconfirmed' : '') + '">' + esc(stay) + '</span>' : '') +
+        (stay ? '<span class="cf-susp' + (st.unconfirmed ? ' is-unconfirmed' : '') + '">' + esc(stay).replace(/^(.+?) (suspended until .+)$/, '<span class="cf-sw">$1</span> <span class="cf-su">$2</span>') + '</span>' : '') +
         (st.pending ? '<span class="cf-susp is-unconfirmed">Change due ' + esc(this.fmtDate(st.pending.date)) + ', not confirmed</span>' : '') +
         '</span>' +
         (st.label && st.label !== word ? '<span class="cf-lab">' + this.gloss(st.label) + '</span>' : '') +
@@ -1627,7 +1632,7 @@
         }
         self.toggleRow(row, row.getAttribute('data-open') !== '1');
       });
-      host.addEventListener('animationend', function (e) { if (e.animationName === 'cf-glow' && e.target.classList) e.target.classList.remove('is-changed'); });
+      host.addEventListener('animationend', function (e) { if (/^cf-glow/.test(e.animationName) && e.target.classList) e.target.classList.remove('is-changed'); });
     },
     toggleRow: function (row, open) {
       var f = this.byId[row.getAttribute('data-f')], btn = row.querySelector('.cf-btn'), box = row.querySelector('.cf-hist-in');
@@ -1712,7 +1717,7 @@
       if (!host || !this.flows) return;
       host.innerHTML = '<div class="cf-scrub-h"><p class="cf-asof">What can be sold, as of <b id="cf-asof">' + esc(this.fmtDate(this.asOf)) + '</b>' +
         '<span class="cf-past" id="cf-past"' + (this.isPast(this.asOf) ? '' : ' hidden') + '>Past state</span>' +
-        '<span class="cf-checked" id="cf-checked"' + (this.asOf > this.checked ? '' : ' hidden') + '>· data checked ' + esc(this.fmtDate(this.checked)) + '</span></p>' +
+        '<span class="cf-checked" id="cf-checked"' + (this.asOf > this.checked ? '' : ' hidden') + '><i class="cf-dot">· </i>data checked ' + esc(this.fmtDate(this.checked)) + '</span></p>' +
         '<button type="button" class="cf-now" id="cf-now">Now</button></div>' +
         '<div class="cf-track"><div class="cf-years" id="cf-years" role="group" aria-label="Set the date by year">' +
         this.years.map(function (y) {
@@ -2005,8 +2010,9 @@
           if (!par || par.closest('.gl-term, sup, .sr-only, select, svg, .cf-cite, .cf-ev-cite') || !self.shown(par)) return;
           var text = node.nodeValue;
           self.find(text, codes, done, par).forEach(function (h) {
-            // inside a link or a row that is one button, the mark is a span: a button may not nest in either
-            var inside = !!par.closest('a, button, .cf-row'), t = document.createElement(inside ? 'span' : 'button');
+            // inside a link or a button the mark is a span: a button may not nest in either. A row of the board has its button laid
+            // over it, not round it, so a mark there is a button too and the keyboard reaches it (25 Dec 2026)
+            var inside = !!par.closest('a, button'), t = document.createElement(inside ? 'span' : 'button');
             if (inside) t.className = 'gl-term gl-term--inline'; else { t.className = 'gl-term'; t.type = 'button'; }
             t.setAttribute('data-term', h.term); t.setAttribute('data-code', '1');
             var rest = node.splitText(h.at); rest.nodeValue = rest.nodeValue.slice(h.len);
