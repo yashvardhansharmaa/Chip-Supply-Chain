@@ -20,7 +20,9 @@ const check = (where, body, src) => {
 const chaptersOf = (html, where) => html.split(/<article class="chapter[^"]*"[^>]*id="/).slice(1).forEach((p) => {
   const id = p.slice(0, p.indexOf('"')), si = p.indexOf('class="chapter-sources"'); if (si < 0) return;
   const src = [...p.slice(si, p.indexOf('</details>', si)).matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => { const a = /href="([^"]+)"/.exec(m[1]); return a ? dec(a[1]) : ''; });
-  check(where(id), p.slice(0, si), src);
+  // the box in the head that a link opens (build.js firstFold) is shut when the page loads, so its marks count last
+  const body = p.slice(0, si), at = body.indexOf('<div class="ch-first"'), end = at < 0 ? -1 : body.indexOf('</div><script>', at);
+  check(where(id), at < 0 ? body : body.slice(0, at) + body.slice(end) + body.slice(at, end), src);
 });
 // each chapter's page, which holds that chapter alone
 let pages = 0;

@@ -877,7 +877,6 @@ function cardCites(card, ctx) {
 // A chapter that opens on its explainer (openingExplainer, below) shows that figure right after In plain terms: afterPlain
 // draws it there, so its number and any source it cites come next in reading order.
 function readingOrderCites(meta, body, ctx, hasCard, afterPlain) {
-  if (meta.openSection) inline(sectionSource(body, meta.openSection), ctx); // the section that stands before In plain terms (openingSection)
   if (meta.plain) inline(String(meta.plain), ctx);
   if (afterPlain) afterPlain();
   const lines = String(body || '').replace(/\r/g, '').split('\n');
@@ -895,8 +894,9 @@ function readingOrderCites(meta, body, ctx, hasCard, afterPlain) {
 /* A question many readers of a chapter arrive with, answered in the head by a link that stands after Link, Cite and PDF and opens a box under them ("openSection" and "openLabel" in
    the front matter: the heading of one of the text's "##" sections; chapter 15's prices, 24 Dec 2026, a toggle on the owner's word, so that the
    chapter still opens on its whole subject). It leaves the text for the head, stands in no list and carries no number, so the numbers of the
-   sections and figures stay as they were. Its sources are numbered first (readingOrderCites). A link to it opens it. The PDF prints it open,
-   before In plain terms (src/modules/print.js) */
+   sections and figures stay as they were. In content/ it is the last section before Takeaways, so that its
+   sources are numbered last and the page, with the box closed, starts at 1. A link to it opens it. The PDF prints it open, as the last section
+   of the text (src/modules/print.js) */
 const firstFold = (html) => { const m = /^<h2 id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>/.exec(html), h = m[2].replace(/<a class="permalink"[\s\S]*?<\/a>/, '');
   return { id: m[1], box: `<div class="ch-first" id="${m[1]}" role="region" aria-labelledby="${m[1]}-h" hidden="until-found"><h2 id="${m[1]}-h">${h}</h2>${glossaryWrap(html.slice(m[0].length))}</div><script>(function(){var d=document.getElementById('${m[1]}'),b=document.querySelector('.ch-ask'),set=function(o){if(o)d.removeAttribute('hidden');else d.setAttribute('hidden','until-found');b.setAttribute('aria-expanded',o?'true':'false');},here=function(){if(location.hash==='#'+d.id){set(true);d.scrollIntoView();}};d.addEventListener('beforematch',function(){set(true);});addEventListener('hashchange',here);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#'+d.id+'"]');if(!a)return;if(a===b){e.preventDefault();e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true');}else set(true);},true);here();})();</script>` }; };
 function sectionSource(body, heading) {

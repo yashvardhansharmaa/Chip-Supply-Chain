@@ -176,10 +176,10 @@
   .chapter .plain, .chapter .ch-page .plain { max-width: var(--pcol, 128mm); margin: 6mm 0 0; padding: 2.6mm 0 0; border: 0; border-top: 0.6pt solid var(--ink); background: none; }
   .chapter .plain h2.label, .chapter .plain .label { display: block; margin: 0 0 2.4mm; padding: 0; font-family: var(--font-display); font-weight: 400; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; color: var(--ink); }
   .chapter .plain p { margin: 0; max-width: var(--pcol, 128mm); font-family: var(--font-body); font-size: calc(10.2pt * var(--text-scale)); line-height: 1.5; color: var(--ink); }
-  /* the section that stands before In plain terms (chapter.css .ch-first) prints under the same head, its table in the text's column */
-  .chapter .ch-first { max-width: var(--pcol, 128mm); margin: 6mm 0 0; padding: 2.6mm 0 0; border-top: 0.6pt solid var(--ink); }
-  .chapter .ch-first > h2 { break-after: avoid; margin: 0 0 2.4mm; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; }
-  .chapter .ch-first > p { margin: 0; font-size: calc(9.8pt * var(--text-scale)); line-height: 1.5; }
+  /* the box in the head that a link opens (chapter.css .ch-first) prints as the last section of the text, under the head of In plain terms, its table in the text's column */
+  .chapter .ch-first { max-width: var(--pcol, 128mm); margin: 6mm 0 0; padding: 2.6mm 0 0; border-top: 0.6pt solid var(--ink); border-bottom: 0; }
+  .chapter .ch-first > h2 { break-after: avoid; margin: 0 0 2.4mm; font-family: var(--font-display); font-weight: 400; font-size: 16pt; line-height: 1.12; letter-spacing: -0.012em; }
+  .chapter .ch-first > p { margin: 0 0 2.4mm; font-size: calc(9.8pt * var(--text-scale)); line-height: 1.5; }
   .chapter .ch-first > .table-wrap { margin: 3.4mm 0; }
   .ch-first table { font-family: var(--font-ui); font-size: 8pt; line-height: 1.32; }
   .ch-first th, .ch-first td { padding: 1.1mm 2.4mm 1.1mm 0; }
@@ -224,7 +224,7 @@
   .chapter .plate-cpk .cpk > i { width: 1.6mm; height: 1.6mm; background: var(--ink); }
   .chapter .plate-cpk .sub { font-family: var(--font-body); font-size: calc(8.2pt * var(--text-scale)); line-height: 1.38; color: var(--ink-2); }
   .chapter .plate-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6mm; padding: 2.6mm 0 3mm; border-bottom: 0.4pt solid var(--rule-ink); }
-  .chapter .plate-kpis > div, .chapter .plate-kpis > div + div { padding: 0; border: 0; }
+  .chapter .plate-kpis > div { padding: 0; border: 0; } /* no "div + div" beside it: see the note above, the screen's divider printed */
   .chapter .plate-kpis .k, .chapter .plate-status .k, .chapter .plate-rows dt { display: block; margin: 0 0 1mm; padding: 0; font-family: var(--font-code); font-size: 6.8pt; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
   .chapter .plate-kpis .v { display: flex; align-items: flex-end; gap: 2mm; margin: 1.2mm 0 1.4mm; font-family: var(--font-display); font-weight: 400; font-size: 21pt; line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); }
   .chapter .plate-kpis .v.cost { display: block; margin: 1.2mm 0 1mm; font-size: 13pt; line-height: 1.1; white-space: normal; }
@@ -242,9 +242,9 @@
   .chapter .plate-rows .who { font-family: var(--font-ui); font-size: 8pt; font-weight: 600; color: var(--ink); }
   .chapter .plate-rows .note { font-family: var(--font-body); font-size: calc(7.8pt * var(--text-scale)); line-height: 1.34; color: var(--ink-2); }
   .chapter .plate-status { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; border: 0; }
-  .chapter .plate-status > div, .chapter .plate-status > div + div { padding: 1.8mm 0 2.2mm; border: 0; }
+  .chapter .plate-status > div { padding: 1.8mm 0 2.2mm; border: 0; }
   .chapter .plate-status p { margin: 0; font-family: var(--font-body); font-size: calc(7.9pt * var(--text-scale)); line-height: 1.36; color: var(--ink-2); max-width: none; }
-  .chapter .plate sup.cite { vertical-align: super; }
+  .chapter .plate sup.cite { font-size: 5.8pt; vertical-align: 0.42em; } /* at the text's own size it touched the line above */
   .cc { font-family: var(--font-code); font-size: 6.8pt; }
   /* A chapter whose card would open a page after a short one is laid out again with its head and card set closer
      (build/pdf.py, print.js .cp-tight): the end of In short and the card then share a page. */
@@ -263,7 +263,7 @@
      block, and Chrome never breaks that). Its chapter is laid out once more with the card free to break, between its
      parts only (print.js .cp-split): the figures, each row, the two lines on China and the US. */
   .chapter.cp-split .plate { break-inside: auto; overflow: visible; }
-  .chapter.cp-split .plate-head, .chapter.cp-split .plate-kpis, .chapter.cp-split .plate-rows .row, .chapter.cp-split .plate-status { break-inside: avoid; }
+  .chapter.cp-split .plate-head, .chapter.cp-split .plate-kpis, .chapter.cp-split .plate-cpk, .chapter.cp-split .plate-rows .row, .chapter.cp-split .plate-status { break-inside: avoid; }
   .chapter.cp-split .plate-head { break-after: avoid; }
   .chapter .plate[data-split-to] { border-bottom: 0; } /* the card's closing rule on its last part only */
 
@@ -371,7 +371,7 @@
   .chapter .cg-axis .cg-t { min-height: 4mm; }
   .chapter .cg-axis .cg-t span, .chapter .cg-end { font-size: 6.6pt; }
   .chapter .cg-axis .cg-t span { bottom: 1mm; }
-  .chapter .cg-end { top: 0.4mm; }
+  .chapter .cg-end { top: 0.4mm; background: #fff; }
   .chapter .cg-tick { width: 0.3pt; margin-left: -0.15pt; background: var(--line-2); }
   .chapter .cg-from { width: 2mm; height: 2mm; margin: -1mm 0 0 -1mm; border-width: 0.8pt; background: #fff; }
   .chapter .cg-arrow { --hl: 1.6mm; --hw: 0.9mm; height: 0.8pt; margin-top: -0.4pt; }
@@ -415,6 +415,11 @@
   .chapter .figure.figure--anim { break-inside: auto; }
   .chapter .figure--anim .anim-stage { break-inside: avoid; break-after: avoid; }
   .chapter .figure--anim .anim-transcript li { break-inside: avoid; }
+  /* its note stays whole, and the part that runs on opens without the figure's rule (a lone last word stood under one, 24 Dec 2026) */
+  .chapter .figure--anim .fig-strip { break-inside: avoid; }
+  .chapter .figure[data-split-from] { border-top: 0; }
+  /* whole, it moves down past the next paragraphs; split, its rule closed a page two thirds full */
+  .chapter .figure.figure--anim#fig-data-centers-and-power-who-owns-what { break-inside: avoid; }
   /* the explainer a chapter opens on (chapter.css .fig-open) keeps whole: split, it left its top rule alone at the foot of the
      chapter's first page, under In plain terms. Each of the seven fits a page with its steps */
   .chapter .figure.fig-open { break-inside: avoid; }
@@ -547,11 +552,15 @@
   /* the citation and its BibTeX on one page, under their heading; the credits and the tier key may close the page before */
   .site-footer .cite--edition { break-inside: avoid; }
   .site-footer .credits, .site-footer .sources-key { break-inside: avoid; }
+  .cp-alone .site-footer .credits { break-after: avoid; } /* the author's line goes with the citation, never alone at the foot of the page before */
   /* one chapter alone starts under its title block and the colophon follows its text. Paged.js applies breaks by
      selector, in the order the rules come, inside the body: so these come after the rules they undo, and key on the
      title block rather than on a class of <html>. */
   .pt-chapter + .chapter { break-before: auto; }
   .pt-chapter ~ .site-footer { break-before: auto; margin-top: 10mm; }
+  /* on the last page the title block is no longer beside it, and its rule sat under the last source's address like an underline */
+  .cp-alone .site-footer { margin-top: 7mm; }
+  .cp-alone .site-footer[data-split-from] { margin-top: 0; }
 
   /* Collapsed source lists and method notes open on paper. */
   details { display: block; }
@@ -626,6 +635,7 @@
     margin: 0 0 0 -3.8mm; text-align: left; font-family: var(--font-ui); font-weight: 600; font-size: 6pt; line-height: 1; vertical-align: baseline; color: var(--muted) !important; }
   .cp-sources .src-meta { display: inline; font-family: var(--font-body); font-size: calc(7.4pt * var(--text-scale)); color: var(--ink-2); }
   .cp-sources .src-meta::before { content: ". "; }
+  .cp-sources .src-meta.cp-stop::before { content: " "; } /* after a title that ends in a mark of its own */
   .cp-sources .src-url { display: block; font-family: var(--font-code); font-size: 6.1pt; line-height: 1.36; color: var(--muted); overflow-wrap: anywhere; }
   /* a heading an earlier layout left at the foot of a page opens the next one (print.js .cp-break, build/pdf.py) */
   .cp-break { break-before: page; }

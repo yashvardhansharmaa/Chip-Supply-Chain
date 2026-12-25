@@ -199,7 +199,8 @@
    },
    {
     "q": "Which company leads in these tools?",
-    "a": "KLA, an American firm."
+    "a": "KLA, an American firm.",
+    "section": "Stage card"
    },
    {
     "q": "Can a chip factory buy these tools from a firm other than KLA?",

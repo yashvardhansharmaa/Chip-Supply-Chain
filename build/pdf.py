@@ -300,6 +300,14 @@ try:
                     load(); prepare('footnotes', keep); again4 = run_paged()
                     if score(again4) < score(again): trial, again = keep, again4
                     seen.append(trial)
+            # a layout that loses only because a heading ends a page is tried once more with that heading on the next one
+            # (24 Dec 2026: chapter 02's card could have filled a page two thirds blank, and was thrown out for this)
+            if not again.get('lost') and len(again.get('stranded') or []) > len(best.get('stranded') or []) and any(t not in trial['breaks'] for t in again.get('strandedIds') or []):
+                moved = dict(trial, breaks=dict(trial['breaks'], **{t: 1 for t in again['strandedIds']}))
+                say('laying out again: ' + ', '.join(f'{t} to the next page' for t in again['strandedIds'] if t not in trial['breaks']))
+                load(); prepare('footnotes', moved); again5 = run_paged()
+                if score(again5) < score(again): trial, again = moved, again5
+                seen.append(trial)
             pinned.update(again.get('failed') or [])  # a card move that failed is not tried again, whichever layout is kept
             if score(again) < score(best):
                 fit, best, current = trial, again, True

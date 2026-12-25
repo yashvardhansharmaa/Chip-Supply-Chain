@@ -6314,6 +6314,8 @@ try {
     each('li', list, function (li) {
       var item = li.cloneNode(true), a = item.querySelector('a[href]');
       if (a) item.appendChild(node('span', 'src-url', readable(a.getAttribute('href'))));
+      var meta = item.querySelector('.src-meta');
+      if (a && meta && /[.?!\u2026]['"\u2019\u201d]?$/.test(a.textContent.trim())) meta.classList.add('cp-stop');
       ol.appendChild(item);
     });
     box.appendChild(ol);
@@ -6440,8 +6442,8 @@ try {
      a chapter's own words for it (data/section-headings.json, 29 Oct 2026) stay out of the head; every other source gives
      its own text, as the head read it until then. Once the source list and the questions are in place. */
   function runningHeads() {
-    // the box in the head that a link opens prints open, as a section of its own before In plain terms
-    each('div.ch-first', document, function (d) { var s = document.createElement('section'), p = d.closest('.chapter').querySelector('.plain'); s.className = 'ch-first'; s.id = d.id; s.innerHTML = d.innerHTML; d.remove(); each('.ch-ask', document, function (a) { a.remove(); }); if (p) p.parentNode.insertBefore(s, p); });
+    // the box in the head that a link opens prints open, as the last section of the text, before the sources. Its table is kept whole, so the text after it comes first and fills the page
+    each('div.ch-first', document, function (d) { var s = document.createElement('section'), p = d.closest('.chapter').querySelector('.cp-sources'); s.className = 'ch-first'; s.id = d.id; s.innerHTML = d.innerHTML; var t = s.querySelector('.table-wrap'); if (t) while (t.nextElementSibling && t.nextElementSibling.tagName === 'P') s.insertBefore(t.nextElementSibling, t); d.remove(); each('.ch-ask', document, function (a) { a.remove(); }); if (p) p.parentNode.insertBefore(s, p); });
     each('.prose > h2, .ch-first > h2', document, function (h) { h.setAttribute('data-cp-run', h.getAttribute('data-k') || h.textContent); });
     each('.plain > h2.label, .plate-head .label, .cp-sources .cp-sources-h, .review .cp-quiz h3.label, .review .rv-keep h3.label', document, function (el) { el.setAttribute('data-cp-run', el.textContent.trim()); });
   }
@@ -6558,6 +6560,13 @@ try {
     tile = tile ? tile.cloneNode(true) : null;
     stageIndex();
     sectionNumbers();
+    /* the parts list names a section by its short heading, which no page prints: on paper it gives the section's number */
+    each('.ch-parts a[href^="#"]', document, function (a) {
+      var h = document.getElementById(a.getAttribute('href').slice(1)), n = h && h.getAttribute('data-cp-n');
+      if (n) a.textContent = 'see section ' + n;
+    });
+    /* a still has no running time, and a page is not interactive */
+    each('.fig-k', document, function (k) { k.textContent = k.textContent.replace(/ \u00b7 (Interactive explainer|Explainer, \d+ seconds)$/, ''); });
     /* Paged.js gathers every counter in the page's sheets into one counter-reset on its pages. The screen's section
        counter (chapter.css: "counter-reset: sec", and "counter-increment: none" on the readable page) put a counter
        named "none" there, which voided the rule, and every folio printed as "n / 0". On paper the numbers are written on

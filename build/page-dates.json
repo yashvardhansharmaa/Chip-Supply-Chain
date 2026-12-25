@@ -27,7 +27,7 @@
   "/component-costs/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "dc9cdf0a5b7cdc35"
+    "content": "043645fde43f822a"
   },
   "/data-centers-and-power/": {
     "published": "2026-09-09",
@@ -52,12 +52,12 @@
   "/foundries-and-fabs/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "f9ed84642798e4e4"
+    "content": "66dc094466d0d624"
   },
   "/geopolitics/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "60d1c17079f30c25"
+    "content": "d1ba0a0a6a7d3b8b"
   },
   "/glossary/": {
     "published": "2026-10-21",
@@ -81,48 +81,48 @@
   },
   "/metrology-and-inspection/": {
     "published": "2026-09-09",
-    "modified": "2026-12-23",
-    "content": "fae1b4504854abe5"
+    "modified": "2026-12-24",
+    "content": "2f00bb9fe4443711"
   },
   "/pdf/advanced-packaging.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "db585a34d1a5885b"
+    "modified": "2026-12-24",
+    "content": "737375b71ec454ab"
   },
   "/pdf/chemicals-gases-and-photoresist.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "db7c2c4d44b0ebc7"
+    "modified": "2026-12-24",
+    "content": "559d90b41613ed38"
   },
   "/pdf/component-costs.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "20696ce8510ed776"
+    "modified": "2026-12-24",
+    "content": "f6d8aabf41251e09"
   },
   "/pdf/data-centers-and-power.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "362cb424f7229ecc"
+    "modified": "2026-12-24",
+    "content": "71103b71ee33b45b"
   },
   "/pdf/deposition-and-etch.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-15",
-    "content": "c382c60fce7f1aa8"
+    "modified": "2026-12-24",
+    "content": "6f07ad2a192d661e"
   },
   "/pdf/design-and-eda.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "c1e10269e084c90c"
+    "modified": "2026-12-24",
+    "content": "2effcacef8d20131"
   },
   "/pdf/foundries-and-fabs.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "2e262bd165831468"
+    "modified": "2026-12-24",
+    "content": "912d6d733738b7a6"
   },
   "/pdf/geopolitics.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "71477d2e1d7c7631"
+    "modified": "2026-12-24",
+    "content": "dd4db8b97cf392e0"
   },
   "/pdf/how-ai-chips-are-made.pdf": {
     "published": "2026-10-26",
@@ -132,52 +132,52 @@
   "/pdf/lithography.pdf": {
     "published": "2026-10-20",
     "modified": "2026-12-24",
-    "content": "394f1953f2db7085"
+    "content": "d7cad1527062c0da"
   },
   "/pdf/memory-and-hbm.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "8a41d1165f95e6fa"
+    "modified": "2026-12-24",
+    "content": "70900bb542451aee"
   },
   "/pdf/metrology-and-inspection.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "2beec227507c50c4"
+    "modified": "2026-12-24",
+    "content": "8fb447dbc25f0f7d"
   },
   "/pdf/photomasks-and-pellicles.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "f8be01aa4e399185"
+    "modified": "2026-12-24",
+    "content": "39bb11c8b9310554"
   },
   "/pdf/silicon-and-wafers.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "fad6ea73a068042d"
+    "modified": "2026-12-24",
+    "content": "a2fa4466053ce388"
   },
   "/pdf/substrates-and-pcbs.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "81829283cc5057e7"
+    "modified": "2026-12-24",
+    "content": "8f48913bf57bd0aa"
   },
   "/pdf/summary.pdf": {
     "published": "2026-10-26",
-    "modified": "2026-12-23",
-    "content": "d85c7f651f9f724a"
+    "modified": "2026-12-24",
+    "content": "7cea9fd11c5d61d5"
   },
   "/pdf/systems-and-networking.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-22",
-    "content": "5e8bea0c6b44dd56"
+    "modified": "2026-12-24",
+    "content": "08078ccc072f1a96"
   },
   "/pdf/test-and-assembly.pdf": {
     "published": "2026-10-20",
-    "modified": "2026-12-23",
-    "content": "4bf4785f967b0c70"
+    "modified": "2026-12-24",
+    "content": "38db4fb8a0a8f115"
   },
   "/photomasks-and-pellicles/": {
     "published": "2026-09-09",
     "modified": "2026-12-24",
-    "content": "ad23ec0ce323ce2f"
+    "content": "fcdf08bad0c037a3"
   },
   "/silicon-and-wafers/": {
     "published": "2026-09-09",
