@@ -381,10 +381,10 @@ h2 { margin: 16pt 0 1mm; padding-top: 2mm; border-top: 0.6pt solid var(--ink); f
 .foot { margin-top: 8mm; padding-top: 2mm; border-top: 0.6pt solid var(--ink); font: 400 8pt/1.45 var(--label); color: var(--ink-2); }
 }`;
 
-  // the share card (build/cards.py renders cards/summary.png from social.js manifest()) and its alt text, as the other views' read
+  // the share card and its alt text, as social.js has them for every page
   const SOC = require('./social.js');
   const cardImg = SOC.cardURLFor('summary', root);
-  const cardAlt = `Summary. The ${stages.length} stages of the AI chip supply chain in one read, with who leads each and how concentrated it is. Small drawings of all ${stages.length} stages run along the bottom.`;
+  const cardAlt = SOC.manifest(root).find((p) => p.slug === 'summary').alt;
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -404,6 +404,7 @@ h2 { margin: 16pt 0 1mm; padding-top: 2mm; border-top: 0.6pt solid var(--ink); f
 <meta property="og:site_name" content="Chip Supply Chain">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="${esc(cardImg)}">
+<meta property="og:image:type" content="${SOC.cardType(cardImg)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(cardAlt)}">

@@ -1,0 +1,84 @@
+{
+  "advanced-packaging": {
+    "title": "Advanced Packaging",
+    "see": "An AI chip package with a corner cut away, so that its memory stacks, the processor, the layer that joins them, the solder and the board show. Heights are enlarged."
+  },
+  "chain": {
+    "title": "Supply Chain",
+    "see": "The same chip four times, from left to right: on its wafer, on its own, in its finished package, and on a circuit board."
+  },
+  "chemicals-gases-and-photoresist": {
+    "title": "Chemicals, Gases and Photoresist",
+    "see": "Photoresist, a light-sensitive liquid, runs from a nozzle onto a turning wafer and spreads in rings of color."
+  },
+  "component-costs": {
+    "title": "The Economics of the AI Buildout",
+    "see": "A data center under construction. One hall is finished and full of racks, and the next is still bare steel under a crane."
+  },
+  "data-centers-and-power": {
+    "title": "Data Centers and Power",
+    "see": "The aisle between two long rows of AI server racks, with the power lines overhead. A real hall is brighter."
+  },
+  "deposition-and-etch": {
+    "title": "Deposition and Etch",
+    "see": "An etch chamber cut open, with violet plasma glowing over the wafer."
+  },
+  "design-and-eda": {
+    "title": "Chip Design, EDA and IP",
+    "see": "One very large bare chip, its blocks shimmering in blue, green, yellow and red. The chip is invented."
+  },
+  "foundries-and-fabs": {
+    "title": "Foundries and Fabs",
+    "see": "A robot arm draws a wafer out of the orange pod in which wafers travel through a chip factory."
+  },
+  "geopolitics": {
+    "title": "Who Controls the Chain",
+    "see": "A chain of fourteen chips, one for each stage of the supply chain. The seven red ones are the stages the site calls chokepoints.",
+    "chips": 14,
+    "red": ["design-and-eda", "lithography", "photomasks-and-pellicles", "foundries-and-fabs", "memory-and-hbm", "advanced-packaging", "substrates-and-pcbs"]
+  },
+  "glossary": {
+    "title": "Glossary",
+    "see": "A black tray with small things of the chip trade, one in each pocket, among them raw silicon, a bottle of photoresist, a wafer, a finished AI chip and a data cable. They are not at one scale."
+  },
+  "home": {
+    "title": "How AI chips are made",
+    "see": "A tool sets one red chip into a black plate of silvery chips. It is the site's logo as a real object."
+  },
+  "lithography": {
+    "title": "Lithography",
+    "see": "An extreme ultraviolet (EUV) lithography scanner, open at the front, with the path of its light in violet."
+  },
+  "memory-and-hbm": {
+    "title": "Memory and HBM",
+    "see": "One stack of high-bandwidth memory (HBM) with a corner cut away, so that its layers and the copper posts through them show. It is drawn several times too tall."
+  },
+  "metrology-and-inspection": {
+    "title": "Metrology and Inspection",
+    "see": "The lower end of an electron microscope cut open, its beam coming to a point on a wafer."
+  },
+  "photomasks-and-pellicles": {
+    "title": "Photomasks and Pellicles",
+    "see": "A photomask with its pattern. The pellicle, the thin film in a frame that protects it, is lifted off."
+  },
+  "silicon-and-wafers": {
+    "title": "Silicon and Wafers",
+    "see": "A crystal of silicon with eight wafers from its end: one straight from the saw, three polished, and four with a thin clear film that gives them color."
+  },
+  "substrates-and-pcbs": {
+    "title": "Substrates and PCBs",
+    "see": "A package substrate peeled back in steps: green lacquer, copper lines, copper sheet and the woven core."
+  },
+  "summary": {
+    "title": "Summary",
+    "see": "Raw silicon, a finished wafer and a finished AI chip. They are not at one scale."
+  },
+  "systems-and-networking": {
+    "title": "Systems and Networking",
+    "see": "A server tray with four AI chips and two other processors under copper cooling plates. One plate is left off so that a chip shows."
+  },
+  "test-and-assembly": {
+    "title": "Test and Assembly",
+    "see": "Fine needles come down on one chip of a wafer to test it."
+  }
+}

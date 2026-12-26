@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Render the home social card (build/assets/cards/home.png) from build/assets/home-card/card.html.
+"""RETIRED 25 Dec 2026, AND DRAWS NOTHING: the home card is the finished picture build/assets/cards/home.jpg, which the owner
+approved. A new one goes in with node build/add-card.js. This script stops while that picture is there.
+
+It rendered the home social card (build/assets/cards/home.png) from build/assets/home-card/card.html.
 
 usage: python3 build/home_card.py [--port <devtools port, default 9462>]
 
@@ -13,6 +16,9 @@ title and subtitle sit inside the middle 630 px. build/cards.py skips the home s
 """
 import os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if os.path.exists(os.path.join(ROOT, 'build', 'assets', 'cards', 'home.jpg')):
+    print('home: nothing drawn, its card is the finished picture build/assets/cards/home.jpg')
+    sys.exit(0)
 port = sys.argv[sys.argv.index('--port') + 1] if '--port' in sys.argv else '9462'
 sys.argv = [sys.argv[0]]; sys.path.insert(0, os.path.join(ROOT, 'build'))
 import cards  # noqa: E402  (for shrink and LIMIT)

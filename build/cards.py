@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Render the share cards (1200 x 630 PNG, one per chapter and per view) with headless Chrome.
+"""NOT FOR A PAGE WITH A FINISHED PICTURE. This draws the old white cards, and only for the pages that have no
+build/assets/cards/<slug>.jpg yet (25 Dec 2026: Introduction, AI Chips, Suppliers, China, Export Controls). It skips every page that
+has one, named with --only or not. A new picture goes in with node build/add-card.js. When all pages have theirs, delete this
+file, home_card.py, home_frieze.py and plate-card-art.js with build/assets/cards-art/ and home-card/.
+
+It renders the drawn share cards (1200 x 630 PNG, one per chapter and per view) with headless Chrome.
 
 usage: python3 build/cards.py [--only <slug>[,<slug>]] [--keep] [--port <devtools port, default 9334>] [--out <dir>]
 
 Run by hand, like build/pdf.py, not on every build. The list of pages is build/modules/social.js's manifest(), read
 through node, so the cards and the pages share one list. Output: build/assets/cards/<slug>.png (--out writes them to
 another folder, for a trial); `node build/build.js` copies the folder to dist/cards/ and bumps a card's version in
-versions.json when its bytes change. The home card is drawn by build/home_card.py and is skipped here.
+versions.json when its bytes change.
 
 The style is "The whole chain", the home card the owner chose on 25 October 2026 (qa/design3/cards/chain/ in the main
 checkout): white ground, ink, Fraunces for the titles and the wordmark and Source Serif 4 for the line under them (the hybrid
@@ -351,9 +356,17 @@ def shrink(path, colors=256):
 
 def main():
     every = manifest()
-    pages = [p for p in every if p['slug'] != 'home']  # build/home_card.py draws the home card
+    # a finished picture is never drawn over, and a page that wears another's card (/intro/, the Introduction's) needs none
+    finished = [p['slug'] for p in every if os.path.exists(os.path.join(ROOT, 'build', 'assets', 'cards', (p.get('card') or p['slug']) + '.jpg'))]
+    pages = [p for p in every if p['slug'] != 'home' and p['slug'] not in finished and (p.get('card') or p['slug']) == p['slug']]
     if only:
+        for s in only:
+            if s in finished:
+                print('%s: skipped, its card is the finished picture build/assets/cards/%s.jpg' % (s, s))
         pages = [p for p in pages if p['slug'] in only]
+    if not pages:
+        print('nothing drawn')
+        return
     ch = chapters()
     ids = stage_ids(every)
     row = Row(ids) if any(p['kind'] == 'chapter' for p in pages) else None

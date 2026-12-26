@@ -15,16 +15,21 @@
    these same tags and card, and the Introduction's page, /introduction/, is written by build.js from the template, with the
    head this module gives it (introHead).
 
-   The card images come from build/assets/cards/<slug>.png (rendered by `python3 build/cards.py`, not on
-   every build) and are copied to dist/cards/ here.
+   The card images are the files in build/assets/cards/, one per page, copied to dist/cards/ here. A finished picture is
+   <slug>.jpg (owner, 25 Dec 2026: rendered outside this repository, approved one by one, never redrawn by a script), and
+   finished.json beside it holds the title painted on it and what is seen, which make its alt text. A page without one keeps
+   the drawn <slug>.png of build/cards.py: Introduction, AI Chips, Suppliers, China and Export Controls, for now.
+   To give a page its finished picture:   node build/add-card.js <slug> <picture.jpg> "<what is seen>"
+   A .jpg wins over a .png of the same name. old/ holds the drawn cards that a picture replaced, still served at their old
+   address, since previews already shared name it.
 
    manifest() is the single list of pages, shared with build/cards.py (which calls it through node), so the
    card and the page never disagree about a title or a line. It reads content/*.md itself so it needs no
-   build context. The one placeholder it fills is HOME_CARD, the home card's URL for the main page's tags.
+   build context. The placeholders it fills are HOME_CARD, HOME_CARD_TYPE and HOME_CARD_ALT, the home card for the main page's tags.
 
    A card that changes after people have shared it needs a new URL, or LinkedIn and the rest keep showing the old
    picture from their cache. build/assets/cards/versions.json keeps each card's version and a hash of its bytes; when
-   a card's bytes change (re-rendered by cards.py or home_card.py), the build bumps its version, writes the file back,
+   a card's bytes change (a new picture, or one cards.py drew again), the build bumps its version, writes the file back,
    and the card's URL gains ?v=<version>. A card still on version 1 keeps its plain URL. */
 
 const SITE_CONFIG = require('../site.js');
@@ -84,6 +89,13 @@ function readChapters(root, fs, path) {
   return out.sort((a, b) => a.number - b.number);
 }
 
+// the card files, slug to file name: the finished picture (.jpg) where there is one, else the drawn card (.png)
+function cardFiles(root, fs, path) {
+  const dir = path.join(root, 'build', 'assets', 'cards'), out = {};
+  for (const f of (fs.existsSync(dir) ? fs.readdirSync(dir) : []).sort()) { const m = /^(.+)\.(jpg|png)$/.exec(f); if (m && (m[2] === 'jpg' || !out[m[1]])) out[m[1]] = f; }
+  return out;
+}
+
 /* Every page: slug (the folder under dist/), kind, eyebrow, title, line (the one line under the title on the card),
    description (the meta text), body (visible text on the static page), route (the hash URL on the main page). */
 function manifest(root) {
@@ -114,7 +126,7 @@ function manifest(root) {
       metaDescription: searchDescription(c.oneLiner || c.plain),
       // a share preview has room for the whole one-line summary, so it is never cut mid-sentence
       shareDescription: c.oneLiner || searchDescription(c.plain),
-      // the share image's alt text says what build/cards.py draws: the title, the one-line summary, the specimen and the row of stages
+      // the alt text of a card drawn by build/cards.py: the title, the one-line summary, the specimen and the row of stages (a finished picture has its own, below)
       alt: `${c.title}. ${c.oneLiner || describe(c.plain, 140)} A drawing of the chapter's specimen sits beside the text, and small drawings of all ${stages.length} stages run along the bottom${si >= 0 ? ', with this one marked' : ''}.`,
     });
   }
@@ -124,9 +136,10 @@ function manifest(root) {
   const walkWords = chapters.reduce((a, c) => a + wordCount(c.plain), 0);
   const mins = Math.max(1, Math.round(walkWords / 230));
 
-  // the Introduction's card: its own once build/cards.py has drawn it (cards/introduction.png), until then Start here's, the card
-  // the walk wore when it was the home's (23 Nov 2026)
-  const introCard = fs.existsSync(path.join(root, 'build', 'assets', 'cards', 'introduction.png')) ? 'introduction' : 'intro';
+  // the Introduction's card: its own (cards/introduction.*), or, without one, Start here's, the card the walk wore when it was the
+  // home's (23 Nov 2026)
+  const files = cardFiles(root, fs, path);
+  const introCard = files.introduction ? 'introduction' : 'intro';
   const views = [
     // the home title is the site's own hero ("How AI chips are made"); the unfurl <title> and og:title still carry the site name (pageHTML)
     { slug: 'home', route: '', eyebrow: 'The AI chip supply chain', title: 'How AI chips are made', line: 'The AI chip supply chain, stage by stage: who makes each part, how concentrated each stage is, and what a substitute would cost.', description: 'How AI chips are made, and who controls each stage. The supply chain stage by stage: who makes each part, how concentrated each stage is, and what a substitute would cost.' },
@@ -138,15 +151,15 @@ function manifest(root) {
     { slug: 'chain', route: 'supply-chain/', eyebrow: `${SITE} · Supply Chain`, title: 'Supply Chain', line: 'Every stage of the supply chain, and who controls it.', description: `Every stage of the supply chain, and who controls it. ${chapters.length} chapters, from chip design to the data center.` },
     { slug: 'chips', route: 'chips/', own: true, eyebrow: `${SITE} · AI Chips`, title: 'AI Chips', line: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026.', description: 'The chips that train and run AI models, from the A100 of 2020 to the parts shipping in 2026. Each entry names the foundry, process node, memory supplier and packaging plant behind the chip wherever the maker or a cited source has published them.' },
     { slug: 'suppliers', route: 'suppliers/', own: true, eyebrow: `${SITE} · Suppliers`, title: 'Suppliers', line: `What each of the ${suppliers.length || 223} firms makes, where it makes it, and who else does.` },
-    // China wears the site's own card until build/cards.py has drawn its own (cards/china.png)
-    ...(require('../../pages/index.js').PAGES.includes('china') ? [{ slug: 'china', route: 'china/', own: true, card: fs.existsSync(path.join(root, 'build', 'assets', 'cards', 'china.png')) ? 'china' : 'home', eyebrow: `${SITE} · China`, title: 'China', line: "How far China's AI models and chips trail the best US ones, and what limits them." }] : []),
+    // China wears the site's own card while it has none (cards/china.*)
+    ...(require('../../pages/index.js').PAGES.includes('china') ? [{ slug: 'china', route: 'china/', own: true, card: files.china ? 'china' : 'home', eyebrow: `${SITE} · China`, title: 'China', line: "How far China's AI models and chips trail the best US ones, and what limits them." }] : []),
     { slug: 'export-controls', route: '#/controls', eyebrow: `${SITE} · Export Controls`, title: 'Export Controls', line: 'The main rules since 2018, and what can still be sold to and from China.' },
     { slug: 'glossary', route: '#/glossary', eyebrow: `${SITE} · Glossary`, title: 'Glossary', line: 'Every term, firm, chip and country, with the passages that use them.' },
     // /summary/ is written by build/modules/summary-brief.js (own: no page here), the page the summary PDF prints, which sends a
     // reader on to the Introduction's page; it is listed for its share card (28 Oct 2026)
     { slug: 'summary', route: 'summary/', own: true, eyebrow: `${SITE} · Summary`, title: 'Summary', line: `The ${stages.length} stages of the AI chip supply chain in one read, with who leads each and how concentrated it is.` },
   ];
-  // the share image's alt text, from the words build/cards.py and build/home_card.py put on each card
+  // the alt text of a card drawn by build/cards.py, from the words it puts on each card
   const CARD_TITLE = { home: 'How AI chips are made', intro: 'Start here', introduction: 'Introduction' };
   const CARD_LINE = {
     home: 'An introduction to the entire semiconductor supply chain.',
@@ -156,29 +169,36 @@ function manifest(root) {
   // (a page that wears another's card says what that card shows)
   for (const v of views) { const c = v.card || v.slug; v.alt = `${CARD_TITLE[c] || v.title}. ${CARD_LINE[c] || v.line} Small drawings of all ${stages.length} stages run along the bottom.`; }
   for (const v of views) pages.push({ kind: 'view', body: v.description || v.line, linkText: 'Open the page', ...v, description: describe(v.description || v.line) });
+  // a finished picture's alt text: the title painted on it and what is seen (build/assets/cards/finished.json)
+  const finished = JSON.parse(fs.readFileSync(path.join(root, 'build', 'assets', 'cards', 'finished.json'), 'utf8'));
+  for (const p of pages) {
+    const c = p.card || p.slug, e = finished[c];
+    if (!/\.jpg$/.test(files[c] || '')) continue;
+    if (!e || !e.title || !e.see) throw new Error(`build/assets/cards/${c}.jpg has no title and text in finished.json. Add the picture with node build/add-card.js`);
+    p.alt = `${e.title}. ${e.see}`;
+  }
   return pages;
 }
 
 // each card's version, bumped here when its bytes no longer match the hash on file (see the note at the top)
 function cardVersions(root, fs, path) {
-  const dir = path.join(root, 'build', 'assets', 'cards'), file = path.join(dir, 'versions.json');
+  const dir = path.join(root, 'build', 'assets', 'cards'), file = path.join(dir, 'versions.json'), files = cardFiles(root, fs, path);
   let known = {};
   try { known = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { known = {}; }
   const out = {}, next = {};
   let changed = false;
-  const pngs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.png')).sort() : [];
-  for (const f of pngs) {
-    const slug = f.replace(/\.png$/, '');
-    const sha = require('crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, f))).digest('hex').slice(0, 16);
+  for (const slug of Object.keys(files)) {
+    const sha = require('crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, files[slug]))).digest('hex').slice(0, 16);
     const was = known[slug] || null;
     const v = !was ? 1 : was.sha === sha ? was.v : was.v + 1;
     if (!was || was.sha !== sha) changed = true;
-    next[slug] = { v, sha }; out[slug] = v;
+    next[slug] = { v, sha }; out[slug] = { v, file: files[slug] };
   }
   if (changed) fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
   return out;
 }
-const cardURL = (slug, versions) => BASE + 'cards/' + slug + '.png' + ((versions && versions[slug] > 1) ? '?v=' + versions[slug] : '');
+const cardURL = (slug, versions) => { const c = (versions || {})[slug] || { v: 1, file: slug + '.png' }; return BASE + 'cards/' + c.file + (c.v > 1 ? '?v=' + c.v : ''); };
+const cardType = (url) => (/\.jpg(\?|$)/.test(url) ? 'image/jpeg' : 'image/png');
 
 // a page's search title and description: the approved list (build/page-titles.js) where it names the page, or p.seo, which a
 // writer passes with its counts filled in (reference-pages.js); the share card's own title and line stay the manifest's
@@ -200,6 +220,7 @@ function shareTags(p, versions) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
+<meta property="og:image:type" content="${cardType(image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(alt)}">
@@ -410,7 +431,7 @@ ${articleTags}
 
 /* The Chain's contents at their own address, <site>/supply-chain/ (28 Oct 2026; until then the home page's #/chain): its
    head, as a chapter page's is made. The title and description are build/page-titles.json's; the share tags wear the
-   chain's card (build/assets/cards/chain.png), which /chain/ has carried; the JSON-LD is a CollectionPage whose main entity
+   chain's card (build/assets/cards/chain.*), which /chain/ has carried; the JSON-LD is a CollectionPage whose main entity
    is the list of the chapter pages, in reading order, with the trail Home › Supply Chain. dates is the page's own. */
 function contentsHead(ctx, versions, dates, chainView) {
   const url = BASE + 'supply-chain/', seo = PAGE_TITLES('/supply-chain/') || {};
@@ -436,7 +457,7 @@ ${shareTags(p, versions)}
 
 /* The Introduction's page, <site>/introduction/ (23 Nov 2026; until then the walk ran under the home's hero, at #/intro): its
    head, as the contents page's is made. The title and description are build/page-titles.json's; the share tags wear its card
-   (introCard in manifest(): Start here's until build/cards.py draws its own); the JSON-LD is a WebPage by the site's author,
+   (introCard in manifest()); the JSON-LD is a WebPage by the site's author,
    with the trail Home › Introduction. dates is the page's own. */
 function introHead(ctx, versions, dates, view) {
   const url = BASE + 'introduction/', seo = PAGE_TITLES('/introduction/') || {};
@@ -539,26 +560,26 @@ module.exports = function (ctx) {
     fs.writeFileSync(path.join(dist, old, 'index.html'), retiredHTML(old, e, e.title || old, to));
   }
   // the chapters' stills (the door's, the contents', the strip's) are the plates', copied by build.js (21 Nov 2026)
-  // the cards, rendered by build/cards.py into build/assets/cards/; the build only copies them
+  // the cards: the build only copies them, with the old ones that a finished picture replaced, for the previews shared before it
   const src = path.join(root, 'build', 'assets', 'cards');
   const out = path.join(dist, 'cards');
   fs.mkdirSync(out, { recursive: true });
-  const have = fs.existsSync(src) ? fs.readdirSync(src).filter((f) => f.endsWith('.png')) : [];
-  for (const f of have) fs.copyFileSync(path.join(src, f), path.join(out, f));
+  for (const dir of [path.join(src, 'old'), src]) for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => /\.(jpg|png)$/.test(x)) : []) fs.copyFileSync(path.join(dir, f), path.join(out, f));
   // (a page that wears another's card until its own is drawn, the Introduction's, is not missing one)
-  const missing = pages.filter((p) => !have.includes((p.card || p.slug) + '.png')).map((p) => p.slug);
-  if (missing.length) warn(`social cards missing (run python3 build/cards.py): ${missing.join(', ')}`);
+  const missing = pages.filter((p) => !versions[p.card || p.slug]).map((p) => p.slug);
+  if (missing.length) warn(`share cards missing (node build/add-card.js): ${missing.join(', ')}`);
   // the main page's own <title> and description (src/template.html), from the same approved list; its title already ends in the site name
   const home = PAGE_TITLES('/');
   if (!home) warn('page titles: build/page-titles.json has no entry for the main page, so it keeps the site name as its title');
   // the same titles for the app's own tab, by page path, so a chapter read in The Chain carries its static page's title (src/app.js Router.title)
   const viewTitles = {};
   for (const p of PAGE_TITLES.paths()) { const e = PAGE_TITLES(p); viewTitles[p] = p === '/' || e.site === false ? e.title : `${e.title} · ${SITE}`; }
-  return { HOME_CARD: cardURL('home', versions), HOME_TITLE: esc(home ? home.title : SITE), HOME_DESCRIPTION: esc(home && home.description ? home.description : 'How AI chips are made, and who controls each stage of the supply chain.'), VIEW_TITLES: esc(JSON.stringify(viewTitles)) };
+  const homeCard = cardURL('home', versions);
+  return { HOME_CARD: homeCard, HOME_CARD_TYPE: cardType(homeCard), HOME_CARD_ALT: esc(pages.find((p) => p.slug === 'home').alt), HOME_TITLE: esc(home ? home.title : SITE), HOME_DESCRIPTION: esc(home && home.description ? home.description : 'How AI chips are made, and who controls each stage of the supply chain.'), VIEW_TITLES: esc(JSON.stringify(viewTitles)) };
 };
 module.exports.manifest = manifest;
 module.exports.pageHTML = pageHTML;
 module.exports.BASE = BASE;
 module.exports.cardURLFor = (slug, root) => { const fs = require('fs'), path = require('path'); return cardURL(slug, cardVersions(root || path.resolve(__dirname, '..', '..'), fs, path)); }; // a card's address with its version, for the pages written elsewhere (summary-brief.js)
 // for the reference pages (build/modules/reference-pages.js): the same head, tags, card and masthead as the chapter pages
-Object.assign(module.exports, { SITE, AUTHOR, FONTS, ICONS, MASTHEAD, masthead, THEME_JS, minCSS, pageTitle, shareTags, cardVersions, cardURL, describe, FT_MARK, footerCSS, staticFooter });
+Object.assign(module.exports, { SITE, AUTHOR, FONTS, ICONS, MASTHEAD, masthead, THEME_JS, minCSS, pageTitle, shareTags, cardVersions, cardFiles, cardURL, cardType, describe, FT_MARK, footerCSS, staticFooter });

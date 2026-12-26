@@ -5,7 +5,7 @@ drawings (21 Nov 2026, node build/plate-card-art.js), with the layout of the gen
 x = 56 to 1144. The drawings are the plates in colour at the small stills' detail (cards-art/<id>-small.png, since 24 Nov 2026;
 until then ink, its weight evened out against the others and a little darkened). Only the row's <img> tags change; the card's
 words, wordmark and shelf stay as they are. build/cards.py copies the same row onto the view cards (home_row), so run this
-first, then python3 build/home_card.py and python3 build/cards.py.
+first, then python3 build/cards.py. (The home card itself is a finished picture since 25 Dec 2026, and no longer drawn from it.)
 
 usage: python3 build/home_frieze.py"""
 import os, re, sys

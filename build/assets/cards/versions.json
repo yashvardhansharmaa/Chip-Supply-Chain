@@ -1,15 +1,15 @@
 {
   "advanced-packaging": {
-    "v": 22,
-    "sha": "e36d747114cc2000"
+    "v": 23,
+    "sha": "00ff3e316afe5d55"
   },
   "chain": {
-    "v": 19,
-    "sha": "8b8813759754995e"
+    "v": 20,
+    "sha": "8be4f63adf13784e"
   },
   "chemicals-gases-and-photoresist": {
-    "v": 22,
-    "sha": "1c2cc95eb05c9398"
+    "v": 23,
+    "sha": "ab98babe0cb752e6"
   },
   "china": {
     "v": 3,
@@ -20,40 +20,40 @@
     "sha": "19d5881c0c483ffe"
   },
   "component-costs": {
-    "v": 24,
-    "sha": "10d779d0b2f009ee"
+    "v": 25,
+    "sha": "5c61ec2e98dfa278"
   },
   "data-centers-and-power": {
-    "v": 24,
-    "sha": "46c8293911de3cdc"
+    "v": 25,
+    "sha": "bf2867f27809f24c"
   },
   "deposition-and-etch": {
-    "v": 21,
-    "sha": "6008b0910c2738f5"
+    "v": 22,
+    "sha": "ec8ea98dc662ba8e"
   },
   "design-and-eda": {
-    "v": 21,
-    "sha": "75901812106960bd"
+    "v": 22,
+    "sha": "eb50b08b291fdbdc"
   },
   "export-controls": {
     "v": 19,
     "sha": "c1c6ea78cdcf0cac"
   },
   "foundries-and-fabs": {
-    "v": 21,
-    "sha": "2a345eb9cb4681d0"
+    "v": 22,
+    "sha": "8805c40ba9018d80"
   },
   "geopolitics": {
-    "v": 22,
-    "sha": "07979105e7552222"
+    "v": 23,
+    "sha": "c7a0b7910a029e1f"
   },
   "glossary": {
-    "v": 18,
-    "sha": "858c8be05a2c10b8"
+    "v": 19,
+    "sha": "faecad5d4c9bc466"
   },
   "home": {
-    "v": 18,
-    "sha": "29e3b4ee2f56fda5"
+    "v": 19,
+    "sha": "517229677eece8e0"
   },
   "intro": {
     "v": 18,
@@ -64,43 +64,43 @@
     "sha": "01ba8be444b35245"
   },
   "lithography": {
-    "v": 20,
-    "sha": "e3ee346bdad20f38"
+    "v": 21,
+    "sha": "4c254ec2a913683b"
   },
   "memory-and-hbm": {
-    "v": 21,
-    "sha": "b1454ff619dbfc2c"
+    "v": 22,
+    "sha": "01d7617f4fdcf006"
   },
   "metrology-and-inspection": {
-    "v": 21,
-    "sha": "659d6bb392e3b6b8"
+    "v": 22,
+    "sha": "1292f33774a4a310"
   },
   "photomasks-and-pellicles": {
-    "v": 21,
-    "sha": "1380ffa933141cbd"
+    "v": 22,
+    "sha": "cab734ccfa5307bc"
   },
   "silicon-and-wafers": {
-    "v": 21,
-    "sha": "e37cb3515f04826a"
+    "v": 22,
+    "sha": "b44776ee63d731c9"
   },
   "substrates-and-pcbs": {
-    "v": 22,
-    "sha": "868a09b925ca2964"
+    "v": 23,
+    "sha": "583536ec8631b739"
   },
   "summary": {
-    "v": 13,
-    "sha": "12adc7e638dac066"
+    "v": 14,
+    "sha": "bc063113e3970811"
   },
   "suppliers": {
     "v": 22,
     "sha": "8a95b0cbf283a333"
   },
   "systems-and-networking": {
-    "v": 22,
-    "sha": "bea478218fa0d615"
+    "v": 23,
+    "sha": "49d0edc1c47588ab"
   },
   "test-and-assembly": {
-    "v": 21,
-    "sha": "23cae6b76cf8e286"
+    "v": 22,
+    "sha": "66566819db0e2a90"
   }
 }

@@ -36,6 +36,10 @@
  * view pages /home/, /intro/, /chain/, and /summary/), the book (/book/, for print) and the PDFs; robots.txt names the sitemap
  * and blocks nothing, and the book is noindex; the home page's JSON-LD parses, its HTML, before any script runs,
  * links every chapter's page and the Introduction's by href, and it holds no chapter.
+ * And every page's share card (25 Dec 2026): og:image and twitter:image name the same file, which is in dist/cards/, is the card on
+ * file in build/assets/cards/ (the finished .jpg where there is one), 1200 x 630 and under 300 KB, with its true og:image:type and an alt text;
+ * the title painted on a finished picture is still the page's; and the red chips of "Who Controls the Chain" are still the
+ * stages the site calls chokepoints. When one of the last two fails, the picture has to be made again.
  * The length of each <title> (with " · Chip Supply Chain") and description is checked against a hard range (30 to 70 and 70 to
  * 170 characters, a failure outside it) and the range search results show whole (50 to 60 and 120 to 160, a note outside it;
  * --strict makes a note a failure). The words are the owner's (build/page-titles.json), so a note is a question for the owner.
@@ -69,6 +73,9 @@ const ISO_DAY = /^\d{4}-\d\d-\d\d$/;
 const chapters = STAGES.fromContent(root); // { id, number, stage }, in reading order
 let dates = {};
 try { dates = JSON.parse(read(path.join(root, 'build', 'page-dates.json'))); } catch (e) { fail('build/page-dates.json', 'does not parse'); }
+
+// a page's share card: the card's name, whichever file it is today (a finished .jpg or a drawn .png)
+const cardOf = (...names) => new RegExp(`/cards/(${names.join('|')})\\.(jpg|png)(\\?v=\\d+)?$`);
 
 // the sitemap and robots.txt
 const sitemap = read(path.join(dist, 'sitemap.xml')) || '';
@@ -207,7 +214,7 @@ chapters.forEach((c, i) => {
     if (canon.join() !== url) fail(page, `canonical is ${JSON.stringify(canon)}`);
     const og = (k) => metas(head, 'property', 'og:' + k)[0] || '';
     if (og('url') !== url) fail(page, `og:url is ${og('url')}`);
-    if (!/\/cards\/chain\.png(\?v=\d+)?$/.test(og('image'))) fail(page, `og:image is ${og('image')}, not the chain's card`);
+    if (!cardOf('chain').test(og('image'))) fail(page, `og:image is ${og('image')}, not the chain's card`);
     ['title', 'description', 'image:alt'].forEach((k) => { if (!og(k)) fail(page, `has no og:${k}`); });
     if (/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(head)) fail(page, 'is marked noindex');
     const nodes = []; [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].forEach((m) => { try { const j = JSON.parse(m[1]); (j['@graph'] || [j]).forEach((x) => nodes.push(x)); } catch (e) { fail(page, 'JSON-LD does not parse'); } });
@@ -239,7 +246,7 @@ chapters.forEach((c, i) => {
     if (canon.join() !== url) fail(page, `canonical is ${JSON.stringify(canon)}`);
     const og = (k) => metas(head, 'property', 'og:' + k)[0] || '';
     if (og('url') !== url) fail(page, `og:url is ${og('url')}`);
-    if (!/\/cards\/glossary\.png(\?v=\d+)?$/.test(og('image'))) fail(page, `og:image is ${og('image')}, not the Glossary's card`);
+    if (!cardOf('glossary').test(og('image'))) fail(page, `og:image is ${og('image')}, not the Glossary's card`);
     ['title', 'description', 'image:alt'].forEach((k) => { if (!og(k)) fail(page, `has no og:${k}`); });
     if (/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(head)) fail(page, 'is marked noindex');
     const terms = JSON.parse(read(path.join(root, 'data', 'glossary.json')) || '[]');
@@ -289,7 +296,7 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   else {
     const head = pageHead(html), body = pageBody(html);
     if (level1(body).join() !== 'Introduction') fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
-    headCheck(page, url, head, /\/cards\/(introduction|intro)\.png(\?v=\d+)?$/, [120, 160]);
+    headCheck(page, url, head, cardOf('introduction', 'intro'), [120, 160]);
     const wp = ldNodes(page, head).find((x) => x['@type'] === 'WebPage');
     if (!wp || wp.url !== url) fail(page, 'JSON-LD has no WebPage at its address');
     const steps = (body.match(/<li class="wk-step" id="\/walk\/[a-z-]+"/g) || []).length;
@@ -315,7 +322,7 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
     const head = pageHead(html), body = pageBody(html);
     // its lists are screens of their own, hidden until they are asked for, each with its title; the one that shows is Suppliers
     if (level1(body.replace(/<section\b[^>]*\shidden>[\s\S]*?<\/section>\n(?=<section class=|<\/main>)/g, '')).join() !== 'The suppliers behind AI chips') fail(page, `the level-one headings that show are ${JSON.stringify(level1(body))}`);
-    headCheck(page, url, head, /\/cards\/suppliers\.png(\?v=\d+)?$/, [120, 160]);
+    headCheck(page, url, head, cardOf('suppliers'), [120, 160]);
     const ds = ldNodes(page, head).find((x) => x['@type'] === 'Dataset');
     if (!ds || ds.url !== url) fail(page, 'JSON-LD has no Dataset at its address');
     const firms = JSON.parse(read(path.join(root, 'data', 'suppliers.json')) || '[]').length;
@@ -336,7 +343,7 @@ const dated = (page, url) => { const d = dates[page] || {}, sm = byLoc.get(url);
   else {
     const head = pageHead(html), body = pageBody(html), chips = JSON.parse(read(path.join(root, 'data', 'landscape.json')) || '[]');
     if (level1(body).length !== 1 || !/\?$/.test(level1(body)[0])) fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
-    headCheck(page, url, head, /\/cards\/chips\.png(\?v=\d+)?$/, [120, 160]);
+    headCheck(page, url, head, cardOf('chips'), [120, 160]);
     const ds = ldNodes(page, head).find((x) => x['@type'] === 'Dataset');
     if (!ds || ds.url !== url) fail(page, 'JSON-LD has no Dataset at its address');
     if (!/<p class="yes">[^<]{20}/.test(body)) fail(page, 'its answer is not in the HTML');
@@ -354,7 +361,7 @@ if (require('../../pages/index.js').PAGES.includes('china')) {
   else {
     const head = pageHead(html), body = pageBody(html);
     if (level1(body).join() !== 'China') fail(page, `its level-one headings are ${JSON.stringify(level1(body))}`);
-    headCheck(page, url, head, /\/cards\/(china|home)\.png(\?v=\d+)?$/, [120, 160]);
+    headCheck(page, url, head, cardOf('china', 'home'), [120, 160]);
     const a = ldNodes(page, head).find((x) => x['@type'] === 'Article');
     if (!a || a.url !== url) fail(page, 'JSON-LD has no Article at its address');
     if ((body.match(/<section class="s" id="/g) || []).length < 8) fail(page, 'its HTML does not hold its eight sections');
@@ -392,6 +399,40 @@ if (require('../../pages/index.js').PAGES.includes('china')) {
   if (held) fail('/', `holds ${held} chapters; each belongs on its own page`);
 }
 
+// every page's share card (build/modules/social.js, build/add-card.js)
+let cards = 0;
+{
+  const SOC = require(path.join(root, 'build', 'modules', 'social.js')), { picture, W, H, LIMIT } = require(path.join(root, 'build', 'add-card.js'));
+  const dir = path.join(root, 'build', 'assets', 'cards'), files = SOC.cardFiles(root, fs, path), versions = JSON.parse(read(path.join(dir, 'versions.json')) || '{}');
+  const finished = JSON.parse(read(path.join(dir, 'finished.json')) || '{}'), pages = SOC.manifest(root), seen = new Set();
+  const wears = pages.map((p) => [`/${p.slug}/`, p.card || p.slug]).concat([['/', 'home'], ['/supply-chain/', 'chain']]);
+  wears.forEach(([page, card]) => {
+    const head = pageHead(read(path.join(dist, page, 'index.html')) || ''), og = metas(head, 'property', 'og:image'), tw = metas(head, 'name', 'twitter:image');
+    const file = files[card], v = (versions[card] || {}).v || 1, want = `${BASE}cards/${file}${v > 1 ? '?v=' + v : ''}`;
+    if (!head || !file) { fail(page, head ? `has no card file, build/assets/cards/${card}.jpg or .png` : 'missing; run node build/build.js'); return; }
+    if (og.join() !== want || tw.join() !== want) { fail(page, `its share image is ${og.join() || 'none'} and ${tw.join() || 'none'}, not ${want}`); return; }
+    let bytes, src; try { bytes = fs.readFileSync(path.join(dist, 'cards', file)); src = fs.readFileSync(path.join(dir, file)); } catch (e) { fail(page, `its card, ${file}, is not in dist/cards/`); return; }
+    if (!bytes.equals(src)) fail(page, `dist/cards/${file} is not the card in build/assets/cards/`);
+    const is = picture(bytes) || {}, tag = (k) => metas(head, 'property', 'og:image:' + k).join();
+    if (is.w !== W || is.h !== H || tag('width') !== String(W) || tag('height') !== String(H)) fail(page, `its card is ${is.w} x ${is.h}, tagged ${tag('width')} x ${tag('height')}, not ${W} x ${H}`);
+    if (tag('type') !== is.type) fail(page, `its card is ${is.type}, tagged ${tag('type') || 'nothing'}`);
+    if (bytes.length > LIMIT) fail(page, `its card is ${Math.round(bytes.length / 1024)} KB, over ${LIMIT / 1024} KB`);
+    const alt = tag('alt'), e = finished[card];
+    if (!alt || metas(head, 'name', 'twitter:image:alt').join() !== alt) fail(page, 'its card has no alt text, or two different ones');
+    if (/\.jpg$/.test(file) && alt !== `${e.title}. ${e.see}`) fail(page, `its card's alt text is not the one in finished.json: "${alt}"`);
+    seen.add(card);
+  });
+  cards = seen.size;
+  Object.entries(finished).forEach(([card, e]) => {
+    const p = pages.find((x) => x.slug === card);
+    if (!p || !/\.jpg$/.test(files[card] || '')) fail('finished.json', `lists ${card}, which has no ${p ? 'picture' : 'page'}`);
+    else if (e.title !== p.title) fail(`/${card}/`, `its share picture is titled "${e.title}", but the page is now "${p.title}": make the picture again`);
+    if (!e.red) return;
+    const stages = pages.filter((x) => x.stage), choke = stages.filter((x) => x.tags.includes('Chokepoint')).map((x) => x.slug);
+    if (stages.length !== e.chips || choke.join() !== e.red.join()) fail(`/${card}/`, `its share picture shows ${e.chips} stages and in red ${e.red.join(', ')}, but the site has ${stages.length} and calls chokepoints ${choke.join(', ')}: make the picture again, and list its red chips in finished.json`);
+  });
+}
+
 // a merged chapter's old address forwards, with a canonical to the merged chapter
 Object.entries(RETIRED.chapters || {}).forEach(([old, e]) => {
   const html = read(path.join(dist, old, 'index.html'));
@@ -406,4 +447,4 @@ if (errors.length) {
   errors.forEach((e) => console.error('  ' + e));
   process.exit(1);
 }
-console.log(`check-seo: ${chapters.length} chapter pages, the Introduction, Suppliers, AI Chips, ${entries.length} sitemap entries, no problems${notes.length ? ` (${notes.length} note${notes.length === 1 ? '' : 's'})` : ''}`);
+console.log(`check-seo: ${chapters.length} chapter pages, the Introduction, Suppliers, AI Chips, ${cards} share cards, ${entries.length} sitemap entries, no problems${notes.length ? ` (${notes.length} note${notes.length === 1 ? '' : 's'})` : ''}`);

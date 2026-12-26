@@ -6,7 +6,8 @@
    <id>-small.png at the small stills' level of detail (lod "thumb") for the stages along the shelf. Until 24 Nov 2026 these were
    8-bit gray coverage images, the cards being drawn in ink alone; until 21 Nov 2026 qa/redesign/card-art.py made them from the
    point-cloud renders.
-   Then: python3 build/cards.py (the chapter and view cards) and node build/plate-home-card.js with python3 build/home_card.py.
+   Then: python3 build/home_frieze.py and python3 build/cards.py, which since 25 Dec 2026 draws only the pages that have no finished
+   picture (build/assets/cards/<slug>.jpg).
    usage: node build/plate-card-art.js [base]   (default http://127.0.0.1:8802, a static server on dist/)
    Nothing leaves this machine but the font requests (qa/redesign/cdp.js resolves every other host to nothing). */
 'use strict';
