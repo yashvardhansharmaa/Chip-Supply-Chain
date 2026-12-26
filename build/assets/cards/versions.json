@@ -16,8 +16,8 @@
     "sha": "b4db2368aa766ace"
   },
   "chips": {
-    "v": 20,
-    "sha": "19d5881c0c483ffe"
+    "v": 21,
+    "sha": "f7a40b88b16661bf"
   },
   "component-costs": {
     "v": 25,
@@ -36,8 +36,8 @@
     "sha": "eb50b08b291fdbdc"
   },
   "export-controls": {
-    "v": 19,
-    "sha": "c1c6ea78cdcf0cac"
+    "v": 20,
+    "sha": "257d5a72beead1e6"
   },
   "foundries-and-fabs": {
     "v": 22,
@@ -92,8 +92,8 @@
     "sha": "bc063113e3970811"
   },
   "suppliers": {
-    "v": 22,
-    "sha": "8a95b0cbf283a333"
+    "v": 23,
+    "sha": "d760a5fe8298abe2"
   },
   "systems-and-networking": {
     "v": 23,

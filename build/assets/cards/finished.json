@@ -11,6 +11,10 @@
     "title": "Chemicals, Gases and Photoresist",
     "see": "Photoresist, a light-sensitive liquid, runs from a nozzle onto a turning wafer and spreads in rings of color."
   },
+  "chips": {
+    "title": "AI Chips",
+    "see": "A wall of AI chips at one scale over a black mirror. The large one in the middle is as big as a whole wafer allows, and the others look like stamps beside it."
+  },
   "component-costs": {
     "title": "The Economics of the AI Buildout",
     "see": "A data center under construction. One hall is finished and full of racks, and the next is still bare steel under a crane."
@@ -26,6 +30,10 @@
   "design-and-eda": {
     "title": "Chip Design, EDA and IP",
     "see": "One very large bare chip, its blocks shimmering in blue, green, yellow and red. The chip is invented."
+  },
+  "export-controls": {
+    "title": "Export Controls",
+    "see": "A bare chip in gold, magenta and violet stands on the first page of an American export rule and throws its color onto the paper."
   },
   "foundries-and-fabs": {
     "title": "Foundries and Fabs",
@@ -72,6 +80,10 @@
   "summary": {
     "title": "Summary",
     "see": "Raw silicon, a finished wafer and a finished AI chip. They are not at one scale."
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "see": "One etching chamber pulled apart along a line: gas inlet, shower head with violet light in its holes, a wafer on its chuck, a copper rod, the vessel and the blades of the pump."
   },
   "systems-and-networking": {
     "title": "Systems and Networking",
